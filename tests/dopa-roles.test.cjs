@@ -45,6 +45,7 @@ test('activity titles remain private by default and staff titles never become pe
     const { publicIdentity } = await loadRoles();
     const hidden = publicIdentity({ progressionXp: 250, sensoryIdentity: 'Texture Hunter' }, { foundCount: 8 });
     assert.equal(hidden.rank, null);
+    assert.equal(hidden.progressionXp, null);
     assert.equal(hidden.sensoryIdentity, null);
     assert.equal(hidden.questTitle, null);
     assert.equal(hidden.staffPermission, undefined);
@@ -143,7 +144,7 @@ test('Dopa member profiles stay private and are written only through trusted bac
     });
 
     const backend = fs.readFileSync(path.resolve(__dirname, '../src/backend/dopaProfiles.js'), 'utf8');
-    assert.match(backend, /wixData\.get\(COLLECTION, memberId, \{ suppressAuth: true \}\)/);
+    assert.match(backend, /wixData\.get\(COLLECTION, memberId, \{ suppressAuth: true, consistentRead: true \}\)/);
     assert.match(backend, /wixData\.save\(COLLECTION, next, \{ suppressAuth: true \}\)/);
 });
 

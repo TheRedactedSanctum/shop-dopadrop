@@ -213,7 +213,7 @@ export function publicIdentity(profile = {}, questState = {}) {
     const identity = normaliseIdentity(profile);
     const unlockedTitles = deriveAchievementTitles(profile.activity || {});
     return {
-        progressionXp: identity.progressionXp,
+        progressionXp: identity.visibility.rank || identity.visibility.publicRanking ? identity.progressionXp : null,
         rank: identity.visibility.rank ? rankForXp(identity.progressionXp, identity) : null,
         sensoryIdentity: identity.visibility.sensoryIdentity ? identity.sensoryIdentity : null,
         questTitle: identity.visibility.questTitle ? questIdentity(questState).title : null,
