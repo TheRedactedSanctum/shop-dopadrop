@@ -8,34 +8,65 @@ const read = p => fs.readFileSync(p, 'utf8');
 const content = require('../src/backend/rabbitContent.js');
 const details = require('../src/backend/rabbitState.js');
 const reward = require('../src/backend/rabbitReward.js');
+const ledger = require('../src/backend/rabbitClaimLedger.js');
 const challenge = require('../src/backend/rabbitChallenge.js');
 const { caveSnapshot } = require('../src/public/rabbitCaveView.js');
 const { buildQuestionView } = require('../src/public/rabbitQuestionView.js');
-function moduleInVm(path, bindings) {
-    const source = read(path);
+function moduleInVm(path, bindings, enableFakeRewards = false) {
+    const source = enableFakeRewards
+        ? read(path).replace('const REWARD_ISSUANCE_ENABLED = false', 'const REWARD_ISSUANCE_ENABLED = true')
+        : read(path);
     const names = [...source.matchAll(/export (?:async )?(?:function|const) (\w+)/g)].map(m => m[1]);
     const context = vm.createContext({ ...bindings, console });
     vm.runInContext(source.replace(/^import[\s\S]*?;\r?\n/gm, '').replace(/export /g, '') + `\n;globalThis.api = {${names.join(',')}};`, context);
     return context.api;
 }
 const core = moduleInVm('src/backend/rabbitCore.js', { ...content, ...details });
-function backend(initial = {}) {
+function backend(initial = {}, { enableFakeRewards = false, earn } = {}) {
     const records = new Map(Object.entries(initial));
     let writes = 0, providerCalls = 0, now = Date.parse('2026-10-30T00:00:00Z');
     const clone = x => JSON.parse(JSON.stringify(x));
     const api = moduleInVm('src/backend/rabbitHole.web.js', {
-        ...content, ...core, ...reward, ...challenge, ...journey,
+        ...content, ...core, ...reward, ...ledger, ...challenge, ...journey,
         Date: class extends Date { constructor(...a) { super(...(a.length ? a : [now])); } },
         webMethod: (_, fn) => fn, Permissions: { SiteMember: 'member' },
         currentMember: { getMember: async () => ({ _id: 'offline-test-member' }) },
         wixData: {
             get: async (collection, id) => clone(records.get(`${collection}:${id}`) || null),
-            save: async (collection, value) => { writes++; records.set(`${collection}:${value._id}`, clone(value)); return clone(value); }
+            save: async (collection, value) => { writes++; records.set(`${collection}:${value._id}`, clone(value)); return clone(value); },
+            insert: async (collection, value) => {
+                const id = `${collection}:${value._id}`;
+                if (records.has(id)) throw Object.assign(new Error('Duplicate'), { code: 'WDE0074' });
+                records.set(id, clone(value));
+                return clone(value);
+            },
+            update: async (collection, value) => {
+                records.set(`${collection}:${value._id}`, clone(value));
+                return clone(value);
+            },
+            query: collection => ({
+                eq: (field, value) => {
+                    const matching = () => [...records.entries()]
+                        .filter(([id, record]) => id.startsWith(`${collection}:`) && record[field] === value)
+                        .map(([, record]) => clone(record));
+                    return { limit: () => ({ find: async () => ({ items: matching().slice(0, 1) }) }), count: async () => matching().length };
+                }
+            })
         },
-        accounts: { getCurrentMemberAccount: async () => { providerCalls++; throw Error('PROVIDER MUST NOT BE CALLED'); }, earnPoints: () => { providerCalls++; } },
+        accounts: {
+            getCurrentMemberAccount: async () => {
+                if (enableFakeRewards) return { account: { _id: 'fake-loyalty-account' } };
+                providerCalls++;
+                throw new Error('PROVIDER MUST NOT BE CALLED');
+            },
+            earnPoints: async (account, options) => {
+                providerCalls++;
+                return earn(account, options);
+            }
+        },
         elevate: fn => fn, randomBytes: crypto.randomBytes,
         recordDopaActivity: async () => {}, rabbitActivityFacts: () => ({})
-    });
+    }, enableFakeRewards);
     return { api, records, counts: () => ({ writes, providerCalls }), advance: () => { now += 6000; } };
 }
 const eligible = (extra = {}) => ({
@@ -168,6 +199,68 @@ test('Cave sign-in is explicit, does not block onReady, and resumes saved dialog
     const result = await c.options.submit({ action: 'dialogue', choiceId: 'sign_in' });
     assert.equal(c.options.mapResult(result).choices[0].id, 'confirm_reward');
     assert.equal(c.logins(), 1); assert.equal(b.counts().writes, 0);
+});
+
+test('signing in at the cave resumes the locked journey when discoveries are incomplete', async () => {
+    const c = caveController(backend(), false);
+    await c.options.load();
+    const view = c.options.mapResult(await c.options.submit({ action: 'dialogue', choiceId: 'sign_in' }));
+    assert.match(view.question, /cave|ember/i);
+    assert.equal(view.choices.some(choice => choice.id === 'confirm_reward'), false);
+    assert.equal(c.logins(), 1);
+});
+
+test('simultaneous claims earn 500 points once and retain the lifetime count independently of hunt progress', async () => {
+    const b = backend({
+        [key]: eligible(),
+        'RabbitHuntGlobal:global': { _id: 'global', claimantCount: 7 }
+    }, {
+        enableFakeRewards: true,
+        earn: async (account, options) => {
+            assert.equal(account, 'fake-loyalty-account');
+            assert.equal(options.amount, 500);
+            assert.equal(options.idempotencyKey, 'rabbit-hole:offline-test-member');
+            return { transactionId: 'fake-txn' };
+        }
+    });
+    const attempts = await Promise.allSettled([b.api.claimReward(), b.api.claimReward()]);
+    assert.equal(attempts.filter(result => result.value?.alreadyAwarded === false).length, 1);
+    assert.equal(b.counts().providerCalls, 1);
+    assert.equal((await b.api.claimReward()).alreadyAwarded, true);
+    assert.equal((await b.api.enterCave()).claimantCount, 8);
+    assert.equal((await b.api.getHuntState()).rewardStatus, 'awarded');
+    await assert.rejects(b.api.claimCheckoutCode(), /REWARD_CHOICE_MISMATCH/);
+    b.records.delete(key);
+    assert.equal((await b.api.getHuntState()).rewardStatus, 'awarded');
+    assert.equal((await b.api.getHuntState()).nextPage, '/');
+    assert.equal(b.records.get('RabbitHuntClaims:offline-test-member').status, 'awarded');
+    assert.equal(b.records.get('RabbitHuntGlobal:global').claimantCount, 7);
+});
+
+test('disabling issuance preserves the recorded award and claimant count for a completed cave', async () => {
+    const b = backend({
+        [key]: eligible(),
+        'RabbitHuntClaims:offline-test-member': {
+            _id: 'offline-test-member', choice: 'loyalty_points', status: 'awarded', transactionId: 'recorded-txn'
+        }
+    });
+    const cave = await b.api.enterCave();
+    assert.equal(cave.rewardIssuanceEnabled, false);
+    assert.equal(cave.rewardStatus, 'awarded');
+    assert.equal(cave.claimantCount, 1);
+    assert.equal((await b.api.claimReward()).alreadyAwarded, true);
+    await assert.rejects(b.api.chooseLootgrem('reward', 'code'), /REWARD_CHOICE_LOCKED/);
+    assert.deepEqual(b.counts(), { writes: 0, providerCalls: 0 });
+});
+
+test('a provider response without a verified transaction stays locked and does not increment the count', async () => {
+    const b = backend({ [key]: eligible() }, { enableFakeRewards: true, earn: async () => ({}) });
+    await assert.rejects(b.api.claimReward(), /REWARD_RECONCILIATION_REQUIRED/);
+    await assert.rejects(b.api.claimReward(), /REWARD_RECONCILIATION_REQUIRED/);
+    assert.equal(b.counts().providerCalls, 1);
+    const state = await b.api.enterCave();
+    assert.equal(state.rewardStatus, 'reconciliation_required');
+    assert.equal(state.claimantCount, 0);
 });
 
 function discoveryFixture({ logged = false, cancel = false, failState = false, failStateAfterFind = false } = {}) {

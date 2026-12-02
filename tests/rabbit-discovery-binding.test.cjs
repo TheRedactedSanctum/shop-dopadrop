@@ -9,7 +9,7 @@ const sourcePath = path.resolve(__dirname, '../src/public/rabbitDiscovery.js');
 function loadBinder(deps) {
     const source = fs.readFileSync(sourcePath, 'utf8')
         .replace(/^import .*;\r?\n/gm, '')
-        .replace('export async function bindRabbitDiscovery', 'async function bindRabbitDiscovery')
+        .replace(/^export /gm, '')
         .concat('\nglobalThis.bindRabbitDiscovery = bindRabbitDiscovery;');
     const context = { console: { warn() {}, error() {} }, ...deps };
     vm.runInNewContext(source, context);

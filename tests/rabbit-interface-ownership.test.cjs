@@ -30,7 +30,7 @@ test('Wix embeds use the current hosted asset cache revision', () => {
     const masterSource = read('src/pages/masterPage.js');
     const homeSource = read('src/pages/Home.c1dmp.js');
 
-    assert.match(masterSource, /theredactedsanctum\.github\.io\/shop-dopadrop\/rabbit-widget\.html\?v=grimroot-hearth-popups-20261127/);
+    assert.match(masterSource, /theredactedsanctum\.github\.io\/shop-dopadrop\/rabbit-widget\.html\?v=grimroot-whispers-20261130/);
     assert.match(homeSource, /theredactedsanctum\.github\.io\/shop-dopadrop\/\?v=grimroot-saved-inactive-20261127/);
 });
 
@@ -83,9 +83,9 @@ test('the compact widget has one complete document and one small login control',
 
     assert.equal(servedSource, source);
     assert.equal((source.match(/<\/html>/gi) || []).length, 1);
-    assert.equal((source.match(/<script(?:\s|>)/gi) || []).length, 3);
+    assert.equal((source.match(/<script(?:\s|>)/gi) || []).length, 4);
     assert.match(source, /src="popupGems\.js/);
-    assert.equal((source.match(/<\/script>/gi) || []).length, 3);
+    assert.equal((source.match(/<\/script>/gi) || []).length, 4);
     assert.equal((source.match(/id=["']login["']/g) || []).length, 1);
     assert.match(source, /class="login"/);
     assert.match(source, /\.login\{[^}]*font-size:10px/);
@@ -160,7 +160,7 @@ test('the gem clears prior member data when the dashboard becomes signed out', (
 test('the member dashboard renders when window.status is the browser status string', () => {
     const widget = read('src/public/rabbit-widget.html');
     const inlineScripts = [...widget.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
-    const script = inlineScripts.at(-1)[1];
+    const script = inlineScripts.find(([, body]) => body.includes('renderDashboard'))[1];
     const listeners = {};
     const makeClassList = initial => {
         const values = new Set(initial);
@@ -446,3 +446,39 @@ test('shared question assets preserve served parity and reward reset safeguards'
     assert.doesNotMatch(pages, /accounts\.earnPoints|resetHuntState/);
 });
 
+
+test('the gem collects the displayed Sydney day and renders the saved journal without markup', () => {
+    const html = read('src/public/rabbit-widget.html');
+    const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(([, body]) => body.includes('Fragment saved to your whisper journal.'))[1];
+    const elements = new Map();
+    let click;
+    let message;
+    const sent = [];
+    const parent = { postMessage: data => sent.push(data) };
+    const document = {
+        getElementById(id) {
+            if (!elements.has(id)) elements.set(id, {
+                addEventListener: (_event, handler) => { click = handler; },
+                replaceChildren(...children) { this.children = children; }
+            });
+            return elements.get(id);
+        },
+        createElement: () => ({})
+    };
+    const window = { addEventListener: (_event, handler) => { message = handler; } };
+    vm.runInNewContext(script, { document, window, parent });
+    const reply = (action, payload, ok = true) => message({ source: parent, data: { type: 'RABBIT_WIDGET_RESULT', action, ok, payload } });
+    const day = '2026-11-30';
+    reply('encounters', { offer: { day, title: 'The Lantern That Blinked', character: 'Kaylix', description: 'A tiny light waits.' }, journal: [] });
+    assert.equal(elements.get('whisper').hidden, false);
+    click();
+    assert.equal(sent[0].day, day);
+    assert.equal(sent[0].action, 'collect-encounter');
+    reply('collect-encounter', { offer: null, journal: [{ day, fragment: 'Lantern Spark' }] });
+    assert.equal(elements.get('whisper').hidden, true);
+    assert.equal(elements.get('encounters').hidden, false);
+    assert.equal(elements.get('encounterJournal').children[0].textContent, day + ' · Lantern Spark');
+    reply('dashboard', null, false);
+    assert.equal(elements.get('encounters').hidden, true);
+    assert.equal(elements.get('encounterJournal').children.length, 0);
+});

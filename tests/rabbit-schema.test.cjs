@@ -6,7 +6,7 @@ const path = require('node:path');
 const readSchema = name => JSON.parse(fs.readFileSync(path.resolve(__dirname, `../src/backend/${name}.schema.json`), 'utf8'));
 
 test('Rabbit Hole collections deny direct member access', () => {
-    for (const name of ['RabbitHuntMembers', 'RabbitHuntGlobal']) {
+    for (const name of ['RabbitHuntMembers', 'RabbitHuntGlobal', 'RabbitHuntClaims', 'RabbitHuntEncounters']) {
         const schema = readSchema(name);
         assert.deepEqual(schema.permissions, {
             read: 'siteOwner', insert: 'siteOwner', update: 'siteOwner', remove: 'siteOwner'

@@ -1,7 +1,8 @@
 import wixLocationFrontend from 'wix-location-frontend';
 import { local } from 'wix-storage-frontend';
 import { authentication, currentMember } from 'wix-members-frontend';
-import { getHuntState, getMyRabbitDashboard } from 'backend/rabbitHole.web';
+import { collectMyHiddenEncounter, getHuntState, getMyHiddenEncounters, getMyRabbitDashboard } from 'backend/rabbitHole.web';
+import { currentRoute } from 'public/rabbitDiscovery';
 // Shared Shop-DopaDrop branding. Existing Wix store and member controls stay native.
 $w.onReady(function () {
     // Obsolete hunt placeholders can also remain on member pages that no
@@ -69,7 +70,7 @@ $w.onReady(function () {
 $w.onReady(function () {
     const rabbitWidget = $w('#html2');
     if (!rabbitWidget) return;
-    rabbitWidget.src = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-hearth-popups-20261127';
+    rabbitWidget.src = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-whispers-20261130';
     try {
         if (typeof rabbitWidget.expand === 'function') rabbitWidget.expand();
         if (typeof rabbitWidget.show === 'function') rabbitWidget.show();
@@ -126,6 +127,12 @@ $w.onReady(function () {
                     ? dashboard.progress?.nextPage
                     : destinations[dashboard.nextAction] || dashboard.pathways?.hunt;
                 wixLocationFrontend.to(safePath(destination));
+            }
+            else if (data.action === 'encounters') reply(true, await getMyHiddenEncounters(currentRoute()));
+            else if (data.action === 'collect-encounter') {
+                const route = currentRoute();
+                await collectMyHiddenEncounter(route, data.day);
+                reply(true, await getMyHiddenEncounters(route));
             }
             else if (data.action === 'state') reply(true, await getHuntState());
             else if (data.action === 'enter-cave') wixLocationFrontend.to('/rabbit-hole-cave');

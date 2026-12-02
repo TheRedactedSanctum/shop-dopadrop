@@ -1,0 +1,19 @@
+{
+  "collectionId": "RabbitHuntEncounters",
+  "displayName": "Rabbit Hunt Encounters",
+  "permissions": {
+    "read": "siteOwner",
+    "insert": "siteOwner",
+    "update": "siteOwner",
+    "remove": "siteOwner"
+  },
+  "fields": {
+    "memberId": "text",
+    "day": "text",
+    "character": "text",
+    "title": "text",
+    "description": "text",
+    "fragment": "text"
+  },
+  "indexes": []
+}
