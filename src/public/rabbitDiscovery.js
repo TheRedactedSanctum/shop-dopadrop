@@ -3,7 +3,7 @@ import { authentication } from 'wix-members-frontend';
 import { beginButtonChallenge, findButton, getHuntState } from 'backend/rabbitHole.web';
 import { elementIdsForRoute, placementsForRoute } from 'public/rabbitPlacementSlots';
 
-function currentRoute() {
+export function currentRoute() {
     const parts = Array.isArray(wixLocationFrontend.path)
         ? wixLocationFrontend.path.filter(Boolean)
         : [];

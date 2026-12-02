@@ -17,12 +17,15 @@ import { buildRabbitDashboard } from './rabbitDashboard';
 import { buildCaveLore, buildForestDialogue, GUARDIAN_VOICES } from './encounterDialogue';
 import { answerCharacterRiddle, RIDDLE_KEEPERS } from './rabbitCharacterRiddles';
 import { tavernSnapshot, tavernDestination, applyTavernAction } from './rabbitTavern';
-import { beginCheckoutCodeClaim, beginRewardClaim, finalizeRewardClaim, markRewardClaimUncertain } from './rabbitReward';
+import { beginCheckoutCodeClaim, beginRewardClaim } from './rabbitReward';
+import {
+    existingClaimResult, issueReservedPoints, lifetimeClaimantCount, loadRewardClaim,
+    recordIssuedCode, reserveRewardClaim
+} from './rabbitClaimLedger';
+import { collectEncounter, encounterDay, encounterJournal, encounterOffer } from './rabbitEncounters';
 import { loadDopaProfile, memberProfileView, recordDopaActivity } from './dopaProfiles';
 
 const COLLECTION = 'RabbitHuntMembers';
-const GLOBAL_COLLECTION = 'RabbitHuntGlobal';
-const GLOBAL_ID = 'global';
 const REWARD_ISSUANCE_ENABLED = false;
 const MANUAL_LOYALTY_APP_ID = '553c79f3-5625-4f38-b14b-ef7c0d1e87df';
 
@@ -47,10 +50,10 @@ function fresh(id) {
 
 async function load(id) {
     try {
-        const item = await wixData.get(COLLECTION, id, { suppressAuth: true });
-        return item ? normaliseState(item) : fresh(id);
+        const item = await wixData.get(COLLECTION, id, { suppressAuth: true, consistentRead: true });
+        return item ? normaliseState({ ...item, memberId: id }) : fresh(id);
     } catch (error) {
-        if (error?.code !== 'WD_ITEM_NOT_FOUND' && !String(error?.message || error).toLowerCase().includes('not found')) throw error;
+        if (!['WD_ITEM_NOT_FOUND', 'WDE0073'].includes(error?.code) && !String(error?.message || error).toLowerCase().includes('not found')) throw error;
         return fresh(id);
     }
 }
@@ -60,30 +63,56 @@ async function save(state) {
     return normaliseState(await wixData.save(COLLECTION, state, { suppressAuth: true }));
 }
 
-async function loadGlobal() {
+async function rewardState(state) {
+    if (!REWARD_ISSUANCE_ENABLED && !state.caveUnlocked) return state;
+    const claim = await loadRewardClaim(wixData, state.memberId);
+    if (!claim) return state;
+    return {
+        ...state,
+        rewardStatus: claim.status === 'pending' ? 'reconciliation_required' : claim.status,
+        rewardChoice: claim.choice,
+        rewardTransactionId: claim.transactionId
+    };
+}
+
+async function readClaimantCount() {
     try {
-        return await wixData.get(GLOBAL_COLLECTION, GLOBAL_ID, { suppressAuth: true });
+        return await lifetimeClaimantCount(wixData);
     } catch (error) {
-        if (error?.code !== 'WD_ITEM_NOT_FOUND' && !String(error?.message || error).toLowerCase().includes('not found')) throw error;
-        return { _id: GLOBAL_ID, claimantCount: 0, updatedAt: new Date() };
+        console.error('Unable to read the lifetime hunt claimant count:', error);
+        return null;
     }
 }
 
 export const getHuntState = webMethod(Permissions.SiteMember, async () => {
     const id = await memberId();
-    return publicState(await load(id));
+    return publicState(await rewardState(await load(id)));
 });
 
 export const getMyRabbitDashboard = webMethod(Permissions.SiteMember, async () => {
     const id = await memberId();
     const [huntRecord, profileRecord] = await Promise.all([load(id), loadDopaProfile(id)]);
-    const hunt = publicState(huntRecord);
+    const hunt = publicState(await rewardState(huntRecord));
     return buildRabbitDashboard({
         profile: memberProfileView(profileRecord, hunt),
         hunt,
         currentDay: campaignDay(new Date(), CAMPAIGN_START),
         campaignStart: CAMPAIGN_START
     });
+});
+
+export const getMyHiddenEncounters = webMethod(Permissions.SiteMember, async route => {
+    const id = await memberId();
+    const [state, journal] = await Promise.all([load(id), encounterJournal(wixData, id)]);
+    const day = encounterDay();
+    return {
+        journal,
+        offer: journal[0]?.day === day ? null : encounterOffer(state, day, route)
+    };
+});
+
+export const collectMyHiddenEncounter = webMethod(Permissions.SiteMember, async (route, day) => {
+    return collectEncounter(wixData, await load(await memberId()), route, day);
 });
 
 export const beginButtonChallenge = webMethod(Permissions.SiteMember, async (buttonId, pagePath) => {
@@ -153,7 +182,9 @@ export const enterCave = webMethod(Permissions.SiteMember, async () => {
     return {
         character: 'LOOTGREM', scene: 'forest_cave_campfire',
         dialogue: LOOTGREM_DIALOGUE[state.lootgremState.node],
-        ...publicState(state), rewardIssuanceEnabled: REWARD_ISSUANCE_ENABLED
+        ...publicState(await rewardState(state)),
+        rewardIssuanceEnabled: REWARD_ISSUANCE_ENABLED,
+        claimantCount: await readClaimantCount()
     };
 });
 
@@ -161,7 +192,7 @@ export const chooseLootgrem = webMethod(Permissions.SiteMember, async (node, opt
     const id = await memberId();
     const state = await load(id);
     if (!state.caveUnlocked || !state.caveEntered) throw new Error('CAVE_LOCKED');
-    const transition = transitionLootgrem(state.lootgremState, node, option, state);
+    const transition = transitionLootgrem(state.lootgremState, node, option, await rewardState(state));
     state.lootgremState = transition.state;
     if (transition.rewardChoice) state.rewardChoice = transition.rewardChoice;
     await save(state);
@@ -267,7 +298,7 @@ export const useTavern = webMethod(Permissions.SiteMember, async (action, input 
 
 export const claimReward = webMethod(Permissions.SiteMember, async () => {
     const id = await memberId();
-    const state = await load(id);
+    const state = await rewardState(await load(id));
     const prepared = beginRewardClaim(state, { memberId: id, now: new Date() });
     if (prepared.action === 'already_awarded') {
         return { status: 'awarded', alreadyAwarded: true, points: REWARD_POINTS, transactionId: prepared.transactionId };
@@ -279,59 +310,41 @@ export const claimReward = webMethod(Permissions.SiteMember, async () => {
     const loyalty = await accounts.getCurrentMemberAccount();
     const accountId = loyalty?.account?._id || loyalty?.account?.id;
     if (!accountId) throw new Error('LOYALTY_ACCOUNT_REQUIRED');
-    const idempotencyKey = prepared.idempotencyKey;
-    const pending = await save(prepared.state);
+    const reservation = await reserveRewardClaim(wixData, id, 'loyalty_points');
+    if (!reservation.isNew) {
+        return { status: 'awarded', points: REWARD_POINTS, ...existingClaimResult(reservation.claim, 'loyalty_points') };
+    }
 
-    const elevatedEarnPoints = elevate(accounts.earnPoints);
-    let completed;
     try {
-        const result = await elevatedEarnPoints(accountId, {
+        const earnPoints = elevate(accounts.earnPoints);
+        const completed = await issueReservedPoints(wixData, reservation.claim, prepared, idempotencyKey => earnPoints(accountId, {
             amount: REWARD_POINTS,
             description: 'THE GRIMROOT TRIALS — LOOTGREM treasure',
             appId: MANUAL_LOYALTY_APP_ID,
             idempotencyKey
-        });
-        completed = finalizeRewardClaim(pending, {
-            idempotencyKey,
-            transactionId: result?.transactionId || result?.transaction_id,
-            now: new Date()
-        });
-        await save(completed);
+        }));
+        return { status: 'awarded', alreadyAwarded: false, points: REWARD_POINTS, transactionId: completed.rewardTransactionId };
     } catch (error) {
+        // A pending reservation stays locked until the provider outcome is reconciled.
         console.error('Loyalty reward outcome requires reconciliation:', error);
-        try {
-            await save(markRewardClaimUncertain(pending, { idempotencyKey, now: new Date() }));
-        } catch (saveError) {
-            console.error('Unable to persist reward reconciliation state:', saveError);
-        }
         throw new Error('REWARD_RECONCILIATION_REQUIRED');
     }
-    try {
-        const global = await loadGlobal();
-        global.claimantCount = Number(global.claimantCount || 0) + 1;
-        global.updatedAt = new Date();
-        await wixData.save(GLOBAL_COLLECTION, global, { suppressAuth: true });
-    } catch (error) {
-        // The member award is already durable; analytics failure must not invite a retry.
-        console.error('Reward claimant analytics update failed:', error);
-    }
-    return { status: 'awarded', alreadyAwarded: false, points: REWARD_POINTS, transactionId: completed.rewardTransactionId };
 });
 
 export const claimCheckoutCode = webMethod(Permissions.SiteMember, async () => {
     const id = await memberId();
-    const state = await load(id);
+    const state = await rewardState(await load(id));
     const prepared = beginCheckoutCodeClaim(state, { now: new Date() });
-    // Checkout rewards share the same fail-closed safety gate as loyalty points.
     if (!REWARD_ISSUANCE_ENABLED) {
         return { status: 'disabled', points: 0, message: 'Checkout reward issuance is disabled until integration testing is approved.' };
     }
-    if (prepared.action === 'issue_code') await save(prepared.state);
-    return {
-        status: 'code_issued',
-        code: TANGLEBRIGHT_REWARD.code,
-        alreadyIssued: prepared.action === 'already_issued'
-    };
+    let alreadyIssued = prepared.action === 'already_issued';
+    if (!alreadyIssued) {
+        const reservation = await reserveRewardClaim(wixData, id, 'checkout_code');
+        if (reservation.isNew) await recordIssuedCode(wixData, reservation.claim);
+        else ({ alreadyIssued } = existingClaimResult(reservation.claim, 'checkout_code'));
+    }
+    return { status: 'code_issued', code: TANGLEBRIGHT_REWARD.code, alreadyIssued };
 });
 
 export const getJourneyStage = webMethod(Permissions.SiteMember, async (location) => {

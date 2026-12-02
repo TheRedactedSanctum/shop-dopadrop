@@ -76,3 +76,21 @@ The obsolete Home - portal goblin page is retired. The public /home-1 address ha
 ## Publication checks
 
 The dialogue release and final overlay cleanup were published on 27 November 2026. The Forest guardian hub, a completed Grumblebark revisit, a sourced oddity and crew dialogue were verified live without changing progress. Old Forest prototype overlays were removed. Final automated checks: 183 passing tests and ESLint. The current member’s Daily visit redirects to Access Restricted; its live interaction test remains blocked by that existing rule. The eligible Cave branch was not exercised because the member has 45 of 50 marks. The old /home-1 address was verified to resolve to the canonical homepage.
+
+## Unpublished integration checkpoint (30 November 2026)
+
+The current branch keeps the 50 saved-mark IDs and routes, the signup gate, the four guardian milestones and the 30 character riddles. Cave sign-in and the Back option use the saved journey stage to return to the correct scene.
+
+Eight optional whispers appear through the existing hunt gem on Home, Hand Fidgets, Weighted, Visual, Auditory, About, Events and the Cave. The server checks the member's saved discovery count, route, and Sydney calendar day. The Cave also requires the lair journey. A member can collect one fragment each day across all eight scenes. The gem shows the most recent 30 entries. Whispers award zero loyalty points.
+
+The cave displays the lifetime points claimant count from confirmed awards in `RabbitHuntClaims`, plus any prior baseline in `RabbitHuntGlobal/global`. One reservation per member serializes competing reward requests before contacting Wix Loyalty. Ambiguous outcomes remain reserved for reconciliation. An administrator should verify the corresponding Wix Loyalty transaction before changing a reserved record. Checkout codes and incomplete claims do not count as points claims.
+
+The two administrator-only collections, `RabbitHuntClaims` and `RabbitHuntEncounters`, were created on Shop-DopaDrop and their permissions and empty state were verified. The existing aggregate check found zero historical awarded records and zero pending or uncertain records. The source still disables reward issuance.
+
+Wix Preview needs an authenticated ordinary-member run through discoveries 45–50, the guardians and the cave on desktop and mobile. The hosted gem uses the GitHub Pages widget. The matching widget revision needs to be served in the test environment to verify the new whispers end to end.
+
+### Release check (2 December 2026)
+
+GitHub main is still at `7891962` from 28 November. The member achievements and copyright branches are separate from that release. The hosted widget still serves the previous asset. The production Forest and Cave returned HTTP 403 to the automated request, so this check did not establish their current ordinary-member behavior.
+
+Disabling issuance now preserves previously confirmed ledger-based rewards and the lifetime claimant count for members who have completed the hunt. The full local suite passes 207 tests. The Wix Preview device sign-in from 30 November has expired and needs fresh authorization before the interactive walkthrough.

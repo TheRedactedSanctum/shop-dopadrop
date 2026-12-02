@@ -1,0 +1,394 @@
+TAP version 13
+# Subtest: controller / visitor: Account entry uses login only when needed
+ok 1 - controller / visitor: Account entry uses login only when needed
+  ---
+  duration_ms: 4.329402
+  type: 'test'
+  ...
+# Subtest: controller / visitor: rewards route reaches native Wix gate
+ok 2 - controller / visitor: rewards route reaches native Wix gate
+  ---
+  duration_ms: 1.103287
+  type: 'test'
+  ...
+# Subtest: controller / member: Account entry uses login only when needed
+ok 3 - controller / member: Account entry uses login only when needed
+  ---
+  duration_ms: 1.702159
+  type: 'test'
+  ...
+# Subtest: controller / member: rewards route reaches native Wix gate
+ok 4 - controller / member: rewards route reaches native Wix gate
+  ---
+  duration_ms: 1.04436
+  type: 'test'
+  ...
+# Subtest: controller / admin: Account entry uses login only when needed
+ok 5 - controller / admin: Account entry uses login only when needed
+  ---
+  duration_ms: 0.978082
+  type: 'test'
+  ...
+# Subtest: controller / admin: rewards route reaches native Wix gate
+ok 6 - controller / admin: rewards route reaches native Wix gate
+  ---
+  duration_ms: 0.785097
+  type: 'test'
+  ...
+# Subtest: controller: cancelled login never navigates to account
+ok 7 - controller: cancelled login never navigates to account
+  ---
+  duration_ms: 0.848832
+  type: 'test'
+  ...
+# Subtest: controller: external account-like URLs cannot navigate via homepage bridge
+ok 8 - controller: external account-like URLs cannot navigate via homepage bridge
+  ---
+  duration_ms: 0.843714
+  type: 'test'
+  ...
+# Subtest: controller: Account Settings heading renders without touching unrelated text
+ok 9 - controller: Account Settings heading renders without touching unrelated text
+  ---
+  duration_ms: 1.511028
+  type: 'test'
+  ...
+# Subtest: controller: Account Settings tolerates missing native heading
+ok 10 - controller: Account Settings tolerates missing native heading
+  ---
+  duration_ms: 1.150065
+  type: 'test'
+  ...
+# Subtest: controller: My Orders heading renders without touching unrelated text
+ok 11 - controller: My Orders heading renders without touching unrelated text
+  ---
+  duration_ms: 0.971693
+  type: 'test'
+  ...
+# Subtest: controller: My Orders tolerates missing native heading
+ok 12 - controller: My Orders tolerates missing native heading
+  ---
+  duration_ms: 0.951713
+  type: 'test'
+  ...
+# Subtest: controller: Notifications onReady is safe without custom app mocks
+ok 13 - controller: Notifications onReady is safe without custom app mocks
+  ---
+  duration_ms: 0.858726
+  type: 'test'
+  ...
+# Subtest: controller: profile alias my only redirects legacy placeholder
+ok 14 - controller: profile alias my only redirects legacy placeholder
+  ---
+  duration_ms: 0.911714
+  type: 'test'
+  ...
+# Subtest: controller: profile alias fixture-member only redirects legacy placeholder
+ok 15 - controller: profile alias fixture-member only redirects legacy placeholder
+  ---
+  duration_ms: 0.691529
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / visitor / /account-settings / direct
+ok 16 - SIMULATED observation / visitor / /account-settings / direct
+  ---
+  duration_ms: 0.310477
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / visitor / /account-settings / refresh
+ok 17 - SIMULATED observation / visitor / /account-settings / refresh
+  ---
+  duration_ms: 0.068931
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / visitor / /account-settings / navigation
+ok 18 - SIMULATED observation / visitor / /account-settings / navigation
+  ---
+  duration_ms: 0.044446
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / visitor / /my-orders / direct
+ok 19 - SIMULATED observation / visitor / /my-orders / direct
+  ---
+  duration_ms: 0.037405
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / visitor / /my-orders / refresh
+ok 20 - SIMULATED observation / visitor / /my-orders / refresh
+  ---
+  duration_ms: 0.096092
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / visitor / /my-orders / navigation
+ok 21 - SIMULATED observation / visitor / /my-orders / navigation
+  ---
+  duration_ms: 0.046609
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / visitor / /my-rewards / direct
+ok 22 - SIMULATED observation / visitor / /my-rewards / direct
+  ---
+  duration_ms: 0.814771
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / visitor / /my-rewards / refresh
+ok 23 - SIMULATED observation / visitor / /my-rewards / refresh
+  ---
+  duration_ms: 0.055682
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / visitor / /my-rewards / navigation
+ok 24 - SIMULATED observation / visitor / /my-rewards / navigation
+  ---
+  duration_ms: 0.04053
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / visitor / /notifications / direct
+ok 25 - SIMULATED observation / visitor / /notifications / direct
+  ---
+  duration_ms: 0.04043
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / visitor / /notifications / refresh
+ok 26 - SIMULATED observation / visitor / /notifications / refresh
+  ---
+  duration_ms: 0.032237
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / visitor / /notifications / navigation
+ok 27 - SIMULATED observation / visitor / /notifications / navigation
+  ---
+  duration_ms: 0.030705
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / member / /account-settings / direct
+ok 28 - SIMULATED observation / member / /account-settings / direct
+  ---
+  duration_ms: 0.036044
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / member / /account-settings / refresh
+ok 29 - SIMULATED observation / member / /account-settings / refresh
+  ---
+  duration_ms: 0.031566
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / member / /account-settings / navigation
+ok 30 - SIMULATED observation / member / /account-settings / navigation
+  ---
+  duration_ms: 0.076703
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / member / /my-orders / direct
+ok 31 - SIMULATED observation / member / /my-orders / direct
+  ---
+  duration_ms: 0.046789
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / member / /my-orders / refresh
+ok 32 - SIMULATED observation / member / /my-orders / refresh
+  ---
+  duration_ms: 0.034832
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / member / /my-orders / navigation
+ok 33 - SIMULATED observation / member / /my-orders / navigation
+  ---
+  duration_ms: 0.033009
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / member / /my-rewards / direct
+ok 34 - SIMULATED observation / member / /my-rewards / direct
+  ---
+  duration_ms: 0.030866
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / member / /my-rewards / refresh
+ok 35 - SIMULATED observation / member / /my-rewards / refresh
+  ---
+  duration_ms: 0.037134
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / member / /my-rewards / navigation
+ok 36 - SIMULATED observation / member / /my-rewards / navigation
+  ---
+  duration_ms: 0.029874
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / member / /notifications / direct
+ok 37 - SIMULATED observation / member / /notifications / direct
+  ---
+  duration_ms: 0.028933
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / member / /notifications / refresh
+ok 38 - SIMULATED observation / member / /notifications / refresh
+  ---
+  duration_ms: 0.029253
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / member / /notifications / navigation
+ok 39 - SIMULATED observation / member / /notifications / navigation
+  ---
+  duration_ms: 0.028842
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / admin / /account-settings / direct
+ok 40 - SIMULATED observation / admin / /account-settings / direct
+  ---
+  duration_ms: 0.312952
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / admin / /account-settings / refresh
+ok 41 - SIMULATED observation / admin / /account-settings / refresh
+  ---
+  duration_ms: 0.055342
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / admin / /account-settings / navigation
+ok 42 - SIMULATED observation / admin / /account-settings / navigation
+  ---
+  duration_ms: 0.034481
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / admin / /my-orders / direct
+ok 43 - SIMULATED observation / admin / /my-orders / direct
+  ---
+  duration_ms: 0.032368
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / admin / /my-orders / refresh
+ok 44 - SIMULATED observation / admin / /my-orders / refresh
+  ---
+  duration_ms: 0.031196
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / admin / /my-orders / navigation
+ok 45 - SIMULATED observation / admin / /my-orders / navigation
+  ---
+  duration_ms: 0.031206
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / admin / /my-rewards / direct
+ok 46 - SIMULATED observation / admin / /my-rewards / direct
+  ---
+  duration_ms: 0.030415
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / admin / /my-rewards / refresh
+ok 47 - SIMULATED observation / admin / /my-rewards / refresh
+  ---
+  duration_ms: 0.096522
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / admin / /my-rewards / navigation
+ok 48 - SIMULATED observation / admin / /my-rewards / navigation
+  ---
+  duration_ms: 0.036804
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / admin / /notifications / direct
+ok 49 - SIMULATED observation / admin / /notifications / direct
+  ---
+  duration_ms: 0.083013
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / admin / /notifications / refresh
+ok 50 - SIMULATED observation / admin / /notifications / refresh
+  ---
+  duration_ms: 0.030745
+  type: 'test'
+  ...
+# Subtest: SIMULATED observation / admin / /notifications / navigation
+ok 51 - SIMULATED observation / admin / /notifications / navigation
+  ---
+  duration_ms: 0.028702
+  type: 'test'
+  ...
+# Subtest: SIMULATED rejection: visitor private-data leak
+ok 52 - SIMULATED rejection: visitor private-data leak
+  ---
+  duration_ms: 0.05441
+  type: 'test'
+  ...
+# Subtest: SIMULATED rejection: member assigned custom role
+ok 53 - SIMULATED rejection: member assigned custom role
+  ---
+  duration_ms: 0.029093
+  type: 'test'
+  ...
+# Subtest: SIMULATED rejection: member second login prompt
+ok 54 - SIMULATED rejection: member second login prompt
+  ---
+  duration_ms: 0.026459
+  type: 'test'
+  ...
+# Subtest: SIMULATED rejection: orders still blank/loading
+ok 55 - SIMULATED rejection: orders still blank/loading
+  ---
+  duration_ms: 0.02728
+  type: 'test'
+  ...
+# Subtest: SIMULATED rejection: notifications foreign data
+ok 56 - SIMULATED rejection: notifications foreign data
+  ---
+  duration_ms: 0.026479
+  type: 'test'
+  ...
+# Subtest: SIMULATED rejection: admin dashboard without member session
+ok 57 - SIMULATED rejection: admin dashboard without member session
+  ---
+  duration_ms: 0.0339
+  type: 'test'
+  ...
+# Subtest: SIMULATED rejection: reward balance changed
+ok 58 - SIMULATED rejection: reward balance changed
+  ---
+  duration_ms: 0.032659
+  type: 'test'
+  ...
+# Subtest: SIMULATED rejection: empty state alone cannot prove ownership
+ok 59 - SIMULATED rejection: empty state alone cannot prove ownership
+  ---
+  duration_ms: 0.032639
+  type: 'test'
+  ...
+# Subtest: SIMULATED complete report can never qualify as live
+ok 60 - SIMULATED complete report can never qualify as live
+  ---
+  duration_ms: 0.398838
+  type: 'test'
+  ...
+# Subtest: offline validator rejects incomplete, duplicate, or unobserved cases
+ok 61 - offline validator rejects incomplete, duplicate, or unobserved cases
+  ---
+  duration_ms: 0.483072
+  type: 'test'
+  ...
+# Subtest: offline validator rejects unsupported live claim lacking evidence and metadata
+ok 62 - offline validator rejects unsupported live claim lacking evidence and metadata
+  ---
+  duration_ms: 0.157342
+  type: 'test'
+  ...
+# Subtest: offline validator rejects missing logout / isolation / permission / mutation checks
+ok 63 - offline validator rejects missing logout / isolation / permission / mutation checks
+  ---
+  duration_ms: 0.472897
+  type: 'test'
+  ...
+# Subtest: SIMULATED hidden menu accepted for signed-out navigation only
+ok 64 - SIMULATED hidden menu accepted for signed-out navigation only
+  ---
+  duration_ms: 0.095751
+  type: 'test'
+  ...
+1..64
+# tests 64
+# suites 0
+# pass 64
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 109.023902

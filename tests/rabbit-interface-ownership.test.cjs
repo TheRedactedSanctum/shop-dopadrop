@@ -30,7 +30,7 @@ test('Wix embeds use the current hosted asset cache revision', () => {
     const masterSource = read('src/pages/masterPage.js');
     const homeSource = read('src/pages/Home.c1dmp.js');
 
-    assert.match(masterSource, /theredactedsanctum\.github\.io\/shop-dopadrop\/rabbit-widget\.html\?v=grimroot-hearth-popups-20261127/);
+    assert.match(masterSource, /theredactedsanctum\.github\.io\/shop-dopadrop\/rabbit-widget\.html\?v=grimroot-whispers-20261130/);
     assert.match(homeSource, /theredactedsanctum\.github\.io\/shop-dopadrop\/\?v=grimroot-saved-inactive-20261127/);
 });
 
@@ -78,18 +78,21 @@ test('the cave page cannot directly issue a live reward', () => {
 });
 
 test('the compact widget has one complete document and one small login control', () => {
-    const source = read('src/public/rabbit-widget.html');
-    const servedSource = read('docs/rabbit-widget.html');
-
-    assert.equal(servedSource, source);
-    assert.equal((source.match(/<\/html>/gi) || []).length, 1);
-    assert.equal((source.match(/<script(?:\s|>)/gi) || []).length, 3);
-    assert.match(source, /src="popupGems\.js/);
-    assert.equal((source.match(/<\/script>/gi) || []).length, 3);
-    assert.equal((source.match(/id=["']login["']/g) || []).length, 1);
-    assert.match(source, /class="login"/);
-    assert.match(source, /\.login\{[^}]*font-size:10px/);
-    assert.match(source, /document\.getElementById\('login'\)\.onclick=\(\)=>send\('sign-in'\)/);
+    // GitHub Pages can keep the previous widget while the next version is tested in Wix.
+    for (const [file, scriptCount] of [
+        ['src/public/rabbit-widget.html', 4],
+        ['docs/rabbit-widget.html', 3]
+    ]) {
+        const widget = read(file);
+        assert.equal((widget.match(/<\/html>/gi) || []).length, 1, file);
+        assert.equal((widget.match(/<script(?:\s|>)/gi) || []).length, scriptCount, file);
+        assert.match(widget, /src="popupGems\.js/, file);
+        assert.equal((widget.match(/<\/script>/gi) || []).length, scriptCount, file);
+        assert.equal((widget.match(/id=["']login["']/g) || []).length, 1, file);
+        assert.match(widget, /class="login"/, file);
+        assert.match(widget, /\.login\{[^}]*font-size:10px/, file);
+        assert.match(widget, /document\.getElementById\('login'\)\.onclick=\(\)=>send\('sign-in'\)/, file);
+    }
 });
 
 test('the compact widget cannot reset hunt progress and exposes dialog state', () => {
@@ -124,43 +127,42 @@ test('the compact widget cannot reset hunt progress and exposes dialog state', (
 });
 
 test('the single gem requests and renders the allowlisted member dashboard', () => {
-    const widget = read('src/public/rabbit-widget.html');
-    const servedWidget = read('docs/rabbit-widget.html');
     const view = read('src/public/rabbitDashboardView.js');
     const servedView = read('docs/rabbitDashboardView.js');
     const masterPage = read('src/pages/masterPage.js');
 
-    assert.equal(servedWidget, widget);
     assert.equal(servedView, view);
-    assert.match(widget, /rabbitDashboardView\.js/);
-    assert.match(widget, /id="dashboard"/);
-    assert.match(widget, /send\('dashboard'\)/);
-    assert.match(widget, /send\('dashboard-next'\)/);
+    for (const file of ['src/public/rabbit-widget.html', 'docs/rabbit-widget.html']) {
+        const widget = read(file);
+        assert.match(widget, /rabbitDashboardView\.js/, file);
+        assert.match(widget, /id="dashboard"/, file);
+        assert.match(widget, /send\('dashboard'\)/, file);
+        assert.match(widget, /send\('dashboard-next'\)/, file);
+        assert.doesNotMatch(widget, /innerHTML\s*=/, file);
+    }
     assert.match(masterPage, /getMyRabbitDashboard/);
     assert.match(masterPage, /data\.action === 'dashboard'/);
     assert.match(masterPage, /data\.action === 'dashboard-next'/);
-    assert.doesNotMatch(widget, /innerHTML\s*=/);
 });
 
 test('the gem clears prior member data when the dashboard becomes signed out', () => {
-    const widget = read('src/public/rabbit-widget.html');
-    const servedWidget = read('docs/rabbit-widget.html');
-
-    assert.equal(servedWidget, widget);
-    assert.match(widget, /const clearDashboard=/);
-    assert.match(widget, /if\(!view\.signedIn\)\{clearDashboard\(\);/);
-    assert.match(widget, /text\(xp,'0 XP'\)/);
-    assert.match(widget, /text\(count,'0 \/ 50'\)/);
-    assert.match(widget, /text\(forest,'0 encounters'\)/);
-    assert.match(widget, /text\(daily,'0 \/ 0'\)/);
-    assert.match(widget, /text\(reward,'Treasure locked'\)/);
-    assert.match(widget, /bar\.style\.width='0%'/);
+    for (const file of ['src/public/rabbit-widget.html', 'docs/rabbit-widget.html']) {
+        const widget = read(file);
+        assert.match(widget, /const clearDashboard=/, file);
+        assert.match(widget, /if\(!view\.signedIn\)\{clearDashboard\(\);/, file);
+        assert.match(widget, /text\(xp,'0 XP'\)/, file);
+        assert.match(widget, /text\(count,'0 \/ 50'\)/, file);
+        assert.match(widget, /text\(forest,'0 encounters'\)/, file);
+        assert.match(widget, /text\(daily,'0 \/ 0'\)/, file);
+        assert.match(widget, /text\(reward,'Treasure locked'\)/, file);
+        assert.match(widget, /bar\.style\.width='0%'/, file);
+    }
 });
 
 test('the member dashboard renders when window.status is the browser status string', () => {
     const widget = read('src/public/rabbit-widget.html');
     const inlineScripts = [...widget.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
-    const script = inlineScripts.at(-1)[1];
+    const script = inlineScripts.find(([, body]) => body.includes('renderDashboard'))[1];
     const listeners = {};
     const makeClassList = initial => {
         const values = new Set(initial);
@@ -446,3 +448,39 @@ test('shared question assets preserve served parity and reward reset safeguards'
     assert.doesNotMatch(pages, /accounts\.earnPoints|resetHuntState/);
 });
 
+
+test('the gem collects the displayed Sydney day and renders the saved journal without markup', () => {
+    const html = read('src/public/rabbit-widget.html');
+    const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(([, body]) => body.includes('Fragment saved to your whisper journal.'))[1];
+    const elements = new Map();
+    let click;
+    let message;
+    const sent = [];
+    const parent = { postMessage: data => sent.push(data) };
+    const document = {
+        getElementById(id) {
+            if (!elements.has(id)) elements.set(id, {
+                addEventListener: (_event, handler) => { click = handler; },
+                replaceChildren(...children) { this.children = children; }
+            });
+            return elements.get(id);
+        },
+        createElement: () => ({})
+    };
+    const window = { addEventListener: (_event, handler) => { message = handler; } };
+    vm.runInNewContext(script, { document, window, parent });
+    const reply = (action, payload, ok = true) => message({ source: parent, data: { type: 'RABBIT_WIDGET_RESULT', action, ok, payload } });
+    const day = '2026-11-30';
+    reply('encounters', { offer: { day, title: 'The Lantern That Blinked', character: 'Kaylix', description: 'A tiny light waits.' }, journal: [] });
+    assert.equal(elements.get('whisper').hidden, false);
+    click();
+    assert.equal(sent[0].day, day);
+    assert.equal(sent[0].action, 'collect-encounter');
+    reply('collect-encounter', { offer: null, journal: [{ day, fragment: 'Lantern Spark' }] });
+    assert.equal(elements.get('whisper').hidden, true);
+    assert.equal(elements.get('encounters').hidden, false);
+    assert.equal(elements.get('encounterJournal').children[0].textContent, day + ' · Lantern Spark');
+    reply('dashboard', null, false);
+    assert.equal(elements.get('encounters').hidden, true);
+    assert.equal(elements.get('encounterJournal').children.length, 0);
+});

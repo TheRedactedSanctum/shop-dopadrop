@@ -1,0 +1,16 @@
+{
+  "collectionId": "RabbitHuntClaims",
+  "displayName": "Rabbit Hunt Claims",
+  "permissions": {
+    "read": "siteOwner",
+    "insert": "siteOwner",
+    "update": "siteOwner",
+    "remove": "siteOwner"
+  },
+  "fields": {
+    "choice": "text",
+    "status": "text",
+    "transactionId": "text"
+  },
+  "indexes": []
+}

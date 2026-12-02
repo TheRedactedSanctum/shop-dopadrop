@@ -41,6 +41,18 @@ $w.onReady(function () {
         currentNode = result.lootgrem?.node || result.next || currentNode;
         if (result.dialogue) dialogue = result.dialogue;
     };
+    const loadMemberScene = async () => {
+        const journey = await getJourneyStage('cave');
+        if (journey.phase === 'lair') return { journey: null, lore: await getCaveLore(context()) };
+        if (journey.phase === 'reward') return { journey: null, state: await enterCave() };
+        return { journey, clearLore: true };
+    };
+    const applyScene = result => {
+        if (Object.prototype.hasOwnProperty.call(result, 'journey')) journeyView = result.journey;
+        if (result.clearLore) loreView = null;
+        if (result.lore) loreView = result.lore;
+        if (result.state) accept(result.state);
+    };
     // Bind immediately so the hosted renderer's READY handshake is not lost
     // behind a login modal. Authentication is requested only by an explicit click.
     const questionView = bindRabbitQuestionView($w, {
@@ -55,12 +67,7 @@ $w.onReady(function () {
                     status: { kind: 'ready', message: 'Your progress stays with your account.' }
                 };
             }
-            journeyView = await getJourneyStage('cave');
-            if (journeyView.phase === 'lair') { journeyView = null; loreView = await getCaveLore(context()); return render(); }
-            if (journeyView.phase !== 'reward') return render();
-            journeyView = null;
-            const result = await enterCave();
-            accept(result);
+            applyScene(await loadMemberScene());
             return render();
         },
         submit: async action => {
@@ -72,14 +79,11 @@ $w.onReady(function () {
                 }
                 if (action.choiceId === 'approach') await forestEncounter('tanglebright', 'approach');
                 else await advanceJourney('cave', action.choiceId);
-                const journey = await getJourneyStage('cave');
-                if (journey.phase === 'lair') return { journey: null, lore: await getCaveLore(context()) };
-                if (journey.phase === 'reward') return { journey: null, state: await enterCave() };
-                return { journey };
+                return loadMemberScene();
             }
             if (action.choiceId === 'sign_in') {
                 await authentication.promptLogin();
-                return { state: await enterCave() };
+                return loadMemberScene();
             }
             if (action.choiceId === 'reload_cave') return { state: await enterCave() };
             const loreChoice = loreChoices.get(action.choiceId);
@@ -91,7 +95,7 @@ $w.onReady(function () {
                 await forestEncounter('tanglebright', 'approach', context());
                 return { journey: null, state: await enterCave() };
             }
-            if (action.choiceId === 'story-back') return { lore: await getCaveLore(context()) };
+            if (action.choiceId === 'story-back') return loadMemberScene();
             if (['story-riddle', 'story-fact', 'story-crew', 'story-guide', 'story-another'].includes(action.choiceId)) {
                 const branch = action.choiceId === 'story-riddle' ? 'riddle' : action.choiceId === 'story-crew' ? 'crew'
                     : action.choiceId === 'story-guide' ? 'guide' : 'fact';
@@ -111,15 +115,16 @@ $w.onReady(function () {
             return { state: await chooseLootgrem(currentNode, action.choiceId) };
         },
         mapResult: result => {
-            if (Object.prototype.hasOwnProperty.call(result, 'journey')) journeyView = result.journey;
-            if (result.clearLore) loreView = null;
-            if (result.lore) loreView = result.lore;
+            applyScene(result);
             if (result.riddle) { loreView.fact = result.riddle.fact; return render({ kind: result.riddle.correct ? 'correct' : 'incorrect', message: result.riddle.feedback }); }
-            if (result.state) accept(result.state);
             if (result.claim) {
                 if (result.claim.status === 'disabled') return render({ kind: 'ready', message: 'Reward issuance is still disabled. Your choice is saved; no points or checkout code were issued.' });
-                // A future enabling change must supply its own verified issuance UI.
-                return render({ kind: 'locked', message: 'Check your member dashboard for the recorded reward status. Do not repeat this request.' });
+                if (result.claim.status === 'awarded') {
+                    state.rewardStatus = 'awarded';
+                    return render({ kind: 'completed', message: `${result.claim.points} loyalty points recorded.` });
+                }
+                state.rewardStatus = 'code_issued';
+                return render({ kind: 'completed', message: `Your checkout code is ${result.claim.code}.` });
             }
             return render();
         },
