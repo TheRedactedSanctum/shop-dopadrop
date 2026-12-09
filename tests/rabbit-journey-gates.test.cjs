@@ -52,3 +52,15 @@ test('prior completed guardians and reward progress are preserved',()=>{
     assert.equal(journeyPhase(early,'cave'),'forest');
     assert.throws(() => advanceJourneyState(early,'tavern','rest'), /LOCKED/);
 });
+
+test('soft gate registry preserves the routes and persisted markers for existing members', () => {
+    const { RABBIT_SOFT_GATES } = require('../src/backend/rabbitSoftGateRegistry.js');
+    assert.deepEqual(RABBIT_SOFT_GATES, {
+        forest: { route: '/rabbit-hole-forest', prelude },
+        tavern: { route: '/grimroot-tavern', marker: 'journey:tavern' },
+        cave: { route: '/rabbit-hole-cave', requiredDiscoveries: 50, catacombsMarker: 'journey:catacombs', finale: 'tanglebright:approach' }
+    });
+    const returning = state();
+    returning.forestState.fragments = ['journey:tavern', 'journey:catacombs'];
+    assert.equal(journeyPhase(returning, 'cave'), 'lair');
+});

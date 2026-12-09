@@ -25,7 +25,9 @@ $w.onReady(function () {
         const path = Array.isArray(wixLocationFrontend.path)
             ? wixLocationFrontend.path.filter(Boolean).join('/')
             : '';
-        return path ? '/' + path : '/';
+        // The original Home page is served at /home while Shop Refresh owns /.
+        // Keep the canonical hunt route and existing discovery IDs for this page.
+        return path && path !== 'home' ? '/' + path : '/';
     };
     ['#section3', '#section2'].forEach(id => $w(id).collapse());
     async function readAll(collection) {

@@ -369,3 +369,41 @@ test('a fast double tap saves the mark while the first tap is still arming it', 
     assert.deepEqual(foundCalls, [[32, '/about', 'token-32']]);
     assert.equal(mark.classes.has('dopa-discovery-found'), true);
 });
+
+const { HUNT_PLACEMENTS } = require('../src/backend/rabbitContent.js');
+const { addFind, publicState } = require('../src/backend/rabbitCore.js');
+const { placementsForRoute, elementIdsForRoute } = require('../src/public/rabbitPlacementSlots.js');
+
+test('all 46 Wix native marks bind and save on the second touch, using one synthetic journey', async () => {
+    let state = { foundIds: [1, 2, 3, 4] };
+    for (const { buttonId, route, editorElementId } of HUNT_PLACEMENTS.slice(4)) {
+        const { elements, $w } = makeWixElements(elementIdsForRoute(route));
+        const [, router, slug] = route.split('/');
+        const wixLocationFrontend = slug ? { prefix: router, path: [slug] } : { path: [router] };
+        const bind = loadBinder(baseDeps({
+            wixLocationFrontend, placementsForRoute, elementIdsForRoute,
+            getHuntState: async () => publicState(state),
+            beginButtonChallenge: async (id, requestedRoute) => {
+                assert.deepEqual([id, requestedRoute], [buttonId, route]);
+                return { token: `synthetic-${id}` };
+            },
+            findButton: async (id, requestedRoute, token) => {
+                assert.equal(token, `synthetic-${buttonId}`);
+                const result = addFind(state, id, requestedRoute);
+                state = result.state;
+                return { ...publicState(state), newFind: result.isNew };
+            }
+        }));
+        assert.equal((await bind($w)).buttonId, buttonId);
+        const mark = elements[`#${editorElementId}`];
+        await mark.clickHandler();
+        assert.equal(publicState(state).found, buttonId - 1);
+        await mark.clickHandler();
+        assert.equal(publicState(state).found, buttonId);
+        assert.equal(mark.collapsed, false);
+        assert.equal(mark.enabled, false);
+        await mark.clickHandler();
+        assert.equal(publicState(state).found, buttonId);
+    }
+    assert.equal(publicState(state).caveUnlocked, true);
+});

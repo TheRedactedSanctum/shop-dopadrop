@@ -1,5 +1,12 @@
 {
   "web-methods": {
+    "rabbitReconciliation.web": {
+      "previewRewardReconciliation": {
+        "siteOwner": { "invoke": true },
+        "siteMember": { "invoke": false },
+        "anonymous": { "invoke": false }
+      }
+    },
     "rabbitHole.web": {
       "*": {
         "siteOwner": { "invoke": true },

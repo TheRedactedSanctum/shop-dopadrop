@@ -46,9 +46,14 @@ export function postgameDay(day) {
 }
 
 export function canPrestige(state, now = new Date()) {
-    if (!state?.mainQuestCompletedAt) return { ok: false, reason: 'MAIN_QUEST_INCOMPLETE' };
-    if (Number(state.prestigeCount || 0) >= MAX_PRESTIGE_CYCLES) return { ok: false, reason: 'PRESTIGE_LIMIT_REACHED' };
-    if (Number(state.loyaltyPoints || 0) < PRESTIGE_COST) return { ok: false, reason: 'INSUFFICIENT_POINTS' };
-    if (now.getTime() - new Date(state.mainQuestCompletedAt).getTime() < PRESTIGE_COOLDOWN_MS) return { ok: false, reason: 'PRESTIGE_COOLDOWN' };
+    const completedAt = state?.mainQuestCompletedAt ? new Date(state.mainQuestCompletedAt).getTime() : NaN;
+    if (!Number.isFinite(completedAt)) return { ok: false, reason: 'MAIN_QUEST_INCOMPLETE' };
+    const cycles = Number(state.prestigeCount ?? 0);
+    if (!Number.isSafeInteger(cycles) || cycles < 0) return { ok: false, reason: 'INVALID_PRESTIGE_COUNT' };
+    if (cycles >= MAX_PRESTIGE_CYCLES) return { ok: false, reason: 'PRESTIGE_LIMIT_REACHED' };
+    const points = Number(state.loyaltyPoints ?? 0);
+    if (!Number.isSafeInteger(points) || points < PRESTIGE_COST) return { ok: false, reason: 'INSUFFICIENT_POINTS' };
+    const elapsed = now.getTime() - completedAt;
+    if (!Number.isFinite(elapsed) || elapsed < PRESTIGE_COOLDOWN_MS) return { ok: false, reason: 'PRESTIGE_COOLDOWN' };
     return { ok: true };
 }
