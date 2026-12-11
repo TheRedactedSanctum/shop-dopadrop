@@ -389,6 +389,115 @@
         "originalArchiveCheckedOn": "2026-11-30"
       },
       "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-BUBBLE-02",
+      "title": "Sealed Air's founding",
+      "text": "According to Sealed Air's company history, Alfred Fielding and Marc Chavannes founded the company in 1960.",
+      "category": "tactile-textured-sensory",
+      "topic": "pop-its-and-bubble-wrap-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Sealed Air: Who We Are",
+        "url": "https://www.sealedair.com/uk/company/our-company/who-we-are",
+        "type": "manufacturer_history",
+        "checkedOn": "2026-12-12",
+        "limitation": "First-party account; attribution retained. "
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+        "topic": "Pop-its and bubble wrap history",
+        "entry": 2,
+        "additionalRelatedEntries": [
+          12
+        ],
+        "originalArchiveCheckedOn": "2026-10-21"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-BUBBLE-03",
+      "title": "Early computer packaging",
+      "text": "Sealed Air identifies IBM's 1401 computer as an early application of Bubble Wrap cushioning during shipping.",
+      "category": "tactile-textured-sensory",
+      "topic": "pop-its-and-bubble-wrap-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Sealed Air: Bubble Wrap Brand Packaging Solutions",
+        "url": "https://www.sealedair.com/products/brand/bubble-wrap",
+        "type": "manufacturer_history",
+        "checkedOn": "2026-12-12",
+        "limitation": "First-party account; attribution retained. Exact first shipment year and salesman's identity omitted; company and Smithsonian accounts differ on chronology."
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+        "topic": "Pop-its and bubble wrap history",
+        "entry": 3,
+        "additionalRelatedEntries": [
+          9,
+          10
+        ],
+        "originalArchiveCheckedOn": "2026-10-21"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-BUBBLE-05",
+      "title": "Bubble Wrap Appreciation Day",
+      "text": "Sealed Air states that Bubble Wrap Appreciation Day falls on the final Monday of January.",
+      "category": "tactile-textured-sensory",
+      "topic": "pop-its-and-bubble-wrap-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Sealed Air: Bubble Wrap Appreciation Day Hall of Fame announcement",
+        "url": "https://www.sealedair.com/company/media-center/press-releases/sealed-air-announces-finalists-bubble-wrap-appreciation-day-hall-of-fame",
+        "type": "manufacturer_history",
+        "checkedOn": "2026-12-12",
+        "limitation": "First-party account; attribution retained. Radio station origin not verified and excluded."
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+        "topic": "Pop-its and bubble wrap history",
+        "entry": 5,
+        "additionalRelatedEntries": [],
+        "originalArchiveCheckedOn": "2026-10-21"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-BUBBLE-08",
+      "title": "An insulation idea",
+      "text": "Before it became packaging, Bubble Wrap was tried as greenhouse insulation, according to Sealed Air's historical account.",
+      "category": "tactile-textured-sensory",
+      "topic": "pop-its-and-bubble-wrap-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Sealed Air: Who We Are",
+        "url": "https://www.sealedair.com/uk/company/our-company/who-we-are",
+        "type": "manufacturer_history",
+        "checkedOn": "2026-12-12",
+        "limitation": "First-party account; attribution retained. "
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+        "topic": "Pop-its and bubble wrap history",
+        "entry": 8,
+        "additionalRelatedEntries": [],
+        "originalArchiveCheckedOn": "2026-10-21"
+      },
+      "stage": "review_only_not_imported"
     }
   ],
   "semanticHold": [
@@ -397,9 +506,18 @@
       "topic": "Fur, fleece and minky fabric (14 facts, each checked against a page fetched 30 Nov 2026)",
       "entry": 8,
       "reason": "Overlaps entry 4 on recycled fleece date and colour; do not count separately without reviewing its additional claim."
+    },
+    {
+      "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+      "topic": "Pop-its and bubble wrap history",
+      "entries": [
+        1,
+        7
+      ],
+      "reason": "Wallpaper invention and laminated plastic already covered by SDD-FV-0250; retain additional details as provenance, not separate facts."
     }
   ],
-  "pending": "787 archive entries not dispositioned, plus one semantic overlap hold. Entries 13 and 14 of fleece topic await accessible source.",
+  "pending": "778 previously archived numbered entries remain undispositioned; 15 staged, 1 prior fleece overlap, 5 bubble-wrap nonseparate dispositions. Some excluded subsidiary claims need additional review. New original source directories reported by Symphony are not reconciled.",
   "validation": {
     "baseline253": true,
     "archives799": true,
@@ -426,6 +544,16 @@
       "categoryValid": true,
       "learningOnly": true,
       "provenance": true
+    },
+    "batch4": {
+      "baseline253": true,
+      "priorStaged11": true,
+      "uniqueIds": true,
+      "uniqueTexts": true,
+      "categoryValid": true,
+      "learningOnly": true,
+      "sourceUrlsValid": true,
+      "priorBaselineOverlap": true
     }
   },
   "limitations": [
@@ -452,5 +580,77 @@
         "reason": "Original Conversation article inaccessible on direct retrieval; retain pending status."
       }
     ]
+  },
+  "recoveryDispositions20261212": {
+    "bubbleWrap": {
+      "staged": 4,
+      "relatedNotSeparate": [
+        9,
+        10,
+        12
+      ],
+      "baselineOverlap": [
+        1,
+        7
+      ],
+      "pending": [
+        4,
+        6,
+        11
+      ],
+      "partialClaimsExcluded": [
+        "Exact 1401 first shipment year",
+        "Frederick Bowers sales attribution",
+        "Radio station origin of appreciation day"
+      ],
+      "sourceConflict": "Smithsonian 2019 dates successful packaging use to the year after 1960; Sealed Air's 2024 article dates IBM shipping use to 1960. No exact date asserted.",
+      "corroboratingSource": "https://www.smithsonianmag.com/innovation/accidental-invention-bubble-wrap-180971325/"
+    }
+  },
+  "symphonyOriginalLocation": {
+    "reportedOn": "2026-12-12",
+    "conversationId": "28e6f0cd-34b0-4297-b0f3-76d1a7be1a10",
+    "mainDirectory": "spaces/dopaDrop/facts-vault/",
+    "additionalDirectory": "spaces/dopaDrop/dopaDrop/facts-vault/",
+    "ledger": "spaces/dopaDrop/facts-vault/COUNTS.md",
+    "index": "spaces/dopaDrop/facts-vault/INDEX.md",
+    "historicalMilestone": {
+      "reportedFacts": 1387,
+      "reportedTopicFiles": 95,
+      "recordDate": "2026-11-29"
+    },
+    "laterLedger": {
+      "reportedFacts": 1540,
+      "reportedTopicFiles": 104,
+      "updatedThrough": "2026-12-04",
+      "independentlyRecounted": false
+    },
+    "nestedTopicFilesReported": 25,
+    "staleMainDuplicates": [
+      "focus-calm/breathing-and-the-nervous-system.md",
+      "sensory-kits/collecting-psychology.md"
+    ],
+    "unverifiedFilesExcludedByLedger": 24,
+    "reportedOriginalTopicCounts": [
+      {
+        "path": "desk-workspace/kinetic-sand-and-desk-toys.md",
+        "entries": 8
+      },
+      {
+        "path": "chew-oral/crunchy-foods-and-mouthfeel.md",
+        "entries": 10
+      },
+      {
+        "path": "tactile/sensory-bins-and-play.md",
+        "entries": 12
+      }
+    ],
+    "historicalBackupLedger": "spaces/dopaDrop/temp/facts-vault-COUNTS-backup-2026-10-22.md",
+    "historicalBackupIndex": "spaces/dopaDrop/temp/facts-vault-INDEX-backup-2026-10-22.md",
+    "historicalBackupReportedFacts": 761,
+    "masterFileLocated": false,
+    "attachmentBytesReceived": false,
+    "workspaceGallery": "https://symphony.wix.com/workspace/dopaDrop/files",
+    "limitation": "Reported by Symphony relay; original file bytes and entire ledger not independently inspected here. No new unique facts inferred from ledger totals."
   }
 }
