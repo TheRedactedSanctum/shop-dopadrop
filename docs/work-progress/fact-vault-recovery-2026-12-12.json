@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-12",
+  "status": "partial recovery; no runtime integration",
+  "baseline": {
+    "file": "src/backend/encounterVault.js",
+    "blob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "records": 253,
+    "eligible": 190,
+    "learningOnly": 63
+  },
+  "historicalReportedTotal": 1387,
+  "archiveInventory": [
+    {
+      "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+      "title": "Symphony Fact Vault — Phase 2 — Groups F and G (63 entries)",
+      "url": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+      "numberedEntries": 63
+    },
+    {
+      "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+      "title": "Symphony Fact Vault — Phase 2 — Groups E and F (44 entries)",
+      "url": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit?usp=drivesdk",
+      "numberedEntries": 44
+    },
+    {
+      "documentId": "1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0",
+      "title": "Symphony Fact Vault — Phase 2 — Group E first four topics (49 entries)",
+      "url": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit?usp=drivesdk",
+      "numberedEntries": 49
+    },
+    {
+      "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+      "title": "Symphony Fact Vault — Phase 2 — Group D final four topics (44 entries)",
+      "url": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit?usp=drivesdk",
+      "numberedEntries": 44
+    },
+    {
+      "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+      "title": "Symphony Fact Vault — Phase 2 — Group C final topics and Group D rings history (46 entries)",
+      "url": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit?usp=drivesdk",
+      "numberedEntries": 46
+    },
+    {
+      "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+      "title": "Symphony Fact Vault — Phase 2 — Group C first four topics (32 entries)",
+      "url": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit?usp=drivesdk",
+      "numberedEntries": 32
+    },
+    {
+      "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+      "title": "Symphony Fact Vault — Phase 2 — Group B final four topics (47 entries)",
+      "url": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit?usp=drivesdk",
+      "numberedEntries": 47
+    },
+    {
+      "documentId": "1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M",
+      "title": "Symphony Fact Vault — Phase 2 — Group B first four topics (47 entries)",
+      "url": "https://docs.google.com/document/d/1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M/edit?usp=drivesdk",
+      "numberedEntries": 47
+    },
+    {
+      "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+      "title": "Symphony Fact Vault — Phase 2 — Famous people, neurodiversity history, time blindness and strengths (120 entries)",
+      "url": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit?usp=drivesdk",
+      "numberedEntries": 120
+    },
+    {
+      "documentId": "1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI",
+      "title": "Symphony Fact Vault — Phase 2 — Dopamine, sleep and masking (80 entries)",
+      "url": "https://docs.google.com/document/d/1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI/edit?usp=drivesdk",
+      "numberedEntries": 80
+    },
+    {
+      "documentId": "12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w",
+      "title": "Symphony Fact Vault — Phase 2 — Sensory processing, stimming, hyperfocus and executive function (123 entries)",
+      "url": "https://docs.google.com/document/d/12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w/edit?usp=drivesdk",
+      "numberedEntries": 123
+    },
+    {
+      "documentId": "1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI",
+      "title": "Symphony Fact Vault — Phase 2 — Autism original text (41 entries)",
+      "url": "https://docs.google.com/document/d/1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI/edit?usp=drivesdk",
+      "numberedEntries": 41
+    },
+    {
+      "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+      "title": "Symphony Fact Vault — Phase 2 — ADHD and bipolar original text (63 entries)",
+      "url": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit?usp=drivesdk",
+      "numberedEntries": 63
+    }
+  ],
+  "archiveCounts": {
+    "numberedEntries": 799,
+    "normalizedDistinctBodies": 799,
+    "exactNormalizedMatchesAgainstBaseline": 0,
+    "warning": "Numbered archive entries are not verified unique claims. Semantic overlap is expected."
+  },
+  "csvComparison": [
+    {
+      "name": "Shop-DopaDrop-Fact-Vault(2).csv",
+      "records": 253,
+      "idAndNormalizedTextMatches": 253
+    },
+    {
+      "name": "Shop-DopaDrop-Fact-Vault(3).csv",
+      "records": 253,
+      "idAndNormalizedTextMatches": 253
+    }
+  ],
+  "staged": [
+    {
+      "id": "SDD-REC-FG-FLEECE-01",
+      "title": "Synthetic fleece chronology",
+      "text": "Polartec dates the introduction of its original synthetic fleece to 1981.",
+      "category": "tactile-textured",
+      "topic": "fur-fleece-and-minky-fabric",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Polartec: About Us",
+        "url": "https://www.polartec.com/about",
+        "type": "manufacturer_history",
+        "checkedOn": "2026-12-12",
+        "limitation": "First-party company history; attribution retained, not independently established."
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+        "topic": "Fur, fleece and minky fabric (14 facts, each checked against a page fetched 30 Nov 2026)",
+        "entry": 1,
+        "additionalRelatedEntries": [],
+        "originalArchiveCheckedOn": "2026-11-30"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-FLEECE-02",
+      "title": "Synchilla pullover chronology",
+      "text": "According to Polartec's timeline, Patagonia introduced its Synchilla Snap-T pullover in 1985.",
+      "category": "tactile-textured",
+      "topic": "fur-fleece-and-minky-fabric",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Polartec: About Us",
+        "url": "https://www.polartec.com/about",
+        "type": "manufacturer_history",
+        "checkedOn": "2026-12-12",
+        "limitation": "First-party company history; attribution retained, not independently established."
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+        "topic": "Fur, fleece and minky fabric (14 facts, each checked against a page fetched 30 Nov 2026)",
+        "entry": 2,
+        "additionalRelatedEntries": [],
+        "originalArchiveCheckedOn": "2026-11-30"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-FLEECE-03",
+      "title": "Fleece in outdoor clothing",
+      "text": "Polartec describes bright printed fleece becoming fashionable on European ski slopes by 1986 and The North Face Denali jacket gaining popularity from 1988.",
+      "category": "tactile-textured",
+      "topic": "fur-fleece-and-minky-fabric",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Polartec: About Us",
+        "url": "https://www.polartec.com/about",
+        "type": "manufacturer_history",
+        "checkedOn": "2026-12-12",
+        "limitation": "First-party company history; attribution retained, not independently established."
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+        "topic": "Fur, fleece and minky fabric (14 facts, each checked against a page fetched 30 Nov 2026)",
+        "entry": 3,
+        "additionalRelatedEntries": [],
+        "originalArchiveCheckedOn": "2026-11-30"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-FLEECE-04",
+      "title": "Recycled fleece colour",
+      "text": "Polartec reports introducing fleece made with recycled material in 1993, initially in the green colour associated with discarded soda bottles.",
+      "category": "tactile-textured",
+      "topic": "fur-fleece-and-minky-fabric",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Polartec: About Us",
+        "url": "https://www.polartec.com/about",
+        "type": "manufacturer_history",
+        "checkedOn": "2026-12-12",
+        "limitation": "First-party company history; attribution retained, not independently established."
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+        "topic": "Fur, fleece and minky fabric (14 facts, each checked against a page fetched 30 Nov 2026)",
+        "entry": 4,
+        "additionalRelatedEntries": [
+          8
+        ],
+        "originalArchiveCheckedOn": "2026-11-30"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-FLEECE-05",
+      "title": "Fleece recognition",
+      "text": "Polartec's company history reports that Time recognised its fleece among the twentieth century's important inventions in 1999.",
+      "category": "tactile-textured",
+      "topic": "fur-fleece-and-minky-fabric",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Polartec: About Us",
+        "url": "https://www.polartec.com/about",
+        "type": "manufacturer_history",
+        "checkedOn": "2026-12-12",
+        "limitation": "First-party company history; attribution retained, not independently established."
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+        "topic": "Fur, fleece and minky fabric (14 facts, each checked against a page fetched 30 Nov 2026)",
+        "entry": 5,
+        "additionalRelatedEntries": [],
+        "originalArchiveCheckedOn": "2026-11-30"
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "semanticHold": [
+    {
+      "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+      "topic": "Fur, fleece and minky fabric (14 facts, each checked against a page fetched 30 Nov 2026)",
+      "entry": 8,
+      "reason": "Overlaps entry 4 on recycled fleece date and colour; do not count separately without reviewing its additional claim."
+    }
+  ],
+  "pending": "793 remaining numbered entries not dispositioned in this batch, plus one semantic overlap hold; broader archives and backups still require inventory. All medical and safety claims require appropriate review; no automatic Gremlin promotion.",
+  "validation": {
+    "baseline253": true,
+    "archives799": true,
+    "archiveNormalizedUnique": true,
+    "stagedUniqueIds": true,
+    "stagedUniqueText": true,
+    "provenanceValid": true,
+    "allLearningOnly": true,
+    "sourceMetadataValid": true
+  },
+  "limitations": [
+    "Assertions executed against fetched data; no full repository regression suite executed.",
+    "No live changes, no customer data, no reward activity.",
+    "Authorized local laptop was offline."
+  ]
+}
