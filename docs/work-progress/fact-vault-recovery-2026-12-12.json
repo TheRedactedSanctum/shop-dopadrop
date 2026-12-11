@@ -239,6 +239,131 @@
         "originalArchiveCheckedOn": "2026-11-30"
       },
       "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-FLEECE-06",
+      "title": "Fleece prototype origins",
+      "text": "Patagonia says its early fleece sweater prototype used polyester pile material originally intended for toilet seat covers.",
+      "category": "tactile-textured-sensory",
+      "topic": "fur-fleece-and-minky-fabric",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Patagonia: The Story of Fleece",
+        "url": "https://www.patagonia.com.au/blogs/stories/the-story-of-fleece",
+        "type": "manufacturer_history",
+        "checkedOn": "2026-12-12",
+        "limitation": "First-party historical account; attribution retained."
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+        "topic": "Fur, fleece and minky fabric",
+        "entry": 6,
+        "originalArchiveCheckedOn": "2026-11-30"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-FLEECE-07",
+      "title": "Early fleece prototype properties",
+      "text": "Patagonia reports that its early fleece prototype absorbed less than one percent of its weight in water and dried quickly.",
+      "category": "tactile-textured-sensory",
+      "topic": "fur-fleece-and-minky-fabric",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Patagonia: The Story of Fleece",
+        "url": "https://www.patagonia.com.au/blogs/stories/the-story-of-fleece",
+        "type": "manufacturer_history",
+        "checkedOn": "2026-12-12",
+        "limitation": "First-party historical account; attribution retained."
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+        "topic": "Fur, fleece and minky fabric",
+        "entry": 7,
+        "originalArchiveCheckedOn": "2026-11-30"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-FLEECE-09",
+      "title": "Early imitation fur",
+      "text": "American newspapers were reporting imitation Astrakhan fur in the 1910s, according to Smithsonian Magazine.",
+      "category": "tactile-textured-sensory",
+      "topic": "fur-fleece-and-minky-fabric",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Smithsonian Magazine: The History of Faux Fur",
+        "url": "https://www.smithsonianmag.com/history/history-faux-fur-180953984/",
+        "type": "secondary_history",
+        "checkedOn": "2026-12-12",
+        "limitation": "Secondary historical reporting; attribution retained."
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+        "topic": "Fur, fleece and minky fabric",
+        "entry": 9,
+        "originalArchiveCheckedOn": "2026-11-30"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-FLEECE-10",
+      "title": "Historical fur tax",
+      "text": "Smithsonian Magazine reports that a US tax of ten percent on genuine fur between 1919 and 1928 boosted demand for imitation pile fabrics.",
+      "category": "tactile-textured-sensory",
+      "topic": "fur-fleece-and-minky-fabric",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Smithsonian Magazine: The History of Faux Fur",
+        "url": "https://www.smithsonianmag.com/history/history-faux-fur-180953984/",
+        "type": "secondary_history",
+        "checkedOn": "2026-12-12",
+        "limitation": "Secondary historical reporting; attribution retained."
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+        "topic": "Fur, fleece and minky fabric",
+        "entry": 10,
+        "originalArchiveCheckedOn": "2026-11-30"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-FLEECE-11",
+      "title": "Synthetic faux fur materials",
+      "text": "Smithsonian Magazine dates the creation of Orlon to 1948 and Dynel to 1950, both materials later used for imitation fur.",
+      "category": "tactile-textured-sensory",
+      "topic": "fur-fleece-and-minky-fabric",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Smithsonian Magazine: The History of Faux Fur",
+        "url": "https://www.smithsonianmag.com/history/history-faux-fur-180953984/",
+        "type": "secondary_history",
+        "checkedOn": "2026-12-12",
+        "limitation": "Secondary historical reporting; attribution retained."
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+        "topic": "Fur, fleece and minky fabric",
+        "entry": 11,
+        "originalArchiveCheckedOn": "2026-11-30"
+      },
+      "stage": "review_only_not_imported"
     }
   ],
   "semanticHold": [
@@ -249,7 +374,7 @@
       "reason": "Overlaps entry 4 on recycled fleece date and colour; do not count separately without reviewing its additional claim."
     }
   ],
-  "pending": "793 remaining numbered entries not dispositioned in this batch, plus one semantic overlap hold; broader archives and backups still require inventory. All medical and safety claims require appropriate review; no automatic Gremlin promotion.",
+  "pending": "788 archive entries not dispositioned, plus one semantic overlap hold. Broader archives and backups remain to inspect.",
   "validation": {
     "baseline253": true,
     "archives799": true,
@@ -259,7 +384,16 @@
     "provenanceValid": true,
     "allLearningOnly": true,
     "sourceMetadataValid": true,
-    "categoryMappingValid": true
+    "categoryMappingValid": true,
+    "batch2": {
+      "baseline253": true,
+      "idsUnique": true,
+      "textUnique": true,
+      "categoryValid": true,
+      "learningOnly": true,
+      "provenance": true,
+      "sourceMetadata": true
+    }
   },
   "limitations": [
     "Assertions executed against fetched data; no full repository regression suite executed.",
