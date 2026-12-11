@@ -1,0 +1,239 @@
+{
+  "date": "2026-12-12",
+  "status": "review-only staging; no runtime integration",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "priorCheckpointBlobs": [
+    "f99ed5f474ee32078984a871723d7e110d9f492c",
+    "20a299357c698ae1d1369d374c99078b384bb939"
+  ],
+  "archive": {
+    "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+    "url": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit",
+    "numberedEntries": 32,
+    "topicCounts": {
+      "kinetic-sand-and-desk-toys": 8,
+      "sand-timers-and-hourglasses": 8,
+      "magnetic-desk-toys-and-neodymium": 9
+    }
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-C-SAND-01",
+      "title": "Four minutes of sand",
+      "text": "House of Representatives Practice describes a four-minute sand timer used to time the bells before the chamber doors are locked for a division.",
+      "category": "desk-workspace-fidgets",
+      "topic": "sand-timers-and-hourglasses",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Parliament of Australia: House of Representatives Practice, Divisions",
+        "url": "https://www.aph.gov.au/About%20Parliament/House%20of%20Representatives/Powers%20practice%20and%20procedure/Practice7/HTML/Chapter8/7chap08_2_8.html",
+        "type": "government",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+        "documentUrl": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit",
+        "path": "spaces/dopaDrop/facts-vault/desk-workspace/sand-timers-and-hourglasses.md",
+        "entry": 1,
+        "additionalRelatedEntries": [],
+        "reviewNote": "Official indexed excerpt retrieved; direct original URL inaccessible. Wording limited to documented practice.",
+        "delivery": "Drive archive text, original workspace bytes not verified"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-C-SAND-02",
+      "title": "Western Australia's two-minute timer",
+      "text": "Western Australia's Parliament describes a two-minute sandglass used to summon members for a division.",
+      "category": "desk-workspace-fidgets",
+      "topic": "sand-timers-and-hourglasses",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Parliament of Western Australia: What is the sandglass used for?",
+        "url": "https://www.parliament.wa.gov.au/WebCMS/Popup.nsf/all/9C4D7FB452CEA459482583FC002EF6BE?OpenDocument",
+        "type": "government",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+        "documentUrl": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit",
+        "path": "spaces/dopaDrop/facts-vault/desk-workspace/sand-timers-and-hourglasses.md",
+        "entry": 2,
+        "additionalRelatedEntries": [],
+        "reviewNote": "Separate legislature and duration.",
+        "delivery": "Drive archive text, original workspace bytes not verified"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-C-SAND-03",
+      "title": "Paper padding for antique glass",
+      "text": "A northern European hourglass dated about 1800–1850 in Corning's collection uses paper to cushion its glass bulbs inside a metal frame.",
+      "category": "desk-workspace-fidgets",
+      "topic": "sand-timers-and-hourglasses",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Corning Museum of Glass: Hour Glass, accession 61.3.127",
+        "url": "https://glasscollection.cmog.org/objects/5690/hourglass",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+        "documentUrl": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit",
+        "path": "spaces/dopaDrop/facts-vault/desk-workspace/sand-timers-and-hourglasses.md",
+        "entry": 3,
+        "additionalRelatedEntries": [
+          4
+        ],
+        "reviewNote": "Merged construction details from entries 3 and 4.",
+        "delivery": "Drive archive text, original workspace bytes not verified"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-C-SAND-05",
+      "title": "A ship's hour of sand",
+      "text": "Royal Museums Greenwich preserves a seventeenth-century ship's timer containing yellow sand for a full hour; its wooden support survives in five pieces.",
+      "category": "desk-workspace-fidgets",
+      "topic": "sand-timers-and-hourglasses",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Royal Museums Greenwich: Hour-glass, AST0079",
+        "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-10241",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+        "documentUrl": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit",
+        "path": "spaces/dopaDrop/facts-vault/desk-workspace/sand-timers-and-hourglasses.md",
+        "entry": 5,
+        "additionalRelatedEntries": [
+          6
+        ],
+        "reviewNote": "Merged object details from entries 5 and 6.",
+        "delivery": "Drive archive text, original workspace bytes not verified"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-C-KIN-01",
+      "title": "Why shaped sand slowly slumps",
+      "text": "Silicone oil coats the grains of kinetic sand. Its polymer chains hold grains together temporarily, so a moulded lump can gradually slump.",
+      "category": "desk-workspace-fidgets",
+      "topic": "kinetic-sand-and-desk-toys",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Live Science: How Does 'Kinetic' Sand Work? (2017), interview with chemist Rick Sachleben",
+        "url": "https://www.livescience.com/59149-how-does-kinetic-sand-work.html",
+        "type": "science_journalism",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+        "documentUrl": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit",
+        "path": "spaces/dopaDrop/facts-vault/desk-workspace/kinetic-sand-and-desk-toys.md",
+        "entry": 1,
+        "additionalRelatedEntries": [
+          2,
+          3
+        ],
+        "reviewNote": "Merged mechanism and analogy entries 1–3; no absolute non-stick claim.",
+        "delivery": "Drive archive text, original workspace bytes not verified"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-C-KIN-06",
+      "title": "Kinetic Sand's global launch",
+      "text": "Spin Master announced its worldwide Kinetic Sand launch on 4 June 2014.",
+      "category": "desk-workspace-fidgets",
+      "topic": "kinetic-sand-and-desk-toys",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Spin Master: Spin Master Launches Kinetic Sand Globally (2014)",
+        "url": "https://www.prweb.com/releases/spin_master_launches_kinetic_sand_globally/prweb11913348.htm",
+        "type": "manufacturer_history",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+        "documentUrl": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit",
+        "path": "spaces/dopaDrop/facts-vault/desk-workspace/kinetic-sand-and-desk-toys.md",
+        "entry": 6,
+        "additionalRelatedEntries": [],
+        "reviewNote": "Primary company announcement replaces secondary citation; earlier invention year and continuing production claims remain unverified.",
+        "delivery": "Drive archive text, original workspace bytes not verified"
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "validation": {
+    "baselineCount": 253,
+    "priorStagedCount": 34,
+    "newCount": 6,
+    "baselineBlobUnchanged": true,
+    "uniqueIds": true,
+    "uniqueNormalizedTexts": true,
+    "validCategories": true,
+    "allLearningOnly": true,
+    "sourceMetadata": true,
+    "validArchiveProvenance": true,
+    "uniqueProvenance": true
+  },
+  "dispositions": {
+    "sandTimers": {
+      "staged": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "merged": [
+        4,
+        6
+      ],
+      "pending": [
+        7,
+        8
+      ]
+    },
+    "kineticSand": {
+      "staged": [
+        1,
+        6
+      ],
+      "merged": [
+        2,
+        3
+      ],
+      "pending": [
+        4,
+        5,
+        7,
+        8
+      ],
+      "notes": "Entry 4 absolute adhesion claim requires nuance; entry 6 only verified launch date staged; rest pending."
+    },
+    "otherTopics": "Fidget cube and magnet entries remain pending; original magnet safety wording must not be republished as advice."
+  },
+  "limitations": [
+    "Manual semantic screening against topic-related baseline and prior staged records, not exhaustive semantic review of all 799 archive entries.",
+    "Full repository runtime suite not executed.",
+    "Local device remains offline; social and implementation originals not located by this run's scoped searches.",
+    "No runtime file modified; no rewards or customer data accessed."
+  ]
+}
