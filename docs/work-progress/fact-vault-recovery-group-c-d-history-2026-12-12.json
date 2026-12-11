@@ -1,0 +1,264 @@
+{
+  "date": "2026-12-12",
+  "status": "review-only staging; no runtime integration",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "priorCheckpointBlobs": [
+    "f99ed5f474ee32078984a871723d7e110d9f492c",
+    "20a299357c698ae1d1369d374c99078b384bb939",
+    "fd735eff2f1603fc30a2419076e0afed7cc51fb2"
+  ],
+  "archive": {
+    "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+    "url": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+    "topicCounts": {
+      "newtons-cradle-and-desk-physics.md": 8,
+      "standing-desks-and-movement-at-work.md": 13,
+      "office-history-of-the-desk-toy.md": 13,
+      "history-of-rings-and-jewellery.md": 12
+    }
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-C-CRADLE-02",
+      "title": "A desk toy named by an actor",
+      "text": "A 1967 Newton’s cradle catalogued by Bellmans was made by Scientific Demonstrations Ltd, the company of actor Simon Prebble, who named the toy after Newton.",
+      "category": "desk-workspace-fidgets",
+      "topic": "newtons-cradle-and-desk-physics",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Bellmans: Lot 423, Newton's Cradle, 1967",
+        "url": "https://app.bellmans.co.uk/en/auction/2019DEC/423-newton-s-cradle-1967-the-ultimate-executive-toy-of-the-1970s-so-named-by-english-actor-simon-prebble-in-honor-of-his-countryman-and-revolutionary",
+        "type": "auction_catalogue",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "path": "spaces/dopaDrop/facts-vault/desk-workspace/newtons-cradle-and-desk-physics.md",
+        "entry": 2,
+        "additionalRelatedEntries": [],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Catalogue attribution, not invention claim."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-C-CRADLE-04",
+      "title": "Wren's collision research",
+      "text": "Christopher Wren presented his theory of colliding bodies to the Royal Society on 17 December 1668; the society published it the following January.",
+      "category": "desk-workspace-fidgets",
+      "topic": "newtons-cradle-and-desk-physics",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Royal Society Archives: CLP/3i/43",
+        "url": "https://makingscience.royalsociety.org/items/clp_3i_43/paper-lex-naturae-de-collisione-corporum-the-law-of-nature-concerning-the-collision-of-bodies-by-christopher-wren",
+        "type": "archive",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "path": "spaces/dopaDrop/facts-vault/desk-workspace/newtons-cradle-and-desk-physics.md",
+        "entry": 4,
+        "additionalRelatedEntries": [],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Primary archive replaces secondary chapter; narrowed to Wren."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-C-OFFICE-01",
+      "title": "Desk toys across languages",
+      "text": "The Strong museum's 2015 essay describes German and French expressions for executive desk toys: Managerspielzeug and gadgets de bureaux.",
+      "category": "desk-workspace-fidgets",
+      "topic": "office-history-of-the-desk-toy",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "The Strong: Toys for the Busy Executive",
+        "url": "https://www.museumofplay.org/blog/toys-for-the-busy-executive/",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "path": "spaces/dopaDrop/facts-vault/desk-workspace/office-history-of-the-desk-toy.md",
+        "entry": 1,
+        "additionalRelatedEntries": [],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Attributed to essay."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-RING-01",
+      "title": "A bronze ring bearing a royal name",
+      "text": "Brooklyn Museum preserves a bronze signet bearing the name Ramesses II, reportedly found at Saqqara, measuring only 2.6 centimetres along its largest dimension.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "history-of-rings-and-jewellery",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Brooklyn Museum: Signet Ring Bearing the Name Ramesses II, 37.873E",
+        "url": "https://opencollection.brooklynmuseum.org/objects/117464",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "path": "spaces/dopaDrop/facts-vault/sensory-rings/history-of-rings-and-jewellery.md",
+        "entry": 1,
+        "additionalRelatedEntries": [
+          2
+        ],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Merged object and dimensions; distinct from Tutankhamun ring; omitted disputed dating."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-RING-11",
+      "title": "Roman jewellery trade",
+      "text": "The Met describes Baltic amber and pearls from the Persian Gulf as prized materials in wealthy Roman women's jewellery.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "history-of-rings-and-jewellery",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "The Met: Luxury Arts of Rome",
+        "url": "https://www.metmuseum.org/essays/luxury-arts-of-rome",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "path": "spaces/dopaDrop/facts-vault/sensory-rings/history-of-rings-and-jewellery.md",
+        "entry": 11,
+        "additionalRelatedEntries": [],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Omitted speculative conquest link."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-RING-12",
+      "title": "Glass instead of gems",
+      "text": "Roman jewellers could use coloured glass to imitate gemstones such as emerald and amethyst, making fashionable ornaments more affordable.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "history-of-rings-and-jewellery",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "The Met: Glass rings and bracelets, object 705252",
+        "url": "https://www.metmuseum.org/art/collection/search/705252",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "path": "spaces/dopaDrop/facts-vault/sensory-rings/history-of-rings-and-jewellery.md",
+        "entry": 12,
+        "additionalRelatedEntries": [],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Distinct from baseline glass beads and swivel emerald ring."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "dispositions": {
+    "cradle": {
+      "staged": [
+        2,
+        4
+      ],
+      "duplicate": [
+        {
+          "entry": 1,
+          "baselineId": "SDD-FV-0149"
+        }
+      ],
+      "pending": [
+        3,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "office": {
+      "staged": [
+        1
+      ],
+      "pending": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12,
+        13
+      ],
+      "excludedPendingSafetyReview": [
+        10,
+        11
+      ]
+    },
+    "rings": {
+      "staged": [
+        1,
+        11,
+        12
+      ],
+      "merged": [
+        2
+      ],
+      "pending": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "standingDesks": "All 13 pending; no health or calorie claims staged."
+  },
+  "validation": {
+    "baselineCount": 253,
+    "priorStagedCount": 40,
+    "newCount": 6,
+    "combined": 299,
+    "baselineBlobUnchanged": true,
+    "uniqueIds": true,
+    "uniqueNormalizedTexts": true,
+    "validCategories": true,
+    "allLearningOnly": true,
+    "sourceMetadata": true,
+    "validArchiveProvenance": true,
+    "uniqueProvenance": true
+  },
+  "limitations": [
+    "Initial provenance check failed because of UTF-8 BOM before first heading; stripped BOM for parsing and reran validation, preserving source.",
+    "Manual semantic comparison against related baseline and earlier staged records; full 799 archive semantic review not completed.",
+    "Full runtime regression suite not run.",
+    "Scoped library and Drive search did not locate original social or implementation archive; laptop offline.",
+    "No runtime integration, production writes, customer access or rewards."
+  ]
+}
