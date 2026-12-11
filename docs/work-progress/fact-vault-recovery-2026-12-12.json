@@ -364,6 +364,31 @@
         "originalArchiveCheckedOn": "2026-11-30"
       },
       "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-FLEECE-12",
+      "title": "Minky fabric construction",
+      "text": "Shannon Fabrics describes minky as a knitted polyester plush available in different pile lengths; heat embossing can produce raised patterns.",
+      "category": "tactile-textured-sensory",
+      "topic": "fur-fleece-and-minky-fabric",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Shannon Fabrics: What is Minky Fabric?",
+        "url": "https://blog.shannonfabrics.com/blog/2019/07/15/what-is-minky-plush-fabric",
+        "type": "supplier_reference",
+        "checkedOn": "2026-12-12",
+        "limitation": "Commercial supplier account; no allergy or safety claims retained."
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+        "topic": "Fur, fleece and minky fabric",
+        "entry": 12,
+        "originalArchiveCheckedOn": "2026-11-30"
+      },
+      "stage": "review_only_not_imported"
     }
   ],
   "semanticHold": [
@@ -374,7 +399,7 @@
       "reason": "Overlaps entry 4 on recycled fleece date and colour; do not count separately without reviewing its additional claim."
     }
   ],
-  "pending": "788 archive entries not dispositioned, plus one semantic overlap hold. Broader archives and backups remain to inspect.",
+  "pending": "787 archive entries not dispositioned, plus one semantic overlap hold. Entries 13 and 14 of fleece topic await accessible source.",
   "validation": {
     "baseline253": true,
     "archives799": true,
@@ -393,11 +418,39 @@
       "learningOnly": true,
       "provenance": true,
       "sourceMetadata": true
+    },
+    "batch3": {
+      "baseline253": true,
+      "idsUnique": true,
+      "textUnique": true,
+      "categoryValid": true,
+      "learningOnly": true,
+      "provenance": true
     }
   },
   "limitations": [
     "Assertions executed against fetched data; no full repository regression suite executed.",
     "No live changes, no customer data, no reward activity.",
     "Authorized local laptop was offline."
-  ]
+  ],
+  "sourceRecheck": {
+    "date": "2026-12-12",
+    "confirmedIds": [
+      "SDD-REC-FG-FLEECE-06",
+      "SDD-REC-FG-FLEECE-07",
+      "SDD-REC-FG-FLEECE-09",
+      "SDD-REC-FG-FLEECE-10",
+      "SDD-REC-FG-FLEECE-11",
+      "SDD-REC-FG-FLEECE-12"
+    ],
+    "blocked": [
+      {
+        "entries": [
+          13,
+          14
+        ],
+        "reason": "Original Conversation article inaccessible on direct retrieval; retain pending status."
+      }
+    ]
+  }
 }
