@@ -1,9 +1,8 @@
 import { normaliseTavern } from './rabbitTavern.js';
+import { RABBIT_SOFT_GATES } from './rabbitSoftGateRegistry.js';
 const FOREST_SEQUENCE = Object.freeze([
-    'mothkeeper:wait',
-    'rootwhisper:protect',
-    'grumblebark:listen',
-    'tanglebright:approach'
+    ...RABBIT_SOFT_GATES.forest.prelude,
+    RABBIT_SOFT_GATES.cave.finale
 ]);
 const DIALOGUE_NODES = new Set(['welcome', 'who', 'reward', 'later']);
 const REWARD_STATUSES = new Set([

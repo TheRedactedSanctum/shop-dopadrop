@@ -1,3 +1,9 @@
+export const GRIMROOT_LOYALTY_APP_ID = '553c79f3-5625-4f38-b14b-ef7c0d1e87df';
+
+export function rewardIdempotencyKey(memberId) {
+    return `rabbit-hole:${memberId}`;
+}
+
 function iso(value) {
     const date = new Date(value || new Date());
     if (!Number.isFinite(date.getTime())) throw new Error('REWARD_TIME_INVALID');
@@ -21,7 +27,7 @@ export function beginRewardClaim(state = {}, request = {}) {
     if (state.rewardStatus === 'pending') throw new Error('REWARD_CLAIM_IN_PROGRESS');
     if (state.rewardStatus === 'reconciliation_required') throw new Error('REWARD_RECONCILIATION_REQUIRED');
 
-    const idempotencyKey = `rabbit-hole:${request.memberId}`;
+    const idempotencyKey = rewardIdempotencyKey(request.memberId);
     return {
         action: 'call_provider',
         idempotencyKey,

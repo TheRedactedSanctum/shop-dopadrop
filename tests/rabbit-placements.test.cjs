@@ -159,3 +159,45 @@ test('reward issuance stays disabled and no public reset method is introduced', 
     assert.match(backend, /const REWARD_ISSUANCE_ENABLED = false/);
     assert.doesNotMatch(backend, /export const resetHuntState/);
 });
+
+test('both homepage embeds send one authenticated two-touch save for each of marks 1–4', async () => {
+    const vm = require('node:vm');
+    const { addFind, publicState } = require('../src/backend/rabbitCore.js');
+    for (const file of ['src/public/shop-dopadrop-home-current.html', 'docs/index.html']) {
+        const html = read(file);
+        const script = html.slice(html.indexOf('async function primeRabbitChallenge'), html.indexOf('function showDialogue'));
+        let state = { foundIds: [] };
+        const requests = [];
+        const messages = [];
+        const context = {
+            rabbitState: { ...publicState(state), memberReady: false },
+            rabbitChallenge: null, rabbitToast() {}, updateRabbitHud() {},
+            send(message) { messages.push(message.type); },
+            async rabbitRequest(action, payload) {
+                requests.push([action, payload.buttonId]);
+                if (action === 'challenge') return { buttonId: payload.buttonId, token: `mark-${payload.buttonId}` };
+                assert.equal(payload.challengeToken, `mark-${payload.buttonId}`);
+                state = addFind(state, payload.buttonId, '/').state;
+                return { ...publicState(state), newFind: true };
+            }
+        };
+        vm.runInNewContext(script, context, { filename: file });
+        const nodes = [...html.matchAll(/data-rabbit-id="(\d+)"/g)]
+            .map(([, rabbitId]) => ({ dataset: { rabbitId } }))
+            .sort((a, b) => Number(a.dataset.rabbitId) - Number(b.dataset.rabbitId));
+        await context.clickRabbit(nodes[0]);
+        assert.deepEqual(messages, ['RABBIT_LOGIN_REQUEST']);
+        assert.deepEqual(requests, []);
+        context.rabbitState.memberReady = true;
+        for (const [index, node] of nodes.entries()) {
+            const id = index + 1;
+            await context.clickRabbit(node);
+            assert.equal(state.foundIds.length, index);
+            await context.clickRabbit(node);
+            await context.clickRabbit(node);
+            assert.equal(state.foundIds.length, id);
+            assert.deepEqual(requests.slice(-2), [['challenge', id], ['find', id]]);
+        }
+        assert.equal(requests.length, 8);
+    }
+});

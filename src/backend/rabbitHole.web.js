@@ -17,7 +17,7 @@ import { buildRabbitDashboard } from './rabbitDashboard';
 import { buildCaveLore, buildForestDialogue, GUARDIAN_VOICES } from './encounterDialogue';
 import { answerCharacterRiddle, RIDDLE_KEEPERS } from './rabbitCharacterRiddles';
 import { tavernSnapshot, tavernDestination, applyTavernAction } from './rabbitTavern';
-import { beginCheckoutCodeClaim, beginRewardClaim } from './rabbitReward';
+import { GRIMROOT_LOYALTY_APP_ID, beginCheckoutCodeClaim, beginRewardClaim } from './rabbitReward';
 import {
     existingClaimResult, issueReservedPoints, lifetimeClaimantCount, loadRewardClaim,
     recordIssuedCode, reserveRewardClaim
@@ -27,7 +27,6 @@ import { loadDopaProfile, memberProfileView, recordDopaActivity } from './dopaPr
 
 const COLLECTION = 'RabbitHuntMembers';
 const REWARD_ISSUANCE_ENABLED = false;
-const MANUAL_LOYALTY_APP_ID = '553c79f3-5625-4f38-b14b-ef7c0d1e87df';
 
 async function memberId() {
     const member = await currentMember.getMember();
@@ -320,7 +319,7 @@ export const claimReward = webMethod(Permissions.SiteMember, async () => {
         const completed = await issueReservedPoints(wixData, reservation.claim, prepared, idempotencyKey => earnPoints(accountId, {
             amount: REWARD_POINTS,
             description: 'THE GRIMROOT TRIALS — LOOTGREM treasure',
-            appId: MANUAL_LOYALTY_APP_ID,
+            appId: GRIMROOT_LOYALTY_APP_ID,
             idempotencyKey
         }));
         return { status: 'awarded', alreadyAwarded: false, points: REWARD_POINTS, transactionId: completed.rewardTransactionId };

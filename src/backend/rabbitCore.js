@@ -1,5 +1,5 @@
-import { HUNT_ROUTE, HUNT_STAGES, TOTAL_BUTTONS } from './rabbitContent';
-import { normaliseRabbitDetails } from './rabbitState';
+import { HUNT_ROUTE, HUNT_STAGES, TOTAL_BUTTONS } from './rabbitContent.js';
+import { normaliseRabbitDetails } from './rabbitState.js';
 
 export function normaliseState(item = {}) {
     const foundIds = [...new Set((item.foundIds || []).map(Number).filter(id => Number.isInteger(id) && id >= 1 && id <= TOTAL_BUTTONS))].sort((a, b) => a - b);

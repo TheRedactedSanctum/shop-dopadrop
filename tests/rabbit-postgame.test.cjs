@@ -20,3 +20,13 @@ test('prestige requires completion, 24 hours, balance, and remaining cycles', ()
     assert.equal(canPrestige({ mainQuestCompletedAt: '2026-11-01T11:59:59Z', prestigeCount: 10, loyaltyPoints: 500 }, now).reason, 'PRESTIGE_LIMIT_REACHED');
     assert.equal(canPrestige({ mainQuestCompletedAt: '2026-11-01T11:59:59Z', prestigeCount: 0, loyaltyPoints: 499 }, now).reason, 'INSUFFICIENT_POINTS');
 });
+
+test('the offline prestige rule fails closed for malformed data and permits the exact boundary', () => {
+    const now = new Date('2026-11-02T12:00:00Z');
+    const state = { mainQuestCompletedAt: '2026-11-01T12:00:00Z', prestigeCount: 9, loyaltyPoints: 500 };
+    assert.deepEqual(canPrestige(state, now), { ok: true });
+    assert.equal(canPrestige({ ...state, mainQuestCompletedAt: 'unknown' }, now).reason, 'MAIN_QUEST_INCOMPLETE');
+    assert.equal(canPrestige({ ...state, prestigeCount: -1 }, now).reason, 'INVALID_PRESTIGE_COUNT');
+    assert.equal(canPrestige({ ...state, loyaltyPoints: 'unknown' }, now).reason, 'INSUFFICIENT_POINTS');
+    assert.equal(canPrestige(state, new Date(NaN)).reason, 'PRESTIGE_COOLDOWN');
+});

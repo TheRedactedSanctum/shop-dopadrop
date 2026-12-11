@@ -94,3 +94,7 @@ Wix Preview needs an authenticated ordinary-member run through discoveries 45–
 GitHub main is still at `7891962` from 28 November. The member achievements and copyright branches are separate from that release. The hosted widget still serves the previous asset. The production Forest and Cave returned HTTP 403 to the automated request, so this check did not establish their current ordinary-member behavior.
 
 Disabling issuance now preserves previously confirmed ledger-based rewards and the lifetime claimant count for members who have completed the hunt. The full local suite passes 207 tests. The Wix Preview device sign-in from 30 November has expired and needs fresh authorization before the interactive walkthrough.
+
+### Administrator reconciliation preview (local patch, 5 December 2026)
+
+The preview compares one reserved points claim with Wix Loyalty evidence and returns a review record. A matching earn can explain a lost response. Missing or conflicting evidence keeps the reservation locked. The offline examples use invented members, accounts and transactions. [Reconciliation guide and verification commands](GRIMROOT_RECONCILIATION.md)

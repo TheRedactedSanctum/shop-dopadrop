@@ -1,0 +1,22 @@
+{
+  "collectionId": "DopaMemberAchievements",
+  "displayName": "Dopa Member Achievements",
+  "permissions": {
+    "read": "siteOwner",
+    "insert": "siteOwner",
+    "update": "siteOwner",
+    "remove": "siteOwner"
+  },
+  "fields": {
+    "memberId": "text",
+    "recordType": "text",
+    "achievementId": "text",
+    "idempotencyKey": "text",
+    "registryVersion": "number",
+    "schemaVersion": "number",
+    "recordedAt": "datetime",
+    "source": "text",
+    "preferences": "object"
+  },
+  "indexes": ["memberId"]
+}

@@ -1,7 +1,9 @@
+import { RABBIT_SOFT_GATES } from './rabbitSoftGateRegistry.js';
+
 // Local time is the player's declared IANA timezone; the clock comes from the server.
 // This is a story pacing rule, not a location-verification or reward control.
-export const TAVERN_ROUTE = '/grimroot-tavern';
-const FIRST_THREE = ['mothkeeper:wait', 'rootwhisper:protect', 'grumblebark:listen'];
+export const TAVERN_ROUTE = RABBIT_SOFT_GATES.tavern.route;
+const FIRST_THREE = RABBIT_SOFT_GATES.forest.prelude;
 const GUARDIAN_NAMES = { mothkeeper: 'Kaylix', rootwhisper: 'Rootwhisper', grumblebark: 'Grumblebark' };
 function availableRevisits(state, request, now) {
     return FIRST_THREE.filter((key, index) => state.forestState?.encounters?.[index] === key)
@@ -32,11 +34,11 @@ export function journeyPhase(state, location) {
     if (!hasForestPrelude(state)) return location === 'tavern' ? 'tavern-welcome' : 'forest';
     const fragments = state.forestState?.fragments || [];
     // Existing completed encounters remain completed when this new stop is introduced.
-    if (state.forestState.encounters[3] === 'tanglebright:approach') return 'reward';
-    if (location === 'tavern') return fragments.includes('journey:tavern') ? 'tavern-rested' : 'tavern';
-    if (!fragments.includes('journey:tavern')) return 'tavern-required';
-    if (state.foundCount < 50) return 'discoveries-required';
-    return fragments.includes('journey:catacombs') ? 'lair' : 'catacombs';
+    if (state.forestState.encounters[3] === RABBIT_SOFT_GATES.cave.finale) return 'reward';
+    if (location === 'tavern') return fragments.includes(RABBIT_SOFT_GATES.tavern.marker) ? 'tavern-rested' : 'tavern';
+    if (!fragments.includes(RABBIT_SOFT_GATES.tavern.marker)) return 'tavern-required';
+    if (state.foundCount < RABBIT_SOFT_GATES.cave.requiredDiscoveries) return 'discoveries-required';
+    return fragments.includes(RABBIT_SOFT_GATES.cave.catacombsMarker) ? 'lair' : 'catacombs';
 }
 export function forestJourneyView(view, state, request = {}, now = new Date()) {
     if (hasForestPrelude(state) && !request.guardianKey) return {
@@ -77,8 +79,8 @@ export function journeySnapshot(state, location) {
 }
 export function advanceJourneyState(state, location, action) {
     const phase = journeyPhase(state, location);
-    const fragment = phase === 'tavern' && action === 'rest' ? 'journey:tavern'
-        : phase === 'catacombs' && action === 'catacombs' ? 'journey:catacombs' : null;
+    const fragment = phase === 'tavern' && action === 'rest' ? RABBIT_SOFT_GATES.tavern.marker
+        : phase === 'catacombs' && action === 'catacombs' ? RABBIT_SOFT_GATES.cave.catacombsMarker : null;
     if (!fragment) throw new Error('JOURNEY_STEP_LOCKED');
     if (!state.forestState.fragments.includes(fragment)) state.forestState.fragments.push(fragment);
     return state;
