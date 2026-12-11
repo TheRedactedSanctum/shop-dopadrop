@@ -1,0 +1,541 @@
+{
+  "date": "2026-12-12",
+  "status": "review-only staging; no runtime integration",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "priorCheckpointBlob": "f99ed5f474ee32078984a871723d7e110d9f492c",
+  "relayConversation": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+  "ledger": {
+    "reportedRecords": 1540,
+    "reportedFiles": 104,
+    "notIndependentUniqueCount": true
+  },
+  "received": [
+    {
+      "topic": "bioluminescence",
+      "numbered": 25
+    },
+    {
+      "topic": "fungi-and-mycelium",
+      "numbered": 19
+    },
+    {
+      "topic": "forests-and-wood-wide-web",
+      "numbered": 19
+    }
+  ],
+  "staged": [
+    {
+      "id": "SDD-REC-SYM-N1-01",
+      "title": "Ancient underwater signals",
+      "text": "Researchers estimate luminous courtship arose in one lineage of cypridinid ostracods at least 151 million years ago.",
+      "category": "forest-gremlin",
+      "topic": "bioluminescence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Ellis et al., Systematic Biology (2023)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35984328/",
+        "type": "primary_study",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/bioluminescence.md",
+        "entry": 1,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": false,
+        "reviewNote": "Specific evolutionary estimate; baseline 0072 is general."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N1-02",
+      "title": "Ocean light census",
+      "text": "One analysis estimated that roughly three quarters of open-water marine animals can emit light.",
+      "category": "forest-gremlin",
+      "topic": "bioluminescence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Martini & Francis, Frontiers for Young Minds (2020)",
+        "url": "https://kids.frontiersin.org/articles/10.3389/frym.2020.00069",
+        "type": "scientist_explainer",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/bioluminescence.md",
+        "entry": 2,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": false,
+        "reviewNote": "Retain estimate; not a universal census."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N1-04",
+      "title": "Invisible silhouette",
+      "text": "Certain squid and fish illuminate their undersides to disguise their outline from below.",
+      "category": "forest-gremlin",
+      "topic": "bioluminescence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Martini & Francis, Frontiers for Young Minds (2020)",
+        "url": "https://kids.frontiersin.org/articles/10.3389/frym.2020.00069",
+        "type": "scientist_explainer",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/bioluminescence.md",
+        "entry": 4,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": false,
+        "reviewNote": "Specific mechanism beyond 0072."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N1-05",
+      "title": "Underwater alarm",
+      "text": "Some marine animals flash to attract a predator of the creature pursuing them.",
+      "category": "forest-gremlin",
+      "topic": "bioluminescence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Martini & Francis, Frontiers for Young Minds (2020)",
+        "url": "https://kids.frontiersin.org/articles/10.3389/frym.2020.00069",
+        "type": "scientist_explainer",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/bioluminescence.md",
+        "entry": 5,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": false,
+        "reviewNote": "Specific mechanism beyond 0072."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N1-06",
+      "title": "Bacterial lantern",
+      "text": "Some deep-sea anglerfish obtain the glow of their lure from symbiotic bacteria.",
+      "category": "forest-gremlin",
+      "topic": "bioluminescence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Martini & Francis, Frontiers for Young Minds (2020)",
+        "url": "https://kids.frontiersin.org/articles/10.3389/frym.2020.00069",
+        "type": "scientist_explainer",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/bioluminescence.md",
+        "entry": 6,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": false,
+        "reviewNote": "Avoid universal anglerfish claim."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N1-07",
+      "title": "Unusual yellow",
+      "text": "Tomopteris marine worms can release particles that shine yellow.",
+      "category": "forest-gremlin",
+      "topic": "bioluminescence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Martini & Francis, Frontiers for Young Minds (2020)",
+        "url": "https://kids.frontiersin.org/articles/10.3389/frym.2020.00069",
+        "type": "scientist_explainer",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/bioluminescence.md",
+        "entry": 7,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": false,
+        "reviewNote": "Remove time-sensitive claim about unexplained mechanism."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N1-08",
+      "title": "Red light in darkness",
+      "text": "Some dragonfish emit red light, which researchers think helps them detect prey unable to see that colour.",
+      "category": "forest-gremlin",
+      "topic": "bioluminescence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Martini & Francis, Frontiers for Young Minds (2020)",
+        "url": "https://kids.frontiersin.org/articles/10.3389/frym.2020.00069",
+        "type": "scientist_explainer",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/bioluminescence.md",
+        "entry": 8,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": false,
+        "reviewNote": "Retain hypothesis qualifier."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N1-09",
+      "title": "Underwater colours",
+      "text": "Blue and green light generally travel especially well through seawater, helping explain common marine glow colours.",
+      "category": "forest-gremlin",
+      "topic": "bioluminescence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Martini & Francis, Frontiers for Young Minds (2020)",
+        "url": "https://kids.frontiersin.org/articles/10.3389/frym.2020.00069",
+        "type": "scientist_explainer",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/bioluminescence.md",
+        "entry": 9,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": false,
+        "reviewNote": "Remove overly general depth distribution."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N1-11",
+      "title": "Sparkling wake",
+      "text": "Disturbed dinoflagellates can produce the luminous trails seen behind boats at night.",
+      "category": "forest-gremlin",
+      "topic": "bioluminescence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Martini & Francis, Frontiers for Young Minds (2020)",
+        "url": "https://kids.frontiersin.org/articles/10.3389/frym.2020.00069",
+        "type": "scientist_explainer",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/bioluminescence.md",
+        "entry": 11,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": false,
+        "reviewNote": "Specific organism and stimulus."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N1-14",
+      "title": "Responsive pyrosomes",
+      "text": "Pyrosomes can respond to illumination by emitting their own sustained glow.",
+      "category": "forest-gremlin",
+      "topic": "bioluminescence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Martini & Francis, Frontiers for Young Minds (2020)",
+        "url": "https://kids.frontiersin.org/articles/10.3389/frym.2020.00069",
+        "type": "scientist_explainer",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/bioluminescence.md",
+        "entry": 14,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": false,
+        "reviewNote": "Specific response mechanism."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N1-21",
+      "title": "A sea of light",
+      "text": "In 2019, satellites observed a glowing region near Java covering approximately 100,000 square kilometres.",
+      "category": "forest-gremlin",
+      "topic": "bioluminescence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Miller et al., Scientific Reports (2021)",
+        "url": "https://www.nature.com/articles/s41598-021-94823-z",
+        "type": "primary_study",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/bioluminescence.md",
+        "entry": 21,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": true,
+        "reviewNote": "Use observed case instead of absolute superlative."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N1-23",
+      "title": "Milky seas from orbit",
+      "text": "A 2021 study identified twelve candidate milky-sea events meeting its detection criteria during a search spanning 2012–2021.",
+      "category": "forest-gremlin",
+      "topic": "bioluminescence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Miller et al., Scientific Reports (2021)",
+        "url": "https://www.nature.com/articles/s41598-021-94823-z",
+        "type": "primary_study",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/bioluminescence.md",
+        "entry": 23,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": true,
+        "reviewNote": "Bounded study result."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N2-01",
+      "title": "A sprawling fungus",
+      "text": "A genetically distinct honey fungus in Oregon's Malheur National Forest spans about 2,385 acres.",
+      "category": "forest-gremlin",
+      "topic": "fungi-and-mycelium",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Oregon Encyclopedia: Humongous Fungus",
+        "url": "https://www.oregonencyclopedia.org/articles/humongous-fungus-armillaria-ostoyae/",
+        "type": "institutional",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/fungi-and-mycelium.md",
+        "entry": 1,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": true,
+        "reviewNote": "No global superlative."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N2-04",
+      "title": "Underground fungal strands",
+      "text": "The Oregon honey fungus spreads beneath the soil using dark fungal filaments known as rhizomorphs.",
+      "category": "forest-gremlin",
+      "topic": "fungi-and-mycelium",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Oregon Encyclopedia: Humongous Fungus",
+        "url": "https://www.oregonencyclopedia.org/articles/humongous-fungus-armillaria-ostoyae/",
+        "type": "institutional",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/fungi-and-mycelium.md",
+        "entry": 4,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": true,
+        "reviewNote": "Omit host-range claim."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N2-07",
+      "title": "Slime mould networks",
+      "text": "In a 2010 study, slime mould formed transport networks comparable with Tokyo's rail network in efficiency, resilience and cost.",
+      "category": "forest-gremlin",
+      "topic": "fungi-and-mycelium",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Tero et al., Science (2010)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20093467/",
+        "type": "primary_study",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/fungi-and-mycelium.md",
+        "entry": 7,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": false,
+        "reviewNote": "Retain experimental context."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N3-12",
+      "title": "Long-lived cones",
+      "text": "Giant sequoia seed cones can stay green on their branches for twenty years or longer.",
+      "category": "forest-gremlin",
+      "topic": "forests-and-wood-wide-web",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "US Forest Service: Sequoiadendron giganteum",
+        "url": "https://research.fs.usda.gov/feis/species-reviews/seqgig",
+        "type": "government",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/forests-and-wood-wide-web.md",
+        "entry": 12,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": true,
+        "reviewNote": "Omit false claim that cone production begins at 200 years; source reports viable cones as early as ten."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N3-13",
+      "title": "Seeds after fire",
+      "text": "Heat from forest fires can open giant sequoia cones and release seeds onto newly exposed soil.",
+      "category": "forest-gremlin",
+      "topic": "forests-and-wood-wide-web",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "National Park Service: Giant Sequoias",
+        "url": "https://home.nps.gov/seki/learn/nature/bigtrees.htm",
+        "type": "government",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/forests-and-wood-wide-web.md",
+        "entry": 13,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": true,
+        "reviewNote": "Fire is not the only seed-release mechanism."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N3-14",
+      "title": "Insulating bark",
+      "text": "Giant sequoia bark can reach about 46 centimetres thick, helping insulate living tissue from heat.",
+      "category": "forest-gremlin",
+      "topic": "forests-and-wood-wide-web",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "National Park Service: Giant Sequoias",
+        "url": "https://home.nps.gov/seki/learn/nature/bigtrees.htm",
+        "type": "government",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/forests-and-wood-wide-web.md",
+        "entry": 14,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": true,
+        "reviewNote": "Omit unsupported tannic-acid extinguisher claim."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-SYM-N3-15",
+      "title": "A forest of one clone",
+      "text": "Pando is a quaking aspen clone covering about 106 acres, with thousands of stems linked by a common root system.",
+      "category": "forest-gremlin",
+      "topic": "forests-and-wood-wide-web",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Friends of Pando: How Pando Works",
+        "url": "https://www.friendsofpando.org/faq-howpandoworks/",
+        "type": "conservation_organization",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "path": "spaces/dopaDrop/facts-vault/gremlin-adjacent/forests-and-wood-wide-web.md",
+        "entry": 15,
+        "conversationId": "114e6d1d-389b-41bd-8f18-b1f187d8404d",
+        "delivery": "relay text, not original bytes",
+        "originalCitationReplaced": true,
+        "reviewNote": "Avoid disputed superlatives and exact stem count."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "holds": [
+    {
+      "topic": "bioluminescence",
+      "entry": 3,
+      "reason": "General light chemistry overlaps SDD-FV-0070/0071; additional chemistry/history not staged."
+    },
+    {
+      "topic": "forests-and-wood-wide-web",
+      "entries": [
+        2,
+        4,
+        5,
+        9,
+        10,
+        11
+      ],
+      "reason": "Network resource-sharing and kin-preference narrative overstates unsettled findings; check individual primary evidence, do not publish as fact.",
+      "source": "https://www.nature.com/articles/s41559-023-01986-1"
+    }
+  ],
+  "remaining": "44 of 63 not staged, including overlap and contested holds; not all individually reviewed. Source cross-check against unreviewed archive entries remains incomplete. Prior archive inventory has no group N documents, but cross-topic overlap remains possible.",
+  "validation": {
+    "baseline253": true,
+    "priorStage15": true,
+    "uniqueIds": true,
+    "uniqueNormalizedText": true,
+    "allLearningOnly": true,
+    "sourceMetadata": true,
+    "provenance": true,
+    "categoryValid": true,
+    "uniqueOrigin": true
+  },
+  "limitations": [
+    "Semantic comparison against baseline and previously staged facts by manual review; no exhaustive semantic dedup against 799 archived entries.",
+    "No full repository regression suite executed; only structural assertions.",
+    "Original relay files not byte-identical attachments. Local laptop offline.",
+    "Gremlin eligibility intentionally deferred; all staging learning-only, excluded from runtime."
+  ]
+}
