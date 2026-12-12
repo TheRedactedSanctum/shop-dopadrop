@@ -1,0 +1,304 @@
+{
+  "date": "2026-12-12",
+  "status": "review-only staging; no runtime integration",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "priorCheckpointBlobs": [
+    {
+      "path": "docs/work-progress/fact-vault-recovery-2026-12-12.json",
+      "sha": "f99ed5f474ee32078984a871723d7e110d9f492c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-d-history-2026-12-12.json",
+      "sha": "58b8fa4129b845c6b52dacc3c251ce22d3087e8e"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-sand-2026-12-12.json",
+      "sha": "fd735eff2f1603fc30a2419076e0afed7cc51fb2"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-d-beads-wheels-2026-12-12.json",
+      "sha": "cb695f8d51ca99e5a6980e892b3fc005dfbef932"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-e-gum-history-2026-12-12.json",
+      "sha": "be4c14952ff60bf527230937e99a9c9c734352fe"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-cats-2026-12-12.json",
+      "sha": "1c104cb8c6af26e5b4583671b93db741aea9798c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-laundry-bubble-2026-12-12.json",
+      "sha": "a44cc70fe9be4d12d8673032346f9ae17bf0fff1"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-symphony-n-batch1-2026-12-12.json",
+      "sha": "20a299357c698ae1d1369d374c99078b384bb939"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-velvet-2026-12-12.json",
+      "sha": "3b9748692bcd159e5021032e8afe3d6f35852d10"
+    }
+  ],
+  "historicalReportedTotal": 1387,
+  "archive": {
+    "documentId": "1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M",
+    "url": "https://docs.google.com/document/d/1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M/edit",
+    "revisionId": "AHj4eMR0LVb1i0nmsxVit0wUpH0jqyCxSOb2i7YkBeD7xDu9se5hy_PPJh6EVPhbrhexnAcGvxD30iROffgU_2haTRUw_t8j2OpmfrIUEg",
+    "section": "fidget-spinner-craze-history.md",
+    "numberedEntries": 11
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-B-SPIN-01",
+      "title": "Hettinger's finger-spinning toy",
+      "text": "Catherine Hettinger received a US patent on 7 January 1997 for a finger-spun toy made from a domed plastic sheet with an outer skirt, rather than the bearing-based design popular in 2017. The patent lapsed in 2005.",
+      "category": "hand-fidgets-spinners",
+      "topic": "fidget-spinner-craze-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "US patent 5,591,062",
+        "url": "https://patents.google.com/patent/US5591062A/en",
+        "type": "patent",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M",
+        "documentUrl": "https://docs.google.com/document/d/1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M/edit",
+        "archiveSection": "fidget-spinner-craze-history.md",
+        "entries": [
+          {
+            "entry": 1,
+            "startIndex": 125,
+            "endIndex": 375
+          },
+          {
+            "entry": 2,
+            "startIndex": 376,
+            "endIndex": 648
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Patent text and lapse event confirm the design and dates; no sole-inventor attribution."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-B-SPIN-03",
+      "title": "The Torqbar's beginnings",
+      "text": "In a May 2017 NPR interview, Scott McCoskery described building a metal spinner for himself around 2014 and beginning to sell the Torqbar after requests from an online community.",
+      "category": "hand-fidgets-spinners",
+      "topic": "fidget-spinner-craze-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "NPR, Fidget Spinner Emerges As Must-Have Toy Of The Year, 4 May 2017",
+        "url": "https://www.vpm.org/npr-news/2017-05-04/fidget-spinner-emerges-as-must-have-toy-of-the-year/",
+        "type": "interview",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M",
+        "documentUrl": "https://docs.google.com/document/d/1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M/edit",
+        "archiveSection": "fidget-spinner-craze-history.md",
+        "entries": [
+          {
+            "entry": 3,
+            "startIndex": 649,
+            "endIndex": 857
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Attributed to inventor's own account; no priority claim."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-B-SPIN-05",
+      "title": "Classroom spinner study",
+      "text": "A classroom study published online in 2018 found that spinner use was associated with poorer observed attention among participating young children with ADHD during both phases of a behavioural intervention.",
+      "category": "hand-fidgets-spinners",
+      "topic": "fidget-spinner-craze-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Graziano et al., Journal of Attention Disorders, DOI 10.1177/1087054718770009",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29676193/",
+        "type": "peer_reviewed_study",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M",
+        "documentUrl": "https://docs.google.com/document/d/1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M/edit",
+        "archiveSection": "fidget-spinner-craze-history.md",
+        "entries": [
+          {
+            "entry": 5,
+            "startIndex": 1084,
+            "endIndex": 1370
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Restricted to this study population and setting; not a universal conclusion or treatment recommendation."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-B-SPIN-11",
+      "title": "Fidget spinner in orbit",
+      "text": "In October 2017, NASA released a video of astronauts demonstrating a fidget spinner aboard the International Space Station. NASA explained that when the toy floats freely, its centre and outer section can settle into rotation together.",
+      "category": "hand-fidgets-spinners",
+      "topic": "fidget-spinner-craze-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "NASA Johnson, Fidget spinner spinning in space!, 13 October 2017",
+        "url": "https://www.youtube.com/watch?v=82t9Tk9dUHs",
+        "type": "agency_video",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M",
+        "documentUrl": "https://docs.google.com/document/d/1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M/edit",
+        "archiveSection": "fidget-spinner-craze-history.md",
+        "entries": [
+          {
+            "entry": 11,
+            "startIndex": 2622,
+            "endIndex": 3021
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "No assertion about perpetual motion or a measured spin duration."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "dispositions": {
+    "stagedOriginalEntries": [
+      1,
+      2,
+      3,
+      5,
+      11
+    ],
+    "pendingSource": [
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "otherSections": "36 numbered entries outside this batch; not adjudicated here.",
+    "notes": "Entries 1 and 2 consolidated; decay model, school restrictions and archaeological claims held for stronger evidence."
+  },
+  "validation": {
+    "baselineCount": 253,
+    "priorStageCount": 76,
+    "newStageCount": 4,
+    "combinedCount": 333,
+    "baselineBlobMatchesMainAndRecovery": true,
+    "archiveSectionCount": 11,
+    "allUniqueIds": true,
+    "allUniqueNormalizedTexts": true,
+    "validCategories": true,
+    "learningOnly": true,
+    "sourceMetadata": true,
+    "provenanceVerified": true,
+    "duplicateIdNegativeControl": true,
+    "duplicateTextNegativeControl": true,
+    "nearestTokenJaccard": [
+      {
+        "id": "SDD-REC-B-SPIN-01",
+        "nearest": [
+          {
+            "id": "SDD-REC-B-SPIN-03",
+            "similarity": 0.12727272727272726,
+            "text": "In a May 2017 NPR interview, Scott McCoskery described building a metal spinner for himself around 2014 and beginning to sell the Torqbar after requests from an online community."
+          },
+          {
+            "id": "SDD-FV-0105",
+            "similarity": 0.11363636363636363,
+            "text": "The original Wham-O Hula Hoop was made from a then-new plastic called Marlex."
+          },
+          {
+            "id": "SDD-FV-0132",
+            "similarity": 0.11320754716981132,
+            "text": "An early storytelling experiment found mixed-neurotype groups passed on fewer details. A larger replication with 311 people found no difference in how many details the different groups passed on."
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-B-SPIN-03",
+        "nearest": [
+          {
+            "id": "SDD-FV-0011",
+            "similarity": 0.15384615384615385,
+            "text": "Autistic adults in one interview study described stimming as a way to handle overwhelming sensations and emotions."
+          },
+          {
+            "id": "SDD-FV-0146",
+            "similarity": 0.13636363636363635,
+            "text": "In one lived-experience study, people with BPD wanted clinicians to explain the assessment and connect the diagnosis to a clear plan for support."
+          },
+          {
+            "id": "SDD-FV-0184",
+            "similarity": 0.13043478260869565,
+            "text": "In a 2020 community-partnered study, autistic adults described long-lasting exhaustion, reduced access to skills and greater difficulty tolerating sensory input during burnout."
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-B-SPIN-05",
+        "nearest": [
+          {
+            "id": "SDD-FV-0131",
+            "similarity": 0.13333333333333333,
+            "text": "In one interview study, women diagnosed with both autism and ADHD in adulthood described traits that could clash at times and complement each other at others."
+          },
+          {
+            "id": "SDD-FV-0244",
+            "similarity": 0.125,
+            "text": "In one study of two ODD treatments, parental warmth predicted greater gains in everyday skills for children in one of the treatment groups. That finding does not establish a cause of ODD."
+          },
+          {
+            "id": "SDD-FV-0144",
+            "similarity": 0.11764705882352941,
+            "text": "In one ten-year follow-up of people with BPD, 93% of the study group reached symptom remission lasting at least two years. That’s a study result, not a personal forecast."
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-B-SPIN-11",
+        "nearest": [
+          {
+            "id": "SDD-FV-0168",
+            "similarity": 0.14893617021276595,
+            "text": "In parts of the ocean, changes in temperature and pressure bend sound waves towards a channel that can carry them great distances."
+          },
+          {
+            "id": "SDD-FV-0230",
+            "similarity": 0.14285714285714285,
+            "text": "In 2017, The Strong museum was already calling the fidget spinner the year’s latest toy craze."
+          },
+          {
+            "id": "SDD-FV-0006",
+            "similarity": 0.13043478260869565,
+            "text": "Autism and ADHD can occur in the same person. AuDHD is shorthand for that combination, not a separate diagnosis."
+          }
+        ]
+      }
+    ],
+    "semanticReview": "Manual review of retrieved runtime and staged records containing spinner, Torqbar, Hettinger, worry stone, worry bead and clacker terms found no equivalent to these four claims. Keyword comparison is not exhaustive archive-wide semantic review."
+  },
+  "limitations": [
+    "Original social and implementation archives not located in scoped Drive metadata search; laptop device status offline.",
+    "Original archive bytes not obtained; full runtime regression and archive-wide semantic review incomplete."
+  ]
+}
