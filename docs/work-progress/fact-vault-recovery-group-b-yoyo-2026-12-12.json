@@ -1,0 +1,373 @@
+{
+  "date": "2026-12-12",
+  "status": "review-only staging; no runtime integration",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "priorCheckpointBlobs": [
+    {
+      "path": "docs/work-progress/fact-vault-recovery-2026-12-12.json",
+      "sha": "f99ed5f474ee32078984a871723d7e110d9f492c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-komboloi-2026-12-12.json",
+      "sha": "f862770db431e03f3babaa546428b2433111966d"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-spinner-history-2026-12-12.json",
+      "sha": "56b8c71eba2e86690508500719ef40c0a2fc19e3"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-tangle-2026-12-12.json",
+      "sha": "8ea1e19264712256a915e0de78c98495fa15efb7"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-d-history-2026-12-12.json",
+      "sha": "58b8fa4129b845c6b52dacc3c251ce22d3087e8e"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-fidget-cube-2026-12-12.json",
+      "sha": "50438cfa03b1dbeded18444846cad26915d31dbb"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-sand-2026-12-12.json",
+      "sha": "fd735eff2f1603fc30a2419076e0afed7cc51fb2"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-d-beads-wheels-2026-12-12.json",
+      "sha": "cb695f8d51ca99e5a6980e892b3fc005dfbef932"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-e-gum-history-2026-12-12.json",
+      "sha": "be4c14952ff60bf527230937e99a9c9c734352fe"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-cats-2026-12-12.json",
+      "sha": "1c104cb8c6af26e5b4583671b93db741aea9798c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-laundry-bubble-2026-12-12.json",
+      "sha": "a44cc70fe9be4d12d8673032346f9ae17bf0fff1"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-velvet-2026-12-12.json",
+      "sha": "3b9748692bcd159e5021032e8afe3d6f35852d10"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-symphony-n-batch1-2026-12-12.json",
+      "sha": "20a299357c698ae1d1369d374c99078b384bb939"
+    }
+  ],
+  "historicalReportedTotal": 1387,
+  "archive": {
+    "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+    "url": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+    "revisionId": "AHj4eMRk86dHCNhIvDIsXyKeu7QNGHribMlX-XDzRtiX24-0wrRFz9rwqtqZc-7qofNtgxRND76K3UjJmGXKNYtpC4EaImtIIJN9-zT-tQ",
+    "section": "history-of-the-yo-yo-and-spinning-tops.md",
+    "numberedEntries": 19
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-B-YOYO-01",
+      "title": "An ambiguous ancient disc",
+      "text": "Some fifth-century BCE Greek pottery shows suspended discs resembling yo-yos, but their exact function remains debated.",
+      "category": "hand-fidgets-spinners",
+      "topic": "history-of-the-yo-yo-and-spinning-tops",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Play as Metaphor: Spinning tops and twirling objects",
+        "url": "https://books.openedition.org/pulg/41334",
+        "type": "academic_history",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "archiveSection": "history-of-the-yo-yo-and-spinning-tops.md",
+        "entries": [
+          {
+            "entry": 1,
+            "startIndex": 10181,
+            "endIndex": 10320
+          },
+          {
+            "entry": 14,
+            "startIndex": 12488,
+            "endIndex": 12688
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Replaced categorical earliest-known claim with documented scholarly uncertainty."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-B-YOYO-02",
+      "title": "Fragile Greek dedications",
+      "text": "The Metropolitan Museum of Art interprets a delicate Greek terracotta bobbin dated around 460–450 BCE as a dedication; its design could also resemble a yo-yo.",
+      "category": "hand-fidgets-spinners",
+      "topic": "history-of-the-yo-yo-and-spinning-tops",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Metropolitan Museum of Art: Terracotta bobbin, 28.167",
+        "url": "https://www.metmuseum.org/art/collection/search/252976",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "archiveSection": "history-of-the-yo-yo-and-spinning-tops.md",
+        "entries": [
+          {
+            "entry": 15,
+            "startIndex": 12689,
+            "endIndex": 12946
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Retains dedication interpretation but not unsupported coming-of-age or material generalisations."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-B-YOYO-03",
+      "title": "Flores production milestone",
+      "text": "By early 1929, Pedro Flores had produced over 100,000 wooden yo-yos, according to the Smithsonian.",
+      "category": "hand-fidgets-spinners",
+      "topic": "history-of-the-yo-yo-and-spinning-tops",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Smithsonian: Yo-Yo History in America",
+        "url": "https://www.si.edu/spotlight/yo-yo",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "archiveSection": "history-of-the-yo-yo-and-spinning-tops.md",
+        "entries": [
+          {
+            "entry": 10,
+            "startIndex": 11799,
+            "endIndex": 11950
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Production milestone distinct from existing broad popularisation fact SDD-FV-0052."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-B-YOYO-04",
+      "title": "Demonstration teams",
+      "text": "Flores employed skilled yo-yo performers to demonstrate tricks to prospective customers.",
+      "category": "hand-fidgets-spinners",
+      "topic": "history-of-the-yo-yo-and-spinning-tops",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Smithsonian Lemelson Center: Yo Yo Ups and Downs",
+        "url": "https://invention.si.edu/invention-stories/yo-yo-ups-and-downs",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "archiveSection": "history-of-the-yo-yo-and-spinning-tops.md",
+        "entries": [
+          {
+            "entry": 11,
+            "startIndex": 11951,
+            "endIndex": 12153
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Distinct historical marketing method."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-B-YOYO-05",
+      "title": "Duncan acquisition",
+      "text": "The Smithsonian records that Donald Duncan had acquired the remaining business assets and trademark from Flores by October 1932.",
+      "category": "hand-fidgets-spinners",
+      "topic": "history-of-the-yo-yo-and-spinning-tops",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Smithsonian: Yo-Yo History in America",
+        "url": "https://www.si.edu/spotlight/yo-yo",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "archiveSection": "history-of-the-yo-yo-and-spinning-tops.md",
+        "entries": [
+          {
+            "entry": 7,
+            "startIndex": 11165,
+            "endIndex": 11442
+          },
+          {
+            "entry": 12,
+            "startIndex": 12154,
+            "endIndex": 12317
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Omitted unverified axle invention and corrected incomplete acquisition date."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-B-YOYO-06",
+      "title": "Wood gives way to plastic",
+      "text": "According to the Smithsonian, competing plastic yo-yos overtook Duncan's wooden models around the time the trademark expired in 1965.",
+      "category": "hand-fidgets-spinners",
+      "topic": "history-of-the-yo-yo-and-spinning-tops",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Smithsonian: Yo-Yo History in America",
+        "url": "https://www.si.edu/spotlight/yo-yo",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "archiveSection": "history-of-the-yo-yo-and-spinning-tops.md",
+        "entries": [
+          {
+            "entry": 13,
+            "startIndex": 12318,
+            "endIndex": 12487
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Historical market transition, no unsupported bankruptcy or total sales."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "dispositions": {
+    "stagedOriginalEntries": [
+      1,
+      7,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "duplicateOrCovered": [
+      {
+        "entry": 6,
+        "reason": "Broad Flores popularisation already covered by SDD-FV-0052; etymology not separately verified."
+      },
+      {
+        "entry": 9,
+        "reason": "Same broad existing fact; no separate etymology record."
+      }
+    ],
+    "held": [
+      {
+        "entry": 2,
+        "reason": "Origin uncertain"
+      },
+      {
+        "entry": 3,
+        "reason": "Britannica unavailable"
+      },
+      {
+        "entry": 4,
+        "reason": "Britannica unavailable"
+      },
+      {
+        "entry": 5,
+        "reason": "Britannica unavailable"
+      },
+      {
+        "entry": 8,
+        "reason": "Overlaps broader Duncan/Flores account; no separate record needed"
+      },
+      {
+        "entry": 16,
+        "reason": "Stress relief claim unsupported"
+      },
+      {
+        "entry": 17,
+        "reason": "Original text not checked"
+      },
+      {
+        "entry": 18,
+        "reason": "Bankruptcy and total sales not verified"
+      },
+      {
+        "entry": 19,
+        "reason": "First-toy-in-space claim not verified"
+      }
+    ]
+  },
+  "validation": {
+    "baselineCount": 253,
+    "priorStageCount": 92,
+    "newStageCount": 6,
+    "combinedCount": 351,
+    "baselineBlobMatchesMainAndRecovery": true,
+    "uniqueIds": true,
+    "uniqueNormalizedTexts": true,
+    "validCategories": true,
+    "learningOnly": true,
+    "sourceMetadata": true,
+    "duplicateIdNegativeControl": true,
+    "duplicateTextNegativeControl": true,
+    "archiveSectionCount": 19,
+    "provenanceValid": true,
+    "semanticReview": "Targeted manual review of related baseline and staged records; existing SDD-FV-0052 covers broad popularisation, retained distinct milestones. Greek disc and dedication claims kept separate (depictions versus object function); archive-wide review outstanding.",
+    "related": [
+      {
+        "id": "SDD-FV-0051",
+        "text": "People in ancient Greece and Rome played with toys resembling today’s spinning tops."
+      },
+      {
+        "id": "SDD-FV-0052",
+        "text": "Pedro Flores popularised the Filipino yo-yo in the United States before Donald Duncan became associated with the toy."
+      },
+      {
+        "id": "SDD-FV-0076",
+        "text": "The Strong museum notes that archaeologists have found clay spinning tops in Iraq dating back about 5,000 years."
+      },
+      {
+        "id": "SDD-FV-0078",
+        "text": "A dreidel is a type of spinning top used in games played during Hanukkah."
+      },
+      {
+        "id": "SDD-FV-0247",
+        "text": "A tin spinning top in the Powerhouse collection uses a wooden handle and a spiral metal shaft. Pushing down on the handle makes the top spin."
+      },
+      {
+        "id": "SDD-FV-0248",
+        "text": "Powerhouse has a pair of Australian-made plastic yo-yos carrying the Fanta name."
+      }
+    ]
+  },
+  "limitations": [
+    "Original social and implementation archives not located by scoped title/library search; authorized laptop offline.",
+    "No full runtime regression or exhaustive archive-wide semantic review.",
+    "New additions learning-only pending Gremlin eligibility review."
+  ]
+}
