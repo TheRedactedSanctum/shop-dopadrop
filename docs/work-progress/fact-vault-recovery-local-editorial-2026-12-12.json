@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-12",
+  "status": "staged_review_only",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "priorCheckpointBlobs": [
+    {
+      "path": "docs/work-progress/fact-vault-recovery-2026-12-12.json",
+      "sha": "f99ed5f474ee32078984a871723d7e110d9f492c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-komboloi-2026-12-12.json",
+      "sha": "f862770db431e03f3babaa546428b2433111966d"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-spinner-history-2026-12-12.json",
+      "sha": "56b8c71eba2e86690508500719ef40c0a2fc19e3"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-tangle-2026-12-12.json",
+      "sha": "8ea1e19264712256a915e0de78c98495fa15efb7"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-yoyo-2026-12-12.json",
+      "sha": "ea79d54094bf0676c9338049e0113b2843b994f3"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-d-history-2026-12-12.json",
+      "sha": "58b8fa4129b845c6b52dacc3c251ce22d3087e8e"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-fidget-cube-2026-12-12.json",
+      "sha": "50438cfa03b1dbeded18444846cad26915d31dbb"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-sand-2026-12-12.json",
+      "sha": "fd735eff2f1603fc30a2419076e0afed7cc51fb2"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-d-beads-wheels-2026-12-12.json",
+      "sha": "cb695f8d51ca99e5a6980e892b3fc005dfbef932"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-d-silicone-2026-12-12.json",
+      "sha": "087883723e4964ca41cafec7ef79fadea3b390c0"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-e-gum-history-2026-12-12.json",
+      "sha": "be4c14952ff60bf527230937e99a9c9c734352fe"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-cats-2026-12-12.json",
+      "sha": "1c104cb8c6af26e5b4583671b93db741aea9798c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-laundry-bubble-2026-12-12.json",
+      "sha": "a44cc70fe9be4d12d8673032346f9ae17bf0fff1"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-velvet-2026-12-12.json",
+      "sha": "3b9748692bcd159e5021032e8afe3d6f35852d10"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-symphony-n-batch1-2026-12-12.json",
+      "sha": "20a299357c698ae1d1369d374c99078b384bb939"
+    }
+  ],
+  "historicalReportedTotal": 1387,
+  "archive": {
+    "path": "Shop-DopaDrop Daily Routine/archives/mobile-November-routine/2026-11-27/content-input.json",
+    "blogsInspected": 2,
+    "socialCaptionsInspected": 15,
+    "socialDisposition": "Original evergreen humour; not fact records."
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-LOCAL-BOUBA-01",
+      "title": "Sound and shape associations",
+      "text": "A 2021 cross-language experiment spanning 25 languages found an overall tendency to pair bouba with rounded forms and kiki with jagged forms, largely independent of writing system. Individual responses varied.",
+      "category": "auditory-rhythm-tools",
+      "topic": "crossmodal-perception",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Cwiek et al., The bouba/kiki effect is robust across cultures and writing systems",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8591387/",
+        "type": "primary_research",
+        "checkedOn": "2026-12-12",
+        "limitation": "Group-level association; not a universal rule or diagnostic measure."
+      },
+      "provenance": {
+        "localRelativePath": "Shop-DopaDrop Daily Routine/archives/mobile-November-routine/2026-11-27/content-input.json",
+        "blogId": "B01",
+        "paragraph": 2,
+        "sourceIds": [
+          "BOUBA2022",
+          "BOUBAPAPER"
+        ],
+        "archiveDate": "2026-11-27",
+        "corroboratingFiles": [
+          "research-notes.md",
+          "sources.json"
+        ]
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-LOCAL-WEIGHT-01",
+      "title": "Perceived weight and lifting force",
+      "text": "In Flanagan and Beltzner's 2000 experiment, the smaller of two equally heavy objects continued to feel heavier after participants adapted their grip and lifting forces. Later research challenges the original interpretation of the mechanism.",
+      "category": "weighted-deep-pressure",
+      "topic": "size-weight-illusion",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Flanagan and Beltzner, Independence of perceptual and sensorimotor predictions in the size–weight illusion",
+        "url": "https://www.nature.com/articles/nn0700_737",
+        "type": "primary_research",
+        "checkedOn": "2026-12-12",
+        "limitation": "Reported experimental result, not a settled mechanism or a clinical claim. Later primary study: https://link.springer.com/article/10.1007/s00221-024-06849-0"
+      },
+      "provenance": {
+        "localRelativePath": "Shop-DopaDrop Daily Routine/archives/mobile-November-routine/2026-11-27/content-input.json",
+        "blogId": "B02",
+        "paragraph": 2,
+        "sourceIds": [
+          "WEIGHT2000",
+          "WEIGHT2024"
+        ],
+        "archiveDate": "2026-11-27",
+        "corroboratingFiles": [
+          "research-notes.md",
+          "sources.json"
+        ]
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "validation": {
+    "runtimeCount": 253,
+    "priorStaged": 107,
+    "added": 2,
+    "combined": 362,
+    "uniqueIds": 362,
+    "uniqueNormalizedTexts": 362,
+    "duplicateIdRejected": true,
+    "duplicateTextRejected": true,
+    "categoriesValid": true,
+    "learningOnly": true,
+    "metadataPresent": true,
+    "runtimeBlobEqual": true,
+    "semanticReview": "Targeted comparison of all baseline and prior records for bouba, kiki, sound symbolism, weight illusion, Flanagan, Beltzner and heavier found no matches. Exhaustive semantic reconciliation not claimed."
+  },
+  "limitations": [
+    "Source archive is a local editorial export; not evidence of inclusion in historical 1,387 count.",
+    "No application runtime tests performed.",
+    "Other local backups and research workspaces remain to be reconciled."
+  ]
+}
