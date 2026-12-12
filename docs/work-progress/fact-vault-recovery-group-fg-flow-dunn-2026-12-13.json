@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-13",
+  "status": "review_only_not_imported",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "historicalReportedTotal": 1387,
+  "archive": {
+    "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+    "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+    "sections": [
+      "slime-and-non-newtonian-fluids.md",
+      "sensory-bins-and-play.md"
+    ],
+    "entriesInSections": 23
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-FG-SLIME-03",
+      "title": "Non-Newtonian flow",
+      "text": "In a non-Newtonian fluid, the relationship between shear stress and shear rate does not follow the constant-viscosity law of a Newtonian fluid.",
+      "category": "tactile-textured-sensory",
+      "topic": "slime-and-non-newtonian-fluids",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "University of Waterloo: Non-Newtonian",
+        "url": "https://www.math.uwaterloo.ca/~mmstastn/Marek%27s%20Continnuum%20Mechanics%20Page/Non-Newtonian.html",
+        "type": "university_education",
+        "checkedOn": "2026-12-13"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "slime-and-non-newtonian-fluids.md",
+        "entries": [
+          {
+            "entry": 3
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "General definition, not a repeat of the cornstarch impact example in SDD-FV-0181."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-SLIME-06",
+      "title": "Why paint spreads",
+      "text": "Many paints are formulated to become less viscous as shear rate increases, helping them spread during brushing and resist dripping afterward.",
+      "category": "tactile-textured-sensory",
+      "topic": "slime-and-non-newtonian-fluids",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "University of Waterloo: Non-Newtonian",
+        "url": "https://www.math.uwaterloo.ca/~mmstastn/Marek%27s%20Continnuum%20Mechanics%20Page/Non-Newtonian.html",
+        "type": "university_education",
+        "checkedOn": "2026-12-13"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "slime-and-non-newtonian-fluids.md",
+        "entries": [
+          {
+            "entry": 6
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Retains paint-specific shear-thinning claim; omits recipe-specific dilution claim."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-BINS-12",
+      "title": "Dunn's sensory processing framework",
+      "text": "Dunn's sensory processing model combines sensory detection thresholds with active or passive responses to describe four patterns: low registration, seeking, sensitivity and avoiding.",
+      "category": "tactile-textured-sensory",
+      "topic": "sensory-bins-and-play",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Dunn’s Model of Sensory Processing: An Investigation of the Axes of the Four-Quadrant Model in Healthy Adults",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6406387/",
+        "type": "peer_reviewed_research",
+        "checkedOn": "2026-12-13"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "sensory-bins-and-play.md",
+        "entries": [
+          {
+            "entry": 12
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Original archive source https://pathways.org/topics-of-development/sensory checked as well. Describes a model, not a diagnosis or treatment; does not assert that each person has one fixed profile."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "dispositions": {
+    "duplicateOrOverlap": [
+      "slime entries 2, 5, 8 overlap SDD-FV-0181; not restaged",
+      "fleece/faux fur history already staged"
+    ],
+    "pending": "Other entries not accepted or fully dispositioned this pass."
+  },
+  "validation": {
+    "batchStructural": true,
+    "syntheticDuplicateIdRejected": true,
+    "syntheticDuplicateTextRejected": true,
+    "priorInventoryObservedThisRun": {
+      "runtime": 253,
+      "staged": 119,
+      "uniqueIds": 372,
+      "uniqueNormalizedTexts": 372,
+      "runtimeBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1"
+    },
+    "targetedSemanticReview": "Compared against all 372 prior records via keyword screen (titles, text, topics); only SDD-FV-0181 on cornstarch impact and SDD-FV-0226 about painted Jacquard grids matched the relevant search. The new general flow-law and paint-specific claims are distinct. No Dunn model matches. Fleece and faux fur entries already staged in initial checkpoint and laundry batch; not recovered again.",
+    "combinedCountExpected": 375,
+    "combinedPostWriteRevalidation": "not executed",
+    "runtimeRegression": "not executed"
+  },
+  "limitations": [
+    "Laptop offline per device listing",
+    "Original historical 1,387 membership unverified",
+    "Targeted semantic review only; no exhaustive semantic deduplication",
+    "No runtime integration or production changes"
+  ]
+}
