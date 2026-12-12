@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-13",
+  "status": "review_only_not_imported",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "priorCheckpointBlobs": [
+    {
+      "path": "docs/work-progress/fact-vault-recovery-2026-12-12.json",
+      "sha": "f99ed5f474ee32078984a871723d7e110d9f492c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-komboloi-2026-12-12.json",
+      "sha": "f862770db431e03f3babaa546428b2433111966d"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-spinner-history-2026-12-12.json",
+      "sha": "56b8c71eba2e86690508500719ef40c0a2fc19e3"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-tangle-2026-12-12.json",
+      "sha": "8ea1e19264712256a915e0de78c98495fa15efb7"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-yoyo-2026-12-12.json",
+      "sha": "ea79d54094bf0676c9338049e0113b2843b994f3"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-d-history-2026-12-12.json",
+      "sha": "58b8fa4129b845c6b52dacc3c251ce22d3087e8e"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-fidget-cube-2026-12-12.json",
+      "sha": "50438cfa03b1dbeded18444846cad26915d31dbb"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-sand-2026-12-12.json",
+      "sha": "fd735eff2f1603fc30a2419076e0afed7cc51fb2"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-d-beads-wheels-2026-12-12.json",
+      "sha": "cb695f8d51ca99e5a6980e892b3fc005dfbef932"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-d-silicone-2026-12-12.json",
+      "sha": "087883723e4964ca41cafec7ef79fadea3b390c0"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-e-gum-history-2026-12-12.json",
+      "sha": "be4c14952ff60bf527230937e99a9c9c734352fe"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-cats-2026-12-12.json",
+      "sha": "1c104cb8c6af26e5b4583671b93db741aea9798c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-laundry-bubble-2026-12-12.json",
+      "sha": "a44cc70fe9be4d12d8673032346f9ae17bf0fff1"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-velvet-2026-12-12.json",
+      "sha": "3b9748692bcd159e5021032e8afe3d6f35852d10"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-local-editorial-2026-12-12.json",
+      "sha": "8d60473cf14097c4b0cb60da5838fcf0252028f5"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-local-perception-2026-12-13.json",
+      "sha": "6723ccc02bf6c06ab676cba6b5249bad242b4098"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-local-research-2026-12-13.json",
+      "sha": "1549bd4b9c5e1fe23b5849018a7104814f2a6ef4"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-symphony-n-batch1-2026-12-12.json",
+      "sha": "20a299357c698ae1d1369d374c99078b384bb939"
+    }
+  ],
+  "historicalReportedTotal": 1387,
+  "archive": {
+    "documentId": "1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M",
+    "section": "worry-stones.md",
+    "entriesInspected": 10
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-B-WSTONE-01",
+      "title": "The thumb-shaped groove",
+      "text": "A worry stone is a small handheld stone, often shaped with a shallow depression that fits the thumb.",
+      "category": "tactile-textured-sensory",
+      "topic": "worry-stones",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Job Accommodation Network: Worry Stone",
+        "url": "https://askjan.org/products/Worry-Stone.cfm",
+        "type": "accommodation_resource",
+        "checkedOn": "2026-12-13"
+      },
+      "provenance": {
+        "documentId": "1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M",
+        "documentUrl": "https://docs.google.com/document/d/1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M/edit",
+        "archiveSection": "worry-stones.md",
+        "entries": [
+          {
+            "entry": 3
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Descriptive form only; omits fixed dimensions, history and therapeutic efficacy. Original commercial source checked at https://blog.partingstone.com/what-is-a-worry-stone/."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "dispositions": {
+    "staged": [
+      3
+    ],
+    "held": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "reason": "Historical, materials, prevalence, clinical and evidence-absence claims not sufficiently independently supported in this pass; no blanket efficacy assertions."
+  },
+  "validation": {
+    "runtime": 253,
+    "previousStaged": 118,
+    "added": 1,
+    "combined": 372,
+    "uniqueIds": 372,
+    "uniqueNormalizedTexts": 372,
+    "learningOnly": true,
+    "validCategories": true,
+    "sourceAndProvenance": true,
+    "duplicateIdRejected": true,
+    "duplicateTextRejected": true,
+    "targetedSemanticReview": "Prior 371 records searched for worry stone, thumb stone, palm stone, clacker, smooth stone, polished stone, pebble; no match. Earlier this run lexical screen at 0.43 token Jaccard threshold across prior staged vs existing and one another produced no candidates; not exhaustive.",
+    "mainBlobObservedEarlier": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "recoveryBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1"
+  },
+  "limitations": [
+    "Laptop offline as observed by device listing.",
+    "Targeted semantic review and structural checks only; no application regression or complete external source recheck.",
+    "Historical membership in 1,387 unverified.",
+    "No runtime import or eligibility promotion."
+  ]
+}
