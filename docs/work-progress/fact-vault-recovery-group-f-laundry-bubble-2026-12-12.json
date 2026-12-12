@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-12",
+  "status": "review-only staging; no runtime integration",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "priorCheckpointBlobs": [
+    "f99ed5f474ee32078984a871723d7e110d9f492c",
+    "58b8fa4129b845c6b52dacc3c251ce22d3087e8e",
+    "fd735eff2f1603fc30a2419076e0afed7cc51fb2",
+    "cb695f8d51ca99e5a6980e892b3fc005dfbef932",
+    "20a299357c698ae1d1369d374c99078b384bb939",
+    "1c104cb8c6af26e5b4583671b93db741aea9798c"
+  ],
+  "archive": {
+    "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+    "url": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit"
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-FG-FLEECE-13",
+      "title": "Textile shedding in laundry",
+      "text": "A 2021 laundering study found that mechanically treated polyester fabrics, including many fleece and jersey samples, shed about six times as much fibre by mass as the woven nylon samples studied. Some fleece samples shed relatively little.",
+      "category": "tactile-textured-sensory",
+      "topic": "fur-fleece-and-minky-fabric",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Vassilenko et al., PLOS ONE (2021), doi:10.1371/journal.pone.0250346",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0250346",
+        "type": "peer_reviewed",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "fur-fleece-and-minky-fabric.md",
+        "entry": 13,
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Narrowed original broad claim to the measured comparison; study received funding from apparel companies and public bodies."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-FLEECE-14",
+      "title": "Wash conditions and fibre release",
+      "text": "A 2020 study of household laundry found that colder, shorter wash cycles and complete loads that were not overfilled reduced fibre release under the conditions tested.",
+      "category": "tactile-textured-sensory",
+      "topic": "fur-fleece-and-minky-fabric",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Lant et al., PLOS ONE (2020), doi:10.1371/journal.pone.0233332",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0233332",
+        "type": "peer_reviewed",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "fur-fleece-and-minky-fabric.md",
+        "entry": 14,
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Study funded by Procter & Gamble; detergent reduction and air-drying claims not verified in this pass."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-BUBBLE-06",
+      "title": "Bubble wrap without the usual pop",
+      "text": "In 2015, Sealed Air introduced iBubble Wrap, a packaging design with connected air chambers that redistribute air when squeezed rather than bursting individual bubbles under ordinary pressure.",
+      "category": "tactile-textured-sensory",
+      "topic": "pop-its-and-bubble-wrap-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Fast Company, 2 July 2015, reporting on iBubble Wrap",
+        "url": "https://www.fastcompany.com/3048188/snap-crackle-rip-new-bubble-wrap-wont-burst",
+        "type": "reputable_secondary",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "pop-its-and-bubble-wrap-history.md",
+        "entry": 6,
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Contemporary reporting corroborated by Time, https://time.com/3944742/bubble-wrap-pop/; no claim that traditional Bubble Wrap was discontinued."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "dispositions": {
+    "resolvedPriorHolds": [
+      "fur-fleece-and-minky-fabric entries 13 and 14",
+      "pop-its-and-bubble-wrap-history entry 6"
+    ],
+    "baselineOverlap": [
+      {
+        "topic": "slime-and-non-newtonian-fluids",
+        "entries": [
+          2,
+          5,
+          8
+        ],
+        "baselineId": "SDD-FV-0181",
+        "note": "Core cornstarch shear thickening claim already present; do not count again."
+      }
+    ],
+    "pending": [
+      "bubble wrap entries 4 and 11",
+      "unverified subsidiary laundry claims",
+      "remaining slime entries"
+    ]
+  },
+  "validation": {
+    "runtimeCount": 253,
+    "priorStageCount": 59,
+    "newStageCount": 3,
+    "combinedCount": 315,
+    "baselineBlobMatchesMainAndRecovery": true,
+    "allUniqueIds": true,
+    "allUniqueNormalizedTexts": true,
+    "provenanceVerified": true,
+    "validCategory": true,
+    "learningOnly": true,
+    "sourceMetadata": true,
+    "nearestTokenJaccard": [
+      {
+        "id": "SDD-REC-FG-FLEECE-13",
+        "nearest": [
+          {
+            "id": "SDD-REC-FG-FLEECE-14",
+            "text": "A 2020 study of household laundry found that colder, shorter wash cycles and complete loads that were not overfilled reduced fibre release under the conditions tested.",
+            "similarity": 0.09523809523809523
+          },
+          {
+            "id": "SDD-FV-0110",
+            "text": "You would weigh about one-sixth as much on the Moon as on Earth, even though your mass wouldn’t change.",
+            "similarity": 0.08333333333333333
+          },
+          {
+            "id": "SDD-REC-D-BEADS-01",
+            "text": "A 2021 archaeological study described 33 shell beads from Bizmoune Cave in Morocco, many from deposits at least 142,000 years old.",
+            "similarity": 0.08108108108108109
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-FG-FLEECE-14",
+        "nearest": [
+          {
+            "id": "SDD-REC-FG-FLEECE-13",
+            "text": "A 2021 laundering study found that mechanically treated polyester fabrics, including many fleece and jersey samples, shed about six times as much fibre by mass as the woven nylon samples studied. Some fleece samples shed relatively little.",
+            "similarity": 0.09523809523809523
+          },
+          {
+            "id": "SDD-FV-0184",
+            "text": "In a 2020 community-partnered study, autistic adults described long-lasting exhaustion, reduced access to skills and greater difficulty tolerating sensory input during burnout.",
+            "similarity": 0.08108108108108109
+          },
+          {
+            "id": "SDD-REC-SYM-N1-07",
+            "text": "Tomopteris marine worms can release particles that shine yellow.",
+            "similarity": 0.07692307692307693
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-FG-BUBBLE-06",
+        "nearest": [
+          {
+            "id": "SDD-REC-FG-BUBBLE-05",
+            "text": "Sealed Air states that Bubble Wrap Appreciation Day falls on the final Monday of January.",
+            "similarity": 0.10344827586206896
+          },
+          {
+            "id": "SDD-REC-FG-BUBBLE-08",
+            "text": "Before it became packaging, Bubble Wrap was tried as greenhouse insulation, according to Sealed Air's historical account.",
+            "similarity": 0.0967741935483871
+          },
+          {
+            "id": "SDD-FV-0003",
+            "text": "In adults, ADHD hyperactivity can show up as restlessness rather than the running or climbing people often associate with children.",
+            "similarity": 0.09090909090909091
+          }
+        ]
+      }
+    ],
+    "semanticReview": "Reviewed all existing textile, laundry and bubble-related entries; nearest lexical matches retained. Not exhaustive archive-wide."
+  },
+  "limitations": [
+    "Social and implementation archives not identified by targeted Drive search; laptop offline.",
+    "Original Symphony bytes not obtained. Full runtime regression and 799-entry semantic audit incomplete."
+  ]
+}
