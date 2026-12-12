@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-13",
+  "status": "staged_only",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "priorCheckpointBlobs": [
+    {
+      "path": "docs/work-progress/fact-vault-recovery-2026-12-12.json",
+      "sha": "f99ed5f474ee32078984a871723d7e110d9f492c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-komboloi-2026-12-12.json",
+      "sha": "f862770db431e03f3babaa546428b2433111966d"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-spinner-history-2026-12-12.json",
+      "sha": "56b8c71eba2e86690508500719ef40c0a2fc19e3"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-tangle-2026-12-12.json",
+      "sha": "8ea1e19264712256a915e0de78c98495fa15efb7"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-yoyo-2026-12-12.json",
+      "sha": "ea79d54094bf0676c9338049e0113b2843b994f3"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-d-history-2026-12-12.json",
+      "sha": "58b8fa4129b845c6b52dacc3c251ce22d3087e8e"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-fidget-cube-2026-12-12.json",
+      "sha": "50438cfa03b1dbeded18444846cad26915d31dbb"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-sand-2026-12-12.json",
+      "sha": "fd735eff2f1603fc30a2419076e0afed7cc51fb2"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-d-beads-wheels-2026-12-12.json",
+      "sha": "cb695f8d51ca99e5a6980e892b3fc005dfbef932"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-d-silicone-2026-12-12.json",
+      "sha": "087883723e4964ca41cafec7ef79fadea3b390c0"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-e-gum-history-2026-12-12.json",
+      "sha": "be4c14952ff60bf527230937e99a9c9c734352fe"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-cats-2026-12-12.json",
+      "sha": "1c104cb8c6af26e5b4583671b93db741aea9798c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-laundry-bubble-2026-12-12.json",
+      "sha": "a44cc70fe9be4d12d8673032346f9ae17bf0fff1"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-velvet-2026-12-12.json",
+      "sha": "3b9748692bcd159e5021032e8afe3d6f35852d10"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-local-editorial-2026-12-12.json",
+      "sha": "8d60473cf14097c4b0cb60da5838fcf0252028f5"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-symphony-n-batch1-2026-12-12.json",
+      "sha": "20a299357c698ae1d1369d374c99078b384bb939"
+    }
+  ],
+  "historicalReportedTotal": 1387,
+  "archive": {
+    "type": "local editorial research",
+    "inspectedDates": [
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-28"
+    ],
+    "holds": [
+      "Conversation-partner substitution, dress colour survey, tip-of-the-tongue and familiar-face orientation pending fresh source checks; bouba/kiki already staged."
+    ],
+    "implementationAudit": {
+      "localVaultCopies": 4,
+      "recordsPerCopy": 253,
+      "identicalLocalSHA256": "A16E370C9C8BCDFF019F27B8BC14895080265A861A7697E2815E9513C2A52F2A",
+      "zipInventory": [
+        "staging-v2 (20 entries; 30 draft Warren chapters, no source URLs in chapter file)",
+        "velo-integration (9 entries)",
+        "multipage prototype (13 entries)",
+        "Facebook Batch 01 (16 entries; 15 marketing captions, no research records)"
+      ],
+      "zipScope": "Central directory inventory, read Warren chapter file and Facebook markdown; not exhaustive content inspection of all members."
+    }
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-LOCAL-DRAWING-01",
+      "title": "Drawing words and recall",
+      "text": "In a 2016 series of laboratory memory experiments, people recalled words they had drawn more successfully than words they had written under the tested conditions.",
+      "category": "focus-calm-tools",
+      "topic": "memory-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Wammes, Meade and Fernandes, The drawing effect",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26444654/",
+        "type": "primary_research",
+        "checkedOn": "2026-12-13",
+        "limitation": "Laboratory word-recall tasks; not evidence for universal learning styles or treatment benefits."
+      },
+      "provenance": {
+        "localRelativePath": "Shop-DopaDrop Daily Routine/2026-11-03/sources.json",
+        "blogId": "B01",
+        "sourceIds": [
+          "S1",
+          "S2"
+        ],
+        "archiveDate": "2026-11-03",
+        "corroboratingFiles": [
+          "research-notes.md"
+        ]
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-LOCAL-PRODUCTION-01",
+      "title": "Speaking selected words",
+      "text": "In a 2010 study of word recognition, saying selected words aloud improved memory for those words relative to silently read words in mixed lists.",
+      "category": "focus-calm-tools",
+      "topic": "memory-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "MacLeod et al., The production effect: delineation of a phenomenon",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20438265/",
+        "type": "primary_research",
+        "checkedOn": "2026-12-13",
+        "limitation": "Specific recognition experiments; not a guarantee for everyday reminders or all-aloud lists."
+      },
+      "provenance": {
+        "localRelativePath": "Shop-DopaDrop Daily Routine/2026-11-03/sources.json",
+        "blogId": "B02",
+        "sourceIds": [
+          "S3",
+          "S4"
+        ],
+        "archiveDate": "2026-11-03",
+        "corroboratingFiles": [
+          "research-notes.md"
+        ]
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-LOCAL-CRISPNESS-01",
+      "title": "Sound changes perceived crispness",
+      "text": "In a potato-chip experiment published in 2004, amplifying biting sounds made participants rate the chips as crisper and fresher.",
+      "category": "chew-oral-sensory",
+      "topic": "multisensory-perception",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Zampini and Spence, The role of auditory cues in modulating the perceived crispness and staleness of potato chips",
+        "url": "https://doi.org/10.1111/j.1745-459X.2004.080403.x",
+        "type": "primary_research",
+        "checkedOn": "2026-12-13",
+        "limitation": "Perception ratings only, not actual freshness, food safety, or a clinical finding."
+      },
+      "provenance": {
+        "localRelativePath": "Shop-DopaDrop Daily Routine/2026-11-28/sources.json",
+        "blogId": "B01",
+        "sourceIds": [
+          "S01",
+          "S02"
+        ],
+        "archiveDate": "2026-11-28",
+        "corroboratingFiles": [
+          "research-notes.md"
+        ]
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "validation": {
+    "runtimeCount": 253,
+    "priorStaged": 109,
+    "added": 3,
+    "combined": 365,
+    "uniqueIds": 365,
+    "uniqueNormalizedTexts": 365,
+    "duplicateIdRejected": true,
+    "duplicateTextRejected": true,
+    "categoriesValid": true,
+    "learningOnly": true,
+    "metadataPresent": true,
+    "runtimeBlobEqual": true,
+    "semanticReview": "Targeted review of retrieved runtime and staged records for recall, memory, drawing, reading aloud, spoken words, taste, flavour, crispness, bite feedback and source authors. General flavour records do not duplicate the specific chip experiment. Not exhaustive.",
+    "localRegression": {
+      "command": "node --test tests/encounter-dialogue.test.cjs",
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "exitCode": 0,
+      "scope": "existing local runtime only, not staged additions",
+      "warning": "MODULE_TYPELESS_PACKAGE_JSON"
+    }
+  },
+  "limitations": [
+    "Archive membership in historical 1,387 total not established.",
+    "No exhaustive semantic review or runtime import of staged additions.",
+    "Local copies have identical SHA256 to each other, not asserted byte-identical to GitHub.",
+    "Additional backups, daily editorial files and research workspaces remain to be reconciled."
+  ]
+}
