@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-13",
+  "status": "staged_only_pending_full_structural_recheck",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "historicalReportedTotal": 1387,
+  "archive": {
+    "type": "local editorial research",
+    "inspectedDates": [
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-07"
+    ],
+    "sourceFiles": 4,
+    "dispositions": [
+      "6 topics staged; 2 duplicates excluded (bouba/kiki and neurotype information transfer); contextual event and policy references excluded.",
+      "Previously noted familiar-face orientation not found in these four source files; remains pending."
+    ]
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-LOCAL-CHANGE-01",
+      "title": "Conversation partner substitution",
+      "text": "In a staged pedestrian conversation experiment published in 1998, only half of the participants noticed when the person talking to them was replaced by another researcher.",
+      "category": "visual-light-stimulation",
+      "topic": "visual-perception",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Simons and Levin (1998), Failure to detect changes to people during a real-world interaction",
+        "url": "https://experts.illinois.edu/en/publications/failure-to-detect-changes-to-people-during-a-real-world-interacti/",
+        "type": "primary_research_abstract",
+        "checkedOn": "2026-12-13",
+        "limitation": "Specific experimental interaction; not a general estimate of attention or a diagnostic test."
+      },
+      "provenance": {
+        "localRelativePath": "Shop-DopaDrop Daily Routine/2026-11-04/sources.json",
+        "blogId": "B01",
+        "sourceIds": [
+          "S2",
+          "S3"
+        ],
+        "archiveDate": "2026-11-04"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-LOCAL-DRESS-01",
+      "title": "Different colours in one photograph",
+      "text": "In a 2015 survey of 1,401 people viewing an ambiguous dress photograph, respondents reported different colour combinations, including white and gold, blue and black, and blue and brown.",
+      "category": "visual-light-stimulation",
+      "topic": "colour-perception",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Lafer-Sousa et al. (2015), Striking individual differences in color perception uncovered by the dress photograph",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4921196/",
+        "type": "primary_research",
+        "checkedOn": "2026-12-13",
+        "limitation": "Specific ambiguous photograph and survey; not a diagnosis or claim about every photograph."
+      },
+      "provenance": {
+        "localRelativePath": "Shop-DopaDrop Daily Routine/2026-11-05/sources.json",
+        "blogId": "B01",
+        "sourceIds": [
+          "S2",
+          "S3"
+        ],
+        "archiveDate": "2026-11-05"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-LOCAL-TOT-01",
+      "title": "Partial word recall",
+      "text": "Research reviewed in 1991 found that people experiencing a tip-of-the-tongue state can often retrieve a word's first letter even while unable to recall the whole word.",
+      "category": "focus-calm-tools",
+      "topic": "memory-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Brown (1991), A review of the tip-of-the-tongue experience",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2034750/",
+        "type": "peer_reviewed_review",
+        "checkedOn": "2026-12-13",
+        "limitation": "Narrowed from the archived 1966 study claim using an accessible peer-reviewed review; no diagnostic inference or guaranteed recall method."
+      },
+      "provenance": {
+        "localRelativePath": "Shop-DopaDrop Daily Routine/2026-11-05/sources.json",
+        "blogId": "B02",
+        "sourceIds": [
+          "S4",
+          "S5"
+        ],
+        "archiveDate": "2026-11-05"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-LOCAL-SPEECH-01",
+      "title": "Perceptual restoration of speech",
+      "text": "In a 1970 recorded-sentence experiment, listeners sometimes perceived a speech sound that had actually been replaced with another sound, such as a cough.",
+      "category": "auditory-rhythm-tools",
+      "topic": "auditory-perception",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Warren (1970), Perceptual restoration of missing speech sounds",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/5409744/",
+        "type": "primary_research_abstract",
+        "checkedOn": "2026-12-13",
+        "limitation": "Experimental recordings only; no individual or clinical prediction."
+      },
+      "provenance": {
+        "localRelativePath": "Shop-DopaDrop Daily Routine/2026-11-06/sources.json",
+        "blogId": "B01",
+        "sourceIds": [
+          "S2",
+          "S3"
+        ],
+        "archiveDate": "2026-11-06"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-LOCAL-SPACING-01",
+      "title": "Review timing and retention",
+      "text": "In a 2008 fact-learning experiment involving more than 1,350 people, the most effective interval between initial study and review generally became longer when the final test was further away.",
+      "category": "focus-calm-tools",
+      "topic": "memory-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Cepeda et al. (2008), Spacing effects in learning: a temporal ridgeline of optimal retention",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19076480/",
+        "type": "primary_research_abstract",
+        "checkedOn": "2026-12-13",
+        "limitation": "Specific learning task and tested intervals; no universal schedule or therapeutic benefit."
+      },
+      "provenance": {
+        "localRelativePath": "Shop-DopaDrop Daily Routine/2026-11-06/sources.json",
+        "blogId": "B02",
+        "sourceIds": [
+          "S4",
+          "S5"
+        ],
+        "archiveDate": "2026-11-06"
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-LOCAL-ARMCROSS-01",
+      "title": "Arm position and touch timing",
+      "text": "In a 2001 laboratory experiment, crossing the arms caused participants to sometimes report the order of two brief touches, one to each hand, in reverse at short intervals.",
+      "category": "tactile-textured-sensory",
+      "topic": "tactile-perception",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Yamamoto and Kitazawa (2001), corrected abstract for Reversal of subjective temporal order due to arm crossing",
+        "url": "https://www.nature.com/articles/nn1201-1265",
+        "type": "primary_research_erratum",
+        "checkedOn": "2026-12-13",
+        "limitation": "Uses corrected abstract rather than misprinted original; limited to the experimental timing task."
+      },
+      "provenance": {
+        "localRelativePath": "Shop-DopaDrop Daily Routine/2026-11-07/sources.json",
+        "blogId": "B01",
+        "sourceIds": [
+          "S2"
+        ],
+        "archiveDate": "2026-11-07"
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "validation": {
+    "priorRuntimeCount": 253,
+    "priorStagedCount": 112,
+    "newBatchUnique": true,
+    "duplicateIdRejected": true,
+    "duplicateTextRejected": true,
+    "learningOnly": true,
+    "metadataPresent": true,
+    "runtimeBlobEqualBeforeStaging": true,
+    "semanticReview": "Targeted keyword and content review of 365 existing records for substitution, change blindness, dress colours, word recall, speech restoration, study spacing and tactile temporal order; no matching experimental claims identified. 2025 neurotype replication already present as SDD-FV-0132. Bouba/kiki previously staged. Not exhaustive.",
+    "combinedStructuralRecheck": "Not completed due to tool call budget; batch remains review-only."
+  },
+  "limitations": [
+    "Targeted semantic review only.",
+    "Historical membership in 1,387 not established.",
+    "No runtime integration or application tests in this pass.",
+    "Remaining editorial dates and backup contents not exhausted."
+  ]
+}
