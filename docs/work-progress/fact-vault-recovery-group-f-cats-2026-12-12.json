@@ -1,0 +1,304 @@
+{
+  "date": "2026-12-12",
+  "status": "review-only staging; no runtime integration",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "priorCheckpointBlobs": [
+    "f99ed5f474ee32078984a871723d7e110d9f492c",
+    "58b8fa4129b845c6b52dacc3c251ce22d3087e8e",
+    "fd735eff2f1603fc30a2419076e0afed7cc51fb2",
+    "cb695f8d51ca99e5a6980e892b3fc005dfbef932",
+    "20a299357c698ae1d1369d374c99078b384bb939"
+  ],
+  "archive": {
+    "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+    "url": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+    "section": "cats-purring-and-tactile-comfort",
+    "numberedEntries": 14
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-F-CAT-01",
+      "title": "Purring has multiple contexts",
+      "text": "Domestic cats sometimes purr when they are in pain as well as when they are content; purring alone does not establish how a cat feels.",
+      "category": "tactile-textured-sensory",
+      "topic": "cats-purring-and-tactile-comfort",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Library of Congress: Why and how do cats purr?",
+        "url": "https://www.loc.gov/everyday-mysteries/categories/zoology/item/why-and-how-do-cats-purr/",
+        "type": "institutional_explainer",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "cats-purring-and-tactile-comfort.md",
+        "entry": 1,
+        "additionalRelatedEntries": [
+          13
+        ],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Removed speculative self-healing mechanism."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-F-CAT-04",
+      "title": "A cry inside a purr",
+      "text": "Researchers at the University of Sussex found that a higher-frequency sound within some cats' solicitation purrs made human listeners perceive greater urgency.",
+      "category": "tactile-textured-sensory",
+      "topic": "cats-purring-and-tactile-comfort",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "University of Sussex: Communicating with cats and dogs",
+        "url": "https://www.sussex.ac.uk/research/labs/mammal-communication-and-cognition/research/cats-and-dogs-communication",
+        "type": "university_research_summary",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "cats-purring-and-tactile-comfort.md",
+        "entry": 4,
+        "additionalRelatedEntries": [
+          12
+        ],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Original study PMID 19602409; no claim of conscious manipulation or proven infant-response mechanism."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-F-CAT-05",
+      "title": "Low-frequency purring experiment",
+      "text": "In a 2023 experiment, all eight isolated domestic-cat larynges produced purr-range vibrations at around 25 to 30 Hz without active neural stimulation or muscle contraction.",
+      "category": "tactile-textured-sensory",
+      "topic": "cats-purring-and-tactile-comfort",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Herbst et al., Current Biology (2023), DOI 10.1016/j.cub.2023.09.014",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37794583/",
+        "type": "peer_reviewed",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "cats-purring-and-tactile-comfort.md",
+        "entry": 5,
+        "additionalRelatedEntries": [
+          8
+        ],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Lab finding, not proof that live cats never use active muscle contractions."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-F-CAT-06",
+      "title": "Cat vocal fold anatomy",
+      "text": "Researchers found connective-tissue structures up to 4 mm across within domestic cats' vocal folds that may facilitate unusually low purring frequencies.",
+      "category": "tactile-textured-sensory",
+      "topic": "cats-purring-and-tactile-comfort",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Herbst et al., Current Biology (2023), DOI 10.1016/j.cub.2023.09.014",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37794583/",
+        "type": "peer_reviewed",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "cats-purring-and-tactile-comfort.md",
+        "entry": 6,
+        "additionalRelatedEntries": [],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Mechanistic interpretation qualified."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-F-CAT-10",
+      "title": "Purring in early life",
+      "text": "The Library of Congress describes kittens beginning to purr within their first few days of life, with purring thought to help communication between mother and kitten.",
+      "category": "tactile-textured-sensory",
+      "topic": "cats-purring-and-tactile-comfort",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Library of Congress: Why and how do cats purr?",
+        "url": "https://www.loc.gov/everyday-mysteries/categories/zoology/item/why-and-how-do-cats-purr/",
+        "type": "institutional_explainer",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "cats-purring-and-tactile-comfort.md",
+        "entry": 10,
+        "additionalRelatedEntries": [],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "No assertion about exact nursing responses or sensory development."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "dispositions": {
+    "staged": [
+      1,
+      4,
+      5,
+      6,
+      10
+    ],
+    "consolidated": [
+      8,
+      12,
+      13
+    ],
+    "pending": [
+      2,
+      3,
+      7,
+      9,
+      11,
+      14
+    ],
+    "notes": "Healing and sleep claims not accepted; lion purring species claim and creaky voice analogy pending. Entry 13 distress component consolidated; endorphin speculation excluded. Entry 10 restricted to early communication. Entry 8 caveat retained in entry 5."
+  },
+  "validation": {
+    "runtimeCount": 253,
+    "priorStageCount": 54,
+    "newStageCount": 5,
+    "combinedCount": 312,
+    "baselineBlobMatchesMain": true,
+    "allUniqueIds": true,
+    "allUniqueNormalizedTexts": true,
+    "archiveEntryCount": 14,
+    "provenanceNumbersValid": true,
+    "uniqueProvenance": true,
+    "validCategory": true,
+    "learningOnly": true,
+    "validSourceMetadata": true,
+    "keywordOverlapScreen": true,
+    "nearestTokenJaccard": [
+      {
+        "id": "SDD-REC-F-CAT-01",
+        "nearest": [
+          {
+            "id": "SDD-REC-F-CAT-06",
+            "text": "Researchers found connective-tissue structures up to 4 mm across within domestic cats' vocal folds that may facilitate unusually low purring frequencies.",
+            "similarity": 0.12
+          },
+          {
+            "id": "SDD-FV-0143",
+            "text": "In DID, gaps in recall can affect ordinary events as well as distressing ones. They aren’t limited to memories of trauma.",
+            "similarity": 0.08333333333333333
+          },
+          {
+            "id": "SDD-FV-0244",
+            "text": "In one study of two ODD treatments, parental warmth predicted greater gains in everyday skills for children in one of the treatment groups. That finding does not establish a cause of ODD.",
+            "similarity": 0.07407407407407407
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-F-CAT-04",
+        "nearest": [
+          {
+            "id": "SDD-REC-F-CAT-06",
+            "text": "Researchers found connective-tissue structures up to 4 mm across within domestic cats' vocal folds that may facilitate unusually low purring frequencies.",
+            "similarity": 0.14285714285714285
+          },
+          {
+            "id": "SDD-FV-0123",
+            "text": "Sperm whales communicate using groups of clicks called codas. Researchers have found that the timing varies with the exchange.",
+            "similarity": 0.07142857142857142
+          },
+          {
+            "id": "SDD-REC-D-BEADS-02",
+            "text": "Researchers found concentrated wear around the openings of Bizmoune shell beads, with red pigment traces on some specimens, consistent with their use as ornaments.",
+            "similarity": 0.06896551724137931
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-F-CAT-05",
+        "nearest": [
+          {
+            "id": "SDD-REC-F-CAT-01",
+            "text": "Domestic cats sometimes purr when they are in pain as well as when they are content; purring alone does not establish how a cat feels.",
+            "similarity": 0.07142857142857142
+          },
+          {
+            "id": "SDD-FV-0077",
+            "text": "A peg top can start spinning when the string wound around it is pulled free.",
+            "similarity": 0.043478260869565216
+          },
+          {
+            "id": "SDD-FV-0031",
+            "text": "Octopuses have eight arms. Squid and cuttlefish have eight arms plus two specialised tentacles.",
+            "similarity": 0.041666666666666664
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-F-CAT-06",
+        "nearest": [
+          {
+            "id": "SDD-REC-F-CAT-04",
+            "text": "Researchers at the University of Sussex found that a higher-frequency sound within some cats' solicitation purrs made human listeners perceive greater urgency.",
+            "similarity": 0.14285714285714285
+          },
+          {
+            "id": "SDD-REC-F-CAT-01",
+            "text": "Domestic cats sometimes purr when they are in pain as well as when they are content; purring alone does not establish how a cat feels.",
+            "similarity": 0.12
+          },
+          {
+            "id": "SDD-FV-0123",
+            "text": "Sperm whales communicate using groups of clicks called codas. Researchers have found that the timing varies with the exchange.",
+            "similarity": 0.07692307692307693
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-F-CAT-10",
+        "nearest": [
+          {
+            "id": "SDD-FV-0058",
+            "text": "The Strong museum records that the first 400 Slinkys sold within minutes at a Philadelphia shop demonstration.",
+            "similarity": 0.07692307692307693
+          },
+          {
+            "id": "SDD-FV-0229",
+            "text": "The US Library of Congress has the trademark registration for Adams Tutti Frutti chewing gum, complete with original artwork.",
+            "similarity": 0.07692307692307693
+          },
+          {
+            "id": "SDD-FV-0199",
+            "text": "On one tactile quartz watch in the Library of Congress, the wearer can feel three raised crystals at twelve and two at three, six and nine.",
+            "similarity": 0.07407407407407407
+          }
+        ]
+      }
+    ],
+    "semanticReview": "Manual topic and claim review against runtime and prior staging plus token similarity screening; not exhaustive against all historical archives."
+  },
+  "limitations": [
+    "Original Symphony bytes not received; Drive archive text used.",
+    "Social and implementation archives not identified by scoped Drive and Library searches.",
+    "Laptop offline per device listing.",
+    "Full runtime regression suite and exhaustive archive-level semantic deduplication not executed."
+  ]
+}
