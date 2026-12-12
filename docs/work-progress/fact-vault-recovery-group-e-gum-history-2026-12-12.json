@@ -1,0 +1,434 @@
+{
+  "date": "2026-12-12",
+  "status": "review-only staging; no runtime integration",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "priorCheckpointBlobs": [
+    "f99ed5f474ee32078984a871723d7e110d9f492c",
+    "58b8fa4129b845c6b52dacc3c251ce22d3087e8e",
+    "fd735eff2f1603fc30a2419076e0afed7cc51fb2",
+    "cb695f8d51ca99e5a6980e892b3fc005dfbef932",
+    "20a299357c698ae1d1369d374c99078b384bb939",
+    "1c104cb8c6af26e5b4583671b93db741aea9798c",
+    "a44cc70fe9be4d12d8673032346f9ae17bf0fff1"
+  ],
+  "historicalReportedTotal": 1387,
+  "archive": {
+    "documentId": "1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0",
+    "url": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+    "revisionId": "AHj4eMSDFhogqZ0sOipIiPdq39Gz9CeCBeF2_I0pMbRu7DEd8x5pWR_eHHzpk7f4i5WizVn8kzrhc-T7ynAqhiVWq3DPfsf_cVLN9E6fmA",
+    "section": "chewing-gum-history-and-science.md",
+    "numberedEntries": 14
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-E-GUM-01",
+      "title": "Mastic resin as chewing gum",
+      "text": "Resin from the Mediterranean mastic tree has a long history of use as chewing gum, and the Greek island of Chios is an important source of commercial mastic.",
+      "category": "chew-oral-sensory",
+      "topic": "chewing-gum-history-and-science",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Field Museum: Pistacia lentiscus, specimen 2108846; Hellenic Heritage: Mastic, Nature’s tears",
+        "url": "https://www.fieldmuseum.org/collection-item/4fa523d5-f440-4696-98e1-c7e53c44eecd",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0",
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "archiveSection": "chewing-gum-history-and-science.md",
+        "entries": [
+          {
+            "entry": 1,
+            "startIndex": 3957,
+            "endIndex": 4160
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Historical use corroborated by https://www.hh.gr/en/story/masticha-to-dentro-pou-pligoname/; no etymology or health-effect claim."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-E-GUM-02",
+      "title": "Spruce resin before modern gum",
+      "text": "Indigenous peoples in North America chewed fragrant spruce resin, a practice that European colonists adopted.",
+      "category": "chew-oral-sensory",
+      "topic": "chewing-gum-history-and-science",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Oxford Encyclopedia of Food and Drink in America (2004), Gum",
+        "url": "https://app.ckbk.com/reference/food34962c07s001e044/gum",
+        "type": "reference",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0",
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "archiveSection": "chewing-gum-history-and-science.md",
+        "entries": [
+          {
+            "entry": 2,
+            "startIndex": 4161,
+            "endIndex": 4310
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Corroborated by History, 2015; avoids implying a single Indigenous culture."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-E-GUM-04",
+      "title": "From failed rubber experiments to a patent",
+      "text": "After experiments using chicle as a rubber substitute failed, Thomas Adams turned to chewing gum. His US patent for preparing chicle gum was granted on 14 February 1871.",
+      "category": "chew-oral-sensory",
+      "topic": "chewing-gum-history-and-science",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "US patent 111798A, Improvement in Chewing-Gum",
+        "url": "https://patents.google.com/patent/US111798A/en",
+        "type": "primary_document",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0",
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "archiveSection": "chewing-gum-history-and-science.md",
+        "entries": [
+          {
+            "entry": 4,
+            "startIndex": 4447,
+            "endIndex": 4691
+          },
+          {
+            "entry": 5,
+            "startIndex": 4692,
+            "endIndex": 4907
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Failed rubber experiment corroborated by https://www.history.com/articles/chew-on-this-the-history-of-gum ; patent date verified. Exact date of initial collaboration and quantity omitted."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-E-GUM-06",
+      "title": "The shift to synthetic gum bases",
+      "text": "By the middle of the twentieth century, most chewing-gum manufacturers had replaced their traditional chicle bases with synthetic ingredients.",
+      "category": "chew-oral-sensory",
+      "topic": "chewing-gum-history-and-science",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Oxford Research Encyclopedia of Latin American History: Chicle Gum and Popular Culture in the Americas (2022)",
+        "url": "https://academic.oup.com/edited-volume/61800/chapter-abstract/546346426",
+        "type": "reference",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0",
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "archiveSection": "chewing-gum-history-and-science.md",
+        "entries": [
+          {
+            "entry": 6,
+            "startIndex": 4908,
+            "endIndex": 5071
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Timing corroborated by History, 2015; no universal claim about current formulas."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-E-GUM-11",
+      "title": "Stone Age chewing traces",
+      "text": "Researchers identified chewed birch-bark pitch from a site in western Sweden dated to approximately 9,880–9,540 years before present.",
+      "category": "chew-oral-sensory",
+      "topic": "chewing-gum-history-and-science",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Kashuba et al., Communications Biology (2019), doi:10.1038/s42003-019-0399-1",
+        "url": "https://www.nature.com/articles/s42003-019-0399-1",
+        "type": "peer_reviewed",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0",
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "archiveSection": "chewing-gum-history-and-science.md",
+        "entries": [
+          {
+            "entry": 11,
+            "startIndex": 5849,
+            "endIndex": 6254
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Original archaeological research replaces secondary report; motives for chewing not asserted."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-E-GUM-13",
+      "title": "Gum by mail",
+      "text": "In 1915, Wrigley launched a direct-mail promotion that sent chewing-gum samples to millions of Americans whose names appeared in telephone directories.",
+      "category": "chew-oral-sensory",
+      "topic": "chewing-gum-history-and-science",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Elizabeth Nix, History: Chew on This (2015, updated 2025)",
+        "url": "https://www.history.com/articles/chew-on-this-the-history-of-gum",
+        "type": "reputable_secondary",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0",
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "archiveSection": "chewing-gum-history-and-science.md",
+        "entries": [
+          {
+            "entry": 13,
+            "startIndex": 6579,
+            "endIndex": 6802
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Historical claim only; not a marketing recommendation. Birthday promotion omitted."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-E-GUM-14",
+      "title": "Dubble Bubble in 1928",
+      "text": "In 1928, Fleer employee Walter Diemer developed the successful bubble-gum formula sold under the Dubble Bubble name.",
+      "category": "chew-oral-sensory",
+      "topic": "chewing-gum-history-and-science",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Associated Press: A sweet (and chewy) path: One man's life in gum, and the ripples his innovation caused",
+        "url": "https://apnews.com/article/24dce4befc6544e59e53dff386fbddd0",
+        "type": "reputable_secondary",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0",
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "archiveSection": "chewing-gum-history-and-science.md",
+        "entries": [
+          {
+            "entry": 14,
+            "startIndex": 6803,
+            "endIndex": 7052
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Corroborated by History, 2015; avoids disputed first-ever wording."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "dispositions": {
+    "stagedOriginalEntries": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      11,
+      13,
+      14
+    ],
+    "pendingOverlap": [
+      3
+    ],
+    "pendingScientificReview": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "pendingHistoricalReview": [
+      12
+    ],
+    "otherArchiveSections": "35 numbered entries outside scope of this batch; remain pending, safety-sensitive claims not staged."
+  },
+  "validation": {
+    "baselineCount": 253,
+    "priorStageCount": 62,
+    "newStageCount": 7,
+    "combinedCount": 322,
+    "baselineBlobMatchesMainAndRecovery": true,
+    "archiveSectionCount": 14,
+    "allUniqueIds": true,
+    "allUniqueNormalizedTexts": true,
+    "validCategories": true,
+    "learningOnly": true,
+    "sourceMetadata": true,
+    "provenanceVerified": true,
+    "duplicateIdNegativeControl": true,
+    "duplicateTextNegativeControl": true,
+    "nearestTokenJaccard": [
+      {
+        "id": "SDD-REC-E-GUM-01",
+        "nearest": [
+          {
+            "id": "SDD-FV-0228",
+            "text": "A Belizean postage stamp shows a worker tapping a sapodilla tree. Sap from the tree provided chicle, a traditional ingredient in chewing gum.",
+            "similarity": 0.12
+          },
+          {
+            "id": "SDD-REC-D-BEADS-07",
+            "text": "The Smithsonian describes shell beads roughly 82,000 years old from Taforalt in Morocco, found over 40 kilometres from their Mediterranean source.",
+            "similarity": 0.11538461538461539
+          },
+          {
+            "id": "SDD-REC-FG-FLEECE-05",
+            "text": "Polartec's company history reports that Time recognised its fleece among the twentieth century's important inventions in 1999.",
+            "similarity": 0.07692307692307693
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-E-GUM-02",
+        "nearest": [
+          {
+            "id": "SDD-REC-FG-FLEECE-03",
+            "text": "Polartec describes bright printed fleece becoming fashionable on European ski slopes by 1986 and The North Face Denali jacket gaining popularity from 1988.",
+            "similarity": 0.06896551724137931
+          },
+          {
+            "id": "SDD-FV-0080",
+            "text": "Cephalopod ink contains melanin, the pigment that gives it its dark colour.",
+            "similarity": 0.05
+          },
+          {
+            "id": "SDD-FV-0089",
+            "text": "A Roman-era ring in The Met holds its emerald on a pin that lets the stone swivel.",
+            "similarity": 0.05
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-E-GUM-04",
+        "nearest": [
+          {
+            "id": "SDD-FV-0229",
+            "text": "The US Library of Congress has the trademark registration for Adams Tutti Frutti chewing gum, complete with original artwork.",
+            "similarity": 0.07692307692307693
+          },
+          {
+            "id": "SDD-FV-0228",
+            "text": "A Belizean postage stamp shows a worker tapping a sapodilla tree. Sap from the tree provided chicle, a traditional ingredient in chewing gum.",
+            "similarity": 0.07142857142857142
+          },
+          {
+            "id": "SDD-REC-E-GUM-06",
+            "text": "By the middle of the twentieth century, most chewing-gum manufacturers had replaced their traditional chicle bases with synthetic ingredients.",
+            "similarity": 0.07142857142857142
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-E-GUM-06",
+        "nearest": [
+          {
+            "id": "SDD-FV-0228",
+            "text": "A Belizean postage stamp shows a worker tapping a sapodilla tree. Sap from the tree provided chicle, a traditional ingredient in chewing gum.",
+            "similarity": 0.12
+          },
+          {
+            "id": "SDD-FV-0054",
+            "text": "Some early twentieth-century jigsaws included pieces shaped like animals or letters.",
+            "similarity": 0.08695652173913043
+          },
+          {
+            "id": "SDD-FV-0183",
+            "text": "Male satin bowerbirds decorate the area around their bowers with bright blue objects.",
+            "similarity": 0.08333333333333333
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-E-GUM-11",
+        "nearest": [
+          {
+            "id": "SDD-FV-0193",
+            "text": "In narratives from 41 people who reported a BPD diagnosis, researchers identified uneven change over time and personal turning points as themes in recovery.",
+            "similarity": 0.10714285714285714
+          },
+          {
+            "id": "SDD-FV-0071",
+            "text": "Bioluminescence makes light from a chemical reaction. Fluorescence needs incoming light before it can glow.",
+            "similarity": 0.08333333333333333
+          },
+          {
+            "id": "SDD-REC-SYM-N1-01",
+            "text": "Researchers estimate luminous courtship arose in one lineage of cypridinid ostracods at least 151 million years ago.",
+            "similarity": 0.08333333333333333
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-E-GUM-13",
+        "nearest": [
+          {
+            "id": "SDD-REC-FG-FLEECE-13",
+            "text": "A 2021 laundering study found that mechanically treated polyester fabrics, including many fleece and jersey samples, shed about six times as much fibre by mass as the woven nylon samples studied. Some fleece samples shed relatively little.",
+            "similarity": 0.04878048780487805
+          },
+          {
+            "id": "SDD-FV-0080",
+            "text": "Cephalopod ink contains melanin, the pigment that gives it its dark colour.",
+            "similarity": 0.041666666666666664
+          },
+          {
+            "id": "SDD-FV-0089",
+            "text": "A Roman-era ring in The Met holds its emerald on a pin that lets the stone swivel.",
+            "similarity": 0.041666666666666664
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-E-GUM-14",
+        "nearest": [
+          {
+            "id": "SDD-FV-0020",
+            "text": "Manic depression is an older name for bipolar disorder.",
+            "similarity": 0.05555555555555555
+          },
+          {
+            "id": "SDD-FV-0057",
+            "text": "Betty James came up with the name Slinky.",
+            "similarity": 0.05555555555555555
+          },
+          {
+            "id": "SDD-FV-0045",
+            "text": "The colours on a soap bubble shift as its film changes thickness.",
+            "similarity": 0.05263157894736842
+          }
+        ]
+      }
+    ],
+    "semanticReview": "Manually inspected gum, chicle, resin, rubber, chewing and bubble related records across the baseline and all seven checkpoints. Existing SDD-FV-0228 covers chicle source, SDD-FV-0229 covers Adams trademark; patent/failed experiment is distinct from both. Entry 3 held for overlap review; not counted. Not archive-wide semantic review."
+  },
+  "limitations": [
+    "Original social and implementation archive files not located in scoped Drive search; laptop offline per device listing.",
+    "Original archive bytes not obtained. Full runtime regression and archive-wide semantic deduplication incomplete."
+  ]
+}
