@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-12",
+  "status": "review-only staging; no runtime integration",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "priorCheckpointBlobs": [
+    {
+      "path": "docs/work-progress/fact-vault-recovery-2026-12-12.json",
+      "sha": "f99ed5f474ee32078984a871723d7e110d9f492c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-komboloi-2026-12-12.json",
+      "sha": "f862770db431e03f3babaa546428b2433111966d"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-spinner-history-2026-12-12.json",
+      "sha": "56b8c71eba2e86690508500719ef40c0a2fc19e3"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-d-history-2026-12-12.json",
+      "sha": "58b8fa4129b845c6b52dacc3c251ce22d3087e8e"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-sand-2026-12-12.json",
+      "sha": "fd735eff2f1603fc30a2419076e0afed7cc51fb2"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-d-beads-wheels-2026-12-12.json",
+      "sha": "cb695f8d51ca99e5a6980e892b3fc005dfbef932"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-e-gum-history-2026-12-12.json",
+      "sha": "be4c14952ff60bf527230937e99a9c9c734352fe"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-cats-2026-12-12.json",
+      "sha": "1c104cb8c6af26e5b4583671b93db741aea9798c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-laundry-bubble-2026-12-12.json",
+      "sha": "a44cc70fe9be4d12d8673032346f9ae17bf0fff1"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-velvet-2026-12-12.json",
+      "sha": "3b9748692bcd159e5021032e8afe3d6f35852d10"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-symphony-n-batch1-2026-12-12.json",
+      "sha": "20a299357c698ae1d1369d374c99078b384bb939"
+    }
+  ],
+  "historicalReportedTotal": 1387,
+  "archive": {
+    "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+    "url": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+    "revisionId": "AHj4eMRk86dHCNhIvDIsXyKeu7QNGHribMlX-XDzRtiX24-0wrRFz9rwqtqZc-7qofNtgxRND76K3UjJmGXKNYtpC4EaImtIIJN9-zT-tQ",
+    "section": "flip-chains-and-twisty-toys.md",
+    "numberedEntries": 8
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-B-TANGLE-01",
+      "title": "Tangle's artistic origins",
+      "text": "Richard X. Zawitz developed Tangle from his sculptural work, and its commercial manufacturing effort began in 1981.",
+      "category": "hand-fidgets-spinners",
+      "topic": "flip-chains-and-twisty-toys",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "James Zahn, The Toy Book, Backstory: Tangle (31 August 2021)",
+        "url": "https://toybook.com/backstory-tangle-the-original-fidget-was-40-years-ahead-of-the-curve/",
+        "type": "trade_history",
+        "checkedOn": "2026-12-12",
+        "additionalUrl": "https://www.tanglecreations.com/pages/about-us"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "archiveSection": "flip-chains-and-twisty-toys.md",
+        "entries": [
+          {
+            "entry": 1,
+            "startIndex": 209,
+            "endIndex": 768
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "The Toy Book and company history agree on artistic origins and the 1981 milestone; manufacturing effort specifically from The Toy Book."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-B-TANGLE-03",
+      "title": "Tangle's early retail outlets",
+      "text": "Before becoming a mass-market toy, Tangle was sold through upmarket retailers including Harrods and Bloomingdale's, according to its creator.",
+      "category": "hand-fidgets-spinners",
+      "topic": "flip-chains-and-twisty-toys",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "James Zahn, The Toy Book, Backstory: Tangle (31 August 2021)",
+        "url": "https://toybook.com/backstory-tangle-the-original-fidget-was-40-years-ahead-of-the-curve/",
+        "type": "trade_history",
+        "checkedOn": "2026-12-12",
+        "additionalUrl": "https://www.anbmedia.com/features/2022/09/all-in-the-family-the-zawitz-family/"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "archiveSection": "flip-chains-and-twisty-toys.md",
+        "entries": [
+          {
+            "entry": 3,
+            "startIndex": 1133,
+            "endIndex": 1463
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Creator interview corroborates the trade history; uniqueness claim omitted."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-B-TANGLE-04",
+      "title": "Tangle in Japan",
+      "text": "The Toy Book reports that TOMY licensed the Tangle design for the Japanese market in 1983, selling it there for two years.",
+      "category": "hand-fidgets-spinners",
+      "topic": "flip-chains-and-twisty-toys",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "James Zahn, The Toy Book, Backstory: Tangle (31 August 2021)",
+        "url": "https://toybook.com/backstory-tangle-the-original-fidget-was-40-years-ahead-of-the-curve/",
+        "type": "trade_history",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "archiveSection": "flip-chains-and-twisty-toys.md",
+        "entries": [
+          {
+            "entry": 4,
+            "startIndex": 1464,
+            "endIndex": 1603
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Trade-history account only; attributed rather than treated as independently corroborated."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-B-TANGLE-05",
+      "title": "Tangle Jr. and Slinky",
+      "text": "In 1989, James Industries, the company behind Slinky, launched Tangle Jr. through a distribution partnership.",
+      "category": "hand-fidgets-spinners",
+      "topic": "flip-chains-and-twisty-toys",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "James Zahn, The Toy Book, Backstory: Tangle (31 August 2021)",
+        "url": "https://toybook.com/backstory-tangle-the-original-fidget-was-40-years-ahead-of-the-curve/",
+        "type": "trade_history",
+        "checkedOn": "2026-12-12",
+        "additionalUrl": "https://www.tanglecreations.com/pages/about-us"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "archiveSection": "flip-chains-and-twisty-toys.md",
+        "entries": [
+          {
+            "entry": 5,
+            "startIndex": 1604,
+            "endIndex": 1906
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Trade history and company history corroborate partnership; precise order size omitted."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-B-TANGLE-06",
+      "title": "Tangle construction sets",
+      "text": "Mattel adapted Tangle into a Nickelodeon-branded construction toy line in 1995.",
+      "category": "hand-fidgets-spinners",
+      "topic": "flip-chains-and-twisty-toys",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "James Zahn, The Toy Book, Backstory: Tangle (31 August 2021)",
+        "url": "https://toybook.com/backstory-tangle-the-original-fidget-was-40-years-ahead-of-the-curve/",
+        "type": "trade_history",
+        "checkedOn": "2026-12-12",
+        "additionalUrl": "https://www.tanglecreations.com/pages/about-us"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "archiveSection": "flip-chains-and-twisty-toys.md",
+        "entries": [
+          {
+            "entry": 6,
+            "startIndex": 1907,
+            "endIndex": 2241
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Trade and company histories corroborate collaboration; promotion dates and sales figures omitted."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "dispositions": {
+    "stagedOriginalEntries": [
+      1,
+      3,
+      4,
+      5,
+      6
+    ],
+    "held": [
+      {
+        "entry": 2,
+        "reason": "Subjective creator inspiration overlaps artistic-origin record; not independent fact."
+      },
+      {
+        "entry": 7,
+        "reason": "Founder-reported sales figure needs independent evidence."
+      },
+      {
+        "entry": 8,
+        "reason": "Social media figures and regulatory/benefit claims need separate verification; registration is not approval."
+      }
+    ],
+    "partialClaims": "Held exclusive retail claim, order quantities, promotion details and other subsidiary claims."
+  },
+  "validation": {
+    "baselineCount": 253,
+    "priorStageCount": 83,
+    "newStageCount": 5,
+    "combinedCount": 341,
+    "baselineBlobMatchesMainAndRecovery": true,
+    "allUniqueIds": true,
+    "allUniqueNormalizedTexts": true,
+    "validCategories": true,
+    "learningOnly": true,
+    "sourceMetadata": true,
+    "duplicateIdNegativeControl": true,
+    "duplicateTextNegativeControl": true,
+    "archiveSectionCount": 8,
+    "semanticReview": "Manually reviewed baseline and prior staged records for Tangle, Zawitz, TOMY, Slinky, Nickelodeon and related retailers; no equivalent historical claim identified. Archive-wide review outstanding.",
+    "related": [
+      {
+        "id": "SDD-FV-0056",
+        "text": "The Slinky grew out of work on springs for stabilising equipment aboard ships."
+      },
+      {
+        "id": "SDD-FV-0057",
+        "text": "Betty James came up with the name Slinky."
+      },
+      {
+        "id": "SDD-FV-0058",
+        "text": "The Strong museum records that the first 400 Slinkys sold within minutes at a Philadelphia shop demonstration."
+      },
+      {
+        "id": "SDD-FV-0062",
+        "text": "Mattel brought out Slime in the 1970s and inspired a wave of copycat toys."
+      }
+    ]
+  },
+  "limitations": [
+    "Original social and implementation archives not located in scoped Drive metadata search; laptop offline.",
+    "No original archive bytes or full runtime regression suite; no exhaustive archive-wide semantic deduplication.",
+    "Trade interview and manufacturer accounts share founder provenance; TOMY detail is attributed single-source history."
+  ]
+}
