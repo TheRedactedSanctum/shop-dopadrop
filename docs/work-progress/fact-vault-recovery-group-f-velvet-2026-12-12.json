@@ -1,0 +1,426 @@
+{
+  "date": "2026-12-12",
+  "status": "review-only staging; no runtime integration",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "priorCheckpointBlobs": [
+    {
+      "path": "docs/work-progress/fact-vault-recovery-2026-12-12.json",
+      "sha": "f99ed5f474ee32078984a871723d7e110d9f492c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-d-history-2026-12-12.json",
+      "sha": "58b8fa4129b845c6b52dacc3c251ce22d3087e8e"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-sand-2026-12-12.json",
+      "sha": "fd735eff2f1603fc30a2419076e0afed7cc51fb2"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-d-beads-wheels-2026-12-12.json",
+      "sha": "cb695f8d51ca99e5a6980e892b3fc005dfbef932"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-e-gum-history-2026-12-12.json",
+      "sha": "be4c14952ff60bf527230937e99a9c9c734352fe"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-cats-2026-12-12.json",
+      "sha": "1c104cb8c6af26e5b4583671b93db741aea9798c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-laundry-bubble-2026-12-12.json",
+      "sha": "a44cc70fe9be4d12d8673032346f9ae17bf0fff1"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-symphony-n-batch1-2026-12-12.json",
+      "sha": "20a299357c698ae1d1369d374c99078b384bb939"
+    }
+  ],
+  "historicalReportedTotal": 1387,
+  "archive": {
+    "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+    "url": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+    "revisionId": "AHj4eMRfvpIna5EP6CviE4xr-HyxAUl3wJcdHpAp_ws_XSAuHlvlrdFKPVO3S5bZ94LeGiJ9IiX1_QgQsvJJ217pcgYC1Kc2sE8cCrdp1A",
+    "section": "textures-fabrics-and-velvet.md",
+    "numberedEntries": 9
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-F-VELVET-01",
+      "title": "Early silk velvet",
+      "text": "The Met dates the emergence of silk velvet to at least the 1200s and identifies China as its probable birthplace.",
+      "category": "tactile-textured-sensory",
+      "topic": "textures-fabrics-and-velvet",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Melinda Watt, Renaissance Velvet Textiles, Metropolitan Museum of Art, 2011",
+        "url": "https://www.metmuseum.org/essays/renaissance-velvet-textiles",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "textures-fabrics-and-velvet.md",
+        "entries": [
+          {
+            "entry": 1,
+            "startIndex": 12742,
+            "endIndex": 13070
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Origin uncertain; retained probable wording."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-F-VELVET-03",
+      "title": "Velvet changes with light",
+      "text": "The appearance of cut silk velvet varies with the direction of reflected light as the fabric bends.",
+      "category": "tactile-textured-sensory",
+      "topic": "textures-fabrics-and-velvet",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Melinda Watt, Renaissance Velvet Textiles, Metropolitan Museum of Art, 2011",
+        "url": "https://www.metmuseum.org/essays/renaissance-velvet-textiles",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "textures-fabrics-and-velvet.md",
+        "entries": [
+          {
+            "entry": 3,
+            "startIndex": 13330,
+            "endIndex": 13522
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Optical effect distinct from existing pile production and panne records."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-F-VELVET-04",
+      "title": "Extra thread for velvet",
+      "text": "Making traditional silk velvet requires more warp thread than weaving a comparable flat textile.",
+      "category": "tactile-textured-sensory",
+      "topic": "textures-fabrics-and-velvet",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Melinda Watt, Renaissance Velvet Textiles, Metropolitan Museum of Art, 2011",
+        "url": "https://www.metmuseum.org/essays/renaissance-velvet-textiles",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "textures-fabrics-and-velvet.md",
+        "entries": [
+          {
+            "entry": 4,
+            "startIndex": 13523,
+            "endIndex": 13696
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Limited to historical weaving method."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-F-VELVET-05",
+      "title": "Renaissance botanical patterns",
+      "text": "Renaissance velvet designs commonly called pomegranate patterns can also resemble thistles or artichokes.",
+      "category": "tactile-textured-sensory",
+      "topic": "textures-fabrics-and-velvet",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Melinda Watt, Renaissance Velvet Textiles, Metropolitan Museum of Art, 2011",
+        "url": "https://www.metmuseum.org/essays/renaissance-velvet-textiles",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "textures-fabrics-and-velvet.md",
+        "entries": [
+          {
+            "entry": 5,
+            "startIndex": 13697,
+            "endIndex": 13927
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Corroborated by Gardner Museum object 12435, https://www.gardnermuseum.org/experience/collection/12435."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-F-VELVET-06",
+      "title": "Genoese black velvet",
+      "text": "In the 1500s, even competing Venetian producers acknowledged the exceptional quality of black velvet from Genoa.",
+      "category": "tactile-textured-sensory",
+      "topic": "textures-fabrics-and-velvet",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Melinda Watt, Renaissance Velvet Textiles, Metropolitan Museum of Art, 2011",
+        "url": "https://www.metmuseum.org/essays/renaissance-velvet-textiles",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "textures-fabrics-and-velvet.md",
+        "entries": [
+          {
+            "entry": 6,
+            "startIndex": 13928,
+            "endIndex": 14260
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Focused on the specific historical comparison."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-F-VELVET-07",
+      "title": "Guild quality rules",
+      "text": "Renaissance Italian silk trades required apprenticeships lasting up to eight years; regulations could require destruction of cloth that failed inspection.",
+      "category": "tactile-textured-sensory",
+      "topic": "textures-fabrics-and-velvet",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Melinda Watt, Renaissance Velvet Textiles, Metropolitan Museum of Art, 2011",
+        "url": "https://www.metmuseum.org/essays/renaissance-velvet-textiles",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "textures-fabrics-and-velvet.md",
+        "entries": [
+          {
+            "entry": 7,
+            "startIndex": 14261,
+            "endIndex": 14487
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Related apprenticeship and quality control claims kept together."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-F-VELVET-08",
+      "title": "Rare black and white velvet",
+      "text": "Some historical methods for achieving intense black or white damaged silk, helping explain why few Renaissance velvets in those colours survive.",
+      "category": "tactile-textured-sensory",
+      "topic": "textures-fabrics-and-velvet",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Melinda Watt, Renaissance Velvet Textiles, Metropolitan Museum of Art, 2011",
+        "url": "https://www.metmuseum.org/essays/renaissance-velvet-textiles",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "textures-fabrics-and-velvet.md",
+        "entries": [
+          {
+            "entry": 8,
+            "startIndex": 14488,
+            "endIndex": 14811
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "No implication about modern dye chemistry."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "dispositions": {
+    "stagedOriginalEntries": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "pendingOverlap": [
+      2
+    ],
+    "pendingSource": [
+      9
+    ],
+    "otherSections": "35 numbered entries outside this batch; not adjudicated here."
+  },
+  "validation": {
+    "baselineCount": 253,
+    "priorStageCount": 69,
+    "newStageCount": 7,
+    "combinedCount": 329,
+    "baselineBlobMatchesMainAndRecovery": true,
+    "archiveSectionCount": 9,
+    "allUniqueIds": true,
+    "allUniqueNormalizedTexts": true,
+    "validCategories": true,
+    "learningOnly": true,
+    "sourceMetadata": true,
+    "provenanceVerified": true,
+    "duplicateIdNegativeControl": true,
+    "duplicateTextNegativeControl": true,
+    "nearestTokenJaccard": [
+      {
+        "id": "SDD-REC-F-VELVET-01",
+        "nearest": [
+          {
+            "id": "SDD-REC-F-VELVET-03",
+            "similarity": 0.10526315789473684
+          },
+          {
+            "id": "SDD-REC-F-VELVET-04",
+            "similarity": 0.09523809523809523
+          },
+          {
+            "id": "SDD-FV-0166",
+            "similarity": 0.09090909090909091
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-F-VELVET-03",
+        "nearest": [
+          {
+            "id": "SDD-REC-F-VELVET-01",
+            "similarity": 0.10526315789473684
+          },
+          {
+            "id": "SDD-REC-F-VELVET-04",
+            "similarity": 0.1
+          },
+          {
+            "id": "SDD-FV-0161",
+            "similarity": 0.09523809523809523
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-F-VELVET-04",
+        "nearest": [
+          {
+            "id": "SDD-FV-0166",
+            "similarity": 0.19047619047619047
+          },
+          {
+            "id": "SDD-REC-F-VELVET-03",
+            "similarity": 0.1
+          },
+          {
+            "id": "SDD-REC-F-VELVET-01",
+            "similarity": 0.09523809523809523
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-F-VELVET-05",
+        "nearest": [
+          {
+            "id": "SDD-FV-0166",
+            "similarity": 0.09090909090909091
+          },
+          {
+            "id": "SDD-FV-0218",
+            "similarity": 0.08
+          },
+          {
+            "id": "SDD-FV-0049",
+            "similarity": 0.0625
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-F-VELVET-06",
+        "nearest": [
+          {
+            "id": "SDD-FV-0046",
+            "similarity": 0.09090909090909091
+          },
+          {
+            "id": "SDD-REC-F-VELVET-03",
+            "similarity": 0.05
+          },
+          {
+            "id": "SDD-FV-0066",
+            "similarity": 0.047619047619047616
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-F-VELVET-07",
+        "nearest": [
+          {
+            "id": "SDD-FV-0144",
+            "similarity": 0.08333333333333333
+          },
+          {
+            "id": "SDD-REC-F-VELVET-08",
+            "similarity": 0.0625
+          },
+          {
+            "id": "SDD-FV-0057",
+            "similarity": 0.045454545454545456
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-F-VELVET-08",
+        "nearest": [
+          {
+            "id": "SDD-REC-SYM-N1-09",
+            "similarity": 0.10344827586206896
+          },
+          {
+            "id": "SDD-FV-0046",
+            "similarity": 0.07142857142857142
+          },
+          {
+            "id": "SDD-REC-F-VELVET-07",
+            "similarity": 0.0625
+          }
+        ]
+      }
+    ],
+    "semanticReview": "Manually reviewed textile, velvet, pile, silk, weaving and guild records across all 322 preceding records. Entry 2 held due to related SDD-FV-0165 (different weaving method, same basic pile concept); no equivalent for seven selected claims. Entry 9 held because the named V&A record was inaccessible. Not archive-wide semantic review."
+  },
+  "limitations": [
+    "Original social and implementation archives not located in targeted Drive searches. Laptop status offline.",
+    "Original archive bytes not obtained; full runtime regression and archive-wide semantic review incomplete."
+  ]
+}
