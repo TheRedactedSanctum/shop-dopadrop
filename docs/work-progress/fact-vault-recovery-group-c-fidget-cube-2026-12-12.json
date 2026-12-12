@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-12",
+  "status": "review-only staging; no runtime integration",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "priorCheckpointBlobs": [
+    {
+      "path": "docs/work-progress/fact-vault-recovery-2026-12-12.json",
+      "sha": "f99ed5f474ee32078984a871723d7e110d9f492c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-komboloi-2026-12-12.json",
+      "sha": "f862770db431e03f3babaa546428b2433111966d"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-spinner-history-2026-12-12.json",
+      "sha": "56b8c71eba2e86690508500719ef40c0a2fc19e3"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-d-history-2026-12-12.json",
+      "sha": "58b8fa4129b845c6b52dacc3c251ce22d3087e8e"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-sand-2026-12-12.json",
+      "sha": "fd735eff2f1603fc30a2419076e0afed7cc51fb2"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-d-beads-wheels-2026-12-12.json",
+      "sha": "cb695f8d51ca99e5a6980e892b3fc005dfbef932"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-e-gum-history-2026-12-12.json",
+      "sha": "be4c14952ff60bf527230937e99a9c9c734352fe"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-cats-2026-12-12.json",
+      "sha": "1c104cb8c6af26e5b4583671b93db741aea9798c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-laundry-bubble-2026-12-12.json",
+      "sha": "a44cc70fe9be4d12d8673032346f9ae17bf0fff1"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-velvet-2026-12-12.json",
+      "sha": "3b9748692bcd159e5021032e8afe3d6f35852d10"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-symphony-n-batch1-2026-12-12.json",
+      "sha": "20a299357c698ae1d1369d374c99078b384bb939"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-tangle-2026-12-12.json",
+      "sha": "8ea1e19264712256a915e0de78c98495fa15efb7"
+    }
+  ],
+  "historicalReportedTotal": 1387,
+  "archive": {
+    "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+    "url": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit",
+    "revisionId": "AIABs5-pkrH7lcmgq8PhnkVELZMzeSm5h5xAC7YHpa4y7dNHf24nJfHJKbZDulxZ3zlS8G5M8y9WHQLsSkGaHsERCyKjRvir4YctH3Lo7A",
+    "section": "infinity-cubes-and-fidget-cubes.md",
+    "numberedEntries": 7
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-C-CUBE-01",
+      "title": "Fidget Cube creators",
+      "text": "The Fidget Cube was developed by Matthew and Mark McLachlan of Antsy Labs.",
+      "category": "desk-workspace-fidgets",
+      "topic": "infinity-cubes-and-fidget-cubes",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Kickstarter: Fidget Cube campaign",
+        "url": "https://www.kickstarter.com/projects/antsylabs/fidget-cube-a-vinyl-desk-toy",
+        "type": "primary_campaign",
+        "checkedOn": "2026-12-12",
+        "additionalUrl": "https://www.antsylabs.com/pages/our-story"
+      },
+      "provenance": {
+        "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+        "documentUrl": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit",
+        "archiveSection": "infinity-cubes-and-fidget-cubes.md",
+        "entries": [
+          {
+            "entry": 1,
+            "startIndex": 288,
+            "endIndex": 618
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Creator names confirmed by the campaign; company relationship confirmed by the company history."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-C-CUBE-02",
+      "title": "Fidget Cube crowdfunding",
+      "text": "The 2016 Fidget Cube Kickstarter attracted US$6,465,690 from 154,926 backers against a US$15,000 target.",
+      "category": "desk-workspace-fidgets",
+      "topic": "infinity-cubes-and-fidget-cubes",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Kickstarter: Fidget Cube campaign",
+        "url": "https://www.kickstarter.com/projects/antsylabs/fidget-cube-a-vinyl-desk-toy",
+        "type": "primary_campaign",
+        "checkedOn": "2026-12-12",
+        "additionalUrl": "https://businessden.com/fidget-cube-closes-out-kickstarter-campaign-with-6m/"
+      },
+      "provenance": {
+        "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+        "documentUrl": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit",
+        "archiveSection": "infinity-cubes-and-fidget-cubes.md",
+        "entries": [
+          {
+            "entry": 2,
+            "startIndex": 618,
+            "endIndex": 809
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Replaced the approximate archive total with campaign totals. The historical ranking is omitted."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-C-CUBE-03",
+      "title": "Six-sided design",
+      "text": "The original Fidget Cube has six faces with different tactile controls, including buttons, switches and wheels.",
+      "category": "desk-workspace-fidgets",
+      "topic": "infinity-cubes-and-fidget-cubes",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "BusinessDen: Fidget Cube closes out Kickstarter campaign with $6M (20 October 2016)",
+        "url": "https://businessden.com/fidget-cube-closes-out-kickstarter-campaign-with-6m/",
+        "type": "contemporary_reporting",
+        "checkedOn": "2026-12-12",
+        "additionalUrl": "https://www.crowdfundinsider.com/2016/12/94210-creators-kickstarter-success-fidget-cube-announces-december-shipping-delay-discovered-issue/"
+      },
+      "provenance": {
+        "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+        "documentUrl": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit",
+        "archiveSection": "infinity-cubes-and-fidget-cubes.md",
+        "entries": [
+          {
+            "entry": 3,
+            "startIndex": 809,
+            "endIndex": 970
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Physical design verified; promotional anxiety or focus claims omitted."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-C-CUBE-04",
+      "title": "Fidget Cube shipping delay",
+      "text": "In December 2016, Antsy Labs announced a shipping delay for its crowdfunded Fidget Cube.",
+      "category": "desk-workspace-fidgets",
+      "topic": "infinity-cubes-and-fidget-cubes",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Crowdfund Insider: Fidget Cube shipping delay (31 December 2016)",
+        "url": "https://www.crowdfundinsider.com/2016/12/94210-creators-kickstarter-success-fidget-cube-announces-december-shipping-delay-discovered-issue/",
+        "type": "contemporary_reporting",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+        "documentUrl": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit",
+        "archiveSection": "infinity-cubes-and-fidget-cubes.md",
+        "entries": [
+          {
+            "entry": 4,
+            "startIndex": 970,
+            "endIndex": 1139
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Contemporary reporting documents the announcement; omitted speculation about backers' feelings."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "dispositions": {
+    "stagedOriginalEntries": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "held": [
+      {
+        "entry": 5,
+        "reason": "Anonymous seller's reported sales and other details not independently verified; no separate record staged."
+      },
+      {
+        "entry": 6,
+        "reason": "Historical search result count not independently reproducible."
+      },
+      {
+        "entry": 7,
+        "reason": "Patent status needs historical patent-record verification; opinion omitted."
+      }
+    ],
+    "partialClaims": "No infinity-cube facts present in this section; no therapeutic claims or historical ranking inferred."
+  },
+  "validation": {
+    "baselineCount": 253,
+    "priorStageCount": 88,
+    "newStageCount": 4,
+    "combinedCount": 345,
+    "baselineBlobMatchesMainAndRecovery": true,
+    "allUniqueIds": true,
+    "allUniqueNormalizedTexts": true,
+    "validCategories": true,
+    "learningOnly": true,
+    "sourceMetadata": true,
+    "duplicateIdNegativeControl": true,
+    "duplicateTextNegativeControl": true,
+    "archiveSectionCount": 7,
+    "provenanceValid": true,
+    "semanticReview": "Targeted comparison of all runtime and prior staged titles/text for Fidget Cube, Antsy Labs, McLachlan, crowdfunding and related design terms; distinct creator, campaign, design and shipping claims. Not exhaustive semantic reconciliation.",
+    "related": []
+  },
+  "limitations": [
+    "Original social and implementation archives not found in scoped searches; laptop offline.",
+    "Full runtime regression tests and archive-wide semantic deduplication not completed.",
+    "Review records only, not imported into runtime."
+  ]
+}
