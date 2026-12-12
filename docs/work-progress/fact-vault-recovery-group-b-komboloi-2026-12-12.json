@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-12",
+  "status": "review-only staging; no runtime integration",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "priorCheckpointBlobs": [
+    {
+      "path": "docs/work-progress/fact-vault-recovery-2026-12-12.json",
+      "sha": "f99ed5f474ee32078984a871723d7e110d9f492c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-d-history-2026-12-12.json",
+      "sha": "58b8fa4129b845c6b52dacc3c251ce22d3087e8e"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-sand-2026-12-12.json",
+      "sha": "fd735eff2f1603fc30a2419076e0afed7cc51fb2"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-d-beads-wheels-2026-12-12.json",
+      "sha": "cb695f8d51ca99e5a6980e892b3fc005dfbef932"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-e-gum-history-2026-12-12.json",
+      "sha": "be4c14952ff60bf527230937e99a9c9c734352fe"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-cats-2026-12-12.json",
+      "sha": "1c104cb8c6af26e5b4583671b93db741aea9798c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-laundry-bubble-2026-12-12.json",
+      "sha": "a44cc70fe9be4d12d8673032346f9ae17bf0fff1"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-symphony-n-batch1-2026-12-12.json",
+      "sha": "20a299357c698ae1d1369d374c99078b384bb939"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-velvet-2026-12-12.json",
+      "sha": "3b9748692bcd159e5021032e8afe3d6f35852d10"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-spinner-history-2026-12-12.json",
+      "sha": "56b8c71eba2e86690508500719ef40c0a2fc19e3"
+    }
+  ],
+  "historicalReportedTotal": 1387,
+  "archive": {
+    "documentId": "1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M",
+    "url": "https://docs.google.com/document/d/1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M/edit",
+    "revisionId": "AHj4eMR0LVb1i0nmsxVit0wUpH0jqyCxSOb2i7YkBeD7xDu9se5hy_PPJh6EVPhbrhexnAcGvxD30iROffgU_2haTRUw_t8j2OpmfrIUEg",
+    "section": "worry-beads-komboloi-misbaha.md",
+    "numberedEntries": 14
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-B-KOMB-01",
+      "title": "Greek worry beads and prayer beads",
+      "text": "Modern Greek komboloi resemble devotional bead strings, but are secular objects rather than instruments for counting prayers.",
+      "category": "hand-fidgets-spinners",
+      "topic": "worry-beads-komboloi-misbaha",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Reading Museum, Worry beads, object REDMG 2007.1328.1",
+        "url": "https://collections.readingmuseum.org.uk/index.asp?filename=REDMG&hitsStart=51&mwsquery=%28%7Bsearch%7D%3D%2A%7Bstone%7D%29&page=record",
+        "type": "museum_collection",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M",
+        "documentUrl": "https://docs.google.com/document/d/1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M/edit",
+        "archiveSection": "worry-beads-komboloi-misbaha.md",
+        "entries": [
+          {
+            "entry": 1,
+            "startIndex": 6889,
+            "endIndex": 7246
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Distinguishes present use from uncertain origins."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-B-KOMB-03",
+      "title": "Odd-numbered worry beads",
+      "text": "Greek komboloi often have an odd bead count. A pre-1986 Greek example at Reading Museum has 23 brown plastic beads.",
+      "category": "hand-fidgets-spinners",
+      "topic": "worry-beads-komboloi-misbaha",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Reading Museum, Worry beads, object REDMG 2007.1328.1",
+        "url": "https://collections.readingmuseum.org.uk/index.asp?filename=REDMG&hitsStart=51&mwsquery=%28%7Bsearch%7D%3D%2A%7Bstone%7D%29&page=record",
+        "type": "museum_collection",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M",
+        "documentUrl": "https://docs.google.com/document/d/1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M/edit",
+        "archiveSection": "worry-beads-komboloi-misbaha.md",
+        "entries": [
+          {
+            "entry": 3,
+            "startIndex": 7445,
+            "endIndex": 7650
+          },
+          {
+            "entry": 9,
+            "startIndex": 8599,
+            "endIndex": 8733
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "No universal or prime-number rule asserted."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-B-KOMB-06",
+      "title": "Materials in Greek worry beads",
+      "text": "Traditional Greek komboloi can be made from materials such as amber, glass or stone, rather than a single prescribed material.",
+      "category": "hand-fidgets-spinners",
+      "topic": "worry-beads-komboloi-misbaha",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Reading Museum, Worry beads; Komboloi Museum, The Story of the Museum",
+        "url": "https://www.komboloi.gr/indexe.php?about=1",
+        "type": "museum",
+        "checkedOn": "2026-12-12",
+        "additionalUrl": "https://collections.readingmuseum.org.uk/index.asp?filename=REDMG&hitsStart=51&mwsquery=%28%7Bsearch%7D%3D%2A%7Bstone%7D%29&page=record"
+      },
+      "provenance": {
+        "documentId": "1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M",
+        "documentUrl": "https://docs.google.com/document/d/1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M/edit",
+        "archiveSection": "worry-beads-komboloi-misbaha.md",
+        "entries": [
+          {
+            "entry": 6,
+            "startIndex": 8013,
+            "endIndex": 8211
+          },
+          {
+            "entry": 14,
+            "startIndex": 9550,
+            "endIndex": 9818
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Museum collection supports amber and variety; Reading Museum confirms glass and stone. No superiority or medical claim."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "dispositions": {
+    "stagedOriginalEntries": [
+      1,
+      3,
+      6,
+      9,
+      14
+    ],
+    "pendingSource": [
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13
+    ],
+    "notes": "Held religious origin, etymology, handling, celebrity and numerological claims pending independent evidence; partial claims in entries 6 and 14 only."
+  },
+  "validation": {
+    "baselineCount": 253,
+    "priorStageCount": 80,
+    "newStageCount": 3,
+    "combinedCount": 336,
+    "baselineBlobMatchesMainAndRecovery": true,
+    "allUniqueIds": true,
+    "allUniqueNormalizedTexts": true,
+    "validCategories": true,
+    "learningOnly": true,
+    "sourceMetadata": true,
+    "duplicateIdNegativeControl": true,
+    "duplicateTextNegativeControl": true,
+    "semanticReview": "Manually reviewed previous runtime and staged records matching komboloi, worry beads, prayer beads, amber, rosary. No equivalent claims found; archive-wide review outstanding.",
+    "archiveSectionCount": 14
+  },
+  "limitations": [
+    "Original social and implementation archives not located in scoped Library and Drive searches; local device offline.",
+    "Original archive bytes not obtained; full runtime regression and archive-wide semantic review incomplete."
+  ]
+}
