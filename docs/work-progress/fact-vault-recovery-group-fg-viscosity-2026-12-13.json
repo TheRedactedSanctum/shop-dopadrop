@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-13",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-FG-SLIME-01",
+      "title": "What viscosity measures",
+      "text": "A liquid with higher viscosity resists flowing more than a liquid with lower viscosity.",
+      "category": "tactile-textured-sensory",
+      "topic": "slime-and-non-newtonian-fluids",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Pacific Science Center: Curiosity at Home — Oobleck, grades 6–8",
+        "url": "https://pacificsciencecenter.org/wp-content/uploads/2022/07/cah-oobleck-6-8.pdf",
+        "type": "science_center_education",
+        "checkedOn": "2026-12-13",
+        "corroboration": "https://openstax.org/books/chemistry-atoms-first/pages/10-2-properties-of-liquids"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "slime-and-non-newtonian-fluids.md",
+        "entries": [
+          {
+            "entry": 1
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Preserves definition only, omits broad claim about most liquids; distinct from specific shear-thickening and shear-thinning behavior and non-Newtonian flow law."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "validation": {
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "stageGroupOne": 50,
+    "stageGroupTwo": 72,
+    "groupOneUniqueIds": true,
+    "groupOneUniqueTexts": true,
+    "stageGroupsNoCrossIdMatch": true,
+    "stageGroupsNoCrossTextMatch": true,
+    "candidateIdUnique": true,
+    "candidateTextUnique": true,
+    "categoryValid": true,
+    "learningOnly": true,
+    "sourceAndProvenance": true,
+    "groupTwoExactUniqueIds": 325,
+    "groupTwoExactUniqueNormalizedTexts": 325,
+    "groupTwoIncludesBaseline": 253,
+    "priorCombinedCount": 375,
+    "combinedExpectedWithCandidate": 376,
+    "normalization": "NFKC, lowercase, non-letter/non-number runs to space, trim",
+    "crossGroupMethod": "FNV-1a 32-bit fingerprints of IDs and normalized texts compared across 50 and 72 staged records; no shared fingerprint. Within each group, exact set comparison against baseline.",
+    "syntheticDuplicateIdRejected": true,
+    "syntheticDuplicateTextRejected": true,
+    "syntheticCrossIdDetected": true,
+    "syntheticCrossTextDetected": true,
+    "semanticReview": "Keyword screen of 375 prior records for viscosity, shear, oobleck, cornstarch and related terms. Related existing claims SDD-FV-0181, SDD-REC-FG-SLIME-03, SDD-REC-FG-SLIME-06 reviewed: general viscosity definition is distinct. No exhaustive semantic equivalence guarantee.",
+    "runtimeRegression": "not executed",
+    "postCommitReadback": "to be checked separately"
+  },
+  "limitations": [
+    "Laptop offline per current device list",
+    "Historical total not reconciled",
+    "No runtime import",
+    "Other archives and unverified subsidiary claims still pending"
+  ]
+}
