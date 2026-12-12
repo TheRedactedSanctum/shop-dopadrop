@@ -1,0 +1,265 @@
+{
+  "date": "2026-12-12",
+  "status": "review-only staging; no runtime integration",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "priorCheckpointBlobs": [
+    "f99ed5f474ee32078984a871723d7e110d9f492c",
+    "20a299357c698ae1d1369d374c99078b384bb939",
+    "fd735eff2f1603fc30a2419076e0afed7cc51fb2",
+    "58b8fa4129b845c6b52dacc3c251ce22d3087e8e"
+  ],
+  "archive": {
+    "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+    "url": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+    "topicCounts": {
+      "spinner-rings-and-meditation-jewellery": 8,
+      "beads-chains-and-tactile-adornment": 10,
+      "silicone-and-stainless-steel-materials": 14,
+      "wearable-stim-and-discretion": 12
+    }
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-D-WHEEL-01",
+      "title": "Handheld prayer wheels",
+      "text": "In Tibetan Buddhist practice, handheld prayer wheels called lakkhor are used during everyday activities. Rotating them with intention is regarded as a form of mantra recitation.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "spinner-rings-and-meditation-jewellery",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Elena Pakhoutova, Prayer Wheel: Accumulating Merit Every Day (2023)",
+        "url": "https://rubinmuseum.org/projecthimalayanart/essays/prayer-wheel/",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "path": "spaces/dopaDrop/facts-vault/sensory-rings/spinner-rings-and-meditation-jewellery.md",
+        "entry": 1,
+        "additionalRelatedEntries": [
+          3
+        ],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Cultural description only; not a claim of therapeutic benefit or spinner-ring ancestry."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-WHEEL-02",
+      "title": "Mantras inside a cylinder",
+      "text": "According to the Rubin Museum, a prayer wheel may contain thousands or even millions of mantras printed or written on paper.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "spinner-rings-and-meditation-jewellery",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Elena Pakhoutova, Prayer Wheel: Accumulating Merit Every Day (2023)",
+        "url": "https://rubinmuseum.org/projecthimalayanart/essays/prayer-wheel/",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "path": "spaces/dopaDrop/facts-vault/sensory-rings/spinner-rings-and-meditation-jewellery.md",
+        "entry": 2,
+        "additionalRelatedEntries": [],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Quantity depends on wheel size."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-WHEEL-05",
+      "title": "Rotating scripture cabinets",
+      "text": "One proposed predecessor of the Tibetan prayer wheel is the rotating scripture cabinet documented in Buddhist monasteries in China and temples in Japan.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "spinner-rings-and-meditation-jewellery",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Elena Pakhoutova, Prayer Wheel: Accumulating Merit Every Day (2023)",
+        "url": "https://rubinmuseum.org/projecthimalayanart/essays/prayer-wheel/",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "path": "spaces/dopaDrop/facts-vault/sensory-rings/spinner-rings-and-meditation-jewellery.md",
+        "entry": 5,
+        "additionalRelatedEntries": [],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Origin is a hypothesis, not established lineage."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-WHEEL-06",
+      "title": "Prayer wheels powered by nature",
+      "text": "Some Tibetan prayer wheels are designed to rotate using wind or flowing water rather than human hands.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "spinner-rings-and-meditation-jewellery",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Elena Pakhoutova, Prayer Wheel: Accumulating Merit Every Day (2023)",
+        "url": "https://rubinmuseum.org/projecthimalayanart/essays/prayer-wheel/",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "path": "spaces/dopaDrop/facts-vault/sensory-rings/spinner-rings-and-meditation-jewellery.md",
+        "entry": 6,
+        "additionalRelatedEntries": [],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Narrowed to two documented power sources."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-BEADS-01",
+      "title": "Ancient Moroccan shell ornaments",
+      "text": "A 2021 archaeological study described 33 shell beads from Bizmoune Cave in Morocco, many from deposits at least 142,000 years old.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "beads-chains-and-tactile-adornment",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Sehasseh et al., Early Middle Stone Age personal ornaments from Bizmoune Cave (2021), Science Advances",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457661/",
+        "type": "peer_reviewed",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "path": "spaces/dopaDrop/facts-vault/sensory-rings/beads-chains-and-tactile-adornment.md",
+        "entry": 1,
+        "additionalRelatedEntries": [],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Primary article replaces secondary summary; no current oldest-known superlative or uncertain upper age."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-BEADS-02",
+      "title": "Traces of ancient wear",
+      "text": "Researchers found concentrated wear around the openings of Bizmoune shell beads, with red pigment traces on some specimens, consistent with their use as ornaments.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "beads-chains-and-tactile-adornment",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Sehasseh et al., Early Middle Stone Age personal ornaments from Bizmoune Cave (2021), Science Advances",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457661/",
+        "type": "peer_reviewed",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "path": "spaces/dopaDrop/facts-vault/sensory-rings/beads-chains-and-tactile-adornment.md",
+        "entry": 2,
+        "additionalRelatedEntries": [
+          3
+        ],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Merged related physical evidence; pigment not automatically identified as ochre; no unsupported string or clothing certainty."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-BEADS-07",
+      "title": "Shells far from the sea",
+      "text": "The Smithsonian describes shell beads roughly 82,000 years old from Taforalt in Morocco, found over 40 kilometres from their Mediterranean source.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "beads-chains-and-tactile-adornment",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Smithsonian Human Origins Program: Ancient Shell Beads",
+        "url": "https://humanorigins.si.edu/evidence/behavior/art-music/jewelry/ancient-shell-beads",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "path": "spaces/dopaDrop/facts-vault/sensory-rings/beads-chains-and-tactile-adornment.md",
+        "entry": 7,
+        "additionalRelatedEntries": [],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Museum exhibit attribution."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-BEADS-08",
+      "title": "Decorative shells travelling long distances",
+      "text": "The Smithsonian reports evidence that people were moving ornamental shells more than 500 kilometres by about 40,000 years ago, possibly through trade.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "beads-chains-and-tactile-adornment",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Smithsonian Human Origins Program: Ancient Shell Beads",
+        "url": "https://humanorigins.si.edu/evidence/behavior/art-music/jewelry/ancient-shell-beads",
+        "type": "museum",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "path": "spaces/dopaDrop/facts-vault/sensory-rings/beads-chains-and-tactile-adornment.md",
+        "entry": 8,
+        "additionalRelatedEntries": [],
+        "delivery": "Drive archive text; original bytes not verified",
+        "reviewNote": "Trade remains a possibility rather than established fact."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "dispositions": {
+    "staged": 8,
+    "consolidated": 2,
+    "pending": 34
+  },
+  "validation": {
+    "baselineCount": 253,
+    "priorCombined": 299,
+    "newStaged": 8,
+    "combinedCount": 307,
+    "uniqueIds": true,
+    "uniqueNormalizedText": true,
+    "categoriesValid": true,
+    "provenanceFound": true,
+    "archiveTopicCounts": {
+      "spinner-rings-and-meditation-jewellery": 8,
+      "beads-chains-and-tactile-adornment": 10,
+      "silicone-and-stainless-steel-materials": 14,
+      "wearable-stim-and-discretion": 12
+    },
+    "sourcesPresent": true,
+    "learningOnly": true,
+    "baselineBlobMatches": true
+  },
+  "limitations": [
+    "Manual semantic review focused on related claims among 299 existing and staged records; exhaustive comparison across 799 archive bodies remains pending.",
+    "34 original numbered entries remain for later source or editorial review, including nickel regulation and health claims.",
+    "Original social and implementation archives not located by scoped Drive name search; laptop offline at device check.",
+    "Full runtime regression suite not run; no runtime edit."
+  ]
+}
