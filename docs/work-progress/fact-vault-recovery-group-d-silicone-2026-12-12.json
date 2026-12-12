@@ -1,0 +1,354 @@
+{
+  "date": "2026-12-12",
+  "status": "staged_review_only",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "priorCheckpointBlobs": [
+    {
+      "path": "docs/work-progress/fact-vault-recovery-2026-12-12.json",
+      "sha": "f99ed5f474ee32078984a871723d7e110d9f492c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-komboloi-2026-12-12.json",
+      "sha": "f862770db431e03f3babaa546428b2433111966d"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-spinner-history-2026-12-12.json",
+      "sha": "56b8c71eba2e86690508500719ef40c0a2fc19e3"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-tangle-2026-12-12.json",
+      "sha": "8ea1e19264712256a915e0de78c98495fa15efb7"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-b-yoyo-2026-12-12.json",
+      "sha": "ea79d54094bf0676c9338049e0113b2843b994f3"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-d-history-2026-12-12.json",
+      "sha": "58b8fa4129b845c6b52dacc3c251ce22d3087e8e"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-fidget-cube-2026-12-12.json",
+      "sha": "50438cfa03b1dbeded18444846cad26915d31dbb"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-c-sand-2026-12-12.json",
+      "sha": "fd735eff2f1603fc30a2419076e0afed7cc51fb2"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-d-beads-wheels-2026-12-12.json",
+      "sha": "cb695f8d51ca99e5a6980e892b3fc005dfbef932"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-e-gum-history-2026-12-12.json",
+      "sha": "be4c14952ff60bf527230937e99a9c9c734352fe"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-cats-2026-12-12.json",
+      "sha": "1c104cb8c6af26e5b4583671b93db741aea9798c"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-laundry-bubble-2026-12-12.json",
+      "sha": "a44cc70fe9be4d12d8673032346f9ae17bf0fff1"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-group-f-velvet-2026-12-12.json",
+      "sha": "3b9748692bcd159e5021032e8afe3d6f35852d10"
+    },
+    {
+      "path": "docs/work-progress/fact-vault-recovery-symphony-n-batch1-2026-12-12.json",
+      "sha": "20a299357c698ae1d1369d374c99078b384bb939"
+    }
+  ],
+  "historicalReportedTotal": 1387,
+  "archive": {
+    "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+    "section": "silicone-and-stainless-steel-materials.md",
+    "numberedEntries": 14
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-D-SIL-01",
+      "title": "Silicone is not elemental silicon",
+      "text": "Silicones are polymers with a silicon-oxygen backbone, unlike the carbon backbone common to many plastics.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "silicone-and-stainless-steel-materials",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Royal Society of Chemistry tutorial review (2019)",
+        "url": "https://pubs.rsc.org/en/content/articlehtml/2019/cs/c8cs00963e",
+        "type": "review",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "section": "silicone-and-stainless-steel-materials.md",
+        "entries": [
+          1,
+          2
+        ],
+        "originalUrl": "https://www.britannica.com/science/silicone",
+        "originalCitationReplaced": true,
+        "reviewNote": "Consolidates 1 and 2; does not repeat kinetic sand mechanism."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-SIL-03",
+      "title": "Flexible molecular backbone",
+      "text": "The silicon-oxygen backbone contributes to silicone polymers' flexibility and softness.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "silicone-and-stainless-steel-materials",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Royal Society of Chemistry tutorial review (2019)",
+        "url": "https://pubs.rsc.org/en/content/articlehtml/2019/cs/c8cs00963e",
+        "type": "review",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "section": "silicone-and-stainless-steel-materials.md",
+        "entries": [
+          3
+        ],
+        "originalUrl": "https://www.britannica.com/science/silicone",
+        "originalCitationReplaced": true,
+        "reviewNote": "Drops universal superlatives and exact bond-rotation explanation."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-SIL-04",
+      "title": "Origin of the name silicone",
+      "text": "Chemist Frederic Stanley Kipping introduced the name silicone during early research into organosilicon compounds.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "silicone-and-stainless-steel-materials",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Neil R. Thomas, Silicon (2010)",
+        "url": "https://link.springer.com/article/10.1007/s12633-010-9051-x",
+        "type": "historical_review",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "section": "silicone-and-stainless-steel-materials.md",
+        "entries": [
+          4
+        ],
+        "originalUrl": "https://www.britannica.com/science/silicone",
+        "originalCitationReplaced": true,
+        "reviewNote": "Rejects archive's 1927 date; historical accounts differ on exact year, omitted."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-SIL-05",
+      "title": "Industrial silicone synthesis",
+      "text": "In 1940, Eugene Rochow and Richard Müller independently developed direct synthesis routes for industrial silicone precursors.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "silicone-and-stainless-steel-materials",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "University of Wuppertal, A historical review of silicones",
+        "url": "https://chemiedidaktik.uni-wuppertal.de/fileadmin/Chemie/chemiedidaktik/disido/en/info/structure/historical.htm",
+        "type": "university_education",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "section": "silicone-and-stainless-steel-materials.md",
+        "entries": [
+          5
+        ],
+        "originalUrl": "https://www.britannica.com/science/silicone",
+        "originalCitationReplaced": true,
+        "reviewNote": "Corrects archive's sole attribution and precursor description; corroborated by https://www.silicones.eu/about-silicones/history-the-future/."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-SIL-15",
+      "title": "Dow Corning founded",
+      "text": "Corning Glass Works and Dow Chemical established Dow Corning in 1943 to develop silicone materials.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "silicone-and-stainless-steel-materials",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Dow Corning financial statements filed with SEC",
+        "url": "https://www.sec.gov/Archives/edgar/data/24741/000119312509035649/d10k.htm",
+        "type": "corporate_filing",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "section": "silicone-and-stainless-steel-materials.md",
+        "entries": [
+          5
+        ],
+        "originalUrl": "https://www.britannica.com/science/silicone",
+        "originalCitationReplaced": true,
+        "reviewNote": "Second distinct historical claim in entry 5; no inferred product safety."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-SIL-06",
+      "title": "Silicone rubber formulations",
+      "text": "Silicone rubber formulations combine silicone polymers with ingredients that reinforce and crosslink the material.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "silicone-and-stainless-steel-materials",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Elkem, What is silicone rubber? (2023)",
+        "url": "https://magazine.elkem.com/faq/what-is-silicone-rubber/",
+        "type": "manufacturer_technical",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "section": "silicone-and-stainless-steel-materials.md",
+        "entries": [
+          6
+        ],
+        "originalUrl": "https://magazine.elkem.com/faq/what-is-silicone-rubber/",
+        "originalCitationReplaced": false,
+        "reviewNote": "General description, not formulation instructions."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-SIL-07",
+      "title": "Silicone rubber processing families",
+      "text": "Commercial silicone rubbers include heat-cured, liquid and room-temperature-curing families.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "silicone-and-stainless-steel-materials",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Elkem, What is silicone rubber? (2023)",
+        "url": "https://magazine.elkem.com/faq/what-is-silicone-rubber/",
+        "type": "manufacturer_technical",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "section": "silicone-and-stainless-steel-materials.md",
+        "entries": [
+          7
+        ],
+        "originalUrl": "https://magazine.elkem.com/faq/what-is-silicone-rubber/",
+        "originalCitationReplaced": false,
+        "reviewNote": "Manufacturer classification, not product-specific safety."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-SIL-08",
+      "title": "Reinforced silicone rubber",
+      "text": "Mineral fillers or silicone resins may reinforce silicone rubber, while other additives can modify its colour and thermal properties.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "silicone-and-stainless-steel-materials",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Elkem, What is silicone rubber? (2023)",
+        "url": "https://magazine.elkem.com/faq/what-is-silicone-rubber/",
+        "type": "manufacturer_technical",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "section": "silicone-and-stainless-steel-materials.md",
+        "entries": [
+          8
+        ],
+        "originalUrl": "https://www.britannica.com/science/silicone",
+        "originalCitationReplaced": true,
+        "reviewNote": "No blanket durability or temperature guarantee."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-D-SIL-09",
+      "title": "Many forms of silicone",
+      "text": "Industrial silicone materials range from fluids and gels to elastomers and rigid resins.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "silicone-and-stainless-steel-materials",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Dow Corning financial statements filed with SEC",
+        "url": "https://www.sec.gov/Archives/edgar/data/24741/000119312509035649/d10k.htm",
+        "type": "corporate_filing",
+        "checkedOn": "2026-12-12"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "section": "silicone-and-stainless-steel-materials.md",
+        "entries": [
+          9
+        ],
+        "originalUrl": "https://www.britannica.com/science/silicone",
+        "originalCitationReplaced": true,
+        "reviewNote": "Excludes surgical implant and product suitability claims."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "dispositions": {
+    "entries1and2": "consolidated",
+    "entry3": "narrowed",
+    "entry4": "date corrected by omission",
+    "entry5": "two distinct supported claims",
+    "entries6to9": "narrowed to material science",
+    "entries10to14": "held for separate regulatory and clinical editorial verification",
+    "entry9": "implant suitability excluded"
+  },
+  "validation": {
+    "baselineCount": 253,
+    "priorStaged": 98,
+    "newStaged": 9,
+    "combinedCount": 360,
+    "uniqueIds": 360,
+    "uniqueNormalizedTexts": 360,
+    "duplicateIdRejected": true,
+    "duplicateTextRejected": true,
+    "categoryValid": true,
+    "learningOnly": true,
+    "sourceAndProvenance": true,
+    "baselineBlobUnchanged": true,
+    "semanticReview": "Targeted manual comparison against silicon/rubber/polymer/nickel/stainless matches in all 351 prior records; not exhaustive semantic proof."
+  },
+  "limitations": [
+    "Original Britannica page inaccessible; alternate sources checked.",
+    "No full runtime test or exhaustive semantic comparison.",
+    "Laptop offline; social and implementation archives still not located in current scoped searches.",
+    "All new records learning-only; no import, deployment or product safety claims."
+  ]
+}
