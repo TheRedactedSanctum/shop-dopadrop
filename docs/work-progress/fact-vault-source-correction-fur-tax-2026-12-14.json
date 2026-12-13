@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-14",
+  "status": "review_only_correction_not_imported",
+  "operation": "supersede_existing_record_on_future_import",
+  "countDelta": 0,
+  "recordId": "SDD-REC-FG-FLEECE-10",
+  "originalRecord": {
+    "id": "SDD-REC-FG-FLEECE-10",
+    "title": "Historical fur tax",
+    "text": "Smithsonian Magazine reports that a US tax of ten percent on genuine fur between 1919 and 1928 boosted demand for imitation pile fabrics.",
+    "category": "tactile-textured-sensory",
+    "topic": "fur-fleece-and-minky-fabric",
+    "lane": "learn",
+    "eligible": false,
+    "reviewStatus": "source_checked",
+    "source": {
+      "title": "Smithsonian Magazine: The History of Faux Fur",
+      "url": "https://www.smithsonianmag.com/history/history-faux-fur-180953984/",
+      "type": "secondary_history",
+      "checkedOn": "2026-12-12",
+      "limitation": "Secondary historical reporting; attribution retained."
+    },
+    "provenance": {
+      "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+      "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+      "topic": "Fur, fleece and minky fabric",
+      "entry": 10,
+      "originalArchiveCheckedOn": "2026-11-30"
+    },
+    "stage": "review_only_not_imported"
+  },
+  "originalBlob": "f99ed5f474ee32078984a871723d7e110d9f492c",
+  "proposedReplacement": {
+    "id": "SDD-REC-FG-FLEECE-10",
+    "title": "Historical fur tax",
+    "text": "The US Revenue Act of 1918 imposed a 10 percent excise tax on qualifying fur articles. The tax was in effect in 1919 and the relevant excise provisions were repealed effective January 1, 1922.",
+    "category": "tactile-textured-sensory",
+    "topic": "fur-fleece-and-minky-fabric",
+    "lane": "learn",
+    "eligible": false,
+    "reviewStatus": "source_checked",
+    "source": {
+      "title": "Philip Mangone Co. v. United States, 54 F.2d 168 (1931), quoting Revenue Act of 1918 sec. 900(19)",
+      "url": "https://law.justia.com/cases/federal/ct-cl/1931/54-f2d-168.html",
+      "type": "court_opinion",
+      "checkedOn": "2026-12-14"
+    },
+    "provenance": {
+      "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+      "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit?usp=drivesdk",
+      "topic": "Fur, fleece and minky fabric",
+      "entry": 10,
+      "originalArchiveCheckedOn": "2026-11-30"
+    },
+    "stage": "review_only_not_imported",
+    "supportingSources": [
+      {
+        "title": "Revenue Act of 1921, sec. 1400(a) and sec. 900",
+        "url": "https://app.midpage.ai/laws/us-stat/42/pg227-7c3f3c",
+        "note": "Repeal of Title IX effective Jan 1 1922; replacement schedule omits fur."
+      },
+      {
+        "title": "The Oregon Daily Journal, 6 February 1919",
+        "url": "https://oregonnews.uoregon.edu/lccn/sn85042444/1919-02-06/ed-1/seq-2/ocr/",
+        "note": "Contemporary reporting of 10 percent tax."
+      }
+    ]
+  },
+  "reason": "The original Smithsonian Magazine article gives 1919–1928; statutory evidence contradicts that continuous duration. The causal demand claim is omitted rather than promoted as established fact.",
+  "validation": {
+    "priorCommit": "84a8cd1d1b44c7548d71c1f51650aaf38b07317a",
+    "baselineRecords": 253,
+    "priorStagedRecords": 152,
+    "priorRecoveryFiles": 38,
+    "combinedRecords": 405,
+    "recordIdCollision": true,
+    "duplicateAdditionRejected": true,
+    "originalRetained": true,
+    "learningOnly": true,
+    "runtimeRegression": "not run",
+    "semanticReconciliation": "targeted only"
+  },
+  "limitations": [
+    "No new unique record added.",
+    "Historical 1387 corpus not obtained.",
+    "Laptop offline; original social and implementation archives not found in current scoped searches.",
+    "The 1937 Treasury scan text also corroborates repeal but screenshot retrieval failed; relied on court and statute text instead."
+  ]
+}
