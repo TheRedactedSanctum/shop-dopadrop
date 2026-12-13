@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-14",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-B-TANGLE-07",
+      "title": "Tangle checkout-lane distribution",
+      "text": "According to a 2021 Toy Book retrospective, a meeting with a Walmart buyer in 2003 led to three and a half years of checkout-lane sales totaling nine million Tangles.",
+      "category": "hand-fidgets-spinners",
+      "topic": "flip-chains-and-twisty-toys",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "James Zahn, Backstory: Tangle, The Toy Book, 31 August 2021",
+        "url": "https://toybook.com/backstory-tangle-the-original-fidget-was-40-years-ahead-of-the-curve/",
+        "type": "trade_press_retrospective",
+        "checkedOn": "2026-12-14"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "archiveSection": "flip-chains-and-twisty-toys.md",
+        "entry": 7,
+        "delivery": "Drive archive text; original source-file bytes not verified",
+        "reviewNote": "Historical sales attributed to trade publication; no independent sales audit, no current product popularity claim."
+      }
+    }
+  ],
+  "validation": {
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 30,
+    "priorStagedCount": 140,
+    "comparisonBatches": [
+      253,
+      43,
+      48,
+      49
+    ],
+    "candidateIdOrNormalizedTextCollisions": 0,
+    "normalization": "NFKC, lowercase, replace non-letter/non-number runs with spaces, trim",
+    "semanticReview": "Targeted review of title and text matches for Tangle, Zawitz, Walmart, spirals and checkout. Five previous Tangle records concern sculptural origin, early retailers, TOMY licensing, Tangle Jr and Mattel; none establish the 2003 checkout distribution or attributed sales figure.",
+    "syntheticBaselineDuplicateIdDetected": true,
+    "syntheticBaselineDuplicateTextDetected": true,
+    "expectedCombinedCount": 394,
+    "runtimeRegression": "Not executed",
+    "priorGlobalSemanticDistinctness": "Not established"
+  },
+  "withheld": [
+    {
+      "id": "SDD-REC-B-TANGLE-02",
+      "reason": "Potential semantic overlap with existing sculptural-origin fact SDD-REC-B-TANGLE-01; not counted."
+    }
+  ],
+  "limitations": [
+    "Laptop offline confirmed through device listing.",
+    "Social and implementation archive search did not locate original archive; library returned existing CSV copies and offline importer README.",
+    "Historical reported total not reconciled; independent sales records not consulted."
+  ]
+}
