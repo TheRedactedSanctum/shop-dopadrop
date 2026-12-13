@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-13",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-FG-PLAY-03",
+      "title": "Tactile play and fine motor practice",
+      "text": "Tactile play involving pouring and mixing can help children practise small-muscle coordination.",
+      "category": "tactile-textured-sensory",
+      "topic": "sensory-bins-and-play",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Cleveland Clinic: What Is Sensory Play? The Benefits for Your Child and Sensory Play Ideas",
+        "url": "https://health.clevelandclinic.org/benefits-of-sensory-play-ideas",
+        "type": "academic_medical_center_education",
+        "publishedOn": "2022-03-18",
+        "checkedOn": "2026-12-13"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "sensory-bins-and-play.md",
+        "entries": [
+          {
+            "entry": 3
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Cleveland Clinic, fine motor skills section; avoids guaranteed outcomes and small-item activity instructions."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-PLAY-06",
+      "title": "Child-led sensory exploration",
+      "text": "Cleveland Clinic's sensory play guidance encourages children to explore unfamiliar textures at their own pace rather than having every action directed.",
+      "category": "tactile-textured-sensory",
+      "topic": "sensory-bins-and-play",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Cleveland Clinic: What Is Sensory Play? The Benefits for Your Child and Sensory Play Ideas",
+        "url": "https://health.clevelandclinic.org/benefits-of-sensory-play-ideas",
+        "type": "academic_medical_center_education",
+        "publishedOn": "2022-03-18",
+        "checkedOn": "2026-12-13"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "sensory-bins-and-play.md",
+        "entries": [
+          {
+            "entry": 6
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Cleveland Clinic, sensory bins section; guidance is attributed rather than presented as a universal clinical rule."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-FG-PLAY-08",
+      "title": "Sensory play in everyday life",
+      "text": "Sensory play can happen in everyday activities without buying specialised equipment, and there is no fixed daily duration recommended in Cleveland Clinic's guidance.",
+      "category": "tactile-textured-sensory",
+      "topic": "sensory-bins-and-play",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Cleveland Clinic: What Is Sensory Play? The Benefits for Your Child and Sensory Play Ideas",
+        "url": "https://health.clevelandclinic.org/benefits-of-sensory-play-ideas",
+        "type": "academic_medical_center_education",
+        "publishedOn": "2022-03-18",
+        "checkedOn": "2026-12-13"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "sensory-bins-and-play.md",
+        "entries": [
+          {
+            "entry": 8
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Cleveland Clinic, final tips section; no treatment dosage or product recommendation."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "validation": {
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorStagedCount": 123,
+    "priorFilesRead": 21,
+    "priorCount": 376,
+    "comparisonBatches": [
+      {
+        "records": 40,
+        "uniqueIds": 40,
+        "uniqueNormalizedTexts": 40,
+        "candidateCollisions": 0
+      },
+      {
+        "records": 42,
+        "uniqueIds": 42,
+        "uniqueNormalizedTexts": 42,
+        "candidateCollisions": 0
+      },
+      {
+        "records": 294,
+        "uniqueIds": 294,
+        "uniqueNormalizedTexts": 294,
+        "candidateCollisions": 0,
+        "includesRuntime": 253
+      }
+    ],
+    "normalization": "NFKC, lowercase, non-letter/non-number runs to space, trim",
+    "newBatchUnique": true,
+    "syntheticDuplicateIdRejected": true,
+    "syntheticDuplicateTextRejected": true,
+    "categoryValidatedAgainstRuntime": true,
+    "learningOnly": true,
+    "semanticReview": "Screened all 376 prior records in batches for sensory play, sensory bins, fine motor skills, pouring, mixing, coordination, independent exploration, unfamiliar texture, everyday activities, equipment and related keywords; no equivalent claims identified. An unrelated prayer-wheel everyday-activities claim was excluded. Targeted review only.",
+    "expectedCombinedCount": 379,
+    "crossGroupPriorDistinctness": "Relies on prior checkpoint; independently checked candidate IDs and normalized text against every prior batch, not prior-to-prior cross-group collisions this run.",
+    "runtimeRegression": "not executed",
+    "postCommitReadback": "pending"
+  },
+  "limitations": [
+    "Laptop offline; local source directories unavailable.",
+    "Historical total not reconciled.",
+    "No runtime import or exhaustive semantic equivalence guarantee.",
+    "Other source archives still pending; archived entries 1,2,4,5,7,9,10,11 not accepted in this batch; entry 12 previously staged as Dunn framework."
+  ]
+}
