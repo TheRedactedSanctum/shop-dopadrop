@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-14",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-B-SPIN-07",
+      "title": "The ancient spinner lookalike",
+      "text": "In 2017, a Mesopotamian clay artefact dated to about 2000–1800 BCE went viral for resembling a fidget spinner, but museum curators questioned its original identification as a toy.",
+      "category": "hand-fidgets-spinners",
+      "topic": "fidget-spinner-craze-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "TIME, The Internet Is Reeling From the Discovery of This Ancient Fidget Spinner Lookalike (2017)",
+        "url": "https://time.com/4884694/ancient-fidget-spinner-reactions/",
+        "type": "contemporaneous_reporting_with_curator_attribution",
+        "checkedOn": "2026-12-14"
+      },
+      "provenance": {
+        "documentId": "1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M",
+        "documentUrl": "https://docs.google.com/document/d/1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M/edit",
+        "revisionId": "AHj4eMR0LVb1i0nmsxVit0wUpH0jqyCxSOb2i7YkBeD7xDu9se5hy_PPJh6EVPhbrhexnAcGvxD30iROffgU_2haTRUw_t8j2OpmfrIUEg",
+        "archiveSection": "fidget-spinner-craze-history.md",
+        "entries": [
+          {
+            "entry": 7,
+            "startIndex": 1558,
+            "endIndex": 1894
+          },
+          {
+            "entry": 8,
+            "startIndex": 1895,
+            "endIndex": 2157
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Merge related entries; preserve uncertainty about the original function. Do not assert ancient invention of the modern toy."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "5a9d98a9f46fceab8e427d941a1341569dae703c",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 33,
+    "priorStagedCount": 145,
+    "comparisonBatches": [
+      253,
+      40,
+      53,
+      52
+    ],
+    "candidateIdOrNormalizedTextCollisions": 0,
+    "normalization": "NFKC, lowercase, replace non-letter/non-number runs with spaces, trim",
+    "semanticReview": "Candidate screened across baseline and all 33 staged recovery files for Mesopotamia, Tell Asmar, 1932, ancient spinning, spinner, astrology and Oriental Institute. Existing spinner craze, Torqbar, space spinner and ancient spinning-top facts do not describe the 2017 artefact identification controversy. Related archive entries consolidated; no assertion about original use.",
+    "syntheticTests": {
+      "duplicateIdRejected": true,
+      "duplicateTextRejected": true,
+      "distinctAccepted": true
+    },
+    "expectedCombinedRecordCount": 399,
+    "priorGlobalSemanticDistinctness": "Not established",
+    "runtimeRegression": "Not executed"
+  },
+  "limitations": [
+    "Original 1,387-record corpus not obtained.",
+    "Laptop confirmed offline; no local access.",
+    "Library search returned previously identified CSV backups, not social or implementation archives.",
+    "Curator's assessment verified via contemporary reporting, not a current museum catalogue record.",
+    "Review-only learning lane; no runtime import."
+  ]
+}
