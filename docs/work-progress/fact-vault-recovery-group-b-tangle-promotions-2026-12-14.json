@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-14",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-B-TANGLE-KMART-05",
+      "title": "Tangle Jr. retail order",
+      "text": "The Toy Book reported in 2021 that Kmart placed an order for 500,000 Tangle Jr. toys when the product was presented to retail buyers in New York.",
+      "category": "hand-fidgets-spinners",
+      "topic": "flip-chains-and-twisty-toys",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "The Toy Book, Backstory: Tangle (James Zahn, 31 August 2021)",
+        "url": "https://toybook.com/backstory-tangle-the-original-fidget-was-40-years-ahead-of-the-curve/",
+        "type": "trade_press_creator_interview",
+        "checkedOn": "2026-12-14"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "revisionId": "AHj4eMRk86dHCNhIvDIsXyKeu7QNGHribMlX-XDzRtiX24-0wrRFz9rwqtqZc-7qofNtgxRND76K3UjJmGXKNYtpC4EaImtIIJN9-zT-tQ",
+        "archiveSection": "flip-chains-and-twisty-toys.md",
+        "entries": [
+          {
+            "entry": 5,
+            "startIndex": 1604,
+            "endIndex": 1906
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Distinct from SDD-REC-B-TANGLE-05 (launch and distributor); order figure attributed, not independently audited."
+      }
+    },
+    {
+      "id": "SDD-REC-B-TANGLE-PROMO-06",
+      "title": "Tangle construction promotion",
+      "text": "According to The Toy Book, a 1996 promotion for Mattel's Nickelodeon Tangle line included Tangle Build-a-Zoids in 40 million McDonald's Happy Meals.",
+      "category": "hand-fidgets-spinners",
+      "topic": "flip-chains-and-twisty-toys",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "The Toy Book, Backstory: Tangle (James Zahn, 31 August 2021)",
+        "url": "https://toybook.com/backstory-tangle-the-original-fidget-was-40-years-ahead-of-the-curve/",
+        "type": "trade_press_creator_interview",
+        "checkedOn": "2026-12-14"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "revisionId": "AHj4eMRk86dHCNhIvDIsXyKeu7QNGHribMlX-XDzRtiX24-0wrRFz9rwqtqZc-7qofNtgxRND76K3UjJmGXKNYtpC4EaImtIIJN9-zT-tQ",
+        "archiveSection": "flip-chains-and-twisty-toys.md",
+        "entries": [
+          {
+            "entry": 6,
+            "startIndex": 1907,
+            "endIndex": 2241
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Distinct from SDD-REC-B-TANGLE-06 (1995 adaptation); promotional reach attributed, not independently audited."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "89f1323f364e1a5467156e84d9d0120f8f82cac3",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "baselineDistinctIds": 253,
+    "baselineDistinctNormalizedTexts": 253,
+    "priorFilesRead": 36,
+    "priorStagedCount": 149,
+    "comparisonBatches": [
+      253,
+      33,
+      25,
+      49,
+      42
+    ],
+    "candidateIdOrNormalizedTextCollisions": 0,
+    "normalization": "NFKC, lowercase, replace non-letter/non-number runs with spaces, trim",
+    "semanticReview": "Keyword screening across all 402 prior rows for Tangle, Zawitz, Kmart, order quantity, Happy Meal, Build-a-Zoids, McDonald, 40 million and Nickelodeon. Eight related staged entries reviewed; two relevant prior entries record launch/licensing, not order or promotional quantity. Candidates differ from one another.",
+    "syntheticTests": {
+      "duplicateIdRejected": true,
+      "duplicateTextRejected": true,
+      "distinctAccepted": true
+    },
+    "expectedCombinedRecordCount": 404,
+    "priorGlobalSemanticDistinctness": "Not established",
+    "runtimeRegression": "Not executed"
+  },
+  "limitations": [
+    "Social and implementation archive scoped Drive search returned no matching files; Library returned existing index, CSV, skills and importer materials.",
+    "Laptop reported offline; no local access.",
+    "Historical 1387-record corpus not obtained.",
+    "Both learning-only; trade press attribution retained; no runtime import."
+  ]
+}
