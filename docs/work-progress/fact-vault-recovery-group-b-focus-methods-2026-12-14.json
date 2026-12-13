@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-14",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-B-FOCUS-01",
+      "title": "Measuring movement in a working-memory experiment",
+      "text": "In a 2009 study of working memory, researchers measured movement 16 times per second with wrist and ankle sensors in 23 boys aged 8 to 12, including 12 with ADHD.",
+      "category": "focus-calm-tools",
+      "topic": "fidgeting-and-focus-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Rapport et al. (2009), Journal of Abnormal Child Psychology 37:521–534, DOI 10.1007/s10802-008-9287-8",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19083090/",
+        "additionalUrls": [
+          "https://stars.library.ucf.edu/facultybib2000/2038/"
+        ],
+        "type": "primary_study_abstract",
+        "checkedOn": "2026-12-14"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "revisionId": "AHj4eMRk86dHCNhIvDIsXyKeu7QNGHribMlX-XDzRtiX24-0wrRFz9rwqtqZc-7qofNtgxRND76K3UjJmGXKNYtpC4EaImtIIJN9-zT-tQ",
+        "archiveSection": "fidgeting-and-focus-research.md",
+        "entry": 1,
+        "additionalEntry": 2,
+        "startIndex": 7558,
+        "endIndex": 8136,
+        "delivery": "Drive archive text; original source-file bytes not verified",
+        "reviewNote": "Combine archive entries 1 and 2 to preserve sample context; avoid unnecessary device placement specifics."
+      }
+    },
+    {
+      "id": "SDD-REC-B-FOCUS-04",
+      "title": "Movement during memory tasks",
+      "text": "In Rapport and colleagues' 2009 experiment, both groups of boys moved more during working-memory tasks than during control activities. This small study did not establish that moving improves learning.",
+      "category": "focus-calm-tools",
+      "topic": "fidgeting-and-focus-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Rapport et al. (2009), Journal of Abnormal Child Psychology 37:521–534, DOI 10.1007/s10802-008-9287-8",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19083090/",
+        "additionalUrls": [
+          "https://stars.library.ucf.edu/facultybib2000/2038/"
+        ],
+        "type": "primary_study_abstract",
+        "checkedOn": "2026-12-14"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "revisionId": "AHj4eMRk86dHCNhIvDIsXyKeu7QNGHribMlX-XDzRtiX24-0wrRFz9rwqtqZc-7qofNtgxRND76K3UjJmGXKNYtpC4EaImtIIJN9-zT-tQ",
+        "archiveSection": "fidgeting-and-focus-research.md",
+        "entry": 4,
+        "startIndex": 8240,
+        "endIndex": 8426,
+        "delivery": "Drive archive text; original source-file bytes not verified",
+        "reviewNote": "Use the primary abstract's direction of effect, omit secondary report's twofold magnitude and avoid causal or treatment claims."
+      }
+    }
+  ],
+  "validation": {
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 32,
+    "priorStagedCount": 143,
+    "comparisonBatches": [
+      253,
+      60,
+      83
+    ],
+    "candidateIdOrNormalizedTextCollisions": 0,
+    "normalization": "NFKC, lowercase, replace non-letter/non-number runs with spaces, trim",
+    "semanticReview": "Read all prior staged titles/text and screened baseline and staged groups for fidgeting, working memory, movement, hyperactivity, actigraph, Rapport and related terms. Prior classroom spinner study is distinct from this laboratory movement-measurement study. Candidate 01 is method/sample; candidate 04 is result. No matching claim found.",
+    "syntheticDuplicateIdDetected": true,
+    "syntheticDuplicateNormalizedTextDetected": true,
+    "syntheticDistinctAccepted": true,
+    "candidatesDistinctByIdAndText": true,
+    "expectedCombinedRecordCount": 398,
+    "priorGlobalSemanticDistinctness": "Not established",
+    "runtimeRegression": "Not executed"
+  },
+  "limitations": [
+    "Laptop confirmed offline via device listing; no local files inspected.",
+    "Library search returned previously reconciled CSV copies, not social or implementation archives.",
+    "No historical 1387-record corpus obtained.",
+    "Both additions learning-only; no generalization from a small boys-only sample, no runtime changes."
+  ]
+}
