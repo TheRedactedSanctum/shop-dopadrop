@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-13",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-PILKEY-18",
+      "title": "The original Dog Man",
+      "text": "Pilkey recalls that his original second-grade Dog Man character was a dog who gained superpowers whenever lightning struck him.",
+      "category": "sitewide-neurodivergence",
+      "topic": "famous-neurodivergent-people",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Reading Rockets: Inventing Dog Man and Water Man",
+        "url": "https://www.readingrockets.org/videos/meet-authors/inventing-dog-man-and-water-man",
+        "type": "first_person_interview",
+        "checkedOn": "2026-12-13",
+        "limitation": "Personal recollection; no independent corroboration claimed."
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "famous-neurodivergent-people.md",
+        "entry": 18,
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Paraphrased and attributed; no medical efficacy claim."
+      }
+    },
+    {
+      "id": "SDD-REC-A-PILKEY-21",
+      "title": "Choosing his own library books",
+      "text": "Pilkey credits his mother's weekly library visits and freedom to choose his own reading material with helping him become a reader.",
+      "category": "sitewide-neurodivergence",
+      "topic": "famous-neurodivergent-people",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Reading Rockets: Struggles with dyslexia",
+        "url": "https://www.readingrockets.org/videos/meet-authors/struggles-dyslexia",
+        "type": "first_person_interview",
+        "checkedOn": "2026-12-13",
+        "limitation": "Personal recollection; no independent corroboration claimed."
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "famous-neurodivergent-people.md",
+        "entry": 21,
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Paraphrased and attributed; no medical efficacy claim."
+      }
+    }
+  ],
+  "validation": {
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorStagedCount": 133,
+    "priorFilesRead": 25,
+    "comparisonBatches": [
+      {
+        "records": 253,
+        "uniqueIds": 253,
+        "uniqueNormalizedTexts": 253,
+        "candidateCollisions": 0
+      },
+      {
+        "records": 46,
+        "uniqueIds": 46,
+        "uniqueNormalizedTexts": 46,
+        "candidateCollisions": 0
+      },
+      {
+        "records": 47,
+        "uniqueIds": 47,
+        "uniqueNormalizedTexts": 47,
+        "candidateCollisions": 0
+      },
+      {
+        "records": 40,
+        "uniqueIds": 40,
+        "uniqueNormalizedTexts": 40,
+        "candidateCollisions": 0
+      }
+    ],
+    "normalization": "NFKC, lowercase, non-letter/non-number runs to space, trim",
+    "newBatchUnique": true,
+    "syntheticDuplicateIdRejected": true,
+    "syntheticDuplicateTextRejected": true,
+    "categoryExists": true,
+    "learningOnly": true,
+    "semanticReview": "All prior records screened by text for Pilkey, Dog Man, library, comic and graphic novel; relevant prior Pilkey records address name spelling, Water Man and Captain Underpants, not the two new claims. Unrelated library references excluded. Targeted review only.",
+    "expectedCombinedCount": 388,
+    "crossGroupPriorDistinctness": "Relies on previous checkpoint for prior cross-group comparisons; both candidates checked against each batch.",
+    "runtimeRegression": "not executed"
+  },
+  "limitations": [
+    "Laptop device listing reports offline.",
+    "Historical total not reconciled; original archive bytes not verified.",
+    "Drive search for social and implementation files returned research documents rather than matching social/implementation archives.",
+    "Both sources first-person accounts, not independently corroborated."
+  ]
+}
