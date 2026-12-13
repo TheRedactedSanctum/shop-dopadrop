@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-14",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-C-CUBE-07",
+      "title": "Fidget Cube design patent",
+      "text": "Antsy Labs filed a US design patent application for a handheld touch object on 6 January 2017; the patent was granted on 15 May 2018 as USD818054S1.",
+      "category": "desk-workspace-fidgets",
+      "topic": "infinity-cubes-and-fidget-cubes",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "US design patent USD818054S1: Handheld touch object",
+        "url": "https://patents.google.com/patent/USD818054S1/en",
+        "type": "patent_record",
+        "checkedOn": "2026-12-14"
+      },
+      "provenance": {
+        "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+        "documentUrl": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit",
+        "archiveSection": "infinity-cubes-and-fidget-cubes.md",
+        "entry": 7,
+        "startIndex": 1639,
+        "endIndex": 1815,
+        "delivery": "Drive archive text; original markdown bytes not verified",
+        "reviewNote": "Resolves prior patent-pending hold via actual patent filing and grant dates. Omits opinion on competitors and does not assert current legal status."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "validation": {
+    "priorCommit": "a9841b10dc9d69484e5ab1d30bd0cfaa47cd3e70",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorStagedCount": 153,
+    "priorFilesRead": 40,
+    "priorCorrectionExcludedFromNewCount": true,
+    "comparisonBatchCounts": [
+      35,
+      26,
+      50,
+      42
+    ],
+    "candidateComparisonMethod": "Scanned all prior staged IDs, text and topics for cube, Antsy, McLachlan, patent and patent number. Reviewed matching records and normalized text; exact candidate text and ID necessarily match the filter. No matching claim or ID.",
+    "candidateIdCollisions": 0,
+    "candidateNormalizedTextCollisions": 0,
+    "syntheticTests": {
+      "duplicateIdRejected": true,
+      "duplicateTextRejected": true,
+      "distinctCandidateAccepted": true
+    },
+    "expectedCombinedCount": 407,
+    "runtimeRegression": "not executed",
+    "priorToPriorSemanticReview": "not exhaustive"
+  },
+  "dispositions": {
+    "entry7": "Resolved",
+    "entries5and6": "Remain withheld: anonymous seller figures and historical search result count not independently established"
+  },
+  "limitations": [
+    "Laptop offline; original social and implementation archives not located in scoped Library searches.",
+    "13 research documents discoverable; historical 1387 corpus not reconciled.",
+    "No runtime integration, customer access, production writes or rewards."
+  ]
+}
