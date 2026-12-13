@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-14",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-B-YOYO-ENGLAND-04",
+      "title": "The English bandalore",
+      "text": "In England the yo-yo was known as the bandalore or quiz; James Gillray's 1791 print Bandelures depicts the Prince of Wales playing with such a toy.",
+      "category": "hand-fidgets-spinners",
+      "topic": "history-of-the-yo-yo-and-spinning-tops",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Museum of Yo-Yo History, History of the Yo-Yo",
+        "url": "https://www.yoyomuseum.com/museum_view.php?action=profiles&subaction=yoyo",
+        "type": "specialist_museum_history",
+        "checkedOn": "2026-12-14",
+        "additionalSources": [
+          {
+            "title": "National Portrait Gallery, Gillray collection, Bandelures (NPG D12412), published 28 February 1791",
+            "url": "https://www.npg.org.uk/collections/explore/james-gillray/coalition-ministries"
+          },
+          {
+            "title": "James Gillray: Bandelures, specialist commentary",
+            "url": "https://james-gillray.org/pop/bandelures.html"
+          },
+          {
+            "title": "The Strong National Museum of Play, A Brief History of the Yo-Yo",
+            "url": "https://www.museumofplay.org/blog/out-of-this-world-a-brief-history-of-the-yo-yo/"
+          }
+        ]
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "revisionId": "AHj4eMRk86dHCNhIvDIsXyKeu7QNGHribMlX-XDzRtiX24-0wrRFz9rwqtqZc-7qofNtgxRND76K3UjJmGXKNYtpC4EaImtIIJN9-zT-tQ",
+        "archiveSection": "history-of-the-yo-yo-and-spinning-tops.md",
+        "entries": [
+          {
+            "entry": 4,
+            "startIndex": 10611,
+            "endIndex": 10727
+          },
+          {
+            "entry": 5,
+            "startIndex": 10728,
+            "endIndex": 10925
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Consolidated related entries; no assertion that this print caused the fashion or depicts an actual event."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "1ab76650e5b9f033b2dc3607be062a33466c7823",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 34,
+    "priorStagedCount": 146,
+    "comparisonBatches": [
+      253,
+      61,
+      85
+    ],
+    "candidateIdOrNormalizedTextCollisions": 0,
+    "normalization": "NFKC, lowercase, replace non-letter/non-number runs with spaces, trim",
+    "semanticReview": "Screened candidate against all baseline and staged records by yo-yo variants, quiz, bandalore and royal subject keywords; the existing French-name record is related but does not describe English terminology or the Gillray print. Other existing records concern distinct chronology, archaeology, production or mechanics.",
+    "syntheticTests": {
+      "duplicateIdRejected": true,
+      "duplicateTextRejected": true,
+      "distinctAccepted": true
+    },
+    "expectedCombinedRecordCount": 400,
+    "priorGlobalSemanticDistinctness": "Not established",
+    "runtimeRegression": "Not executed"
+  },
+  "limitations": [
+    "Historical 1387-record corpus not obtained.",
+    "Desktop Commander device offline; no local access.",
+    "Library search surfaced previously identified CSVs, not missing social or implementation archives.",
+    "Learning-only review staging; no runtime import."
+  ]
+}
