@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-14",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-C-SAND-07",
+      "title": "Researching the medieval sandglass",
+      "text": "In a 2020 University of Melbourne seminar, historian Matthew Champion described the sandglass as a useful and accurate premodern timekeeping instrument and examined its manufacture and use from the mid-fourteenth to the mid-sixteenth centuries.",
+      "category": "desk-workspace-fidgets",
+      "topic": "sand-timers-and-hourglasses",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "University of Melbourne, Early Modern Circle 2020: The Sands of Time: Histories of the Medieval and Early Modern Hourglass",
+        "url": "https://arts.unimelb.edu.au/ancient-medieval-and-early-modern-studies/seminars-reading-groups/early-modern-circle/2020",
+        "type": "university_seminar",
+        "checkedOn": "2026-12-14"
+      },
+      "supportingSources": [
+        {
+          "title": "SHAPS Forum, The Sands of Time: Histories of the Medieval and Early Modern Hourglass, 30 September 2020",
+          "url": "https://blogs.unimelb.edu.au/shaps-research/2020/09/30/the-sands-of-time-histories-of-the-medieval-and-early-modern-hourglass/",
+          "note": "Search result text confirmed the seminar scope; direct open failed."
+        }
+      ],
+      "provenance": {
+        "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+        "documentUrl": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit",
+        "archiveSection": "sand-timers-and-hourglasses.md",
+        "entry": 7,
+        "additionalRelatedEntries": [
+          8
+        ],
+        "delivery": "Drive archive text; original markdown bytes not verified",
+        "reviewNote": "Merged the two remaining entries; framed as historian's assessment and research scope rather than a quantified accuracy claim."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "validation": {
+    "priorCommit": "d712ea62f86e84a7c06817564e3aec9706d94e8c",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorStagedCount": 152,
+    "priorRecoveryFilesRead": 38,
+    "priorCorrectionExcludedFromNewCount": true,
+    "comparisonBatchCounts": [
+      292,
+      56,
+      57
+    ],
+    "candidateIdCollisions": 0,
+    "candidateNormalizedTextCollisions": 0,
+    "normalization": "NFKC, lowercase, non-letter/non-number runs to space, trim",
+    "semanticReview": "Screened every comparison batch for hourglass, sandglass, sand timer, parliament, timekeeping and Champion terms. Existing four recovered sand timer records cover parliamentary procedures and two museum objects, not Champion's research assessment. Two initially considered museum candidates withheld as semantic duplicates (SDD-REC-C-SAND-03 and SDD-REC-C-SAND-05).",
+    "syntheticDuplicateIdRejected": true,
+    "syntheticDuplicateTextRejected": true,
+    "syntheticDistinctCandidateAccepted": true,
+    "expectedCombinedCount": 406,
+    "crossBatchPriorDistinctness": "Prior count retained; no exhaustive prior-to-prior semantic equivalence test.",
+    "runtimeRegression": "not executed"
+  },
+  "dispositions": {
+    "sandTimers": "Entries 1, 2, 3, 5 already staged; 4 and 6 merged previously; 7 and 8 merged in this batch. All eight archive entries accounted for in five review-only records."
+  },
+  "limitations": [
+    "Laptop independently confirmed offline.",
+    "Scoped Library and Drive searches did not identify original social or implementation archive.",
+    "Historical 1387 corpus not obtained; no assumption of unique missing records.",
+    "No customer data, production integration, publishing or rewards."
+  ]
+}
