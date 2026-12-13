@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-13",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-PILKEY-24",
+      "title": "Dav Pilkey's first-name spelling",
+      "text": "According to Dav Pilkey, the spelling of his first name came from a malfunctioning label maker at a pizza restaurant where he worked.",
+      "category": "sitewide-neurodivergence",
+      "topic": "famous-neurodivergent-people",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Reading Rockets: Dave without an e",
+        "url": "https://www.readingrockets.org/videos/meet-authors/dave-without-e",
+        "type": "first_person_interview",
+        "checkedOn": "2026-12-13",
+        "limitation": "Author's recollection, not independently corroborated; attribution preserved."
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "famous-neurodivergent-people.md",
+        "entry": 24,
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Paraphrased archival entry, narrowed to first-person account; no medical claim or diagnosis inferred."
+      }
+    },
+    {
+      "id": "SDD-REC-A-PILKEY-19",
+      "title": "The childhood Water Man comics",
+      "text": "Pilkey recalls making 20 Water Man comics for his parents in fourth grade; they preserved them and returned them when he was in his early twenties.",
+      "category": "sitewide-neurodivergence",
+      "topic": "famous-neurodivergent-people",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Reading Rockets: Inventing Dog Man and Water Man",
+        "url": "https://www.readingrockets.org/videos/meet-authors/inventing-dog-man-and-water-man",
+        "type": "first_person_interview",
+        "checkedOn": "2026-12-13",
+        "limitation": "Author's recollection, not independently corroborated; attribution preserved."
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "famous-neurodivergent-people.md",
+        "entry": 19,
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Paraphrased archival entry, narrowed to first-person account; no medical claim or diagnosis inferred."
+      }
+    },
+    {
+      "id": "SDD-REC-A-PILKEY-17",
+      "title": "Captain Underpants began in second grade",
+      "text": "Pilkey recalls beginning to draw Captain Underpants in second grade after his class laughed at a word his teacher said.",
+      "category": "sitewide-neurodivergence",
+      "topic": "famous-neurodivergent-people",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Reading Rockets: Dav Pilkey interview transcript",
+        "url": "https://www.readingrockets.org/people-and-organizations/dav-pilkey?page=%2C1%2C0%2C0%2C0%2C0%2C0",
+        "type": "first_person_interview",
+        "checkedOn": "2026-12-13",
+        "limitation": "Author's recollection, not independently corroborated; attribution preserved."
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "famous-neurodivergent-people.md",
+        "entry": 17,
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Paraphrased archival entry, narrowed to first-person account; no medical claim or diagnosis inferred."
+      }
+    }
+  ],
+  "validation": {
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorStagedCount": 130,
+    "priorFilesRead": 24,
+    "comparisonBatches": [
+      {
+        "records": 253,
+        "uniqueIds": 253,
+        "uniqueNormalizedTexts": 253,
+        "candidateCollisions": 0
+      },
+      {
+        "records": 44,
+        "uniqueIds": 44,
+        "uniqueNormalizedTexts": 44,
+        "candidateCollisions": 0
+      },
+      {
+        "records": 42,
+        "uniqueIds": 42,
+        "uniqueNormalizedTexts": 42,
+        "candidateCollisions": 0
+      },
+      {
+        "records": 44,
+        "uniqueIds": 44,
+        "uniqueNormalizedTexts": 44,
+        "candidateCollisions": 0
+      }
+    ],
+    "normalization": "NFKC, lowercase, non-letter/non-number runs to space, trim",
+    "newBatchUnique": true,
+    "syntheticDuplicateIdRejected": true,
+    "syntheticDuplicateTextRejected": true,
+    "categoryExists": true,
+    "learningOnly": true,
+    "semanticReview": "Across all four batches searched text, title and topic for Pilkey, comic, label maker, Underpants, Water Man, Dog Man, pizza and graphic novel. No matches. Three new claims refer to distinct events. Targeted review only.",
+    "expectedCombinedCount": 386,
+    "crossGroupPriorDistinctness": "Previous checkpoint relied upon for cross-group comparisons; all three candidates compared against every prior record.",
+    "runtimeRegression": "not executed"
+  },
+  "limitations": [
+    "Laptop confirmed offline by device listing.",
+    "Historical total and original Symphony topic files remain unreconciled.",
+    "Library search surfaced prior index backups and CSVs; no new social or implementation archive records identified in returned snippets.",
+    "Source verification is first-person attribution only. No medical or product efficacy claims."
+  ]
+}
