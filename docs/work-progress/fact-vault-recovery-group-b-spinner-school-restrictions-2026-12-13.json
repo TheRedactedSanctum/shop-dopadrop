@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-13",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-B-SPIN-06",
+      "title": "School restrictions during spinner craze",
+      "text": "During the 2017 fidget spinner craze, some schools in Australia, the United Kingdom and the United States restricted classroom use because staff considered the toys distracting.",
+      "category": "hand-fidgets-spinners",
+      "topic": "fidget-spinner-craze-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "PerthNow, WA schools banning fidget spinners and cubes because of distraction, 21 May 2017",
+        "url": "https://www.perthnow.com.au/wa/wa-schools-banning-fidget-spinners-and-cubes-because-of-distraction-ng-c493a7cd48e2e98623695f3dbf64228b",
+        "type": "contemporaneous_news",
+        "checkedOn": "2026-12-13"
+      },
+      "additionalSources": [
+        {
+          "title": "Sky News, 17 May 2017",
+          "url": "https://news.sky.com/story/fidget-spinners-must-have-toy-falls-foul-of-school-bosses-10880844"
+        },
+        {
+          "title": "CBS News, 9 May 2017",
+          "url": "https://www.cbsnews.com/amp/news/fidget-spinner-craze-is-sweeping-the-u-s-but-some-schools-say-theyre-discractions/"
+        }
+      ],
+      "provenance": {
+        "documentId": "1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M",
+        "documentUrl": "https://docs.google.com/document/d/1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M/edit",
+        "archiveSection": "fidget-spinner-craze-history.md",
+        "entry": 6,
+        "delivery": "Drive archive text; original source-file bytes not verified",
+        "reviewNote": "Replaces flagged Wikipedia citation with contemporaneous named school reports in all three countries. Not a current school policy or clinical efficacy claim."
+      }
+    }
+  ],
+  "validation": {
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 29,
+    "priorStagedCount": 139,
+    "comparisonBatches": [
+      253,
+      46,
+      51,
+      42
+    ],
+    "candidateIdCollisions": 0,
+    "candidateNormalizedTextCollisions": 0,
+    "normalization": "NFKC, lowercase, replace non-letter/non-number runs with spaces, trim",
+    "semanticReview": "All runtime and staged titles/text screened for spinner, school bans and classroom restrictions. Related records SDD-FV-0230 (craze), SDD-REC-B-SPIN-03 (Torqbar), SDD-REC-B-SPIN-05 (classroom research) and SDD-REC-B-SPIN-11 (ISS) do not establish the school restriction claim.",
+    "syntheticBaselineDuplicateIdDetected": true,
+    "syntheticBaselineDuplicateTextDetected": true,
+    "expectedCombinedCount": 393,
+    "runtimeRegression": "Not executed",
+    "priorGlobalSemanticDistinctness": "Not established"
+  },
+  "limitations": [
+    "Local device offline as independently checked.",
+    "Targeted library archive search surfaced previously reconciled CSV copies only; no new social or implementation archive found.",
+    "Historical total not reconciled; source archive coverage incomplete."
+  ]
+}
