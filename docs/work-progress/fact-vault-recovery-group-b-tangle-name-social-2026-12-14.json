@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-14",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-B-TANGLE-NAME-01",
+      "title": "Where Tangle got its name",
+      "text": "The name Tangle combines the words tangent and angle, referring to the toy's interconnected right-angle curves, according to its creator.",
+      "category": "hand-fidgets-spinners",
+      "topic": "flip-chains-and-twisty-toys",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "The Toy Book, Backstory: Tangle (2021)",
+        "url": "https://toybook.com/backstory-tangle-the-original-fidget-was-40-years-ahead-of-the-curve/",
+        "type": "trade_press_creator_interview",
+        "checkedOn": "2026-12-14",
+        "additionalSources": [
+          {
+            "title": "The Toy Book, A Curious En-Tangle-ment (2023)",
+            "url": "https://toybook.com/a-curious-en-tangle-ment-tangle-creations-faces-off-against-fashion-retailer-aritzia-over-familiar-sculptures/"
+          }
+        ]
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "revisionId": "AHj4eMRk86dHCNhIvDIsXyKeu7QNGHribMlX-XDzRtiX24-0wrRFz9rwqtqZc-7qofNtgxRND76K3UjJmGXKNYtpC4EaImtIIJN9-zT-tQ",
+        "archiveSection": "flip-chains-and-twisty-toys.md",
+        "entries": [
+          {
+            "entry": 1,
+            "startIndex": 209,
+            "endIndex": 768
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Recover distinct etymology claim only; prior TANGLE-01 covers sculpture and manufacturing."
+      }
+    },
+    {
+      "id": "SDD-REC-B-TANGLE-08",
+      "title": "Tangle's 2020 resurgence",
+      "text": "A 2021 Toy Book retrospective reported that fan-made TikTok videos helped introduce Tangle to a new audience during the 2020 fidget boom.",
+      "category": "hand-fidgets-spinners",
+      "topic": "flip-chains-and-twisty-toys",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "The Toy Book, Backstory: Tangle (2021)",
+        "url": "https://toybook.com/backstory-tangle-the-original-fidget-was-40-years-ahead-of-the-curve/",
+        "type": "trade_press_creator_interview",
+        "checkedOn": "2026-12-14",
+        "additionalSources": []
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "revisionId": "AHj4eMRk86dHCNhIvDIsXyKeu7QNGHribMlX-XDzRtiX24-0wrRFz9rwqtqZc-7qofNtgxRND76K3UjJmGXKNYtpC4EaImtIIJN9-zT-tQ",
+        "archiveSection": "flip-chains-and-twisty-toys.md",
+        "entries": [
+          {
+            "entry": 8,
+            "startIndex": 2411,
+            "endIndex": 2932
+          }
+        ],
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Attribution retained; view counts and medical claims omitted."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "161480dfec9b30c351a014499f877ab55116117c",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 35,
+    "priorStagedCount": 147,
+    "comparisonBatches": [
+      253,
+      62,
+      85
+    ],
+    "candidateIdOrNormalizedTextCollisions": 0,
+    "normalization": "NFKC, lowercase, replace non-letter/non-number runs with spaces, trim",
+    "semanticReview": "Targeted screening of all 400 prior records using Tangle, TikTok, tangent, social media, and fidget boom. Six related records concern art/manufacture, retail distribution, licensing or construction products, not name etymology or 2020 social resurgence.",
+    "syntheticTests": {
+      "duplicateIdRejected": true,
+      "duplicateTextRejected": true,
+      "distinctAccepted": true
+    },
+    "expectedCombinedRecordCount": 402,
+    "priorGlobalSemanticDistinctness": "Not established",
+    "runtimeRegression": "Not executed"
+  },
+  "limitations": [
+    "Historical 1387-record corpus not obtained.",
+    "Desktop device confirmed offline; no local access.",
+    "Library search surfaced previously identified backups, no missing social or implementation archive identified.",
+    "Both records learning-only; trade press attribution retained; no runtime import."
+  ]
+}
