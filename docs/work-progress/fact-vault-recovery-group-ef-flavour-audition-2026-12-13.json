@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-13",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-EF-CRUNCH-04",
+      "title": "Hearing in flavour literature",
+      "text": "In his 2015 review, Charles Spence reported that selected books on flavour devoted between zero and four percent of their pages to hearing.",
+      "category": "chew-oral-sensory",
+      "topic": "crunchy-foods-and-mouthfeel",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Charles Spence, Eating with our ears, Flavour 4:3 (2015)",
+        "url": "https://link.springer.com/article/10.1186/2044-7248-4-3",
+        "type": "peer_reviewed_review",
+        "checkedOn": "2026-12-13",
+        "limitation": "The review examined representative works, not a systematic estimate of all flavour literature."
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "crunchy-foods-and-mouthfeel.md",
+        "entry": 4,
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "The review examined representative works, not a systematic estimate of all flavour literature."
+      }
+    },
+    {
+      "id": "SDD-REC-EF-CRUNCH-05",
+      "title": "Food scientists' views on sound",
+      "text": "A survey of 140 food research scientists, summarised by Charles Spence in 2015, ranked sound last among seven sensory attributes contributing to flavour.",
+      "category": "chew-oral-sensory",
+      "topic": "crunchy-foods-and-mouthfeel",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Charles Spence, Eating with our ears, Flavour 4:3 (2015)",
+        "url": "https://link.springer.com/article/10.1186/2044-7248-4-3",
+        "type": "peer_reviewed_review",
+        "checkedOn": "2026-12-13",
+        "limitation": "Reports respondents' opinions, not the actual relative importance of sound; original survey Delwiche 2003 cited by review, not independently read."
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "crunchy-foods-and-mouthfeel.md",
+        "entry": 5,
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Reports respondents' opinions, not the actual relative importance of sound; original survey Delwiche 2003 cited by review, not independently read."
+      }
+    }
+  ],
+  "dispositions": {
+    "entry1": "Existing SDD-REC-LOCAL-CRISPNESS-01 covers main experimental finding; do not restage.",
+    "otherEntries": "Not adjudicated in this batch."
+  },
+  "validation": {
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorStagedCount": 135,
+    "priorFilesRead": 26,
+    "comparisonBatches": [
+      {
+        "records": 253,
+        "uniqueIds": 253,
+        "uniqueNormalizedTexts": 253,
+        "candidateCollisions": 0
+      },
+      {
+        "records": 46,
+        "uniqueIds": 46,
+        "uniqueNormalizedTexts": 46,
+        "candidateCollisions": 0
+      },
+      {
+        "records": 50,
+        "uniqueIds": 50,
+        "uniqueNormalizedTexts": 50,
+        "candidateCollisions": 0
+      },
+      {
+        "records": 39,
+        "uniqueIds": 39,
+        "uniqueNormalizedTexts": 39,
+        "candidateCollisions": 0
+      }
+    ],
+    "normalization": "NFKC, lowercase, non-letter/non-number runs to spaces, trim",
+    "candidateUnique": true,
+    "syntheticDuplicateIdRejected": true,
+    "syntheticDuplicateTextRejected": true,
+    "semanticReview": "Targeted search of all prior record titles and texts for crisp, crunch, flavour/flavor, Spence, scientists, auditory cues and potato chip. Runtime records 0025–0028 and 0069 address taste and flavour mechanisms; SDD-REC-LOCAL-CRISPNESS-01 addresses experimental sound manipulation, not literature coverage or expert opinion. The two candidates concern distinct datasets.",
+    "categoryExists": true,
+    "learningOnly": true,
+    "expectedCombinedCount": 390,
+    "priorCrossBatchDistinctness": "Relies on prior checkpoint; candidates checked against each batch.",
+    "runtimeRegression": "Not executed"
+  },
+  "limitations": [
+    "Laptop listing reports offline.",
+    "Social/implementation archive not recovered in scoped Library search; CSVs previously surfaced.",
+    "Historical reported total and original archive bytes not reconciled.",
+    "Targeted semantic review only; no runtime integration."
+  ]
+}
