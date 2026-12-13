@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-13",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "category": "desk-workspace-fidgets",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-C-OFFICE-08",
+      "title": "Clutch yo-yo mechanism",
+      "text": "Some yo-yos use a clutch mechanism that lets the toy continue spinning at the end of its string.",
+      "topic": "office-history-of-the-desk-toy",
+      "source": {
+        "title": "Scott Eberle, Toys for the Busy Executive, The Strong National Museum of Play (2015)",
+        "url": "https://www.museumofplay.org/blog/toys-for-the-busy-executive/",
+        "type": "museum_history",
+        "checkedOn": "2026-12-13"
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "archiveSection": "office-history-of-the-desk-toy.md",
+        "entry": 8,
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Museum author's first-hand description of a clutch yo-yo; no claim about every yo-yo or health effects."
+      }
+    },
+    {
+      "category": "desk-workspace-fidgets",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-C-CRADLE-07",
+      "title": "Descartes and the direction of momentum",
+      "text": "Descartes treated motion as a quantity based on size and speed, without including direction, unlike modern momentum.",
+      "topic": "newtons-cradle-and-desk-physics",
+      "source": {
+        "title": "Stanford Encyclopedia of Philosophy, Descartes' Physics, section 3",
+        "url": "https://plato.stanford.edu/entries/descartes-physics/",
+        "type": "academic_reference",
+        "checkedOn": "2026-12-13"
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "archiveSection": "newtons-cradle-and-desk-physics.md",
+        "entry": 7,
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Narrowed the archive's historical claim to the supported scalar-versus-vector distinction; avoided attributing modern mass or terminology to Descartes."
+      }
+    }
+  ],
+  "validation": {
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorStagedCount": 128,
+    "priorFilesRead": 23,
+    "comparisonBatches": [
+      {
+        "records": 253,
+        "uniqueIds": 253,
+        "uniqueNormalizedTexts": 253,
+        "candidateCollisions": 0
+      },
+      {
+        "records": 44,
+        "uniqueIds": 44,
+        "uniqueNormalizedTexts": 44,
+        "candidateCollisions": 0
+      },
+      {
+        "records": 47,
+        "uniqueIds": 47,
+        "uniqueNormalizedTexts": 47,
+        "candidateCollisions": 0
+      },
+      {
+        "records": 37,
+        "uniqueIds": 37,
+        "uniqueNormalizedTexts": 37,
+        "candidateCollisions": 0
+      }
+    ],
+    "normalization": "NFKC, lowercase, non-letter/non-number runs to space, trim",
+    "newBatchUnique": true,
+    "syntheticDuplicateIdRejected": true,
+    "syntheticDuplicateTextRejected": true,
+    "learningOnly": true,
+    "semanticReview": "Targeted screening of all four groups for yo-yo, clutch, spinning, momentum, Descartes, Huygens, cradle, collisions and direction/speed terms; related existing historical yo-yo and cradle claims do not describe the new mechanisms or scalar distinction. Earlier cradle history and energy-loss claims are distinct. Not exhaustive semantic equivalence.",
+    "expectedCombinedCount": 383,
+    "crossGroupPriorDistinctness": "Prior checkpoint relied upon for comparisons between earlier groups; both candidates individually tested against all 381 prior records.",
+    "runtimeRegression": "not executed"
+  },
+  "limitations": [
+    "Laptop independently confirmed offline.",
+    "Drive title search found 13 named Symphony research documents but no social or implementation archive matching these search terms.",
+    "Historical total unreconciled; no runtime integration or exhaustive semantic review."
+  ]
+}
