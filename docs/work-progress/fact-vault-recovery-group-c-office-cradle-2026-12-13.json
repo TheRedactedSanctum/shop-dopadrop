@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-13",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-C-OFFICE-07",
+      "title": "Magic 8 Ball answer distribution",
+      "text": "The Strong museum notes that the Magic 8 Ball contains twice as many positive answers as negative answers.",
+      "category": "desk-workspace-fidgets",
+      "topic": "office-history-of-the-desk-toy",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Scott Eberle, Toys for the Busy Executive, The Strong National Museum of Play (2015)",
+        "url": "https://www.museumofplay.org/blog/toys-for-the-busy-executive/",
+        "type": "museum_history",
+        "checkedOn": "2026-12-13"
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "archiveSection": "office-history-of-the-desk-toy.md",
+        "entry": 7,
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Original museum essay confirms the ratio; no claim about actual probabilities or predictive ability."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-C-CRADLE-08",
+      "title": "Energy dissipation in a Newton’s cradle",
+      "text": "A 2004 study of Newton’s cradle reproduced the balls eventually swinging together by accounting for energy dissipated during their collisions.",
+      "category": "desk-workspace-fidgets",
+      "topic": "newtons-cradle-and-desk-physics",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Hutzler et al., Rocking Newton’s cradle, American Journal of Physics 72, 1508–1516 (2004), doi:10.1119/1.1783898",
+        "url": "https://researchportalplus.anu.edu.au/en/publications/rocking-newtons-cradle/",
+        "type": "peer_reviewed",
+        "checkedOn": "2026-12-13"
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "archiveSection": "newtons-cradle-and-desk-physics.md",
+        "entry": 8,
+        "delivery": "Drive archive text; original file bytes not verified",
+        "reviewNote": "Replaced secondary source with published study abstract; narrowed to viscoelastic impact dissipation, no unverified assertion that air resistance is negligible or that an ideal cradle behaves simply."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "validation": {
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorStagedCount": 126,
+    "priorFilesRead": 22,
+    "comparisonBatches": [
+      {
+        "records": 293,
+        "uniqueIds": 293,
+        "uniqueNormalizedTexts": 293,
+        "includesRuntime": 253,
+        "candidateCollisions": 0
+      },
+      {
+        "records": 49,
+        "uniqueIds": 49,
+        "uniqueNormalizedTexts": 49,
+        "candidateCollisions": 0
+      },
+      {
+        "records": 37,
+        "uniqueIds": 37,
+        "uniqueNormalizedTexts": 37,
+        "candidateCollisions": 0
+      }
+    ],
+    "normalization": "NFKC, lowercase, non-letter/non-number runs to space, trim",
+    "newBatchUnique": true,
+    "syntheticDuplicateIdRejected": true,
+    "syntheticDuplicateTextRejected": true,
+    "learningOnly": true,
+    "semanticReview": "All prior batches screened for Magic 8 Ball, positive and negative answers, Newton’s cradle, collisions, energy dissipation and viscoelastic terms. Three prior records related to cradle invention and collision history (SDD-FV-0149, SDD-REC-C-CRADLE-02, SDD-REC-C-CRADLE-04) do not express the new dissipation claim. No matching Magic 8 Ball claims surfaced. Targeted review, not exhaustive semantic equivalence testing.",
+    "expectedCombinedCount": 381,
+    "crossGroupPriorDistinctness": "Relies on previous checkpoint; candidate comparisons performed against all 379 prior records, not full cross-group prior-to-prior comparisons.",
+    "runtimeRegression": "not executed"
+  },
+  "dispositions": {
+    "officeEntry6": "Hold: date range not confirmed in current museum essay text; do not count.",
+    "officeEntry7": "Staged learning-only.",
+    "cradleEntry8": "Staged narrowed primary-source claim, learning-only.",
+    "otherEntries": "Pending."
+  },
+  "limitations": [
+    "Laptop independently confirmed offline.",
+    "Social and implementation archive Drive searches did not establish a relevant archive in this pass; unrelated shared Master List not opened.",
+    "Historical count not reconciled; no runtime integration or comprehensive semantic review."
+  ]
+}
