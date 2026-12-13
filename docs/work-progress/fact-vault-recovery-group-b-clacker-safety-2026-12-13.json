@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-13",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-B-CLACK-06",
+      "title": "1985 clacker toy safety seizure",
+      "text": "In December 1985, US authorities seized nearly 4,600 KER-BANGERS clacker toys in Phoenix; federal safety tests found that the supposedly shatter-resistant balls could break.",
+      "category": "hand-fidgets-spinners",
+      "topic": "click-clack-and-button-toys",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "US Consumer Product Safety Commission, Dangerous Toys Seized By U.S. Marshal In Phoenix (1985), recall 85-065",
+        "url": "https://www.cpsc.gov/Recalls/1985/dangerous-toys-seized-by-us-marshal-in-phoenix",
+        "type": "regulator",
+        "checkedOn": "2026-12-13"
+      },
+      "provenance": {
+        "documentId": "1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M",
+        "documentUrl": "https://docs.google.com/document/d/1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M/edit",
+        "archiveSection": "click-clack-and-button-toys.md",
+        "entry": 6,
+        "delivery": "Drive archive text; original source-file bytes not verified",
+        "reviewNote": "Safety history only; no usage instructions or purchase recommendation."
+      }
+    }
+  ],
+  "validation": {
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 27,
+    "priorStagedCount": 137,
+    "comparisonBatches": [
+      253,
+      46,
+      49,
+      42
+    ],
+    "candidateIdCollisions": 0,
+    "candidateNormalizedTextCollisions": 0,
+    "normalization": "NFKC, lower case, non-letter/non-number runs replaced with spaces, trim",
+    "stagedTextComparison": "FNV-1a 32-bit normalized text fingerprints compared across 137 records; no matching fingerprint, which excludes exact normalized text equality",
+    "candidateFingerprint": "3c396f3a",
+    "semanticReview": "Searched every prior title and text for clacker, ker-banger, click-clack and Calcinatello; no hits. Runtime additionally searched toy safety and shatter; no hits. Targeted only.",
+    "syntheticBaselineDuplicateIdDetected": true,
+    "syntheticBaselineDuplicateTextDetected": true,
+    "categoryExists": true,
+    "expectedCombinedCount": 391,
+    "runtimeRegression": "Not executed",
+    "priorGlobalSemanticDistinctness": "Not established"
+  },
+  "archiveReconciliation": {
+    "csvFiles": [
+      "Shop-DopaDrop-Fact-Vault.csv",
+      "Shop-DopaDrop-Fact-Vault(2).csv",
+      "Shop-DopaDrop-Fact-Vault(3).csv"
+    ],
+    "sha256": "bc36a8d242b6a80e269cd8347a68827eef9986db3125ce44d4156933fdfe1234",
+    "bytesPerFile": 96240,
+    "byteIdentical": true,
+    "rowsPerFile": 253,
+    "distinctIds": 253,
+    "distinctNormalizedTexts": 253,
+    "eligible": 190,
+    "canonicalIdTextLaneEligibilityFNV1a": "729429c3",
+    "runtimeFingerprintMatches": true,
+    "newRecordsFromCsv": 0,
+    "previouslyRecordedCsvs": [
+      "Shop-DopaDrop-Fact-Vault(2).csv",
+      "Shop-DopaDrop-Fact-Vault(3).csv"
+    ],
+    "newlyReconciledCsv": "Shop-DopaDrop-Fact-Vault.csv"
+  },
+  "limitations": [
+    "Local device listing reports offline.",
+    "Social/implementation archive not surfaced by scoped Library search.",
+    "Other Group B entries not adjudicated in this batch.",
+    "Historical 1,387 reported total remains unreconciled; no original source bytes for Symphony topic file.",
+    "No runtime integration or production changes."
+  ]
+}
