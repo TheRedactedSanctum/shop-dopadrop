@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-14",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-B-YOYO-19",
+      "title": "A yo-yo in orbit",
+      "text": "In April 1985, astronaut S. David Griggs demonstrated a yo-yo aboard Space Shuttle Discovery during the STS-51D Toys in Space educational experiment.",
+      "category": "hand-fidgets-spinners",
+      "topic": "history-of-the-yo-yo-and-spinning-tops",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "US National Archives: STS-51D Toys In Space photograph 51D-06-003; NASA STS-51D mission summary",
+        "url": "https://nara.getarchive.net/media/51d-06-003-sts-51d-toys-in-space-6564e2",
+        "additionalUrls": [
+          "https://www.nasa.gov/mission/sts-51d/"
+        ],
+        "type": "archival_photograph_and_agency_mission_summary",
+        "checkedOn": "2026-12-14"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "revisionId": "AHj4eMRk86dHCNhIvDIsXyKeu7QNGHribMlX-XDzRtiX24-0wrRFz9rwqtqZc-7qofNtgxRND76K3UjJmGXKNYtpC4EaImtIIJN9-zT-tQ",
+        "archiveSection": "history-of-the-yo-yo-and-spinning-tops.md",
+        "entry": 19,
+        "startIndex": 13503,
+        "endIndex": 13667,
+        "delivery": "Drive archive text; original source-file bytes not verified",
+        "reviewNote": "Recover the documented demonstration only; omit unsupported first toy in space claim."
+      }
+    },
+    {
+      "id": "SDD-REC-B-YOYO-FRENCH-03",
+      "title": "The joujou de Normandie",
+      "text": "Around 1800, the yo-yo was fashionable in Europe and was known in France as the joujou de Normandie.",
+      "category": "hand-fidgets-spinners",
+      "topic": "history-of-the-yo-yo-and-spinning-tops",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Museum of Yo-Yo History: History of the Yo-Yo; Rijksmuseum: Tijdverdrijf van smaak of joujou de Normandië 1791",
+        "url": "https://www.yoyomuseum.com/museum_view.php?action=profiles&subaction=yoyo",
+        "additionalUrls": [
+          "https://www.rijksmuseum.nl/en/collection/object/Tijdverdrijf-van-smaak-of-joujou-de-Normandie-1791--db356e6683c0fdc511636b03caddfb7f"
+        ],
+        "type": "specialist_museum_history_and_period_print_catalogue",
+        "checkedOn": "2026-12-14"
+      },
+      "provenance": {
+        "documentId": "1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo",
+        "documentUrl": "https://docs.google.com/document/d/1yXo9CQ88frp4zQpuQ34mhFOxEM1YnYXIbEpWTlHgTSo/edit",
+        "revisionId": "AHj4eMRk86dHCNhIvDIsXyKeu7QNGHribMlX-XDzRtiX24-0wrRFz9rwqtqZc-7qofNtgxRND76K3UjJmGXKNYtpC4EaImtIIJN9-zT-tQ",
+        "archiveSection": "history-of-the-yo-yo-and-spinning-tops.md",
+        "entry": 3,
+        "startIndex": 10455,
+        "endIndex": 10610,
+        "delivery": "Drive archive text; original source-file bytes not verified",
+        "reviewNote": "Historical name corroborated by period print; material claims omitted because not independently verified."
+      }
+    }
+  ],
+  "validation": {
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 31,
+    "priorStagedCount": 141,
+    "comparisonBatches": [
+      253,
+      38,
+      51,
+      52
+    ],
+    "candidateIdOrNormalizedTextCollisions": 0,
+    "normalization": "NFKC, lowercase, replace non-letter/non-number runs with spaces, trim",
+    "semanticReview": "Screened titles and text across all four batches for yo-yo, bandalore, joujou, Griggs, space shuttle, weightlessness, microgravity, quiz and orbit. Existing records cover Flores, ancient discs, dedication, demonstration teams, plastic models, clutch mechanism and NASA ISS fidget spinner; none cover the French historical name or the 1985 Griggs demonstration. Candidate claims also differ from each other.",
+    "syntheticBaselineDuplicateIdDetected": true,
+    "syntheticBaselineDuplicateTextDetected": true,
+    "syntheticDistinctAccepted": true,
+    "expectedCombinedCount": 396,
+    "runtimeRegression": "Not executed",
+    "priorGlobalSemanticDistinctness": "Not established; batch-local uniqueness is not full cross-batch uniqueness"
+  },
+  "limitations": [
+    "Device listing confirmed laptop offline; no local files inspected.",
+    "Library and scoped Drive searches did not locate social or implementation archives; existing 13 research documents listed.",
+    "No historical 1387-record corpus obtained; no assertion that arithmetic gap represents unique records.",
+    "Conservative learning-only staging; no runtime changes."
+  ]
+}
