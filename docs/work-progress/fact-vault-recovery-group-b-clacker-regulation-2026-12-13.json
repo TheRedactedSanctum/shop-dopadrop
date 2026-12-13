@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-13",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-B-CLACK-12",
+      "title": "Historical revision of toy safety rules",
+      "text": "In 1994, the US Consumer Product Safety Commission revised its clacker-ball regulation to distinguish newer designs from the older toys that had prompted safety rules in 1971.",
+      "category": "hand-fidgets-spinners",
+      "topic": "click-clack-and-button-toys",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "US Consumer Product Safety Commission, Requirements for Clacker Balls; Amendments, Federal Register 59 FR 9073–9077 (25 February 1994)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-1994-02-25/html/94-4359.htm",
+        "type": "regulator",
+        "checkedOn": "2026-12-13"
+      },
+      "provenance": {
+        "documentId": "1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M",
+        "documentUrl": "https://docs.google.com/document/d/1rIReM2V1_RouaNzzUiDRV8vU6l1e1f0ziPTSuZkmn8M/edit",
+        "archiveSection": "click-clack-and-button-toys.md",
+        "entry": 12,
+        "delivery": "Drive archive text; original source-file bytes not verified",
+        "reviewNote": "Historical safety context only; technical specifications and operating details omitted. Not a statement of current compliance."
+      }
+    }
+  ],
+  "validation": {
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 28,
+    "priorStagedCount": 138,
+    "comparisonBatches": [
+      253,
+      45,
+      44,
+      49
+    ],
+    "candidateIdCollisions": 0,
+    "candidateNormalizedTextCollisions": 0,
+    "normalization": "NFKC, lowercase, replace non-letter/non-number runs with spaces, trim",
+    "semanticReview": "Screened all prior titles and texts for clacker, clack ball, ker-banger, click-clack, 1971 and 1994. One related staged record (SDD-REC-B-CLACK-06) concerns a distinct 1985 seizure, not the 1994 amendment.",
+    "syntheticBaselineDuplicateIdDetected": true,
+    "syntheticBaselineDuplicateTextDetected": true,
+    "expectedCombinedCount": 392,
+    "runtimeRegression": "Not executed",
+    "priorGlobalSemanticDistinctness": "Not established"
+  },
+  "limitations": [
+    "One full-inventory audit exceeded connector call limit; completed candidate-specific comparisons in separate batches.",
+    "Local device confirmed offline.",
+    "Social and implementation archive search did not locate additional records.",
+    "October 22 index backups contain historical count claims, not corresponding fact records.",
+    "No production changes or current compliance determination."
+  ]
+}
