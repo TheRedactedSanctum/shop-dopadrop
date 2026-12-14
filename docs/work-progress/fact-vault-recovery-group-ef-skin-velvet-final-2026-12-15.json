@@ -1,0 +1,239 @@
+{
+  "date": "2026-12-15",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "archive": {
+    "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+    "url": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit"
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-EF-SKIN-01",
+      "title": "Skin surface area",
+      "text": "Adult skin covers roughly 1.5 to 2 square metres of surface area.",
+      "category": "tactile-textured-sensory",
+      "topic": "touch-and-skin-receptors",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "DermNet: Structure of the epidermis",
+        "url": "https://dermnetnz.org/cme/principles/structure-of-the-epidermis",
+        "type": "medical_education",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "touch-and-skin-receptors.md",
+        "entries": [
+          {
+            "entry": 1,
+            "startIndex": 9388,
+            "endIndex": 9617
+          }
+        ],
+        "delivery": "Google Docs text retrieved earlier in this audit; repeat retrieval rate-limited. Original Markdown bytes unavailable.",
+        "reviewNote": "Mass omitted: sources use different definitions and estimates. Original Chudler page retrieved and corroborated for area only."
+      }
+    },
+    {
+      "id": "SDD-REC-EF-SKIN-03-08",
+      "title": "Variation in epidermal thickness",
+      "text": "The epidermis is particularly thick on the palms and soles, and especially thin on the eyelids.",
+      "category": "tactile-textured-sensory",
+      "topic": "touch-and-skin-receptors",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "DermNet: Structure of the epidermis",
+        "url": "https://dermnetnz.org/cme/principles/structure-of-the-epidermis",
+        "type": "medical_education",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "touch-and-skin-receptors.md",
+        "entries": [
+          {
+            "entry": 3,
+            "startIndex": 9761,
+            "endIndex": 9984
+          },
+          {
+            "entry": 8,
+            "startIndex": 10883,
+            "endIndex": 11063
+          }
+        ],
+        "delivery": "Google Docs text retrieved earlier in this audit; repeat retrieval rate-limited. Original Markdown bytes unavailable.",
+        "reviewNote": "Consolidated thickness claims, omitting universal numeric measurements and unverified daily shedding count. Corroboration: https://pmc.ncbi.nlm.nih.gov/articles/PMC5685878/."
+      }
+    },
+    {
+      "id": "SDD-REC-EF-SKIN-09",
+      "title": "Skin as a sensory organ",
+      "text": "The skin is the body's largest sensory organ and detects touch, pain, itch and changes in temperature.",
+      "category": "tactile-textured-sensory",
+      "topic": "touch-and-skin-receptors",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Owens and Lumpkin: Diversification and Specialization of Touch Receptors in Skin (2014)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4031957/",
+        "type": "peer_reviewed_review",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "touch-and-skin-receptors.md",
+        "entries": [
+          {
+            "entry": 9,
+            "startIndex": 11064,
+            "endIndex": 11355
+          }
+        ],
+        "delivery": "Google Docs text retrieved earlier in this audit; repeat retrieval rate-limited. Original Markdown bytes unavailable.",
+        "reviewNote": "General sensory physiology, not clinical advice."
+      }
+    },
+    {
+      "id": "SDD-REC-EF-SKIN-13",
+      "title": "Merkel cells and mouse texture discrimination",
+      "text": "In a 2012 mouse study, animals lacking Merkel cells struggled to distinguish surface textures with their feet but retained texture discrimination using their whiskers.",
+      "category": "tactile-textured-sensory",
+      "topic": "touch-and-skin-receptors",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Maricich et al.: Rodents rely upon Merkel cells for texture discrimination tasks (2012)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3306053/",
+        "type": "primary_study",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "touch-and-skin-receptors.md",
+        "entries": [
+          {
+            "entry": 13,
+            "startIndex": 12107,
+            "endIndex": 12397
+          }
+        ],
+        "delivery": "Google Docs text retrieved earlier in this audit; repeat retrieval rate-limited. Original Markdown bytes unavailable.",
+        "reviewNote": "Animal study only; no extrapolation to humans, product effectiveness or clinical advice. Original review corroborates the limited result."
+      }
+    },
+    {
+      "id": "SDD-REC-F-VELVET-02",
+      "title": "Rod-woven velvet",
+      "text": "In traditional rod-woven velvet, warp threads form loops over removable rods or wires; the loops may be cut or left intact.",
+      "category": "tactile-textured-sensory",
+      "topic": "textures-fabrics-and-velvet",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Melinda Watt: Renaissance Velvet Textiles, Metropolitan Museum of Art (2011)",
+        "url": "https://www.metmuseum.org/ko/essays/renaissance-velvet-textiles",
+        "type": "museum",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "textures-fabrics-and-velvet.md",
+        "entries": [
+          {
+            "entry": 2,
+            "startIndex": 13071,
+            "endIndex": 13329
+          }
+        ],
+        "delivery": "Google Docs text retrieved earlier in this audit; repeat retrieval rate-limited. Original Markdown bytes unavailable.",
+        "reviewNote": "Specific rod weaving technique distinct from baseline SDD-FV-0165 double-cloth cutting method; SDD-REC-F-VELVET-04 describes thread quantity rather than mechanism."
+      }
+    }
+  ],
+  "archiveDisposition": {
+    "skin": {
+      "added": [
+        1,
+        3,
+        8,
+        9,
+        13
+      ],
+      "withheld": [
+        {
+          "entry": 2,
+          "reason": "Source's four-way taxonomy includes mucous membranes; not retained as a general classification of skin."
+        },
+        {
+          "entry": 10,
+          "reason": "Clinical infant care claim; requires specialist review."
+        }
+      ],
+      "remaining": 0,
+      "partialClaimsOmitted": "Skin mass, exact thickness numbers and daily shedding count not retained."
+    },
+    "velvet": {
+      "added": [
+        2
+      ],
+      "withheld": [
+        {
+          "entry": 9,
+          "reason": "Original V&A catalogue blocked and alternate object API inaccessible. Acquisition price and specific date not verified."
+        }
+      ],
+      "remaining": 0
+    }
+  },
+  "validation": {
+    "priorCommit": "cedad3fcebfb2ddcd642663ba9a150bad03238a5",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 60,
+    "priorStagedCount": 199,
+    "comparisonBatchCounts": [
+      298,
+      41,
+      50,
+      63
+    ],
+    "candidateIdMatches": 0,
+    "candidateNormalizedTextMatches": 0,
+    "normalization": "NFKC lowercase and non-alphanumeric runs replaced by spaces",
+    "semanticReview": "Screened all 452 original and staged records in four batches for skin, epidermis, eyelid, Merkel, whisker, itch, velvet, warp, woven, pile and related terms. Existing touch dome and adaptation records do not report mouse texture experiment. Rod technique distinguished from baseline double-cloth technique. Targeted review only.",
+    "syntheticTests": {
+      "allSchema": true,
+      "duplicateIdRejected": true,
+      "duplicateTextRejected": true,
+      "whisperRejected": true,
+      "eligibleRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true
+    },
+    "expectedCombinedCount": 457,
+    "runtimeRegression": "Not run; review-only stage."
+  },
+  "limitations": [
+    "Historical 1387 not reconciled; combined inventory not global semantic certification.",
+    "Library and Drive scoped searches did not yield original social or implementation archives; offline laptop confirmed.",
+    "No original deletion, customer data, publication, reward or paid service."
+  ]
+}
