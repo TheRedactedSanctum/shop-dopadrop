@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-14",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "category": "sensory-rings-chains-wearables",
+      "topic": "history-of-rings-and-jewellery",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-D-RING-05",
+      "title": "The Towton signet ring",
+      "text": "A late-fifteenth-century English gold signet ring found at Towton has a lion engraved on its bezel, according to historical descriptions of the British Museum object.",
+      "source": {
+        "title": "Society of Antiquaries of London, impression from a signet ring, Towton, LDSAL2020.34.76",
+        "url": "https://collections.sal.org.uk/object-ldsal2020-34-76",
+        "type": "institutional_collection",
+        "checkedOn": "2026-12-14",
+        "corroboration": [
+          {
+            "title": "George Frederick Kunz, Rings, historical description of British Museum ring",
+            "url": "https://www.gutenberg.org/files/71428/71428-h/71428-h.htm"
+          },
+          {
+            "title": "Karen Larsdatter, Signet Rings, indexed reference to AF.771",
+            "url": "https://www.larsdatter.com/rings-signet.htm",
+            "access": "Search excerpt; direct open unavailable"
+          }
+        ]
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "archiveSection": "history-of-rings-and-jewellery.md",
+        "path": "spaces/dopaDrop/facts-vault/sensory-rings/history-of-rings-and-jewellery.md",
+        "delivery": "Drive archive text; original workspace markdown bytes not verified",
+        "entry": 5,
+        "additionalRelatedEntries": [
+          6
+        ],
+        "startIndex": 16307,
+        "endIndex": 16939,
+        "reviewNote": "Combined discovery and design entries; omitted unverified ownership, exact battle association and motto. Primary modern museum object page not retrieved; institutional impression and historical description corroborate narrowed claim."
+      }
+    },
+    {
+      "category": "sensory-rings-chains-wearables",
+      "topic": "history-of-rings-and-jewellery",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-D-RING-10",
+      "title": "An engraved gold posy ring",
+      "text": "The British Museum preserves an English gold posy ring from 1600–1799 with a hidden verse comparing the recipient to the stars.",
+      "source": {
+        "title": "British Museum, Gold posy ring, AF.1342, museum partner collection record",
+        "url": "https://artsandculture.google.com/asset/gold-posy-ring/CwFNRw5eR90jdg",
+        "type": "museum_collection",
+        "checkedOn": "2026-12-14"
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "archiveSection": "history-of-rings-and-jewellery.md",
+        "path": "spaces/dopaDrop/facts-vault/sensory-rings/history-of-rings-and-jewellery.md",
+        "delivery": "Drive archive text; original workspace markdown bytes not verified",
+        "entry": 10,
+        "startIndex": 17606,
+        "endIndex": 17873,
+        "reviewNote": "Museum partner record explicitly confirms date, material, place and verse. Paraphrased inscription; omitted unverified maker mark."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "c5d4c876600af4efab46e34aedd76d86b9080355",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 44,
+    "priorStagedCount": 160,
+    "comparisonBatchCounts": [
+      46,
+      55,
+      59
+    ],
+    "method": "Read pinned runtime IMPORTED_FACTS and all 44 recovery/correction JSON files; correction counted as zero additions. Both candidates checked against all 413 prior rows by ID and NFKC/lowercase/non-letter-or-number normalized text. Targeted semantic review screened prior titles, texts and provenance for signet, Ramesses, Towton, posy, intaglio, Roman glass/jewellery, Persian Gulf, counterseal, object IDs, secret seal, Ceres, sardonyx and ring recovery IDs. Distinct from existing Tutankhamun and Ramesses ring records. Not exhaustive cross-pair semantic deduplication.",
+    "candidateIdOrNormalizedTextCollisions": 0,
+    "syntheticTests": {
+      "duplicateIdRejected": true,
+      "duplicateTextRejected": true,
+      "distinctAccepted": true,
+      "batchUnique": true
+    },
+    "expectedCombinedCount": 415,
+    "runtimeRegression": "not executed"
+  },
+  "dispositions": {
+    "ringsEntries5and6": "Consolidated into one narrowed record",
+    "ringsEntry10": "Staged",
+    "ringsEntries3and4": "Pending direct source verification of historical sealing claim",
+    "ringsEntries7to9": "Pending stronger source verification; not counted"
+  },
+  "limitations": [
+    "All 13 Drive archive documents discoverable in source folder. Scoped archive metadata searches did not locate missing social/implementation backups. Laptop reported offline; no local reads.",
+    "Only review branch documentation staged; no runtime import, customer data, production publication, rewards or paid service. Historical 1387 inventory not reconciled."
+  ]
+}
