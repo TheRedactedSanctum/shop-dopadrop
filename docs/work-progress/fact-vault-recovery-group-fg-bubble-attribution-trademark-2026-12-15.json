@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-15",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "category": "tactile-textured-sensory",
+      "topic": "pop-its-and-bubble-wrap-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-FG-BUBBLE-09-10-ATTRIBUTION",
+      "title": "The packaging pitch",
+      "text": "Sealed Air marketer Frederick W. Bowers is credited with proposing and demonstrating Bubble Wrap cushioning for IBM's 1401 computers.",
+      "source": {
+        "title": "Mental Floss, Happy Bubble Wrap Appreciation Day!, 16 November 2012",
+        "url": "https://www.mentalfloss.com/history/bubble-wrap-was-originally-supposed-be-wallpaper",
+        "corroboration": "https://hwfielding.com/2018/04/29/bubble-wrap-begins/",
+        "type": "reputable_secondary_with_family_account",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "Pop-its and bubble wrap history",
+        "delivery": "Google Docs text paragraphs retrieved this run; original Markdown bytes not verified.",
+        "entries": [
+          {
+            "entry": 9,
+            "startIndex": 1952,
+            "endIndex": 2181
+          },
+          {
+            "entry": 10,
+            "startIndex": 2182,
+            "endIndex": 2338
+          }
+        ],
+        "reviewNote": "Previously withheld personal attribution corroborated in the co-inventor's family account. Exact year of IBM adoption is disputed and omitted; existing SDD-REC-FG-BUBBLE-03 covers IBM's application, not the marketer's role."
+      }
+    },
+    {
+      "category": "tactile-textured-sensory",
+      "topic": "pop-its-and-bubble-wrap-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-FG-BUBBLE-12-TRADEMARK",
+      "title": "A branded name",
+      "text": "The United States registered the BUBBLE WRAP trademark to Sealed Air Corporation for cushioning packaging material on 2 August 1983, under registration number 1,247,076.",
+      "source": {
+        "title": "USPTO trademark certificate, registration 1,247,076, reproduced on page 3 of TTAB filing",
+        "url": "https://ttabvue.uspto.gov/ttabvue/ttabvue-78272620-EXT-5.pdf#page=3",
+        "corroboration": "https://www.sealedair.com/products/brand/bubble-wrap",
+        "type": "government_primary_document",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "Pop-its and bubble wrap history",
+        "delivery": "Google Docs text paragraphs retrieved this run; original Markdown bytes not verified.",
+        "entries": [
+          {
+            "entry": 12,
+            "startIndex": 2579,
+            "endIndex": 2740
+          }
+        ],
+        "reviewNote": "Brand claim previously subsumed into general history; verified specific historical registration from certificate image. Not a claim of first use or first-ever registration."
+      }
+    }
+  ],
+  "disposition": {
+    "bubble7": "Shower curtain detail corroborated by Smithsonian and Sealed Air; still overlaps SDD-FV-0250, no separate fact.",
+    "bubble9_10": "Consolidated into distinct attribution; no exact IBM adoption year asserted.",
+    "bubble12": "Accepted with historical certificate evidence.",
+    "bubble4_11": "Still withheld; no independently supported most-common dimension or dated revenue figure."
+  },
+  "validation": {
+    "priorCommit": "2a382f558744ae3faec4cbcffd3c662684d23b7b",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorJsonFilesParsed": 66,
+    "priorStagedBatchCounts": [
+      46,
+      55,
+      62,
+      46
+    ],
+    "priorStagedCount": 209,
+    "priorCombinedCount": 462,
+    "screening": "All 66 prior work-progress JSON files parsed in four batches. Staged records searched by bubble wrap, shower curtain, Bowers, Sealed Air and FG-BUBBLE (six matches); all runtime records parsed and related claims reviewed. No exact candidate ID or normalized-text match among runtime and six matching staged records; exact candidate IDs and texts necessarily match at least one screening term. Targeted semantic review, not exhaustive.",
+    "normalization": "NFKC lowercase; punctuation and whitespace collapsed",
+    "syntheticTests": {
+      "bothAccepted": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "eligibleRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true,
+      "candidatePairDistinct": true
+    },
+    "syntheticTestScope": "253 runtime records plus six relevant staged records; synthetic duplicate and required-field checks only",
+    "combinedExpected": 464,
+    "runtimeRegression": "Not run; runtime file unchanged before write."
+  },
+  "limitations": [
+    "Historical corpus and original social/implementation archives remain unreconciled. Scoped Library and Drive searches did not recover them in this run.",
+    "Laptop offline per current device list.",
+    "Original Markdown bytes unavailable; recovered text from Google Docs.",
+    "Combined count is not global semantic uniqueness certification.",
+    "No originals deleted, no production publish, no customer data or reward activity. No paid external research services invoked."
+  ]
+}
