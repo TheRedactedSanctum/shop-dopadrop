@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-15",
+  "status": "verified_archive_additions_review_only",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-E-CHEW-09-10",
+      "title": "Infant teething medication safety",
+      "text": "The FDA warns against using topical numbing medicines containing benzocaine or lidocaine for teething pain in infants and young children because they have little demonstrated benefit and can cause serious harm.",
+      "category": "chew-oral-sensory",
+      "topic": "chewelry-and-silicone-safety",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "FDA: Safely Soothing Teething Pain in Infants and Children",
+        "url": "https://www.fda.gov/consumers/consumer-updates/safely-soothing-teething-pain-infants-and-children",
+        "type": "government",
+        "locator": "Topical Drugs and Teething Jewelry Used for Teething Have Risks",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "archiveSection": "chewelry-and-silicone-safety.md",
+        "entries": [
+          9,
+          10
+        ],
+        "delivery": "Google Docs tab text; original Markdown bytes unavailable",
+        "reviewNote": "Consolidated two related warnings; excluded dosage, mechanisms and injury detail. Preventive guidance only, not a product recommendation."
+      }
+    }
+  ],
+  "archiveDisposition": {
+    "chewelry": {
+      "newlyAddressed": [
+        1,
+        6,
+        9,
+        10
+      ],
+      "remaining": [],
+      "decisions": [
+        {
+          "entries": [
+            1,
+            6
+          ],
+          "status": "not_added_overlap",
+          "reason": "Amber necklace description and reported harms overlap existing SDD-REC-E-CHEW-02-05; no additional standalone product claim needed."
+        },
+        {
+          "entries": [
+            9,
+            10
+          ],
+          "status": "consolidated_staged",
+          "id": "SDD-REC-E-CHEW-09-10"
+        }
+      ]
+    },
+    "oral": {
+      "newlyAddressed": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        10,
+        11,
+        13
+      ],
+      "remaining": [],
+      "decisions": [
+        {
+          "entries": [
+            2,
+            3
+          ],
+          "status": "withheld_safety_context",
+          "reason": "Public health source confirms general clinical guidance but object-size and passage-time details are inappropriate as standalone retail facts and could encourage unsafe self-triage. Existing SDD-REC-E-ORAL-04 covers safety."
+        },
+        {
+          "entries": [
+            5,
+            6,
+            10,
+            11
+          ],
+          "status": "withheld_efficacy",
+          "reason": "Practice advice and product suggestions are not sufficient evidence of therapeutic efficacy or safety for store products. Not independently source-verified in this run."
+        },
+        {
+          "entries": [
+            7,
+            13
+          ],
+          "status": "withheld_clinical_review",
+          "reason": "Broad developmental associations and possible causes are not sufficiently specific or independently verified here; avoid implying diagnosis or causation. Original entries preserved in archive."
+        }
+      ]
+    }
+  },
+  "validation": {
+    "priorCommit": "7081f45f59a26dea2157219396307c32c8dde406",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 56,
+    "priorStagedCount": 186,
+    "comparisonBatchCounts": [
+      39,
+      38,
+      50,
+      59
+    ],
+    "candidateIdReview": "All 186 staged IDs enumerated in four batches; candidate ID absent.",
+    "semanticReview": "Screened baseline and all staged records for relevant medication, chewing, swallowing and teething terms; no existing medication safety warning found. Existing amber necklace warning excluded as overlap. Targeted review, not exhaustive global semantic deduplication.",
+    "normalizedTextReview": "Candidate checked programmatically against all 253 runtime texts; staged text comparison targeted to keyword-matching records, not exhaustive global normalized-text comparison.",
+    "syntheticTests": {
+      "normalization": true,
+      "baselineCount": true,
+      "baselineId": true,
+      "baselineText": true,
+      "learningOnly": true,
+      "httpsSource": true,
+      "provenance": true
+    },
+    "combinedExpectedCount": 440,
+    "runtimeRegression": "not executed"
+  },
+  "limitations": [
+    "Other research document retrieval returned HTTP 429; 13 documents remain discoverable. Original social and implementation archives not found in Library searches; Desktop Commander reports laptop offline.",
+    "Withheld oral claims are editorial dispositions, not verified facts. Original archive remains unchanged.",
+    "No production import, rewards, customer data, publication or paid service."
+  ]
+}
