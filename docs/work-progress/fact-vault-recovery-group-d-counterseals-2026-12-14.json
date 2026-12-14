@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-14",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "category": "sensory-rings-chains-wearables",
+      "topic": "history-of-rings-and-jewellery",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-D-RING-07",
+      "title": "Medieval signet rings and counterseals",
+      "text": "Medieval signet rings were used for personal correspondence and sometimes to impress a smaller counterseal on the reverse of another seal.",
+      "source": {
+        "title": "As a Seal or a Sign: Bishops' Rings and Their Metaphors, chapter 6, Project MUSE",
+        "url": "https://muse.jhu.edu/chapter/4244023",
+        "type": "academic_book_chapter",
+        "checkedOn": "2026-12-14",
+        "corroboration": [
+          {
+            "title": "The National Archives, Seals research guide",
+            "url": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/seals/"
+          },
+          {
+            "title": "Durham University, Catalogue of the medieval seals in the Durham Cathedral Muniments",
+            "url": "https://reed.dur.ac.uk/xtf/view?docId=ark%2F32150_s1vh53wv76d.xml"
+          }
+        ]
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "archiveSection": "history-of-rings-and-jewellery.md",
+        "path": "spaces/dopaDrop/facts-vault/sensory-rings/history-of-rings-and-jewellery.md",
+        "delivery": "Drive archive text; original workspace markdown bytes not verified",
+        "entry": 7,
+        "startIndex": 16939,
+        "endIndex": 17196,
+        "reviewNote": "Previously withheld. Academic chapter and Durham catalogue support personal correspondence and counterseals, with National Archives confirming the definition. Omitted broad claim about popularity around 1400 because usage varies by seal type and period."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "e7cef554df463da674d55a8d911800a14732b572",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 46,
+    "priorStagedCount": 164,
+    "comparisonBatchCounts": [
+      45,
+      42,
+      56,
+      21
+    ],
+    "candidateIdOrNormalizedTextCollisions": 0,
+    "method": "Pinned runtime JSON array parsed and all 46 recovery/correction files parsed in four batches. Candidate compared against all 417 prior rows using exact ID and NFKC, lowercase, Unicode letter/number normalization. Targeted semantic review returned four related records: Ramesses II ring, Egyptian mud sealing, medieval Roman gem secret seal, Towton lion ring; each describes an object or ancient sealing practice rather than medieval counterseal use. Not exhaustive cross-pair semantic deduplication.",
+    "syntheticTests": {
+      "duplicateIdRejected": true,
+      "duplicateTextRejected": true,
+      "distinctAccepted": true
+    },
+    "expectedCombinedCount": 418,
+    "runtimeRegression": "not executed"
+  },
+  "dispositions": {
+    "ringsEntry7": "Recovered narrowly supported claim; no longer withheld as a whole. Date/popularity detail omitted."
+  },
+  "limitations": [
+    "Drive title search returned the existing 13 research documents but no named social, implementation or backup archive. Library search found existing CSV exports; full CSV comparison not performed this run. Device list showed laptop offline.",
+    "Review-only branch; no runtime import, customer data, publication, rewards, paid external services or original deletion. Historical 1387 inventory not reconciled."
+  ]
+}
