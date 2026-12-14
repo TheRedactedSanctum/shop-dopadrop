@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-14",
+  "status": "verified_archive_additions_review_only",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-E-GUM-03",
+      "title": "Chicle before commercial gum",
+      "text": "Ancient Maya and Aztec peoples used chicle, the natural latex of the sapodilla tree, as chewing gum.",
+      "category": "chew-oral-sensory",
+      "topic": "chewing-gum-history-and-science",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Jennifer P. Mathews, Chicle Gum and Popular Culture in the Americas (2022)",
+        "url": "https://academic.oup.com/edited-volume/61800/chapter-abstract/546346426",
+        "type": "academic_reference",
+        "locator": "Abstract",
+        "checkedOn": "2026-12-14"
+      },
+      "provenance": {
+        "documentId": "1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0",
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "revisionId": "AHj4eMSDFhogqZ0sOipIiPdq39Gz9CeCBeF2_I0pMbRu7DEd8x5pWR_eHHzpk7f4i5WizVn8kzrhc-T7ynAqhiVWq3DPfsf_cVLN9E6fmA",
+        "archiveSection": "chewing-gum-history-and-science.md",
+        "entries": [
+          {
+            "entry": 3,
+            "startIndex": 4311,
+            "endIndex": 4446
+          }
+        ],
+        "delivery": "Drive archive text; original Markdown bytes not verified",
+        "reviewNote": "Corroborates the original historical claim; distinct from the Belizean stamp record SDD-FV-0228. No precise duration claimed."
+      }
+    },
+    {
+      "id": "SDD-REC-E-GUM-07-10",
+      "title": "Historical review of chewing gum research",
+      "text": "A 2011 review of chewing gum studies reported more consistent findings for perceived alertness than for cognitive performance, while the evidence on acute stress was less clear.",
+      "category": "chew-oral-sensory",
+      "topic": "chewing-gum-history-and-science",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Allen and Smith, A review of the evidence that chewing gum affects stress, alertness and cognition (2011)",
+        "url": "https://orca.cardiff.ac.uk/id/eprint/31109/",
+        "type": "academic_review_abstract",
+        "locator": "Repository abstract",
+        "checkedOn": "2026-12-14"
+      },
+      "provenance": {
+        "documentId": "1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0",
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "revisionId": "AHj4eMSDFhogqZ0sOipIiPdq39Gz9CeCBeF2_I0pMbRu7DEd8x5pWR_eHHzpk7f4i5WizVn8kzrhc-T7ynAqhiVWq3DPfsf_cVLN9E6fmA",
+        "archiveSection": "chewing-gum-history-and-science.md",
+        "entries": [
+          {
+            "entry": 7,
+            "startIndex": 5072,
+            "endIndex": 5417
+          },
+          {
+            "entry": 8,
+            "startIndex": 5418,
+            "endIndex": 5564
+          },
+          {
+            "entry": 9,
+            "startIndex": 5565,
+            "endIndex": 5721
+          },
+          {
+            "entry": 10,
+            "startIndex": 5722,
+            "endIndex": 5848
+          }
+        ],
+        "delivery": "Drive archive text; original Markdown bytes not verified",
+        "reviewNote": "Consolidates related findings into one dated research-history record; omits therapeutic efficacy and untested duration hypothesis. Not a recommendation or current consensus."
+      }
+    },
+    {
+      "id": "SDD-REC-E-GUM-12",
+      "title": "Historical etiquette around chicle",
+      "text": "Sixteenth-century accounts describe Aztec social conventions that discouraged some adults from chewing chicle in public.",
+      "category": "chew-oral-sensory",
+      "topic": "chewing-gum-history-and-science",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Smithsonian Magazine, A Brief History of Chewing Gum (2009)",
+        "url": "https://www.smithsonianmag.com/arts-culture/a-brief-history-of-chewing-gum-61020195/",
+        "type": "museum_publication",
+        "locator": "Discussion of Bernardino de Sahagún's observations",
+        "checkedOn": "2026-12-14"
+      },
+      "provenance": {
+        "documentId": "1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0",
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "revisionId": "AHj4eMSDFhogqZ0sOipIiPdq39Gz9CeCBeF2_I0pMbRu7DEd8x5pWR_eHHzpk7f4i5WizVn8kzrhc-T7ynAqhiVWq3DPfsf_cVLN9E6fmA",
+        "archiveSection": "chewing-gum-history-and-science.md",
+        "entries": [
+          {
+            "entry": 12,
+            "startIndex": 6255,
+            "endIndex": 6578
+          }
+        ],
+        "delivery": "Drive archive text; original Markdown bytes not verified",
+        "reviewNote": "Also corroborated by https://www.latamrob.com/chopping-and-chewing-qa-with-jennifer-mathews/ and the archive's History article. The sources differ on exact social categories; omit detailed restrictions and do not endorse historical judgments."
+      }
+    },
+    {
+      "id": "SDD-REC-E-ORAL-01",
+      "title": "Oral sensory development in childhood",
+      "text": "The Royal Children's Hospital Melbourne describes mouthing objects in early childhood as a normal part of sensory development.",
+      "category": "chew-oral-sensory",
+      "topic": "oral-sensory-seeking",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Royal Children's Hospital Melbourne, Kids Health Info: Swallowed objects (reviewed April 2026)",
+        "url": "https://www.rch.org.au/kidsinfo/fact_sheets/Swallowed_%28ingested%29_foreign_bodies/",
+        "type": "public_health",
+        "locator": "What is a swallowed object?",
+        "checkedOn": "2026-12-14"
+      },
+      "provenance": {
+        "documentId": "1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0",
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "revisionId": "AHj4eMSDFhogqZ0sOipIiPdq39Gz9CeCBeF2_I0pMbRu7DEd8x5pWR_eHHzpk7f4i5WizVn8kzrhc-T7ynAqhiVWq3DPfsf_cVLN9E6fmA",
+        "archiveSection": "oral-sensory-seeking.md",
+        "entries": [
+          {
+            "entry": 1,
+            "startIndex": 322,
+            "endIndex": 624
+          }
+        ],
+        "delivery": "Drive archive text; original Markdown bytes not verified",
+        "reviewNote": "Descriptive developmental fact only, not encouragement to mouth objects, product advice, or ingestion guidance."
+      }
+    }
+  ],
+  "archiveDisposition": {
+    "gum": {
+      "numberedEntries": 14,
+      "previouslyStaged": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        11,
+        13,
+        14
+      ],
+      "newlyAddressed": [
+        3,
+        7,
+        8,
+        9,
+        10,
+        12
+      ],
+      "consolidated": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "oral": {
+      "numberedEntries": 13,
+      "newlyAddressed": [
+        1
+      ],
+      "remaining": "2–13 require duplicate, safety and source review"
+    }
+  },
+  "validation": {
+    "priorCommit": "843a9210a30f02470d98102bd0e81cab44545748",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 52,
+    "priorStagedCount": 175,
+    "comparisonBatchCounts": [
+      39,
+      38,
+      56,
+      42
+    ],
+    "priorStagedScreen": "All 175 staged records parsed and IDs inspected in four batches; all candidate texts contain gum, chicle or mouthing, included in the case-insensitive keyword screen. No exact normalized candidate text or ID found in screened results. This is a targeted candidate screen, not an exhaustive global comparison.",
+    "semanticReview": "Compared related records including runtime SDD-FV-0228 and 0229 and prior gum history batch; ancient usage distinct from stamp or patent, etiquette distinct from history, review distinct from material/history, oral development distinct from other stimming studies. No claim of full semantic deduplication.",
+    "syntheticTests": {
+      "baselineCount": true,
+      "baselineBlob": true,
+      "baselineClear": true,
+      "candidateDistinct": true,
+      "duplicateIdRejected": true,
+      "normalizedTextRejected": true,
+      "learningOnly": true,
+      "categoryExists": true,
+      "provenanceMatches": true
+    },
+    "combinedExpectedCount": 432,
+    "runtimeRegression": "not executed"
+  },
+  "limitations": [
+    "13 Symphony documents located; original social and implementation archives not found in scoped Library/Drive searches. Local device listed offline.",
+    "The 1387 historical reported total is not reconciled. No runtime imports, publishing, customer data, rewards or paid external services."
+  ]
+}
