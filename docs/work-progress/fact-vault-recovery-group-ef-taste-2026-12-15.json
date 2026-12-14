@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-15",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-EF-TASTE-02",
+      "title": "Taste buds beyond the tongue",
+      "text": "Taste buds occur not just on the tongue, but also on the roof of the mouth and in the throat.",
+      "category": "chew-oral-sensory",
+      "topic": "taste-texture-and-the-tongue",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "NIDCD: Taste Disorders",
+        "url": "https://www.nidcd.nih.gov/health/taste-disorders?nav=tw",
+        "type": "public_health",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "taste-texture-and-the-tongue.md",
+        "entries": [
+          {
+            "entry": 2,
+            "startIndex": 1027,
+            "endIndex": 1202
+          }
+        ],
+        "delivery": "Google Docs text; original Markdown bytes unavailable",
+        "reviewNote": "Corroborated with NIH rather than the archive's Harvard article."
+      }
+    },
+    {
+      "id": "SDD-REC-EF-TASTE-04",
+      "title": "Sour taste research",
+      "text": "In 2006 researchers identified a population of cells involved in sour taste in mice; later studies established OTOP1 as the proton channel responsible for sour taste transduction.",
+      "category": "chew-oral-sensory",
+      "topic": "taste-texture-and-the-tongue",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Huang et al. 2006; Liman and Kinnamon, Sour taste: receptors, cells and circuits (2021)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7943026/",
+        "type": "peer_reviewed_review",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "taste-texture-and-the-tongue.md",
+        "entries": [
+          {
+            "entry": 4,
+            "startIndex": 1449,
+            "endIndex": 1673
+          }
+        ],
+        "delivery": "Google Docs text; original Markdown bytes unavailable",
+        "reviewNote": "Archive's claim that the receptor was conclusively identified in 2006 is corrected; historical study https://pubmed.ncbi.nlm.nih.gov/16929298/ and later review distinguish cell identification from receptor identification."
+      }
+    },
+    {
+      "id": "SDD-REC-EF-TASTE-05-06",
+      "title": "Umami chemistry and foods",
+      "text": "Glutamate contributes to umami in foods such as tomatoes, mushrooms and cheese; the nucleotides GMP and IMP can enhance its savoury taste.",
+      "category": "chew-oral-sensory",
+      "topic": "taste-texture-and-the-tongue",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Molecular insights into human taste perception and umami tastants (2022); Pharmacology of the Umami Taste Receptor (2022)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35301715",
+        "type": "peer_reviewed_review",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "taste-texture-and-the-tongue.md",
+        "entries": [
+          {
+            "entry": 5,
+            "startIndex": 1674,
+            "endIndex": 2080
+          },
+          {
+            "entry": 6,
+            "startIndex": 2081,
+            "endIndex": 2270
+          }
+        ],
+        "delivery": "Google Docs text; original Markdown bytes unavailable",
+        "reviewNote": "Britannica archive URL inaccessible; independently corroborated food examples at https://pubmed.ncbi.nlm.nih.gov/33580387/; combined entries to avoid unnecessary overlap."
+      }
+    },
+    {
+      "id": "SDD-REC-EF-TASTE-10",
+      "title": "Variation in bitter perception",
+      "text": "The NIH reports that in the United States about a quarter of people perceive PTC as extremely bitter, half have intermediate sensitivity and a quarter cannot taste it.",
+      "category": "chew-oral-sensory",
+      "topic": "taste-texture-and-the-tongue",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "NIDCD: Quick Statistics About Taste and Smell",
+        "url": "https://www.nidcd.nih.gov/health/statistics/quick-statistics-taste-smell",
+        "type": "public_health",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "taste-texture-and-the-tongue.md",
+        "entries": [
+          {
+            "entry": 10,
+            "startIndex": 3513,
+            "endIndex": 3951
+          }
+        ],
+        "delivery": "Google Docs text; original Markdown bytes unavailable",
+        "reviewNote": "Population-specific approximation, not a universal prevalence or instruction to test chemicals."
+      }
+    }
+  ],
+  "archiveDisposition": {
+    "added": [
+      2,
+      4,
+      5,
+      6,
+      10
+    ],
+    "duplicate": [
+      {
+        "entry": 1,
+        "existing": "SDD-FV-0026"
+      },
+      {
+        "entry": 3,
+        "existing": "SDD-FV-0025"
+      }
+    ],
+    "pending": [
+      7,
+      8,
+      9,
+      11,
+      12
+    ],
+    "note": "Entries 1 and 3 main claims already covered; incidental anatomical and food examples not separately approved. Other sections not fully reconciled."
+  },
+  "validation": {
+    "priorCommit": "269f8ce562dea1dde7c0d607b36e94a5d8e5bd92",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "baselineUniqueIds": 253,
+    "baselineUniqueNormalizedTexts": 253,
+    "priorFilesRead": 57,
+    "priorStagedCount": 187,
+    "comparisonBatchCounts": [
+      253,
+      55,
+      56,
+      76
+    ],
+    "candidateIdMatches": 0,
+    "candidateNormalizedTextMatches": 0,
+    "semanticReview": "Keyword screening of all 440 prior records for taste, tongue, umami, bitter, sour, glutamate, nucleotide, proton, PTC, roof of mouth, throat and related terms; manually reviewed returned hits. Existing basic taste and tongue map records excluded. Targeted candidate review, not global semantic deduplication.",
+    "normalization": "NFKC lowercase, non-letter/non-number runs to space, trim",
+    "syntheticTests": {
+      "candidateIds": true,
+      "candidateTexts": true,
+      "learningOnly": true,
+      "sourceMetadata": true,
+      "provenance": true,
+      "duplicateId": true,
+      "duplicateText": true
+    },
+    "expectedCombinedCount": 444,
+    "runtimeRegression": "Not run"
+  },
+  "limitations": [
+    "Original social and implementation archives not found in current Library search; laptop offline per device list. Research document access recovered; original Markdown bytes and historical 1387 total not reconciled.",
+    "No production import, publishing, rewards, customer data or paid service."
+  ]
+}
