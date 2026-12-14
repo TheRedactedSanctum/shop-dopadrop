@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-14",
+  "status": "archive_reconciled_no_new_facts",
+  "checkpointCommit": "4a9fa4d513b944e1553c7d9008a390a27894ae49",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "historicalReportedTotal": 1387,
+  "priorCheckpoint": {
+    "baseline": 253,
+    "staged": 165,
+    "combined": 418,
+    "stagedRecountedThisRun": false
+  },
+  "exports": [
+    {
+      "name": "Shop-DopaDrop-Fact-Vault(2).csv",
+      "fileId": "file_0000000053b881fa9e7dcb4f4061d0b9",
+      "bytes": 96240,
+      "sha256": "bc36a8d242b6a80e269cd8347a68827eef9986db3125ce44d4156933fdfe1234",
+      "rows": 253
+    },
+    {
+      "name": "Shop-DopaDrop-Fact-Vault(3).csv",
+      "fileId": "file_000000004ee081fa8558fe1ed6d99386",
+      "bytes": 96240,
+      "sha256": "bc36a8d242b6a80e269cd8347a68827eef9986db3125ce44d4156933fdfe1234",
+      "rows": 253
+    },
+    {
+      "name": "Shop-DopaDrop-Fact-Vault-Topic-Index(3).csv",
+      "fileId": "file_000000001d4481faac8c69e89248e017",
+      "bytes": 17573,
+      "sha256": "5a80934b1f3a7a18b12cea8b47943a6183626230a1f485830f6d5d63e13ed788",
+      "rows": 289
+    }
+  ],
+  "validation": {
+    "runtimeRows": 253,
+    "runtimeUniqueIds": 253,
+    "runtimeUniqueNormalizedTexts": 253,
+    "csvRows": 253,
+    "csvUniqueIds": 253,
+    "csvUniqueNormalizedTexts": 253,
+    "unmatchedNormalizedTexts": 0,
+    "fieldMismatches": 0,
+    "fieldsCompared": [
+      "text",
+      "title",
+      "category",
+      "topic",
+      "tags",
+      "lane",
+      "eligible",
+      "reviewStatus",
+      "sourceType",
+      "sourceTitle",
+      "sourceUrl",
+      "sourceCheckedOn"
+    ],
+    "method": "Materialized original CSV bytes; Python csv.DictReader and SHA-256 used on all three files. Independently parsed full file-service CSV text and pinned GitHub IMPORTED_FACTS JSON array in JavaScript. Compared by ID, NFKC/lowercase/Unicode letter-number normalized text, and 12 additional shared fields; equal full text resolves semantic overlap for these copies. Category display labels absent from runtime and not compared.",
+    "csvEligibility": {
+      "whisper": 190,
+      "learn": 63
+    },
+    "topicRows": 289,
+    "compiledTopics": 203,
+    "backlogTopics": 86,
+    "compiledFactCountSum": 253,
+    "topicCountMismatches": 0,
+    "runtimeTopicsMissingFromIndex": 0,
+    "newFacts": 0,
+    "runtimeRegression": "not executed"
+  },
+  "disposition": "Both fact CSVs are byte-identical copies of the baseline; topic index is a planning inventory and supplies no additional fact text. No record added or eligibility changed.",
+  "limitations": [
+    "Historical reported total remains unverified as unique facts; no subtraction treated as missing facts.",
+    "The 165 staged additions were not independently recounted in this run; exact duplicate CSVs do not require comparison with staged additions to reject them.",
+    "Laptop listed offline; original social/implementation archives not retrieved. Drive title search still returns research documents and unrelated project files; not an exhaustive workspace audit.",
+    "No source re-verification of already-imported facts performed; no runtime import, customer data access, publishing, rewards, original deletion or paid external services."
+  ]
+}
