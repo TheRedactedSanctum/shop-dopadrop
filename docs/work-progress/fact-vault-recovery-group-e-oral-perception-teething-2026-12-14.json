@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-14",
+  "status": "verified_archive_additions_review_only",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-E-ORAL-08-12",
+      "title": "Oral stereognosis",
+      "text": "Touch-sensitive structures in the mouth allow people to distinguish an object's size, shape and texture without seeing it, a capacity called oral stereognosis.",
+      "category": "chew-oral-sensory",
+      "topic": "oral-sensory-seeking",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Dahan et al., Oral perception in tongue thrust and other oral habits (2000)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11029733/",
+        "type": "peer_reviewed_abstract",
+        "locator": "Abstract; shape and texture",
+        "checkedOn": "2026-12-14",
+        "corroboration": [
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jtxs.12849",
+          "https://pubmed.ncbi.nlm.nih.gov/25284337/",
+          "https://pubmed.ncbi.nlm.nih.gov/7493504/",
+          "https://www.cela.org.au/publications/amplify-blog/apr-2023/focus-on-oral-sensory-seeking"
+        ]
+      },
+      "provenance": {
+        "documentId": "1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0",
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "revisionId": "AHj4eMSDFhogqZ0sOipIiPdq39Gz9CeCBeF2_I0pMbRu7DEd8x5pWR_eHHzpk7f4i5WizVn8kzrhc-T7ynAqhiVWq3DPfsf_cVLN9E6fmA",
+        "archiveSection": "oral-sensory-seeking.md",
+        "entries": [
+          {
+            "entry": 8,
+            "startIndex": 2112,
+            "endIndex": 2324
+          },
+          {
+            "entry": 12,
+            "startIndex": 2944,
+            "endIndex": 3366
+          }
+        ],
+        "delivery": "Drive archive text; original Markdown bytes not verified",
+        "reviewNote": "Merged overlapping descriptions of tactile perception and oral receptors. The original Greenwich PDF was not independently retrieved; the CELA passage and independent scientific reviews corroborate the narrowed claim. No suggestions about putting objects in the mouth or product use retained."
+      }
+    },
+    {
+      "id": "SDD-REC-E-ORAL-09",
+      "title": "Chewing and teething",
+      "text": "Increased chewing or gnawing is among the behaviours that can accompany the eruption of a baby's first teeth.",
+      "category": "chew-oral-sensory",
+      "topic": "oral-sensory-seeking",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "NHS, Baby teething symptoms",
+        "url": "https://www.nhs.uk/baby/babys-development/teething/baby-teething-symptoms/",
+        "type": "public_health",
+        "locator": "Teething symptoms",
+        "checkedOn": "2026-12-14",
+        "corroboration": [
+          "https://www.schn.health.nsw.gov.au/kids-health-hub/growth-and-development/babies/dental-hygiene"
+        ]
+      },
+      "provenance": {
+        "documentId": "1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0",
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "revisionId": "AHj4eMSDFhogqZ0sOipIiPdq39Gz9CeCBeF2_I0pMbRu7DEd8x5pWR_eHHzpk7f4i5WizVn8kzrhc-T7ynAqhiVWq3DPfsf_cVLN9E6fmA",
+        "archiveSection": "oral-sensory-seeking.md",
+        "entries": [
+          {
+            "entry": 9,
+            "startIndex": 2325,
+            "endIndex": 2483
+          }
+        ],
+        "delivery": "Drive archive text; original Markdown bytes not verified",
+        "reviewNote": "Independent clinical guidance supports descriptive observation; not a diagnostic rule or advice about objects to chew. Original Greenwich PDF not independently retrieved."
+      }
+    }
+  ],
+  "archiveDisposition": {
+    "oral": {
+      "numberedEntries": 13,
+      "previouslyStaged": [
+        1
+      ],
+      "newlyAddressed": [
+        8,
+        9,
+        12
+      ],
+      "consolidated": [
+        8,
+        12
+      ],
+      "remaining": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        13
+      ],
+      "note": "Remaining entries not approved; safety-sensitive guidance, diagnostic associations and product claims require separate editorial assessment."
+    }
+  },
+  "validation": {
+    "priorCommit": "03456a7464135c5ad0d13fa3d50c9d3fc7490b3c",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "baselineUniqueIds": 253,
+    "baselineUniqueNormalizedTexts": 253,
+    "priorFilesRead": 53,
+    "priorStagedCount": 179,
+    "comparisonBatchCounts": [
+      45,
+      41,
+      57,
+      36
+    ],
+    "candidateIdHits": 0,
+    "candidateNormalizedTextHits": 0,
+    "semanticReview": "Targeted keyword screen of all staged and baseline texts/titles for oral, mouth, teeth, teething, tongue, stereognos, tactile receptor, shape recognition and sensory seeking. Previous oral entry 01 concerns general early childhood mouthing, distinct from oral tactile perception and teething. No claim of exhaustive semantic deduplication or independent global staged uniqueness.",
+    "syntheticTests": {
+      "casePunctuationNormalization": true,
+      "differentTextPreserved": true,
+      "idCollisionDetected": true,
+      "normalizedCollisionDetected": true
+    },
+    "combinedExpectedCount": 434,
+    "runtimeRegression": "not executed"
+  },
+  "limitations": [
+    "Drive search found no matching social or implementation fact-vault file names; Library search surfaced previously known exports. Thirteen research documents discoverable. Desktop Commander reported device offline; no local inspection performed.",
+    "Historical total unreconciled. No runtime changes, publication, reward issuance, customer data access or paid external services."
+  ]
+}
