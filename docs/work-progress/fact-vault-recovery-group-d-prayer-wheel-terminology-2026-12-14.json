@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-14",
+  "status": "verified_archive_additions_review_only",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "category": "sensory-rings-chains-wearables",
+      "topic": "spinner-rings-and-meditation-jewellery",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-D-WHEEL-04",
+      "title": "Mantras in Tibetan prayer wheels",
+      "text": "The Rubin Museum identifies Om mani padme hum, associated with the bodhisattva Avalokiteshvara, as the mantra most commonly used in Tibetan prayer wheels.",
+      "source": {
+        "title": "Elena Pakhoutova, Prayer Wheel: Accumulating Merit Every Day, Project Himalayan Art, Rubin Museum (2023)",
+        "url": "https://rubinmuseum.org/projecthimalayanart/essays/prayer-wheel/",
+        "type": "museum_essay",
+        "checkedOn": "2026-12-14",
+        "locator": "Essay paragraph beginning with the most popular mantra; museum HTML line 70"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "archiveSection": "spinner-rings-and-meditation-jewellery.md",
+        "delivery": "Drive archive text; original workspace Markdown bytes not recovered",
+        "originalArchiveCheckedOn": "2026-11-23",
+        "entry": 4,
+        "startIndex": 1636,
+        "endIndex": 1844,
+        "reviewNote": "Historical religious practice, not a therapeutic or spinner-ring lineage claim. Omitted unsupported broad ranking of deity popularity."
+      }
+    },
+    {
+      "category": "sensory-rings-chains-wearables",
+      "topic": "spinner-rings-and-meditation-jewellery",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-D-WHEEL-07",
+      "title": "English terminology for prayer wheels",
+      "text": "Art historian Elena Pakhoutova notes that the English expression prayer wheel is a coined label rather than an equivalent of the indigenous terminology.",
+      "source": {
+        "title": "Elena Pakhoutova, Prayer Wheel: Accumulating Merit Every Day, Project Himalayan Art, Rubin Museum (2023)",
+        "url": "https://rubinmuseum.org/projecthimalayanart/essays/prayer-wheel/",
+        "type": "museum_essay",
+        "checkedOn": "2026-12-14",
+        "locator": "Footnote 13; museum HTML line 165"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "archiveSection": "spinner-rings-and-meditation-jewellery.md",
+        "delivery": "Drive archive text; original workspace Markdown bytes not recovered",
+        "originalArchiveCheckedOn": "2026-11-23",
+        "entry": 7,
+        "startIndex": 2512,
+        "endIndex": 2847,
+        "reviewNote": "Narrowed original etymological explanation to the explicit statement in the museum essay; original Winder attribution not independently rechecked."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "6593ad2e78b0217a717c10167ebe1094c3ad45bb",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "baselineUniqueIds": 253,
+    "baselineUniqueNormalizedTexts": 253,
+    "priorFilesRead": 48,
+    "priorStagedCount": 165,
+    "comparisonBatchCounts": [
+      27,
+      19,
+      20,
+      24,
+      39,
+      36
+    ],
+    "candidateIdOrNormalizedTextCollisions": 0,
+    "semanticReview": {
+      "method": "Keyword screen across all 418 baseline and staged rows for prayer wheel, lakkhor, mantra, Winder, Pakhoutova, Tibetan, Avalokiteshvara; reviewed four returned records. Existing 01 covers daily use and recitation, 02 mantra quantities, 05 proposed cabinet predecessor, 06 wind/water power. New entries concern specific mantra and English terminology respectively. Targeted review only, not exhaustive all-pairs semantic deduplication.",
+      "relatedIds": [
+        "SDD-REC-D-WHEEL-01",
+        "SDD-REC-D-WHEEL-02",
+        "SDD-REC-D-WHEEL-05",
+        "SDD-REC-D-WHEEL-06"
+      ]
+    },
+    "syntheticTests": {
+      "duplicateIdRejected": true,
+      "duplicateTextRejected": true,
+      "distinctAccepted": true,
+      "learningOnly": true,
+      "sourceAndProvenancePresent": true
+    },
+    "combinedExpectedCount": 420,
+    "runtimeRegression": "not executed"
+  },
+  "additionalArchiveChecks": {
+    "method": "Materialized seven previously not counted in latest CSV reconciliation plus two topic index/count copies; SHA-256 via container; read both backup contents and importer README; historical counts not claim rows.",
+    "csvCopies": [
+      {
+        "name": "Shop-DopaDrop-Fact-Vault.csv",
+        "sha256": "bc36a8d242b6a80e269cd8347a68827eef9986db3125ce44d4156933fdfe1234",
+        "disposition": "Matches previous reconciled CSV checksum exactly."
+      },
+      {
+        "name": "Shop-DopaDrop-Fact-Vault-Topic-Index.csv",
+        "sha256": "5a80934b1f3a7a18b12cea8b47943a6183626230a1f485830f6d5d63e13ed788",
+        "disposition": "Matches prior index."
+      },
+      {
+        "name": "Shop-DopaDrop-Fact-Vault-Topic-Index(2).csv",
+        "sha256": "5a80934b1f3a7a18b12cea8b47943a6183626230a1f485830f6d5d63e13ed788",
+        "disposition": "Matches prior index."
+      }
+    ],
+    "backups": [
+      {
+        "names": [
+          "facts-vault-INDEX-backup-2026-10-22.md",
+          "facts-vault-INDEX-backup-2026-10-22_2.md"
+        ],
+        "sha256": "341695dc84409794075ddf3c987f9f6029008934a0453dc677a630da2128ce32",
+        "disposition": "Byte-identical topic and count indexes, no numbered claim records. Reports 805 and 761 historical totals; not comparable as independently verified distinct facts."
+      },
+      {
+        "names": [
+          "facts-vault-COUNTS-backup-2026-10-22.md",
+          "facts-vault-COUNTS-backup-2026-10-22_2.md"
+        ],
+        "sha256": "14a74b5282e6f1c4b44fc8cf55b8e272e393d96e787183538f817801cc08ac05",
+        "disposition": "Byte-identical summaries, not original numbered claim records. Reports 761 total and per-topic counts; source pointers are leads, not staged facts."
+      }
+    ],
+    "readme": "Offline importer README inspected; documentation only; package scripts/tests not located by Library or repository search.",
+    "teamSkills": "Team and skills export inspected; process instructions, not fact records."
+  },
+  "limitations": [
+    "Original social and implementation archives not located in Library/Drive searches; laptop device listed offline. 13 Drive research documents returned from the original research folder. Historical total and original Markdown bytes remain unreconciled.",
+    "All staged additions remain review-only. No production import, publication, customer data, rewards, original deletion or paid external service."
+  ]
+}
