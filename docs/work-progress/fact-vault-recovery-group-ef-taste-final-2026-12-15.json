@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-15",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-EF-TASTE-07",
+      "title": "Taste bud cellular structure",
+      "text": "A taste bud contains dozens of cells; on the tongue, taste buds occur in fungiform, foliate and circumvallate papillae.",
+      "category": "chew-oral-sensory",
+      "topic": "taste-texture-and-the-tongue",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Turner and Liman: The Cellular and Molecular Basis of Sour Taste",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10191257/",
+        "type": "peer_reviewed_review",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "taste-texture-and-the-tongue.md",
+        "entries": [
+          {
+            "entry": 7,
+            "startIndex": 2271,
+            "endIndex": 2741
+          }
+        ],
+        "delivery": "Google Docs text; original Markdown bytes unavailable",
+        "reviewNote": "Narrowed the archive's numerical estimate and avoided implying that all taste-bud cells are sensory receptors or that papilla count alone determines supertasting."
+      }
+    },
+    {
+      "id": "SDD-REC-EF-TASTE-11-12",
+      "title": "Sensory receptors for pungency",
+      "text": "The heat-sensitive TRPV1 channel responds to capsaicin in chilli and piperine in black pepper; compounds in mustard and wasabi activate a different channel, TRPA1.",
+      "category": "chew-oral-sensory",
+      "topic": "taste-texture-and-the-tongue",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "The pharmacological challenge to tame the transient receptor potential vanilloid-1 (TRPV1) nocisensor",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2607216/",
+        "type": "peer_reviewed_review",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "taste-texture-and-the-tongue.md",
+        "entries": [
+          {
+            "entry": 11,
+            "startIndex": 3952,
+            "endIndex": 4373
+          },
+          {
+            "entry": 12,
+            "startIndex": 4373,
+            "endIndex": 4779
+          }
+        ],
+        "delivery": "Google Docs text; original Markdown bytes unavailable",
+        "reviewNote": "Corroborated by TRPs in Taste and Chemesthesis, https://pmc.ncbi.nlm.nih.gov/articles/PMC4667542/. SDD-FV-0069 already describes general chilli warmth and mint cooling; this addition is limited to the distinct receptor mechanisms. Omitted unsupported remedy mechanism and exact temperature threshold."
+      }
+    }
+  ],
+  "archiveDisposition": {
+    "added": [
+      7,
+      11,
+      12
+    ],
+    "withheld": [
+      {
+        "entry": 8,
+        "reason": "Home test procedure and cutoffs not suitable for the fact vault; no independent validation of classification thresholds."
+      },
+      {
+        "entry": 9,
+        "reason": "Prevalence overlaps already staged entry 10; specific food examples and population generalization not separately approved."
+      }
+    ],
+    "remainingTasteEntries": 0,
+    "previousDispositions": "fact-vault-recovery-group-ef-taste-2026-12-15.json"
+  },
+  "validation": {
+    "priorCommit": "72ed8fbd45fbca6ef68edb984b1b13e18839ab3c",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "baselineUniqueIds": 253,
+    "baselineUniqueNormalizedTexts": 253,
+    "priorFilesRead": 58,
+    "priorStagedCount": 191,
+    "comparisonBatchCounts": [
+      253,
+      49,
+      55,
+      63,
+      24
+    ],
+    "candidateIdMatches": 0,
+    "candidateNormalizedTextMatches": 0,
+    "normalization": "NFKC lowercase, non-letter/non-number runs to space, trim",
+    "comparisonMethod": "All 444 prior records screened for taste/tongue/papilla/capsaicin/piperine/TRPV/TRPA/chemesthesis/spiciness/mustard/wasabi/bitter/pepper/spicy/flavour keywords, including the terms necessarily present in an exact normalized candidate text match. All staged IDs enumerated and reviewed. Relevant hits manually compared; no identical candidate ID or normalized text. Targeted semantic review only; global semantic uniqueness not certified.",
+    "syntheticTests": {
+      "candidateSchema": true,
+      "candidateUniqueness": true,
+      "rejectDuplicateId": true,
+      "rejectNormalizedDuplicate": true,
+      "rejectWhisper": true,
+      "rejectMissingSource": true,
+      "rejectMissingProvenance": true
+    },
+    "expectedCombinedCount": 446,
+    "runtimeRegression": "Not run; synthetic staging validation only."
+  },
+  "limitations": [
+    "Original social and implementation archives not retrieved by renewed Library and Drive searches; local laptop offline per device listing. Other archive sections still outstanding.",
+    "Original Markdown bytes unavailable; historical total not reconciled.",
+    "No production import, publishing, rewards, customer data or paid external service."
+  ]
+}
