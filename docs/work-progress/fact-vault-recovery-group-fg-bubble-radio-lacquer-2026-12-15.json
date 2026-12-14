@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-15",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "archive": {
+    "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+    "url": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit"
+  },
+  "staged": [
+    {
+      "id": "SDD-REC-FG-BUBBLE-05-ORIGIN",
+      "title": "Bubble Wrap Appreciation Day's radio origin",
+      "text": "A 2003 CNN report credits Indiana radio station WVNI with originating Bubble Wrap Appreciation Day and describes the station popping packaging on air.",
+      "category": "tactile-textured-sensory",
+      "topic": "pop-its-and-bubble-wrap-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "CNN Live at Daybreak transcript, 31 January 2003",
+        "url": "https://transcripts.cnn.com/show/lad/date/2003-01-31/segment/03",
+        "type": "contemporary_reporting",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "pop-its-and-bubble-wrap-history.md",
+        "entries": [
+          {
+            "entry": 5,
+            "startIndex": 1047,
+            "endIndex": 1328
+          }
+        ],
+        "delivery": "Google Docs archive text retrieved directly; original Markdown bytes not verified.",
+        "reviewNote": "Previously excluded subsidiary claim; CNN interviewed a station representative. Exact microphone shipment and inaugural date omitted. Distinct from SDD-REC-FG-BUBBLE-05, which records the calendar date."
+      }
+    },
+    {
+      "id": "SDD-REC-FG-SLIME-09",
+      "title": "Shear-thinning in nail lacquer",
+      "text": "A 2021 study of twelve commercial nail lacquer formulations found that shear viscosity decreased as the deformation rate increased.",
+      "category": "tactile-textured-sensory",
+      "topic": "slime-and-non-newtonian-fluids",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "The rheologically-complex fluid beauty of nail lacquer formulations (2021)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33942820/",
+        "type": "peer_reviewed_primary_study",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "slime-and-non-newtonian-fluids.md",
+        "entries": [
+          {
+            "entry": 9,
+            "startIndex": 4653,
+            "endIndex": 4826
+          }
+        ],
+        "delivery": "Google Docs archive text retrieved directly; original Markdown bytes not verified.",
+        "reviewNote": "Narrowed to the measured nail lacquer samples rather than a universal claim about all polishes or whipped cream. General flow law and paint-specific behavior already covered; this records an independently measured application. No usage instructions."
+      }
+    }
+  ],
+  "disposition": {
+    "bubbleWrap": {
+      "entry5": "Previously omitted origin now corroborated; date already staged.",
+      "entry4": "Still withheld: no evidence that one size is most common.",
+      "entry11": "Still withheld: dated commercial revenue estimate not independently established."
+    },
+    "slime": {
+      "entry9": "Nail lacquer narrowed to primary study; whipped cream subsidiary claim not staged.",
+      "entries2_5_8": "Previously identified baseline overlap; no new record.",
+      "otherPending": "Entries 4,7,10,11 and remaining subsidiary claims not fully dispositioned."
+    }
+  },
+  "validation": {
+    "priorCommit": "1cb00608cb3cf72d35dc1010cc788b5ba312edb0",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorStagedCount": 204,
+    "priorFilesParsed": 63,
+    "priorStageBatchCounts": [
+      38,
+      39,
+      51,
+      76
+    ],
+    "priorCombined": 457,
+    "method": "All staged arrays and baseline parsed; targeted case-insensitive screening for bubble, radio station, nail polish/lacquer, whipped cream, shear thinning and both proposed ID suffixes. Exact NFKC comparison performed on returned related records plus relevant earlier flow-law records. This is targeted normalized-text and semantic review, not exhaustive global normalization or global semantic certification.",
+    "syntheticTests": {
+      "accepted": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "priorDuplicateRejected": true,
+      "eligibleRejected": true,
+      "sourceRequired": true,
+      "provenanceRequired": true
+    },
+    "expectedCombined": 459,
+    "runtimeRegression": "Not run; review-only staging."
+  },
+  "limitations": [
+    "The historical 1,387 membership remains unreconciled; 459 is a combined count, not a global unique-claim certification.",
+    "Laptop offline per device status; original social and implementation archives not recovered in Library search.",
+    "No production publish, customer data access, rewards, original deletions or paid external services."
+  ]
+}
