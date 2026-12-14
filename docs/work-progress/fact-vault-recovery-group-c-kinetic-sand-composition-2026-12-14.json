@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-14",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-C-KIN-05",
+      "title": "Composition of Kinetic Sand",
+      "text": "The National Capital Poison Center describes standard Kinetic Sand as a mixture of 98% fine sand and 2% dimethicone, a silicone polymer also known as polydimethylsiloxane.",
+      "category": "desk-workspace-fidgets",
+      "topic": "kinetic-sand-and-desk-toys",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "National Capital Poison Center: Is Kinetic Sand poisonous?",
+        "url": "https://www.poison.org/articles/what-if-my-child-eats-kinetic-sand-204",
+        "type": "public_health",
+        "checkedOn": "2026-12-14"
+      },
+      "corroboration": [
+        {
+          "title": "Spin Master: 2014 Kinetic Sand global launch",
+          "url": "https://www.prweb.com/releases/spin_master_launches_kinetic_sand_globally/prweb11913348.htm",
+          "note": "Manufacturer corroborates 98% sand; does not identify the remaining ingredient."
+        }
+      ],
+      "provenance": {
+        "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+        "documentUrl": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit",
+        "archiveSection": "kinetic-sand-and-desk-toys.md",
+        "entry": 5,
+        "startIndex": 3454,
+        "endIndex": 3921,
+        "delivery": "Drive archive text; original workspace markdown bytes not verified",
+        "reviewNote": "Previously withheld composition claim resolved with public health attribution and partial manufacturer corroboration. Not a universal formula for every variant; no absolute adhesion or safety claim. Distinct from SDD-REC-C-KIN-01, which explains grain cohesion and slumping."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "fabed54175e153c1a138b13d065a97302f0c821e",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "baselineDistinctIds": 253,
+    "priorFilesRead": 42,
+    "priorStagedCount": 156,
+    "comparisonBatchCounts": [
+      46,
+      58,
+      52
+    ],
+    "method": "Read all 42 recovery/correction JSON files at pinned commit across three batches. Compared candidate ID and NFKC/lowercase/alphanumeric-normalized text against all 409 prior rows. Targeted semantic screen of all text for kinetic, dimethicone, polydimethylsiloxane, silicone, percentage and fine sand; relevant overlap reviewed. No exhaustive prior-to-prior semantic deduplication.",
+    "candidateIdCollisions": 0,
+    "candidateNormalizedTextCollisions": 0,
+    "syntheticTests": {
+      "duplicateIdRejected": true,
+      "duplicateTextRejected": true,
+      "distinctAccepted": true
+    },
+    "expectedCombinedCount": 410,
+    "runtimeRegression": "not executed"
+  },
+  "dispositions": {
+    "entry5": "Composition claim resolved with attribution; not an audited formulation for every product variant.",
+    "entry4": "Absolute adhesion claim remains withheld; overlaps earlier cohesion record.",
+    "entry8": "Crackling mechanism still withheld; dune sand acoustic studies do not establish mechanism in coated play sand."
+  },
+  "limitations": [
+    "Laptop confirmed offline. Scoped Library returned previously known CSVs, not missing social and implementation originals. 13 research documents discoverable; further Google Docs reading temporarily rate-limited.",
+    "Historical 1387 inventory not reconciled. No runtime integration, production publishing, customer data access or rewards."
+  ]
+}
