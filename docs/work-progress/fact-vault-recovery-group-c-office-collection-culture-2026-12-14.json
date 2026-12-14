@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-14",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-C-OFFICE-06",
+      "title": "Museum collection Magic 8 Ball",
+      "text": "The Strong National Museum of Play dates its Magic 8 Ball Fortune Teller, object 103.2149, to the period 1948–1960.",
+      "category": "desk-workspace-fidgets",
+      "topic": "office-history-of-the-desk-toy",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "The Strong National Museum of Play, Magic 8 Ball Fortune Teller, collection record on Google Arts & Culture",
+        "url": "https://artsandculture.google.com/asset/magic-8-ball-fortune-teller-alabe-crafts-inc/8QFug0Gmu0T8iw?hl=en",
+        "type": "museum_collection",
+        "checkedOn": "2026-12-14"
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "archiveSection": "office-history-of-the-desk-toy.md",
+        "entry": 6,
+        "startIndex": 12348,
+        "endIndex": 12671,
+        "delivery": "Drive archive text; original workspace markdown bytes not verified",
+        "reviewNote": "Previously withheld because the museum essay did not show its caption; collection partner record directly confirms date range. Not the invention date."
+      }
+    },
+    {
+      "id": "SDD-REC-C-OFFICE-12",
+      "title": "Drinking bird on television",
+      "text": "The American Chemical Society notes that a drinking bird toy appeared in a 1995 episode of The Simpsons.",
+      "category": "desk-workspace-fidgets",
+      "topic": "office-history-of-the-desk-toy",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Brian Rohrig, The Amazing Drinking Bird, American Chemical Society",
+        "url": "https://highschoolenergy.acs.org/what-is-energy/drinking-bird.html",
+        "type": "professional_society",
+        "checkedOn": "2026-12-14"
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "archiveSection": "office-history-of-the-desk-toy.md",
+        "entry": 12,
+        "startIndex": 14507,
+        "endIndex": 14917,
+        "delivery": "Drive archive text; original workspace markdown bytes not verified",
+        "reviewNote": "Narrowed to pop culture appearance; omitted other names and uncertain duration. No chemical or handling details."
+      }
+    },
+    {
+      "id": "SDD-REC-C-OFFICE-13",
+      "title": "Oversized drinking bird sculptures",
+      "text": "Artist Daniel Reynolds created a flock of giant drinking bird sculptures approximately 6.5 feet tall, as documented by the American Chemical Society.",
+      "category": "desk-workspace-fidgets",
+      "topic": "office-history-of-the-desk-toy",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Brian Rohrig, The Amazing Drinking Bird, American Chemical Society",
+        "url": "https://highschoolenergy.acs.org/what-is-energy/drinking-bird.html",
+        "type": "professional_society",
+        "checkedOn": "2026-12-14"
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "archiveSection": "office-history-of-the-desk-toy.md",
+        "entry": 13,
+        "startIndex": 14918,
+        "endIndex": 15311,
+        "delivery": "Drive archive text; original workspace markdown bytes not verified",
+        "reviewNote": "Omitted weight and construction details; single institutional secondary source, not independently checked against artist archive."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "4bc2e5d88b8726927da540c9f0d250c22d07ab7b",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 43,
+    "priorStagedCount": 157,
+    "comparisonBatchCounts": [
+      45,
+      46,
+      66
+    ],
+    "method": "Read pinned runtime and all 43 recovery/correction JSON files in three batches. Compared candidate IDs and NFKC/lowercase/non-letter-or-number normalization against 410 prior rows (correction file not counted as an addition). Targeted semantic review of all prior titles/text for Magic 8 Ball, eight ball, drinking bird, Reynolds, Simpsons, dippy bird, Alabe, Bookman and executive toy; only prior Magic 8 Ball answer distribution surfaced, distinct from object dating. Not exhaustive semantic review of every prior pair.",
+    "candidateIdOrNormalizedTextCollisions": 0,
+    "syntheticTests": {
+      "duplicateIdRejected": true,
+      "duplicateTextRejected": true,
+      "distinctAccepted": true,
+      "batchUnique": true
+    },
+    "expectedCombinedCount": 413,
+    "runtimeRegression": "not executed"
+  },
+  "dispositions": {
+    "officeEntry6": "Resolved by museum partner collection catalogue.",
+    "officeEntry12": "Staged narrowed cultural fact.",
+    "officeEntry13": "Staged narrowed art history fact.",
+    "officeEntries10and11": "Remain excluded pending safety review."
+  },
+  "limitations": [
+    "Google Docs content retrieval succeeded this pass. Scoped Drive metadata searches for social, implementation and backup titles returned no results; Library search returned six known CSV files only. Laptop independently confirmed offline.",
+    "Original 1387 inventory not reconciled. No runtime integration, production publishing, customer data access or rewards."
+  ]
+}
