@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-14",
+  "status": "verified_archive_additions_review_only",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-D-BEADS-06",
+      "title": "Shell beads from Skhul",
+      "text": "Shell beads recovered at Skhul in Israel date to roughly 100,000 to 135,000 years ago, according to the Smithsonian and a 2006 archaeological study.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "beads-chains-and-tactile-adornment",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Smithsonian Human Origins Program, Oldest Known Shell Beads; Vanhaeren et al., Science 2006, Middle Paleolithic shell beads in Israel and Algeria",
+        "url": "https://humanorigins.si.edu/evidence/behavior/art-music/jewelry/oldest-known-shell-beads",
+        "corroboratingUrl": "https://pubmed.ncbi.nlm.nih.gov/16794076/",
+        "type": "museum_and_peer_reviewed_abstract",
+        "checkedOn": "2026-12-14",
+        "locator": "Smithsonian age and site fields; Science abstract dates sediment layer associated with one shell"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "archiveSection": "beads-chains-and-tactile-adornment.md",
+        "entry": 6,
+        "startIndex": 4975,
+        "endIndex": 5547,
+        "originalArchiveCheckedOn": "2026-11-29",
+        "reviewNote": "Omit absolute oldest-known claim; earlier Bizmoune specimens documented. Age is archaeological context, not a direct date for each shell. Learning-only pending editorial approval."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "b4e3141cd39ff6fcc311b53bcde6c7ef714b192d",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "baselineUniqueIds": 253,
+    "baselineUniqueNormalizedTexts": 253,
+    "priorFilesRead": 49,
+    "priorStagedCount": 167,
+    "comparisonBatchCounts": [
+      27,
+      22,
+      28,
+      41,
+      49
+    ],
+    "candidateIdOrNormalizedTextCollisions": 0,
+    "semanticReview": {
+      "method": "Keyword screen of all 420 rows for Skhul, Garrod, Dorothea, beads, shell ornament, personal adornment and Bizmoune. Reviewed returned records. Bizmoune and Taforalt are distinct archaeological sites and dates; other records concern different bead artefacts or uses. Targeted only; no all-pairs semantic validation.",
+      "relatedIds": [
+        "SDD-REC-D-BEADS-01",
+        "SDD-REC-D-BEADS-02",
+        "SDD-REC-D-BEADS-07"
+      ]
+    },
+    "syntheticTests": {
+      "duplicateIdRejected": true,
+      "normalizedTextRejected": true,
+      "distinctAccepted": true,
+      "learningOnly": true,
+      "provenancePresent": true
+    },
+    "combinedExpectedCount": 421,
+    "runtimeRegression": "not executed"
+  },
+  "limitations": [
+    "Original social and implementation archives not found in current Library and Drive searches. Laptop listed offline. Historical reported 1387 inventory not recovered. No production import or rewards."
+  ]
+}
