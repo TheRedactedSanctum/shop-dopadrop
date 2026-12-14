@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-15",
+  "status": "verified_archive_additions_review_only",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-E-CHEW-02-05",
+      "title": "Amber teething jewellery safety",
+      "text": "Queensland consumer protection authorities advise against amber teething necklaces for babies and toddlers because of choking and strangulation risks.",
+      "category": "chew-oral-sensory",
+      "topic": "chewelry-and-silicone-safety",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Queensland Government: Amber teething necklaces",
+        "url": "https://www.qld.gov.au/community/fair-trading/consumer-rights-complaints-and-scams/product-safety-for-consumers/safety-advice-and-warnings/baby-products/amber-teething-necklaces",
+        "type": "government",
+        "locator": "Hazards and recommendation against use",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "archiveSection": "chewelry-and-silicone-safety.md",
+        "entries": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "delivery": "Drive text export; original Markdown bytes not verified",
+        "reviewNote": "Combined overlapping safety warnings; omitted conditional use instructions. Not a statement about adult sensory products."
+      }
+    },
+    {
+      "id": "SDD-REC-E-CHEW-11-13",
+      "title": "Silicone and US food-contact rules",
+      "text": "US regulation 21 CFR 177.2600 lists specified silicone elastomers for repeated food-contact rubber articles and restricts ingredients to quantities needed for their intended function in the article. This does not establish the safety of a finished chewable product.",
+      "category": "chew-oral-sensory",
+      "topic": "chewelry-and-silicone-safety",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Electronic Code of Federal Regulations: 21 CFR 177.2600",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177/subpart-C/section-177.2600",
+        "type": "regulation",
+        "locator": "Paragraphs (b) and (c)(4)(i)",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "archiveSection": "chewelry-and-silicone-safety.md",
+        "entries": [
+          11,
+          12,
+          13
+        ],
+        "delivery": "Drive text export; original Markdown bytes not verified",
+        "reviewNote": "Merged overlapping regulatory entries; added explicit scope caveat to avoid an unsupported product safety claim."
+      }
+    }
+  ],
+  "archiveDisposition": {
+    "section": "chewelry-and-silicone-safety.md",
+    "numberedEntries": 13,
+    "newlyAddressed": [
+      2,
+      3,
+      4,
+      5,
+      11,
+      12,
+      13
+    ],
+    "remaining": [
+      1,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "oralSensoryPending": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      10,
+      11,
+      13
+    ]
+  },
+  "validation": {
+    "priorCommit": "aad84befc1073454e336dec53a581e5f12fbf920",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 54,
+    "priorStagedCount": 181,
+    "comparisonBatchCounts": [
+      45,
+      41,
+      56,
+      39
+    ],
+    "candidateIdHits": 0,
+    "semanticReview": "Screened baseline and all prior staged rows by relevant keywords in title and text. Manually reviewed returned matches; existing silicone chemistry, historical amber jewellery, necklace stimming and teething records concern different claims. No matching normalized candidate text identified in screened subset. Not an exhaustive all-pairs semantic or normalized-text comparison.",
+    "syntheticTests": {
+      "normalization": true,
+      "distinct": true,
+      "bothCandidatesCovered": true,
+      "uniqueCandidateIds": true,
+      "uniqueCandidateTexts": true,
+      "learningOnly": true
+    },
+    "combinedExpectedCount": 436,
+    "runtimeRegression": "not executed"
+  },
+  "limitations": [
+    "Library search returned known exports/importer README; Drive metadata search returned 13 research documents. No new social or implementation archive recovered. Desktop Commander reported laptop offline.",
+    "Direct Docs text request rate-limited; alternate Drive fetch succeeded. Original source archive bytes unavailable. Counts are staged rows plus baseline, not independently proven globally unique.",
+    "No production changes, customer data access, publication, rewards, or paid external services."
+  ]
+}
