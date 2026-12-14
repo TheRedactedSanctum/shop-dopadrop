@@ -1,0 +1,298 @@
+{
+  "date": "2026-12-15",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-EF-CRUNCH-03",
+      "title": "Bread packaging and perceived freshness",
+      "text": "A 1958 study, as reported in a later account of food sound research, found that bread wrapped in cellophane was judged fresher than bread wrapped in wax paper.",
+      "category": "chew-oral-sensory",
+      "topic": "crunchy-foods-and-mouthfeel",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Marc Abrahams, Crisp sounds, The Guardian, 2006",
+        "url": "https://www.theguardian.com/education/2006/may/23/highereducation.research",
+        "type": "secondary_reporting",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "crunchy-foods-and-mouthfeel.md",
+        "entries": [
+          {
+            "entry": 3,
+            "startIndex": 6187,
+            "endIndex": 6510
+          }
+        ],
+        "delivery": "Google Docs text; original Markdown bytes unavailable",
+        "reviewNote": "Original Brown study not independently read; this is a reported judgement, not actual freshness or proof of a sound-only mechanism."
+      }
+    },
+    {
+      "id": "SDD-REC-EF-CRUNCH-06",
+      "title": "Hearing omitted from a historical flavour definition",
+      "text": "A 2015 review noted that the ISO definition of flavour it cited did not explicitly include hearing.",
+      "category": "chew-oral-sensory",
+      "topic": "crunchy-foods-and-mouthfeel",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Charles Spence, Eating with our ears, Flavour 4:3 (2015)",
+        "url": "https://link.springer.com/article/10.1186/2044-7248-4-3",
+        "type": "peer_reviewed_review",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "crunchy-foods-and-mouthfeel.md",
+        "entries": [
+          {
+            "entry": 6,
+            "startIndex": 7420,
+            "endIndex": 7803
+          }
+        ],
+        "delivery": "Google Docs text; original Markdown bytes unavailable",
+        "reviewNote": "Historical definition as quoted in review; not a claim about current ISO standards. Distinct from the earlier survey and literature-coverage records."
+      }
+    },
+    {
+      "id": "SDD-REC-EF-SKIN-04-05",
+      "title": "Vibration-sensitive touch receptors",
+      "text": "Meissner corpuscles are sensitive to lower-frequency vibration, while Pacinian corpuscles respond especially well to higher-frequency vibration.",
+      "category": "tactile-textured-sensory",
+      "topic": "touch-and-skin-receptors",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Bajwa and Al Khalili, Physiology, Vibratory Sense, StatPearls (2023)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK542288/",
+        "type": "medical_reference",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "touch-and-skin-receptors.md",
+        "entries": [
+          {
+            "entry": 4,
+            "startIndex": 9985,
+            "endIndex": 10152
+          },
+          {
+            "entry": 5,
+            "startIndex": 10153,
+            "endIndex": 10353
+          }
+        ],
+        "delivery": "Google Docs text; original Markdown bytes unavailable",
+        "reviewNote": "Combined receptor comparison; exact frequency thresholds omitted because published ranges vary."
+      }
+    },
+    {
+      "id": "SDD-REC-EF-SKIN-06-07",
+      "title": "Adaptation of touch nerve fibres",
+      "text": "Slowly adapting touch nerve fibres can continue signalling during sustained pressure, whereas rapidly adapting fibres respond mainly to changes in stimulation.",
+      "category": "tactile-textured-sensory",
+      "topic": "touch-and-skin-receptors",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Owens and Lumpkin, Diversification and Specialization of Touch Receptors in Skin (2014)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4031957/",
+        "type": "peer_reviewed_review",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "touch-and-skin-receptors.md",
+        "entries": [
+          {
+            "entry": 6,
+            "startIndex": 10354,
+            "endIndex": 10539
+          },
+          {
+            "entry": 7,
+            "startIndex": 10540,
+            "endIndex": 10882
+          }
+        ],
+        "delivery": "Google Docs text; original Markdown bytes unavailable",
+        "reviewNote": "General neural adaptation only; entry 6 partially represented. Omitted oversimplified Ruffini attribution and claim about socks."
+      }
+    },
+    {
+      "id": "SDD-REC-EF-SKIN-11",
+      "title": "Gentle brushing and touch fibres",
+      "text": "Unmyelinated low-threshold nerve fibres in hairy skin can respond to gentle brushing.",
+      "category": "tactile-textured-sensory",
+      "topic": "touch-and-skin-receptors",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Owens and Lumpkin, Diversification and Specialization of Touch Receptors in Skin (2014)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4031957/",
+        "type": "peer_reviewed_review",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "touch-and-skin-receptors.md",
+        "entries": [
+          {
+            "entry": 11,
+            "startIndex": 11594,
+            "endIndex": 11873
+          }
+        ],
+        "delivery": "Google Docs text; original Markdown bytes unavailable",
+        "reviewNote": "Omitted hypothesised social bonding effects; no individual health advice."
+      }
+    },
+    {
+      "id": "SDD-REC-EF-SKIN-12",
+      "title": "Microscopic touch domes",
+      "text": "One study of human skin found touch domes ranging from about 50 to 500 micrometres across, with 65 to 265 Merkel cells per dome.",
+      "category": "tactile-textured-sensory",
+      "topic": "touch-and-skin-receptors",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Owens and Lumpkin, Diversification and Specialization of Touch Receptors in Skin (2014)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4031957/",
+        "type": "peer_reviewed_review",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA",
+        "documentUrl": "https://docs.google.com/document/d/1isu6gy8EJ7DcXC_NueIkyPyBXnUpR91k7J_dKZX-9xA/edit",
+        "archiveSection": "touch-and-skin-receptors.md",
+        "entries": [
+          {
+            "entry": 12,
+            "startIndex": 11874,
+            "endIndex": 12106
+          }
+        ],
+        "delivery": "Google Docs text; original Markdown bytes unavailable",
+        "reviewNote": "Review reports Orime et al. 2013; sample-specific measurements, not universal limits."
+      }
+    }
+  ],
+  "archiveDisposition": {
+    "crunch": {
+      "added": [
+        3,
+        6
+      ],
+      "previouslyStaged": [
+        4,
+        5
+      ],
+      "duplicate": [
+        1,
+        7
+      ],
+      "withheld": [
+        {
+          "entry": 2,
+          "reason": "Procedural detail of the already staged chip experiment; no separate fact needed."
+        },
+        {
+          "entry": 8,
+          "reason": "General field description; original cited secondary article not independently verified in this batch."
+        },
+        {
+          "entry": 9,
+          "reason": "Speculative evolutionary explanation; cannot infer safety from crunch."
+        },
+        {
+          "entry": 10,
+          "reason": "Speculative evolutionary account; original book not reviewed."
+        }
+      ],
+      "remaining": 0
+    },
+    "skin": {
+      "added": [
+        4,
+        5,
+        6,
+        7,
+        11,
+        12
+      ],
+      "remaining": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        13
+      ],
+      "note": "Entry 6 partly represented by combined adaptation record; no additional unverified attribution. Entry 10 requires clinical review."
+    },
+    "velvet": {
+      "remaining": [
+        2,
+        9
+      ],
+      "note": "V&A original object page blocked by robots; no restaging of previously recovered velvet entries."
+    }
+  },
+  "validation": {
+    "priorCommit": "365e4ff271ebdffc10297f72325c3d418f9cfd7f",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 59,
+    "priorStagedCount": 193,
+    "comparisonBatchCounts": [
+      291,
+      47,
+      49,
+      59
+    ],
+    "candidateIdMatches": 0,
+    "candidateNormalizedTextMatches": 0,
+    "normalization": "NFKC lowercase, non-letter/non-number runs to space, trim",
+    "semanticReview": "All 446 existing records screened for skin, touch receptor, Pacinian, Meissner, Merkel, Ruffini, vibration, crispness, crunch, flavour, cellophane and related terms. Relevant hits reviewed; SDD-REC-LOCAL-CRISPNESS-01 covers main chip experiment; EF-CRUNCH-04/05 cover literature and survey, not historical definition or bread packaging. Existing PIEZO2 and Nobel records do not cover the specific receptor mechanisms. Targeted semantic review only, not global certification.",
+    "syntheticTests": {
+      "schema": true,
+      "duplicateIdRejected": true,
+      "duplicateNormalizedTextRejected": true,
+      "whisperRejected": true,
+      "eligibleRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true
+    },
+    "expectedCombinedCount": 452,
+    "runtimeRegression": "Not run; synthetic review-stage validation only."
+  },
+  "limitations": [
+    "Historical 1,387 total not reconciled; no inferred missing count.",
+    "Library CSVs previously reconciled; renewed search yielded same exports and indexes, no original social or implementation archives. Desktop device offline. Other research sections remain.",
+    "No production import, publishing, customer data, rewards, original deletion or paid external service."
+  ]
+}
