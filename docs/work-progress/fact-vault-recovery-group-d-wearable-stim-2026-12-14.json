@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-14",
+  "status": "verified_archive_additions_review_only",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-D-WEAR-01",
+      "title": "Jewellery in reported stimming behaviours",
+      "text": "In a 2019 qualitative study of autistic adults, participants included playing with a necklace among examples of stimming.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "wearable-stim-and-discretion",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Kapp et al., Autism 2019, 23(7), 1782–1792",
+        "url": "https://journals.sagepub.com/doi/full/10.1177/1362361319829628",
+        "corroboratingUrl": "https://pubmed.ncbi.nlm.nih.gov/30818970/",
+        "type": "peer_reviewed_qualitative",
+        "checkedOn": "2026-12-14",
+        "locator": "Results, Theme 1: reported examples of stimming"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "archiveSection": "wearable-stim-and-discretion.md",
+        "entry": 1,
+        "startIndex": 13388,
+        "endIndex": 13874,
+        "reviewNote": "Descriptive finding only; no claim about product effectiveness."
+      }
+    },
+    {
+      "id": "SDD-REC-D-WEAR-08",
+      "title": "Changing social expectations of stimming",
+      "text": "Some autistic adults in a 2019 qualitative study recalled that social expectations around stimming changed when they reached secondary school.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "wearable-stim-and-discretion",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Kapp et al., Autism 2019, 23(7), 1782–1792",
+        "url": "https://journals.sagepub.com/doi/full/10.1177/1362361319829628",
+        "corroboratingUrl": "https://pubmed.ncbi.nlm.nih.gov/30818970/",
+        "type": "peer_reviewed_qualitative",
+        "checkedOn": "2026-12-14",
+        "locator": "Results, Theme 2, Age subtheme"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "archiveSection": "wearable-stim-and-discretion.md",
+        "entry": 8,
+        "startIndex": 15614,
+        "endIndex": 15908,
+        "reviewNote": "Participant recollection, not universal developmental trajectory or a recommendation to conceal stimming."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "b22665ade6f8619ae1cb0ed88bc21ce73d8e49b0",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 50,
+    "priorStagedCount": 168,
+    "comparisonBatchCounts": [
+      37,
+      31,
+      48,
+      52
+    ],
+    "stagedCandidateCollisionScreen": "All 168 prior staged rows screened on titles, texts and candidate ID prefix using necklace, stimming, social acceptance and related terms; no matches. Exact normalized-text duplicates would necessarily match those terms. Runtime exact normalized text and ID checks executed separately.",
+    "semanticReview": "Runtime records SDD-FV-0011, 0012, 0083, 0185 and 0186 are related but do not state these specific study observations. Targeted screen, not exhaustive semantic comparison.",
+    "syntheticTests": {
+      "baselineCandidateIdAndTextClear": true,
+      "candidatePairDistinct": true,
+      "duplicateIdRejected": true,
+      "normalizedTextRejected": true,
+      "learningOnly": true,
+      "provenancePresent": true
+    },
+    "combinedExpectedCount": 423,
+    "runtimeRegression": "not executed"
+  },
+  "limitations": [
+    "No original social or implementation archive found in scoped Library title and Drive metadata searches; laptop listed offline.",
+    "Historical 1387 reported total not reconciled. No production import, publication or reward changes. All staged learning-only pending editorial review."
+  ]
+}
