@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-15",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-F-CAT-07",
+      "title": "A vocal-fry-like vibration",
+      "text": "In the 2023 laboratory study, the researchers found that during low-frequency vibrations, the cat vocal folds stayed closed for an unusually large fraction of each cycle, a pattern comparable to human vocal fry.",
+      "category": "tactile-textured-sensory",
+      "topic": "cats-purring-and-tactile-comfort",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Herbst et al., Domestic cat larynges can produce purring frequencies without neural input (Current Biology, 2023)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37794583/",
+        "corroboration": "https://vcm2015.univie.ac.at/en/media/recent-press-releases/detailansicht-en/artikel/cats-purr-differently-than-previously-thought/",
+        "type": "peer_reviewed_primary_study",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "cats-purring-and-tactile-comfort.md",
+        "entries": [
+          {
+            "entry": 7,
+            "startIndex": 18330,
+            "endIndex": 18491
+          }
+        ],
+        "delivery": "Direct Google Docs text read; original Markdown bytes not verified.",
+        "reviewNote": "Previously pending analogy. Narrowed to isolated-larynx experimental observation of long closed quotient; does not claim live cats use exactly the human mechanism. Distinct from CAT-05 (frequency and absence of active contraction) and CAT-06 (anatomical pads)."
+      }
+    }
+  ],
+  "disposition": {
+    "catEntry7": "Accepted with experimental scope; prior pending item resolved.",
+    "slimeEntry9WhippedCream": "Withheld: broad shear-thinning claim not established; available study reports formulation- and whipping-dependent viscosity. Do not convert to new fact unrelated to archive.",
+    "remaining": "Cat entries 2,3,9,11,14 and unresolved slime entries 4,7,10,11 remain pending."
+  },
+  "validation": {
+    "priorCommit": "c4046d3380a3e48202b0ce1df054e8ff02a18cbd",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesParsed": 62,
+    "priorStageBatchCounts": [
+      37,
+      40,
+      57,
+      53,
+      19
+    ],
+    "priorStagedCount": 206,
+    "candidateIdMatches": 0,
+    "candidateNormalizedTextMatches": 0,
+    "semanticReview": "All 253 runtime and 206 staged entries screened for purr, vocal fold, vocal fry, creaky voice and larynx; five staged cat claims reviewed. No equivalent closed-quotient claim found. Targeted review only.",
+    "syntheticTests": {
+      "accepted": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "eligibleRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true
+    },
+    "combinedExpected": 460,
+    "runtimeRegression": "Not run; runtime source unchanged."
+  },
+  "limitations": [
+    "Library search surfaced existing index copies and CSV exports, not the missing social/implementation archive.",
+    "Desktop Commander reports laptop offline.",
+    "Google Docs first retrieval succeeded; second retrieval returned HTTP 429.",
+    "Historical membership of 1,387 remains unreconciled; combined count is not globally semantically deduplicated.",
+    "No originals deleted, publication, rewards, customer data or paid services."
+  ]
+}
