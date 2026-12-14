@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-14",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "category": "sensory-rings-chains-wearables",
+      "topic": "history-of-rings-and-jewellery",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-D-RING-03-04",
+      "title": "Mud seals in ancient Egypt",
+      "text": "Ancient Egyptians secured containers and documents with stamped mud or clay seals.",
+      "source": {
+        "title": "The Metropolitan Museum of Art, Sealing with the Name of Amun, 05.3.204",
+        "url": "https://www.metmuseum.org/art/collection/search/554263",
+        "type": "museum_collection",
+        "checkedOn": "2026-12-14",
+        "corroboration": [
+          {
+            "title": "The Metropolitan Museum of Art, Sealing, 25.3.194",
+            "url": "https://www.metmuseum.org/art/collection/search/548272"
+          },
+          {
+            "title": "The Metropolitan Museum of Art, Sealing, 22.1.120",
+            "url": "https://www.metmuseum.org/art/collection/search/546814"
+          }
+        ]
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "archiveSection": "history-of-rings-and-jewellery.md",
+        "path": "spaces/dopaDrop/facts-vault/sensory-rings/history-of-rings-and-jewellery.md",
+        "delivery": "Drive archive text; original workspace markdown bytes not verified",
+        "entry": 3,
+        "additionalRelatedEntries": [
+          4
+        ],
+        "startIndex": 16003,
+        "endIndex": 16306,
+        "reviewNote": "Consolidated two archive claims. Institutional collection records verify mud/clay sealing of containers and documents; omitted speculative use of the specific Ramesses ring and comparative wax claim."
+      }
+    },
+    {
+      "category": "sensory-rings-chains-wearables",
+      "topic": "history-of-rings-and-jewellery",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-D-RING-08-09",
+      "title": "A Roman gem in a medieval secret seal",
+      "text": "An early-fourteenth-century gold signet ring in the British Museum incorporates a Roman nicolo intaglio depicting Ceres and bears a Latin inscription meaning secret seal.",
+      "source": {
+        "title": "Louise Martinez, Power and Poison: A Medieval Sapphire Ring in the Gotlands Museum, Visby Sweden, Peregrinations 9(1), 2024, figure 7, p. 43",
+        "url": "https://digital.kenyon.edu/perejournal/vol9/iss1/2/",
+        "type": "academic_journal",
+        "checkedOn": "2026-12-14",
+        "access": "Journal landing page and indexed figure-caption text reproduced on Academia.edu",
+        "corroboration": [
+          {
+            "title": "Karen Larsdatter, Signet Rings, AF.556",
+            "url": "https://www.larsdatter.com/rings-signet.htm",
+            "access": "Indexed collection description confirms Ceres and inscription"
+          },
+          {
+            "title": "Brigitte Buettner, The Mineral and the Visual, Penn State University Press, 2022, figure 63",
+            "access": "Indexed figure caption confirms Ceres, Roman gem and early fourteenth-century mount"
+          }
+        ]
+      },
+      "provenance": {
+        "documentId": "1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc",
+        "documentUrl": "https://docs.google.com/document/d/1PU-V-0tsSAnOq7tqiQEnzmqT14ItU0E1Vf10X_W5MDc/edit",
+        "archiveSection": "history-of-rings-and-jewellery.md",
+        "path": "spaces/dopaDrop/facts-vault/sensory-rings/history-of-rings-and-jewellery.md",
+        "delivery": "Drive archive text; original workspace markdown bytes not verified",
+        "entry": 8,
+        "additionalRelatedEntries": [
+          9
+        ],
+        "startIndex": 17197,
+        "endIndex": 17605,
+        "reviewNote": "Consolidated object and inscription. Omitted Chester findspot, specific gem dating and script detail, which were not independently verified. Direct British Museum catalogue not retrieved."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "6028103833ad575892b966b226ee36c78fe17d64",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 45,
+    "priorStagedCount": 162,
+    "comparisonBatchCounts": [
+      38,
+      30,
+      55,
+      39
+    ],
+    "candidateIdOrNormalizedTextCollisions": 0,
+    "method": "Pinned runtime JSON array parsed; 45 recovery/correction files parsed in four batches. Both candidate IDs and NFKC/lowercase/letter-number normalized text compared to all 415 prior rows. Targeted semantic screen for signet, counterseal, seal impressions, mud/clay seals, ancient Egypt, Ramesses, Ceres, intaglio, secret seal and AF.556. Existing Ramesses bronze ring and Towton ring describe distinct objects, not the Egyptian sealing practice or medieval reuse of Roman gems. Not exhaustive cross-pair semantic deduplication.",
+    "syntheticTests": {
+      "duplicateIdRejected": true,
+      "duplicateTextRejected": true,
+      "distinctAccepted": true,
+      "batchUnique": true
+    },
+    "expectedCombinedCount": 417,
+    "runtimeRegression": "not executed"
+  },
+  "dispositions": {
+    "ringsEntries3and4": "Consolidated and staged",
+    "ringsEntries8and9": "Consolidated and staged",
+    "ringsEntry7": "Still withheld: National Archives definition supports personal seals and counterseals, but specific claim of popularity from around 1400 not independently verified."
+  },
+  "limitations": [
+    "No direct original workspace markdown bytes or missing social/implementation archive retrieved. Scoped Drive backup/implementation/social/Grimroot title search returned no results; 13 Fact Vault documents discoverable. Laptop offline according to device list.",
+    "Review-only branch; no runtime import, customer data, publication, rewards, paid external services, or original deletion. Historical 1387 inventory not reconciled."
+  ]
+}
