@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-15",
+  "status": "verified_archive_additions_review_only",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-E-CHEW-08",
+      "title": "Primary teeth development",
+      "text": "Infants typically begin teething between four and seven months of age and have 20 primary teeth by around age three, according to the FDA's summary of pediatric guidance.",
+      "category": "chew-oral-sensory",
+      "topic": "chewelry-and-silicone-safety",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "FDA: Safely Soothing Teething Pain in Infants and Children",
+        "url": "https://www.fda.gov/consumers/consumer-updates/safely-soothing-teething-pain-infants-and-children",
+        "type": "government",
+        "locator": "Introduction",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "archiveSection": "chewelry-and-silicone-safety.md",
+        "entries": [
+          8
+        ],
+        "delivery": "Google Docs tab text; original Markdown bytes unavailable",
+        "reviewNote": "Omitted disputed symptom claims; developmental timing only."
+      }
+    },
+    {
+      "id": "SDD-REC-E-CHEW-07",
+      "title": "Teething ring safety guidance",
+      "text": "The FDA recommends supervised use of a firm rubber teething ring rather than a liquid-filled or frozen teether for infants.",
+      "category": "chew-oral-sensory",
+      "topic": "chewelry-and-silicone-safety",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "FDA: Safely Soothing Teething Pain in Infants and Children",
+        "url": "https://www.fda.gov/consumers/consumer-updates/safely-soothing-teething-pain-infants-and-children",
+        "type": "government",
+        "locator": "What You Can Do to Ease Teething Pain",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "archiveSection": "chewelry-and-silicone-safety.md",
+        "entries": [
+          7
+        ],
+        "delivery": "Google Docs tab text; original Markdown bytes unavailable",
+        "reviewNote": "Infant-specific public health guidance, not a safety claim for store products."
+      }
+    },
+    {
+      "id": "SDD-REC-E-ORAL-04",
+      "title": "Swallowed object safety",
+      "text": "The Royal Children's Hospital Melbourne advises urgent medical assessment when a child has swallowed a hazardous object such as a button battery, magnet, water bead or lead-containing object.",
+      "category": "chew-oral-sensory",
+      "topic": "oral-sensory-seeking",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Royal Children's Hospital Melbourne: Swallowed objects",
+        "url": "https://www.rch.org.au/kidsinfo/fact_sheets/Swallowed_ingested_foreign_bodies/",
+        "type": "public_health",
+        "locator": "Dangerous swallowed objects; When to get help",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentUrl": "https://docs.google.com/document/d/1CjeCEMJP_Cke6wxjav2dAARDhVTmMbsxoCK8k807LW0/edit",
+        "archiveSection": "oral-sensory-seeking.md",
+        "entries": [
+          4
+        ],
+        "delivery": "Google Docs tab text; original Markdown bytes unavailable",
+        "reviewNote": "Preventive safety information only; omitted product suitability inference and timing details."
+      }
+    }
+  ],
+  "archiveDisposition": {
+    "chewelry": {
+      "newlyAddressed": [
+        7,
+        8
+      ],
+      "remaining": [
+        1,
+        6,
+        9,
+        10
+      ]
+    },
+    "oral": {
+      "newlyAddressed": [
+        4
+      ],
+      "remaining": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        10,
+        11,
+        13
+      ]
+    }
+  },
+  "validation": {
+    "priorCommit": "29dda4aef4cb1d3124c8925aa06a4a885163ff00",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 55,
+    "priorStagedCount": 183,
+    "comparisonBatchCounts": [
+      39,
+      38,
+      49,
+      57
+    ],
+    "semanticReview": "All prior staged files and baseline screened using oral/teeth/teething/swallow/choking/chew/amber/magnet/water bead keywords; relevant matches manually reviewed. No equivalent claim found. Prior teething behaviour fact covers gnawing, not developmental milestones or teether safety. This is not exhaustive semantic or all-record ID/text deduplication.",
+    "syntheticTests": {
+      "normalization": true,
+      "candidateIdsUnique": true,
+      "candidateTextsUnique": true,
+      "learningOnly": true,
+      "sourceLinks": true,
+      "provenance": true
+    },
+    "combinedExpectedCount": 439,
+    "runtimeRegression": "not executed"
+  },
+  "limitations": [
+    "Library and Drive searches did not yield original social or implementation archives. Laptop independently reported offline. Original source Markdown bytes not recovered.",
+    "Safety-sensitive claims narrowed; source text checked through publicly available official guidance. Remaining overlapping developmental archive entries require disposition.",
+    "No runtime import, production changes, customer data access, publication, rewards or paid external service."
+  ]
+}
