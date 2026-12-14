@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-15",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-F-CAT-11",
+      "title": "Cheetahs are purring cats",
+      "text": "Acoustic recordings document purring in cheetahs during both inhalation and exhalation. Lions can make purr-like sounds, but are not generally classified as true purring cats.",
+      "category": "tactile-textured-sensory",
+      "topic": "cats-purring-and-tactile-comfort",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Acoustic Structure and Contextual Use of Calls by Captive Male and Female Cheetahs (Acinonyx jubatus), PLOS ONE, 2016",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4928801/",
+        "corroboration": "https://www.loc.gov/everyday-mysteries/categories/zoology/item/why-and-how-do-cats-purr/",
+        "type": "peer_reviewed_primary_study",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "cats-purring-and-tactile-comfort.md",
+        "entries": [
+          {
+            "entry": 11,
+            "startIndex": 19486,
+            "endIndex": 19677
+          }
+        ],
+        "delivery": "Google Docs tab body; original Markdown bytes not verified.",
+        "reviewNote": "Corrected archive source's broad statement about lions using primary acoustic research and Library of Congress distinction. No healing or behavioral efficacy claim."
+      }
+    },
+    {
+      "id": "SDD-REC-FG-SLIME-07",
+      "title": "Oobleck mixture proportions",
+      "text": "A common oobleck mixture contains approximately two volumes of cornstarch for one volume of water; the exact proportion can vary with the desired consistency.",
+      "category": "tactile-textured-sensory",
+      "topic": "slime-and-non-newtonian-fluids",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "University of Waterloo, Sharing chemistry with the community: Walking on Oobleck",
+        "url": "https://uwaterloo.ca/centre-advanced-science-education/news/sharing-chemistry-community-walking-oobleck",
+        "corroboration": "https://www.physics.wisc.edu/outreach/wonders-of-physics-outreach-fellows/activities/oobleck-experiment/",
+        "type": "university_science_education",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U",
+        "documentUrl": "https://docs.google.com/document/d/1VHNh2qrz6coIGggidteezgb1VrhOVsSL-8iCQsUsf5U/edit",
+        "archiveSection": "slime-and-non-newtonian-fluids.md",
+        "entries": [
+          {
+            "entry": 7,
+            "startIndex": 4205,
+            "endIndex": 4451
+          }
+        ],
+        "delivery": "Google Docs tab body; original Markdown bytes not verified.",
+        "reviewNote": "Verified approximate volumetric ratio with Waterloo and variability with Wisconsin; no demonstration instructions or impact activities included. Distinct from runtime SDD-FV-0181 describing shear thickening."
+      }
+    }
+  ],
+  "disposition": {
+    "cat2": "Withheld as overlapping/context-dependent appeasement interpretation; not a demonstrated universal meaning.",
+    "cat3": "Withheld: proposed evolutionary healing advantage not established.",
+    "cat9": "Withheld: healing and bone-treatment extrapolation unsupported; no frequency claim promoted from secondary summary.",
+    "cat11": "Accepted with taxonomic correction.",
+    "cat14": "Withheld: causal breathing and sleep benefits not established by cited veterinary explainer.",
+    "slime4": "Source retrieved (University of Waterloo Non-Newtonian demonstration); forty-second result specific to one demonstration, underlying phenomenon already covered by SDD-FV-0181. Not staged.",
+    "slime7": "Accepted with approximate volumetric ratio and variability.",
+    "slime10": "Withheld: wet-beach analogy does not establish equivalence to cornstarch shear thickening; see Kabla and Senden 2009, https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.102.228301 on granular dilatancy.",
+    "slime11": "Withheld: speculative application claims not verified; no new record."
+  },
+  "validation": {
+    "priorCommit": "e6e25a390e9eee6ce48edbdb75f3dcdf6edf75c0",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorJsonFilesParsed": 65,
+    "priorStagedBatchCounts": [
+      39,
+      47,
+      55,
+      66
+    ],
+    "priorStagedCount": 207,
+    "priorCombinedCount": 460,
+    "candidateIdMatches": 0,
+    "candidateNormalizedTextMatches": 0,
+    "normalization": "NFKC lowercase, punctuation/whitespace collapsed to spaces",
+    "semanticReview": "All 253 runtime records and 207 staged records screened using relevant cat, purr, feline, cheetah, lion, starch, oobleck, non-Newtonian, viscosity and shear terms. Related records reviewed. Specific species distinction and volumetric composition are not equivalent to existing claims. Targeted review only, not exhaustive cross-inventory semantic reconciliation.",
+    "syntheticTests": {
+      "bothAccepted": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "eligibleRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true,
+      "candidatePairDistinct": true
+    },
+    "combinedExpected": 462,
+    "runtimeRegression": "Not run; runtime unchanged at prior head."
+  },
+  "limitations": [
+    "Library and Drive searches did not locate original social or implementation archives.",
+    "Laptop offline per current device list.",
+    "Original Markdown bytes not recovered; Google Docs archive available.",
+    "Historical 1,387 total not reconciled; combined count is not a globally deduplicated count.",
+    "No deletion, customer records, publication, rewards, or paid external services."
+  ]
+}
