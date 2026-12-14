@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-14",
+  "status": "verified_archive_additions_review_only",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-D-WEAR-03",
+      "title": "Reactions to being told to stop stimming",
+      "text": "Autistic adults interviewed in a 2019 study described negative emotional reactions, including frustration and shame, when other people told them to stop stimming.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "wearable-stim-and-discretion",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Kapp et al., Autism 2019, 23(7), 1782–1792",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6728747/",
+        "type": "peer_reviewed_qualitative",
+        "checkedOn": "2026-12-14",
+        "locator": "Results, Theme 2"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "archiveSection": "wearable-stim-and-discretion.md",
+        "entries": [
+          3
+        ],
+        "startIndex": 14153,
+        "endIndex": 14374,
+        "reviewNote": "Descriptive interview finding, not a universal reaction."
+      }
+    },
+    {
+      "id": "SDD-REC-D-WEAR-04-06",
+      "title": "Social pressure and stimming",
+      "text": "In a 2019 study, some autistic adults reported changing or suppressing stimming in response to anticipated negative judgments from others.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "wearable-stim-and-discretion",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Kapp et al., Autism 2019, 23(7), 1782–1792",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6728747/",
+        "type": "peer_reviewed_qualitative",
+        "checkedOn": "2026-12-14",
+        "locator": "Results, Theme 2"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "archiveSection": "wearable-stim-and-discretion.md",
+        "entries": [
+          4,
+          5,
+          6
+        ],
+        "startIndex": 14374,
+        "endIndex": 15288,
+        "reviewNote": "Consolidates three overlapping descriptions; omits product marketing and individual concealment techniques."
+      }
+    },
+    {
+      "id": "SDD-REC-D-WEAR-07",
+      "title": "Understanding and stimming acceptance",
+      "text": "Participants in a 2019 study described greater acceptance of stimming among people familiar with them or knowledgeable about autism.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "wearable-stim-and-discretion",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Kapp et al., Autism 2019, 23(7), 1782–1792",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6728747/",
+        "type": "peer_reviewed_qualitative",
+        "checkedOn": "2026-12-14",
+        "locator": "Results, Theme 2"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "archiveSection": "wearable-stim-and-discretion.md",
+        "entries": [
+          7
+        ],
+        "startIndex": 15288,
+        "endIndex": 15614,
+        "reviewNote": "Reported experience, not a universal outcome."
+      }
+    },
+    {
+      "id": "SDD-REC-D-WEAR-09",
+      "title": "Understanding stimming at work",
+      "text": "A participant in Kapp and colleagues’ 2019 study described how explaining his stimming to colleagues helped him worry less about it at work.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "wearable-stim-and-discretion",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Kapp et al., Autism 2019, 23(7), 1782–1792",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6728747/",
+        "type": "peer_reviewed_qualitative",
+        "checkedOn": "2026-12-14",
+        "locator": "Results, Theme 2, promoting acceptance through understanding"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "archiveSection": "wearable-stim-and-discretion.md",
+        "entries": [
+          9
+        ],
+        "startIndex": 15909,
+        "endIndex": 16203,
+        "reviewNote": "Individual account; no general productivity or disclosure recommendation."
+      }
+    },
+    {
+      "id": "SDD-REC-D-WEAR-12",
+      "title": "Fidget tool versus toy",
+      "text": "In a 2019 article, CHADD distinguished fidget tools that can be handled without diverting attention from toys that demand active attention or visual monitoring.",
+      "category": "sensory-rings-chains-wearables",
+      "topic": "wearable-stim-and-discretion",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "CHADD, Fidget Toys and ADHD: Still Paying Attention? (2019-01-31)",
+        "url": "https://chadd.org/adhd-weekly/fidget-toys-and-adhd-still-paying-attention/",
+        "type": "advocacy_education",
+        "checkedOn": "2026-12-14",
+        "locator": "Do fidget toys actually help?"
+      },
+      "provenance": {
+        "documentId": "1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA",
+        "documentUrl": "https://docs.google.com/document/d/1BJP3ecrdue0f61OQzrcIhvslC5CkLvIB86CTWohvScA/edit",
+        "archiveSection": "wearable-stim-and-discretion.md",
+        "entries": [
+          12
+        ],
+        "startIndex": 16983,
+        "endIndex": 17415,
+        "reviewNote": "Historical guidance, not evidence of product effectiveness."
+      }
+    }
+  ],
+  "archiveDisposition": {
+    "previouslyStaged": [
+      1,
+      8
+    ],
+    "consolidated": [
+      4,
+      5,
+      6
+    ],
+    "withheld": [
+      {
+        "entry": 2,
+        "reason": "General self-regulation overlaps SDD-FV-0011 and social acceptance addressed by entry 7."
+      },
+      {
+        "entry": 10,
+        "reason": "Historical evidence summary not current; no broad efficacy claim staged."
+      },
+      {
+        "entry": 11,
+        "reason": "Product-specific efficacy not established; non-efficacy distinction captured in entry 12."
+      }
+    ]
+  },
+  "validation": {
+    "priorCommit": "6598a9dc012bdbca32e2db869e646303a9f1e505",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorFilesRead": 51,
+    "priorStagedCount": 170,
+    "comparisonBatchCounts": [
+      38,
+      36,
+      44,
+      52
+    ],
+    "priorStagedScreen": "All 170 staged rows screened by ID prefix SDD-REC-D-WEAR and related terms stimm, fidgeting, fidget tool, CHADD, workplace and productivity. All proposed texts contain stimming or fidget tool, hence exact normalized duplicate would be surfaced; related staged entries 01 and 08 and B-FOCUS-01 and 04 reviewed. No candidate IDs or normalized text matches. Baseline exact comparison separately executed.",
+    "semanticReview": "Targeted comparison with SDD-FV-0011, 0012, 0083, 0134, 0185, prior wearable records 01 and 08, and focus study records; distinct specific observations. Not exhaustive cross-inventory semantic deduplication.",
+    "syntheticTests": {
+      "baselineCandidatesClear": true,
+      "candidatePairDistinct": true,
+      "duplicateIdRejected": true,
+      "normalizedTextRejected": true,
+      "learningOnly": true,
+      "provenancePresent": true
+    },
+    "combinedExpectedCount": 428,
+    "runtimeRegression": "not executed"
+  },
+  "limitations": [
+    "Laptop listed offline; scoped Library search did not recover social or implementation archive.",
+    "Historical 1387 total not reconciled. All staged learning-only; not imported. No production publication or reward changes."
+  ]
+}
