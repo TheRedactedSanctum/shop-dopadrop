@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-14",
+  "status": "review_only_not_imported",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-C-KIN-06-ORIGIN",
+      "title": "Origins of formable play sand",
+      "text": "Delta of Sweden's packaging partner dates the company's development of formable play sand to 1997; its technology was later licensed to Spin Master for Kinetic Sand.",
+      "category": "desk-workspace-fidgets",
+      "topic": "kinetic-sand-and-desk-toys",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Schur: A flexible packaging solution for Delta of Sweden",
+        "url": "https://www.schur.com/how-we-work/customer-cases/pouches-for-kinetic-sand/",
+        "type": "industry_partner_history",
+        "checkedOn": "2026-12-14"
+      },
+      "corroboration": [
+        {
+          "title": "Delta of Sweden: Our solutions",
+          "url": "https://deltaofsweden.com/our-solutions/"
+        },
+        {
+          "title": "Delta of Sweden: Explore our products",
+          "url": "https://deltaofsweden.com/explore-our-products/"
+        }
+      ],
+      "provenance": {
+        "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+        "documentUrl": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit",
+        "archiveSection": "kinetic-sand-and-desk-toys.md",
+        "entry": 6,
+        "startIndex": 3922,
+        "endIndex": 4434,
+        "delivery": "Drive archive text; original workspace markdown bytes not verified",
+        "reviewNote": "Recovers previously withheld origin/licensing claim. Distinct from staged SDD-REC-C-KIN-06, which states the 2014 worldwide launch date. No claim about exclusive ongoing production."
+      }
+    },
+    {
+      "id": "SDD-REC-C-KIN-07",
+      "title": "Humidity and kinetic sand",
+      "text": "Spin Master describes Kinetic Sand as non-drying, but notes that humidity can alter its texture.",
+      "category": "desk-workspace-fidgets",
+      "topic": "kinetic-sand-and-desk-toys",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Kinetic Sand Australia: Tips and Tricks",
+        "url": "https://intl.kineticsand.com/en-AU/tips-and-tricks",
+        "type": "manufacturer_guidance",
+        "checkedOn": "2026-12-14"
+      },
+      "corroboration": [
+        {
+          "title": "Spin Master: Kinetic Sand",
+          "url": "https://www.spinmaster.com/en-GB/brands/kinetic"
+        }
+      ],
+      "provenance": {
+        "documentId": "1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o",
+        "documentUrl": "https://docs.google.com/document/d/1MKKcExRUMa7ZgUp_nDgl6szDga-ED7dzoRcOzlbsm3o/edit",
+        "archiveSection": "kinetic-sand-and-desk-toys.md",
+        "entry": 7,
+        "startIndex": 4435,
+        "endIndex": 4856,
+        "delivery": "Drive archive text; original workspace markdown bytes not verified",
+        "reviewNote": "Manufacturer supports non-drying and humidity caveat; no universal longevity, evaporation mechanism or contamination claim. Distinct from polymer cohesion record SDD-REC-C-KIN-01."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "93e33bcc4d1369f4c9e621cedb406f8f0f379eff",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "baselineDistinctIds": 253,
+    "priorFilesRead": 41,
+    "priorStagedCount": 154,
+    "priorCorrectionExcluded": true,
+    "comparisonBatchCounts": [
+      46,
+      59,
+      49
+    ],
+    "method": "Read all 41 recovery/correction JSON files at pinned commit and parsed staged arrays; screened all 407 baseline and staged rows for kinetic, magnet, silicone, polymer and Spin Master, then reviewed relevant IDs and text. Exact candidate text necessarily contains a screened term; targeted ID inspection included matching kinetic topic. Not exhaustive prior-to-prior semantic review.",
+    "candidateIdCollisions": 0,
+    "candidateNormalizedTextCollisions": 0,
+    "syntheticTests": {
+      "duplicateIdRejected": true,
+      "duplicateTextRejected": true,
+      "distinctAccepted": true,
+      "candidatePairDistinct": true
+    },
+    "expectedCombinedCount": 409,
+    "runtimeRegression": "not executed"
+  },
+  "dispositions": {
+    "entry6": "Previously withheld origin/licensing detail resolved; worldwide launch remains in original staged record",
+    "entry7": "Resolved with attributed non-drying and humidity caveat",
+    "entries4_5_8": "Still withheld: absolute adhesion, exact formulation and crackling mechanism not adequately verified"
+  },
+  "limitations": [
+    "Laptop offline per device list; social and implementation originals not located in scoped Library and Drive searches. Unrelated Drive result not opened.",
+    "13 research documents discoverable. Historical 1387 inventory remains unreconciled. Original archive bytes not available.",
+    "No runtime integration, publication, customer access or rewards."
+  ]
+}
