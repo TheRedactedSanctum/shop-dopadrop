@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-15",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-MOVEMENT-SOCIAL-MODEL-23",
+      "title": "The social model of disability",
+      "text": "The social model of disability distinguishes individual impairments from disability arising when environments fail to accommodate those differences. Neurodiversity advocates draw on this model.",
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodiversity-movement-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "National Autistic Society: Autism and neurodiversity",
+        "url": "https://www.autism.org.uk/advice-and-guidance/identity/autism-and-neurodiversity",
+        "corroboration": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8075160/",
+        "type": "charity_guidance_and_peer_reviewed_research",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodiversity-movement-history.md",
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "entries": [
+          23
+        ],
+        "paragraphRanges": [
+          [
+            8093,
+            8349
+          ]
+        ],
+        "reviewNote": "Attribute the framework; do not imply individual impairments or support needs are unreal."
+      }
+    },
+    {
+      "id": "SDD-REC-A-MOVEMENT-RIGHTS-03-24",
+      "title": "Neurodiversity and equal rights",
+      "text": "The neurodiversity movement is connected to disability rights activism and advocates equal rights, respect and inclusion for neurodivergent people, regardless of their particular strengths.",
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodiversity-movement-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "National Autistic Society: The neurodiversity movement",
+        "url": "https://www.autism.org.uk/advice-and-guidance/identity/the-neurodiversity-movement",
+        "corroboration": "https://aifs.gov.au/resources/training-tools/neurodiversity-affirming-practice/principles/learn",
+        "type": "charity_and_government_guidance",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodiversity-movement-history.md",
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "entries": [
+          3,
+          24
+        ],
+        "paragraphRanges": [
+          [
+            10454,
+            10678
+          ],
+          [
+            8350,
+            8586
+          ]
+        ],
+        "reviewNote": "Consolidate two overlapping archive entries; describe movement goals, not a medical finding."
+      }
+    },
+    {
+      "id": "SDD-REC-A-MOVEMENT-SUPPORT-25",
+      "title": "Goals of neurodiversity-affirming support",
+      "text": "Neurodiversity-affirming approaches to autism support prioritize quality of life and individual needs rather than making autistic people appear neurotypical.",
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodiversity-movement-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Royal College of Speech and Language Therapists: Autism guidance",
+        "url": "https://www.rcslt.org/members/clinical-guidance/autism/autism-guidance/",
+        "corroboration": "https://pubmed.ncbi.nlm.nih.gov/39291753/",
+        "type": "professional_guidance_and_peer_reviewed_research",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodiversity-movement-history.md",
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "entries": [
+          25
+        ],
+        "paragraphRanges": [
+          [
+            8587,
+            8862
+          ]
+        ],
+        "reviewNote": "Describe a support philosophy, not a claim of universal treatment efficacy. Distinct from existing sensory preference and stimming advice."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "b7097f13a4d0f927167a0271742dbe647c4e89a6",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorJsonPatchesParsed": 71,
+    "priorStagedCount": 223,
+    "priorCombinedCount": 476,
+    "priorDistinctIds": 476,
+    "priorDistinctNormalizedTexts": 476,
+    "screening": "All 476 records screened by normalized text, keyword searches and ranked token similarity. Human-readable nearest matches reviewed in this run: existing origin history, sensory preferences and stimming guidance cover different propositions. New records distinct from each other.",
+    "normalization": "NFKC lowercase, non-letter/number runs collapsed",
+    "syntheticTests": {
+      "accept": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "eligibleRejected": true,
+      "wrongLaneRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true,
+      "repeatCandidateRejected": true
+    },
+    "syntheticTestScope": "In-memory validation against pinned inventory, not runtime tests",
+    "combinedExpected": 479
+  },
+  "limitations": [
+    "Original social and implementation archives not recovered in renewed searches; local laptop offline.",
+    "Original Britannica page unavailable in public fetch; corroborated using alternative authoritative sources.",
+    "Other archive entries pending; global semantic deduplication and historical 1,387 reconciliation incomplete.",
+    "No runtime integration, customer data, deletion, rewards or publication."
+  ]
+}
