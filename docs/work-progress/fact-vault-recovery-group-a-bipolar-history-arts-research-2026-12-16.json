@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-16",
+  "status": "review_only_not_imported",
+  "priorCommit": "1eebdbf69da120512202f0f1dcf73b627e6bb8a1",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "baselineCount": 253,
+  "priorStagedCount": 260,
+  "stagedCountThisRun": 2,
+  "combinedCount": 515,
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-BIPOLAR-HISTORY-02",
+      "title": "Historical descriptions of mood disorders",
+      "text": "Ancient physician Aretaeus of Cappadocia described the relationship between mania and melancholia. In the nineteenth century, French physicians Falret and Baillarger developed descriptions of recurring mood episodes, and Emil Kraepelin subsequently advanced a broader classification of mood disorders.",
+      "category": "sitewide-neurodivergence",
+      "topic": "bipolar-and-creativity",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "Del-Porto and Del-Porto (2005): History of the nosologic characterization of bipolar disorder",
+        "url": "https://doi.org/10.1590/S0101-60832005000700002",
+        "type": "historical_review",
+        "checkedOn": "2026-12-16"
+      },
+      "supportingSources": [
+        {
+          "title": "Angst and Marneros (2001): Bipolarity from ancient to modern times",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11869749/"
+        }
+      ],
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "revisionId": "AIABs59TQex0weVCfmu1BDlJOClG3LK8auMzGfe5XG8Wn1Z1GxkzA17UopdkGUpCMEgQq0D9DVdjk2Xr6NDHKInFvG_Dp2BmZk2RabE6Kw",
+        "archiveSection": "bipolar-and-creativity.md",
+        "entries": [
+          2
+        ],
+        "paragraphRanges": [
+          {
+            "entry": 2,
+            "startIndex": 11515,
+            "endIndex": 11759,
+            "tabId": "t.0"
+          }
+        ]
+      },
+      "semanticReview": "No earlier record names these historical physicians; distinct from modern diagnostic terminology and clinical subtype records."
+    },
+    {
+      "id": "SDD-REC-A-BIPOLAR-MACCABE-15",
+      "title": "Art education and registry research",
+      "text": "A 2018 Swedish register study drawing on 4,454,763 people examined whether tertiary arts education was associated with subsequent hospital admission for schizophrenia, bipolar disorder or unipolar depression. It found higher odds for all three outcomes among people with arts education; the observational association does not establish causation.",
+      "category": "sitewide-neurodivergence",
+      "topic": "bipolar-and-creativity",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "MacCabe et al. (2018): Artistic creativity and risk for schizophrenia, bipolar disorder and unipolar depression",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29697041/",
+        "type": "primary_research",
+        "checkedOn": "2026-12-16"
+      },
+      "supportingSources": [
+        {
+          "title": "British Journal of Psychiatry, full article",
+          "url": "https://doi.org/10.1192/bjp.2018.23"
+        }
+      ],
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "revisionId": "AIABs59TQex0weVCfmu1BDlJOClG3LK8auMzGfe5XG8Wn1Z1GxkzA17UopdkGUpCMEgQq0D9DVdjk2Xr6NDHKInFvG_Dp2BmZk2RabE6Kw",
+        "archiveSection": "bipolar-and-creativity.md",
+        "entries": [
+          15
+        ],
+        "paragraphRanges": [
+          {
+            "entry": 15,
+            "startIndex": 14588,
+            "endIndex": 14900,
+            "tabId": "t.0"
+          }
+        ]
+      },
+      "semanticReview": "Distinct from Forthmann divergent-thinking meta-analysis and other creativity research; concerns arts education and registry outcomes, not a creativity test or causal benefit."
+    }
+  ],
+  "archiveDisposition": [
+    {
+      "entries": [
+        1,
+        17
+      ],
+      "status": "overlap_existing_not_added",
+      "existingIds": [
+        "SDD-FV-0020",
+        "SDD-FV-0018"
+      ],
+      "note": "Older terminology already present; no independent addition from these entries."
+    },
+    {
+      "entries": [
+        20
+      ],
+      "status": "duplicate",
+      "existingIds": [
+        "SDD-FV-0141"
+      ]
+    },
+    {
+      "entries": [
+        14,
+        16
+      ],
+      "status": "held_not_counted",
+      "note": "Secondary summaries and speculative interpretations overlap creativity evidence; no new supported claim accepted."
+    }
+  ],
+  "validation": {
+    "checks": {
+      "branchHead": true,
+      "baselineBlob": true,
+      "baselineCount": true,
+      "priorFiles": true,
+      "priorStaged": true,
+      "priorUnique": true,
+      "combinedUnique": true,
+      "targetedKeywordMatchesAbsent": true,
+      "allNewLearningOnly": true,
+      "syntheticIdCollisionRejected": true,
+      "syntheticTextCollisionRejected": true,
+      "syntheticLaneViolationRejected": true,
+      "syntheticMissingSourceRejected": true
+    },
+    "archiveRanges": "Manually checked against successful document retrieval earlier in this run; repeat read returned HTTP 429.",
+    "semanticReview": "Targeted review of bipolar and creativity records and full-corpus named entity and phrase searches; not exhaustive semantic review.",
+    "runtimeRegression": "not run",
+    "sourceCorrectionApplied": "SDD-REC-FG-FLEECE-10"
+  },
+  "editorialDecisions": [
+    "Omitted precise ancient century because historical sources disagree.",
+    "Replaced secondary summary of MacCabe with primary publication, specified hospital admission and observational limitations.",
+    "Kept clinical history and research in learning-only lane."
+  ],
+  "limitations": [
+    "Laptop confirmed offline; scoped Drive and Library searches did not retrieve original social and implementation archives.",
+    "Historical total not reconciled; other archive entries remain to inspect."
+  ]
+}
