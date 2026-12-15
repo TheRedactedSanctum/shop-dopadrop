@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-15",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodiversity-movement-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-A-MOVEMENT-WING-16",
+      "title": "A translation and a historical diagnostic term",
+      "text": "Lorna Wing proposed the term Asperger syndrome in 1981. The first English translation of Asperger's 1944 article appeared in 1991.",
+      "source": {
+        "title": "Barahona-Corrêa and Filipe: A Concise History of Asperger Syndrome (2016)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4725185/",
+        "doi": "10.3389/fpsyg.2015.02024",
+        "type": "historical_review",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodiversity-movement-history.md",
+        "delivery": "Google Docs paragraph text; original Markdown bytes not recovered",
+        "entry": 16,
+        "startIndex": 14373,
+        "endIndex": 14562,
+        "reviewNote": "Historical terminology only, not a current diagnostic recommendation. Corrected phrasing to proposed the term, and retained documented translation date."
+      }
+    },
+    {
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodiversity-movement-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-A-MOVEMENT-ASPERGER-DSM-17",
+      "title": "Changes in the diagnostic manual",
+      "text": "The DSM-III introduced infantile autism as a diagnosis distinct from schizophrenia in 1980; the DSM-IV included Asperger's disorder in 1994.",
+      "source": {
+        "title": "OECD: Diagnosing autism in children and adolescents (2026)",
+        "url": "https://www.oecd.org/en/publications/policy-responses-to-rising-autism-diagnoses-in-childhood_08394255-en/full-report/diagnosing-autism-in-children-and-adolescents_110af984.html",
+        "corroboration": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4725185/",
+        "type": "institutional_historical_review",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodiversity-movement-history.md",
+        "delivery": "Google Docs paragraph text; original Markdown bytes not recovered",
+        "entry": 17,
+        "startIndex": 14563,
+        "endIndex": 14727,
+        "reviewNote": "The archive's claim that autism entered DSM in 1980 was imprecise: the specific change was a diagnosis separate from schizophrenia. Historical labels only."
+      }
+    },
+    {
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodiversity-movement-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-A-MOVEMENT-SILBERMAN-21",
+      "title": "A book on autism history and acceptance",
+      "text": "Steve Silberman's NeuroTribes was published in 2015 and explores autism history while advocating greater acceptance and participation in society.",
+      "source": {
+        "title": "Penguin Random House: NeuroTribes",
+        "url": "https://penguinrandomhousehighereducation.com/book/?isbn=9781101639641",
+        "corroboration": "https://journals.sagepub.com/doi/10.1177/13623613241237871",
+        "type": "publisher_bibliographic",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodiversity-movement-history.md",
+        "delivery": "Google Docs paragraph text; original Markdown bytes not recovered",
+        "entry": 21,
+        "startIndex": 15336,
+        "endIndex": 15729,
+        "reviewNote": "Restricted to publication metadata and the book's stated argument; no reproduced passages or generalizations about abilities."
+      }
+    },
+    {
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodiversity-movement-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-A-MOVEMENT-SPECIALISTERNE-22",
+      "title": "Autism employment initiatives in 2015",
+      "text": "On 2 April 2015 the United Nations highlighted employment opportunities for autistic people. That April, Microsoft announced an autism hiring pilot with Specialisterne.",
+      "source": {
+        "title": "United Nations DESA: Marking World Day, UN calls on businesses to commit to employing people with autism",
+        "url": "https://www.un.org/development/desa/en/news/social/autism.html",
+        "corroboration": "https://blogs.microsoft.com/blog/2021/04/02/celebrating-world-autism-awareness-day-and-autism-acceptance-month/",
+        "additionalSource": "https://www.cbsnews.com/news/microsoft-to-recruit-hire-people-with-autism/",
+        "type": "institutional_and_contemporaneous_news",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodiversity-movement-history.md",
+        "delivery": "Google Docs paragraph text; original Markdown bytes not recovered",
+        "entry": 22,
+        "startIndex": 15730,
+        "endIndex": 15985,
+        "reviewNote": "UN and Microsoft sources independently verify the employment focus and April pilot; contemporaneous reporting confirms Specialisterne involvement. Did not infer causal connection or use employment prevalence figures."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "36401d3ac347dda665db7c2284d1825c737f56d9",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "baselineDistinctIds": 253,
+    "priorJsonFilesParsed": 70,
+    "priorStagedBatchCounts": [
+      38,
+      30,
+      48,
+      45,
+      55
+    ],
+    "priorStagedCount": 216,
+    "priorCombinedCount": 469,
+    "screening": "Parsed all 70 work-progress JSON files at fixed checkpoint in five batches. Extracted top-level record arrays with IDs and text; 216 staged records counted. Screened IDs, titles and text for Wing, Asperger, Silberman, NeuroTribes, Kanner, DSM III/IV variants, Autism Advantage, World Autism Awareness, Specialisterne, Bettelheim, refrigerator mother, Rimland, 1991 and 1981. Four unrelated matches only (butterfly wing scales, fleece, Tangle and tip-of-the-tongue research). Candidate IDs contain distinctive screened words; candidate texts contain distinctive screened words. Exact normalized comparison against baseline and within new batch performed. Targeted duplicate screening of staged records, not exhaustive global semantic review.",
+    "normalization": "NFKC lowercase; punctuation, symbols and whitespace collapsed",
+    "syntheticTests": {
+      "accepted": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "eligibleRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true,
+      "repeatCandidateRejected": true,
+      "distinctNewBatch": true
+    },
+    "syntheticTestScope": "Actual runtime baseline plus candidate fixtures, not application runtime tests",
+    "combinedExpected": 473
+  },
+  "limitations": [
+    "Original social and implementation archive searches returned known index backups, importer and baseline exports; no original archive recovered.",
+    "Laptop reported offline during this run.",
+    "Other archive entries remain pending; historical 1387 total and global semantic deduplication unresolved.",
+    "No runtime regression suite executed, no production integration, publishing, rewards, customer data, deletion or paid external research."
+  ]
+}
