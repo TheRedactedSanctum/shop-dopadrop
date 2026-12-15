@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-16",
+  "status": "review_only_not_imported",
+  "priorCommit": "80bd85b165eb14514c8472ee0856ecff5a5c7890",
+  "comparisonBase": "7dfa62d2889cc7826b4d9dc3e9da856a4b3e430d",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "baselineCount": 253,
+  "priorStagedCount": 257,
+  "stagedCountThisRun": 3,
+  "combinedCount": 513,
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-ADHD-FIDGETY-PHILIP-01",
+      "title": "Fidgeting in nineteenth-century literature",
+      "text": "Heinrich Hoffmann's illustrated collection Struwwelpeter includes a story about Philip fidgeting at the dinner table. The collection originated in an illustrated manuscript Hoffmann made for his son at Christmas 1844.",
+      "category": "sitewide-neurodivergence",
+      "topic": "adhd-basics-and-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "Project Gutenberg: Struwwelpeter, Merry Stories and Funny Pictures",
+        "url": "https://www.gutenberg.org/files/12116/12116-h/12116-h.htm",
+        "type": "historical_primary",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "revisionId": "AIABs59TQex0weVCfmu1BDlJOClG3LK8auMzGfe5XG8Wn1Z1GxkzA17UopdkGUpCMEgQq0D9DVdjk2Xr6NDHKInFvG_Dp2BmZk2RabE6Kw",
+        "archiveSection": "adhd-basics-and-history.md",
+        "entries": [
+          1
+        ],
+        "paragraphRanges": [
+          {
+            "entry": 1,
+            "startIndex": 7472,
+            "endIndex": 7973,
+            "tabId": "t.0"
+          }
+        ]
+      },
+      "semanticReview": "No prior record about Hoffmann, Philip or this book; distinct from modern fidget toy history and other author biographies.",
+      "supportingSources": [
+        {
+          "title": "Germanisches Nationalmuseum: Urmanuskript des Struwwelpeters",
+          "url": "https://www.gnm.de/objekte/urmanuskript-des-struwwelpeters"
+        }
+      ]
+    },
+    {
+      "id": "SDD-REC-A-ADHD-CARLSSON-02",
+      "title": "Dopamine as a chemical messenger",
+      "text": "Arvid Carlsson's research established dopamine as a neurotransmitter involved in movement control. He shared the 2000 Nobel Prize in Physiology or Medicine for discoveries about signalling in the nervous system.",
+      "category": "sitewide-neurodivergence",
+      "topic": "adhd-basics-and-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "Nobel Prize educational resource: Nerve Signaling, Tracing the Wiring of Life",
+        "url": "https://educationalgames-staging.nobelprize.org/educational/medicine/nerve_signaling/overview/index.php",
+        "type": "institutional_science",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "revisionId": "AIABs59TQex0weVCfmu1BDlJOClG3LK8auMzGfe5XG8Wn1Z1GxkzA17UopdkGUpCMEgQq0D9DVdjk2Xr6NDHKInFvG_Dp2BmZk2RabE6Kw",
+        "archiveSection": "adhd-basics-and-history.md",
+        "entries": [
+          2
+        ],
+        "paragraphRanges": [
+          {
+            "entry": 2,
+            "startIndex": 7974,
+            "endIndex": 8399,
+            "tabId": "t.0"
+          }
+        ]
+      },
+      "semanticReview": "Distinct from the 2021 Nobel touch receptor fact and existing sensory neuroscience records. No claim about ADHD causation."
+    },
+    {
+      "id": "SDD-REC-A-BIPOLAR-FORTHMANN-08-09-10",
+      "title": "Creativity research and bipolar disorder",
+      "text": "A 2023 meta-analysis of 13 studies involving 1,857 participants found a very small average association between bipolar disorder and divergent thinking (d = 0.11). The authors cautioned that comparisons across mood states were confounded; the findings do not establish that mood episodes improve creativity.",
+      "category": "sitewide-neurodivergence",
+      "topic": "bipolar-and-creativity",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "Forthmann et al. (2023): A Review and Meta-Analysis of the Relationship between Bipolar Disorder and Creative Cognitive Potential",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37444111/",
+        "type": "research_meta_analysis",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "revisionId": "AIABs59TQex0weVCfmu1BDlJOClG3LK8auMzGfe5XG8Wn1Z1GxkzA17UopdkGUpCMEgQq0D9DVdjk2Xr6NDHKInFvG_Dp2BmZk2RabE6Kw",
+        "archiveSection": "bipolar-and-creativity.md",
+        "entries": [
+          8,
+          9,
+          10
+        ],
+        "paragraphRanges": [
+          {
+            "entry": 8,
+            "startIndex": 12558,
+            "endIndex": 12783,
+            "tabId": "t.0"
+          },
+          {
+            "entry": 9,
+            "startIndex": 12784,
+            "endIndex": 12962,
+            "tabId": "t.0"
+          },
+          {
+            "entry": 10,
+            "startIndex": 12963,
+            "endIndex": 13317,
+            "tabId": "t.0"
+          }
+        ]
+      },
+      "semanticReview": "Distinct from ADHD and autism creativity studies; no prior record citing Forthmann or examining divergent thinking in bipolar disorder.",
+      "supportingSources": [
+        {
+          "title": "Full open-access article",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10341485/"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "checks": {
+      "baselineCount": true,
+      "baselineBlob": true,
+      "priorFiles": true,
+      "priorStaged": true,
+      "combinedIdsUnique": true,
+      "combinedTextsUnique": true,
+      "allNewLearningOnly": true,
+      "archiveRanges": true,
+      "syntheticIdCollisionRejected": true,
+      "syntheticTextCollisionRejected": true,
+      "syntheticLaneViolationRejected": true,
+      "syntheticMissingSourceRejected": true
+    },
+    "semanticReview": "Targeted review of full-corpus keyword matches in this run; exhaustive corpus-wide semantic deduplication not asserted.",
+    "runtimeRegression": "not run",
+    "sourceCorrectionApplied": "SDD-REC-FG-FLEECE-10"
+  },
+  "editorialDecisions": [
+    "Consolidated bipolar entries 8–10 into one finding; omitted unsupported inference that episodes enhance creativity.",
+    "Distinguished 1844 manuscript from publication date, which is not asserted; no retrospective diagnosis of a fictional character.",
+    "Narrowed dopamine claim to supported neurotransmitter and movement-control history; original press-release URL unavailable, substituted Nobel educational resource."
+  ],
+  "limitations": [
+    "Original social and implementation archives not recovered in scoped library searches.",
+    "Laptop offline on device status check.",
+    "Historical 1,387 count remains unverified as unique records."
+  ]
+}
