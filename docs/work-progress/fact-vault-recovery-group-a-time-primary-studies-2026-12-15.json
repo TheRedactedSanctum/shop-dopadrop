@@ -1,0 +1,271 @@
+{
+  "date": "2026-12-15",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-TIME-BARKLEY-20",
+      "title": "Reproducing time intervals in young adults",
+      "text": "A 2001 study comparing 104 young adults with ADHD and 64 controls found shorter reproductions of 15- and 60-second intervals in the ADHD group. Reproduction errors remained greater on several tasks after adjustment for IQ and certain co-occurring conditions.",
+      "category": "sitewide-neurodivergence",
+      "topic": "time-blindness-and-time-perception",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Barkley, Murphy and Bush (2001), Time perception and reproduction in young adults with attention deficit hyperactivity disorder",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11499990/",
+        "type": "peer_reviewed_research",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "time-blindness-and-time-perception.md",
+        "entries": [
+          20
+        ],
+        "paragraphRanges": [
+          [
+            23402,
+            23709
+          ]
+        ],
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "reviewNote": "Specific reproduction task results, not a general claim about time estimation; the latter group difference was not significant after IQ adjustment."
+      }
+    },
+    {
+      "id": "SDD-REC-A-TIME-SONUGABARKE-21",
+      "title": "Different timing, inhibition and waiting profiles",
+      "text": "A 2010 study of 71 young people with ADHD, their 71 siblings and 50 comparison participants found that timing, inhibition and delay-related difficulties could occur independently. The authors called for replication in larger samples.",
+      "category": "sitewide-neurodivergence",
+      "topic": "time-blindness-and-time-perception",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Sonuga-Barke, Bitsakou and Thompson (2010), Beyond the dual pathway model",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20410727/",
+        "type": "peer_reviewed_research",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "time-blindness-and-time-perception.md",
+        "entries": [
+          21
+        ],
+        "paragraphRanges": [
+          [
+            23710,
+            24006
+          ]
+        ],
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "reviewNote": "Preserve the distinct heterogeneity finding; preliminary study, not a diagnostic test."
+      }
+    },
+    {
+      "id": "SDD-REC-A-TIME-JACKSON-22",
+      "title": "Delayed monetary rewards in research",
+      "text": "A 2016 meta-analysis covering 3,913 participants in 25 comparisons found that the ADHD groups placed less relative value on delayed monetary rewards than control groups on average. The reported standardized difference was 0.43.",
+      "category": "sitewide-neurodivergence",
+      "topic": "time-blindness-and-time-perception",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Jackson and MacKillop (2016), Attention-Deficit/Hyperactivity Disorder and Monetary Delay Discounting",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27722208/",
+        "type": "peer_reviewed_research",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "time-blindness-and-time-perception.md",
+        "entries": [
+          22
+        ],
+        "paragraphRanges": [
+          [
+            24007,
+            24260
+          ]
+        ],
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "reviewNote": "Monetary choice tasks, not direct measurement of everyday time perception or an individual prediction."
+      }
+    },
+    {
+      "id": "SDD-REC-A-TIME-WENNBERG-23",
+      "title": "Time-skills trial and differing ratings",
+      "text": "In a randomized study of 38 young people with ADHD and timing difficulties, a combined time-skills and assistive-device intervention produced better measured time-processing scores and parent-rated daily time management at 24 weeks than education alone. Participants' own ratings did not significantly improve.",
+      "category": "sitewide-neurodivergence",
+      "topic": "time-blindness-and-time-perception",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Wennberg et al. (2018), Effectiveness of time-related interventions in children with ADHD aged 9–15 years",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28956183/",
+        "type": "peer_reviewed_research",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "time-blindness-and-time-perception.md",
+        "entries": [
+          23
+        ],
+        "paragraphRanges": [
+          [
+            24261,
+            24595
+          ]
+        ],
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "reviewNote": "Small study, participants on stable medication; report the study result only, without treatment or product recommendations. Published online in 2017, journal issue 2018."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "9570de893ce562bb2c2daa4afc3bda8e7c4ccd89",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorJsonPatchesParsed": 73,
+    "priorStagedCount": 230,
+    "priorCombinedCount": 483,
+    "priorDistinctIds": 483,
+    "priorDistinctNormalizedTexts": 483,
+    "combinedExpected": 487,
+    "combinedDistinctNormalizedTexts": 487,
+    "normalization": "NFKC lowercase, non-letter/number runs collapsed",
+    "screening": "All preceding records screened by ID, normalized text, source URL and targeted timing/delay keywords; token similarity nearest matches below. Distinct research findings: adult reproduction experiment, heterogeneity across tasks, delayed monetary choices and intervention trial with differing ratings. Existing timing meta-analyses may include some of the primary studies; not independent replications.",
+    "nearest": [
+      {
+        "id": "SDD-REC-A-TIME-BARKLEY-20",
+        "matches": [
+          {
+            "id": "SDD-REC-A-TIME-MARX-16-17-27",
+            "text": "A 2022 meta-analysis of 55 studies found that participants with ADHD had more difficulty distinguishing very short intervals and showed greater variation in estimates of intervals lasting several seconds. Attention and motivation were implicated in reproduction tasks.",
+            "score": 0.14285714285714285
+          },
+          {
+            "id": "SDD-REC-A-TIME-ZHENG-14-15",
+            "text": "A 2022 review of 27 studies, involving 1,620 young people with ADHD and 1,249 comparison participants, found greater timing errors and variability in the ADHD groups, along with a tendency to overestimate intervals.",
+            "score": 0.1282051282051282
+          },
+          {
+            "id": "SDD-REC-B-FOCUS-01",
+            "text": "In a 2009 study of working memory, researchers measured movement 16 times per second with wrist and ankle sensors in 23 boys aged 8 to 12, including 12 with ADHD.",
+            "score": 0.07894736842105263
+          },
+          {
+            "id": "SDD-REC-FG-FLEECE-14",
+            "text": "A 2020 study of household laundry found that colder, shorter wash cycles and complete loads that were not overfilled reduced fibre release under the conditions tested.",
+            "score": 0.07692307692307693
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-A-TIME-SONUGABARKE-21",
+        "matches": [
+          {
+            "id": "SDD-REC-A-TIME-ZHENG-14-15",
+            "text": "A 2022 review of 27 studies, involving 1,620 young people with ADHD and 1,249 comparison participants, found greater timing errors and variability in the ADHD groups, along with a tendency to overestimate intervals.",
+            "score": 0.17142857142857143
+          },
+          {
+            "id": "SDD-FV-0138",
+            "text": "A long-term community study documented remission in people with OCD or related obsessive-compulsive symptoms, sometimes after years of difficulties.",
+            "score": 0.12121212121212122
+          },
+          {
+            "id": "SDD-FV-0142",
+            "text": "In a study of personal accounts from people with bipolar I, participants described social support and companionship as helpful parts of recovery.",
+            "score": 0.0967741935483871
+          },
+          {
+            "id": "SDD-REC-D-WEAR-07",
+            "text": "Participants in a 2019 study described greater acceptance of stimming among people familiar with them or knowledgeable about autism.",
+            "score": 0.09375
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-A-TIME-JACKSON-22",
+        "matches": [
+          {
+            "id": "SDD-REC-A-TIME-METCALFE-19",
+            "text": "A 2024 meta-analysis of ADHD timing research found that age moderated the measured group difference; working memory was a moderator in samples younger than 18 but not in adult samples.",
+            "score": 0.1111111111111111
+          },
+          {
+            "id": "SDD-REC-A-TIME-MARX-16-17-27",
+            "text": "A 2022 meta-analysis of 55 studies found that participants with ADHD had more difficulty distinguishing very short intervals and showed greater variation in estimates of intervals lasting several seconds. Attention and motivation were implicated in reproduction tasks.",
+            "score": 0.0975609756097561
+          },
+          {
+            "id": "SDD-REC-A-TIME-ZHENG-14-15",
+            "text": "A 2022 review of 27 studies, involving 1,620 young people with ADHD and 1,249 comparison participants, found greater timing errors and variability in the ADHD groups, along with a tendency to overestimate intervals.",
+            "score": 0.07894736842105263
+          },
+          {
+            "id": "SDD-FV-0132",
+            "text": "An early storytelling experiment found mixed-neurotype groups passed on fewer details. A larger replication with 311 people found no difference in how many details the different groups passed on.",
+            "score": 0.05555555555555555
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-A-TIME-WENNBERG-23",
+        "matches": [
+          {
+            "id": "SDD-REC-A-TIME-ZHENG-14-15",
+            "text": "A 2022 review of 27 studies, involving 1,620 young people with ADHD and 1,249 comparison participants, found greater timing errors and variability in the ADHD groups, along with a tendency to overestimate intervals.",
+            "score": 0.10638297872340426
+          },
+          {
+            "id": "SDD-FV-0240",
+            "text": "Researchers studying ADHD questionnaires in young autistic adults tested how well the questionnaires identified people who met diagnostic criteria. Questionnaire scores alone aren’t a diagnosis.",
+            "score": 0.10416666666666667
+          },
+          {
+            "id": "SDD-FV-0187",
+            "text": "A study of 380 university students used surveys to explore how ADHD traits relate to intense absorption in activities. It measured traits, not confirmed ADHD diagnoses.",
+            "score": 0.08695652173913043
+          },
+          {
+            "id": "SDD-FV-0189",
+            "text": "An Australian community trial with 160 young people with ODD found similar outcomes for collaborative problem-solving and parent management training at a six-month follow-up.",
+            "score": 0.08695652173913043
+          }
+        ]
+      }
+    ],
+    "syntheticTests": {
+      "accept": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "eligibleRejected": true,
+      "wrongLaneRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true,
+      "repeatCandidateRejected": true
+    },
+    "syntheticTestScope": "In-memory validation against pinned inventory; not runtime tests"
+  },
+  "limitations": [
+    "Original social and implementation archives not recovered; laptop offline in current device check.",
+    "No exhaustive global semantic review; historical 1,387 total unreconciled.",
+    "No runtime import, publication, deletion, customer data access or rewards."
+  ]
+}
