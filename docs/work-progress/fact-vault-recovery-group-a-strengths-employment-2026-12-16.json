@@ -1,0 +1,273 @@
+{
+  "date": "2026-12-16",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-STRENGTHS-STEM-10",
+      "title": "Questionnaire scores and occupations",
+      "text": "A 2015 analysis of 450,394 online questionnaire responses found higher average Autism-Spectrum Quotient scores among STEM workers than other workers. Respondents were not asked whether they had an autism diagnosis.",
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodivergent-strengths-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Ruzich et al. (2015), Sex and STEM Occupation Predict Autism-Spectrum Quotient (AQ) Scores in Half a Million People",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4619566/",
+        "type": "peer_reviewed_study",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodivergent-strengths-research.md",
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "entries": [
+          10
+        ],
+        "paragraphRanges": [
+          [
+            30942,
+            31292
+          ]
+        ],
+        "reviewNote": "Corrected sample size and distinguished self-report scores from diagnosis; no aptitude or career inference."
+      }
+    },
+    {
+      "id": "SDD-REC-A-STRENGTHS-AUTICON-19",
+      "title": "Origins of auticon",
+      "text": "Dirk Müller-Remus founded auticon in Berlin in 2011 to improve employment opportunities for autistic people, inspired by his son's experience.",
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodivergent-strengths-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "auticon: Our Story",
+        "url": "https://auticon.com/about-us/",
+        "type": "organization_history",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodivergent-strengths-research.md",
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "entries": [
+          19
+        ],
+        "paragraphRanges": [
+          [
+            34098,
+            34377
+          ]
+        ],
+        "reviewNote": "Confirmed via company history; omitted superlative and generalized performance claims."
+      }
+    },
+    {
+      "id": "SDD-REC-A-STRENGTHS-SAP-22",
+      "title": "SAP and Specialisterne partnership",
+      "text": "In May 2013, SAP announced a partnership with Specialisterne to recruit autistic people for technology jobs such as software testing and programming.",
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodivergent-strengths-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "SAP AG announcement, 21 May 2013",
+        "url": "https://www.prnewswire.com/news-releases/sap-to-work-with-specialisterne-to-employ-people-with-autism-208266761.html",
+        "type": "original_press_release",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodivergent-strengths-research.md",
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "entries": [
+          22
+        ],
+        "paragraphRanges": [
+          [
+            34952,
+            35229
+          ]
+        ],
+        "reviewNote": "Replaced anecdote with documented announcement; omitted unverified outcome and workforce target."
+      }
+    },
+    {
+      "id": "SDD-REC-A-STRENGTHS-LEGO-23",
+      "title": "Robot-building assessment",
+      "text": "Specialisterne Northern Ireland uses team-based LEGO Mindstorms robot building to assess participants' task skills and support needs for employment.",
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodivergent-strengths-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Specialisterne NI: Assessment",
+        "url": "https://www.specialisterneni.com/about-us/assessment/",
+        "type": "organization_description",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodivergent-strengths-research.md",
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "entries": [
+          23
+        ],
+        "paragraphRanges": [
+          [
+            35230,
+            35423
+          ]
+        ],
+        "reviewNote": "Narrowed to documented Northern Ireland assessment practice."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "ccf0651151cccacf3d63d1d1ad0b2ee30c1e4e7d",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorJsonPatchesParsed": 76,
+    "priorStagedCount": 238,
+    "priorCombinedCount": 491,
+    "combinedCount": 495,
+    "combinedDistinctIds": 495,
+    "combinedDistinctNormalizedTexts": 495,
+    "nearest": [
+      {
+        "id": "SDD-REC-A-STRENGTHS-STEM-10",
+        "matches": [
+          {
+            "id": "SDD-REC-A-TIME-METCALFE-19",
+            "text": "A 2024 meta-analysis of ADHD timing research found that age moderated the measured group difference; working memory was a moderator in samples younger than 18 but not in adult samples.",
+            "score": 0.11538461538461539
+          },
+          {
+            "id": "SDD-REC-A-MOVEMENT-WING-CONTINUUM-18",
+            "text": "In 1981, Lorna Wing proposed viewing autism as a continuum rather than as narrowly separate categories, an idea reflected in the later autism spectrum concept.",
+            "score": 0.10638297872340426
+          },
+          {
+            "id": "SDD-REC-LOCAL-DRAWING-01",
+            "text": "In a 2016 series of laboratory memory experiments, people recalled words they had drawn more successfully than words they had written under the tested conditions.",
+            "score": 0.10638297872340426
+          },
+          {
+            "id": "SDD-REC-A-TIME-MARX-16-17-27",
+            "text": "A 2022 meta-analysis of 55 studies found that participants with ADHD had more difficulty distinguishing very short intervals and showed greater variation in estimates of intervals lasting several seconds. Attention and motivation were implicated in reproduction tasks.",
+            "score": 0.10344827586206896
+          }
+        ],
+        "sameSource": []
+      },
+      {
+        "id": "SDD-REC-A-STRENGTHS-AUTICON-19",
+        "matches": [
+          {
+            "id": "SDD-FV-0146",
+            "text": "In one lived-experience study, people with BPD wanted clinicians to explain the assessment and connect the diagnosis to a clear plan for support.",
+            "score": 0.13157894736842105
+          },
+          {
+            "id": "SDD-REC-A-MOVEMENT-SPECIALISTERNE-22",
+            "text": "On 2 April 2015 the United Nations highlighted employment opportunities for autistic people. That April, Microsoft announced an autism hiring pilot with Specialisterne.",
+            "score": 0.13157894736842105
+          },
+          {
+            "id": "SDD-REC-A-STRENGTHS-SAP-22",
+            "text": "In May 2013, SAP announced a partnership with Specialisterne to recruit autistic people for technology jobs such as software testing and programming.",
+            "score": 0.13157894736842105
+          },
+          {
+            "id": "SDD-REC-FG-BUBBLE-02",
+            "text": "According to Sealed Air's company history, Alfred Fielding and Marc Chavannes founded the company in 1960.",
+            "score": 0.12121212121212122
+          }
+        ],
+        "sameSource": []
+      },
+      {
+        "id": "SDD-REC-A-STRENGTHS-SAP-22",
+        "matches": [
+          {
+            "id": "SDD-FV-0146",
+            "text": "In one lived-experience study, people with BPD wanted clinicians to explain the assessment and connect the diagnosis to a clear plan for support.",
+            "score": 0.1891891891891892
+          },
+          {
+            "id": "SDD-FV-0011",
+            "text": "Autistic adults in one interview study described stimming as a way to handle overwhelming sensations and emotions.",
+            "score": 0.18181818181818182
+          },
+          {
+            "id": "SDD-REC-A-STRENGTHS-NAS-28-29",
+            "text": "The National Autistic Society describes how autistic people may develop expertise through focused interests and report benefits such as enjoyment, relaxation, motivation, social connections and opportunities to learn skills.",
+            "score": 0.16666666666666666
+          },
+          {
+            "id": "SDD-FV-0142",
+            "text": "In a study of personal accounts from people with bipolar I, participants described social support and companionship as helpful parts of recovery.",
+            "score": 0.16216216216216217
+          }
+        ],
+        "sameSource": []
+      },
+      {
+        "id": "SDD-REC-A-STRENGTHS-LEGO-23",
+        "matches": [
+          {
+            "id": "SDD-REC-A-MOVEMENT-SUPPORT-25",
+            "text": "Neurodiversity-affirming approaches to autism support prioritize quality of life and individual needs rather than making autistic people appear neurotypical.",
+            "score": 0.1111111111111111
+          },
+          {
+            "id": "SDD-FV-0146",
+            "text": "In one lived-experience study, people with BPD wanted clinicians to explain the assessment and connect the diagnosis to a clear plan for support.",
+            "score": 0.10526315789473684
+          },
+          {
+            "id": "SDD-REC-A-STRENGTHS-SAP-22",
+            "text": "In May 2013, SAP announced a partnership with Specialisterne to recruit autistic people for technology jobs such as software testing and programming.",
+            "score": 0.10526315789473684
+          },
+          {
+            "id": "SDD-REC-B-SPIN-03",
+            "text": "In a May 2017 NPR interview, Scott McCoskery described building a metal spinner for himself around 2014 and beginning to sell the Torqbar after requests from an online community.",
+            "score": 0.09090909090909091
+          }
+        ],
+        "sameSource": []
+      }
+    ],
+    "semanticReview": "Keyword matches and nearest texts reviewed. Existing 2015 Microsoft/UN entry concerns distinct events from SAP's 2013 announcement and regional robot assessment. No matching auticon or AQ study identified. Not exhaustive global semantic review.",
+    "syntheticTests": {
+      "accept": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "eligibleRejected": true,
+      "wrongLaneRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true,
+      "repeatCandidateRejected": true
+    },
+    "syntheticTestScope": "In-memory staging validator only; no runtime tests."
+  },
+  "limitations": [
+    "Original social and implementation archives not recovered; laptop offline.",
+    "Remaining strengths entries not reconciled; historical total not a unique count.",
+    "No runtime integration or publication."
+  ]
+}
