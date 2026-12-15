@@ -1,0 +1,206 @@
+{
+  "date": "2026-12-16",
+  "status": "five previously held candidates cleared and staged for review; no runtime integration",
+  "priorCommit": "bc1e9b08c479cc4ed96eb09bdfabeec191819810",
+  "comparisonBase": "7dfa62d2889cc7826b4d9dc3e9da856a4b3e430d",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "baselineCount": 253,
+  "priorStagedCount": 252,
+  "priorCombinedCount": 505,
+  "stagedCountThisRun": 5,
+  "combinedCount": 510,
+  "historicalReportedTotal": 1387,
+  "sourceCorrectionAppliedForDedup": "SDD-REC-FG-FLEECE-10",
+  "archiveRevision": "AHj4eMRnwuezgo_BO5M47lN3wApGQNvg4Fy4zqRwbbi2YEpuplDtSziGdGq5OVdDSXzkKusv6zujJn_lk_6JT3EGksZDWWBdyl9J607G8A",
+  "sourceVerification": [
+    {
+      "url": "https://www.cdc.gov/adhd/about/adhd-in-adults.html",
+      "checkedOn": "2026-12-16",
+      "scope": "adult symptom changes and increasing demands"
+    },
+    {
+      "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder",
+      "checkedOn": "2026-12-16",
+      "scope": "onset, mixed features, diagnosis delays and thyroid differential"
+    }
+  ],
+  "staged": [
+    {
+      "id": "SDD-REC-A-ADHD-DEMANDS-12",
+      "title": "ADHD symptoms and changing demands",
+      "text": "ADHD symptoms may change over a person's life, including becoming more noticeable when adult responsibilities increase.",
+      "category": "sitewide-neurodivergence",
+      "topic": "adhd-basics-and-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "CDC: ADHD in Adults",
+        "url": "https://www.cdc.gov/adhd/about/adhd-in-adults.html",
+        "checkedOn": "2026-12-16",
+        "type": "public_health"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "tabId": "t.0",
+        "archiveSection": "adhd-basics-and-history.md",
+        "entry": 12,
+        "startIndex": 5974,
+        "endIndex": 6100,
+        "numberedParagraphVerified": true,
+        "revisionId": "AHj4eMRnwuezgo_BO5M47lN3wApGQNvg4Fy4zqRwbbi2YEpuplDtSziGdGq5OVdDSXzkKusv6zujJn_lk_6JT3EGksZDWWBdyl9J607G8A",
+        "previousSupplement": "bc1e9b08c479cc4ed96eb09bdfabeec191819810",
+        "archiveParagraphStart": 5974,
+        "rangeConvention": "Google Docs connector paragraph range, current revision"
+      },
+      "stage": "review_only",
+      "semanticReview": "Distinct from childhood onset, adult restlessness and assessment facts: addresses changing demands and symptom severity."
+    },
+    {
+      "id": "SDD-REC-A-BIPOLAR-ONSET-18",
+      "title": "Typical bipolar symptom onset",
+      "text": "Bipolar symptoms usually first appear around the transition from adolescence to adulthood, but childhood onset is also possible.",
+      "category": "sitewide-neurodivergence",
+      "topic": "bipolar-and-creativity",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "NIMH: Bipolar Disorder",
+        "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder",
+        "checkedOn": "2026-12-16",
+        "type": "public_health"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "tabId": "t.0",
+        "archiveSection": "bipolar-and-creativity.md",
+        "entry": 18,
+        "startIndex": 9321,
+        "endIndex": 9465,
+        "numberedParagraphVerified": true,
+        "revisionId": "AHj4eMRnwuezgo_BO5M47lN3wApGQNvg4Fy4zqRwbbi2YEpuplDtSziGdGq5OVdDSXzkKusv6zujJn_lk_6JT3EGksZDWWBdyl9J607G8A",
+        "previousSupplement": "bc1e9b08c479cc4ed96eb09bdfabeec191819810",
+        "archiveParagraphStart": 9321,
+        "rangeConvention": "Google Docs connector paragraph range, current revision"
+      },
+      "stage": "review_only",
+      "semanticReview": "Distinct from existing bipolar types and episode definitions: addresses age of onset."
+    },
+    {
+      "id": "SDD-REC-A-BIPOLAR-MIXED-23",
+      "title": "Mixed mood episodes",
+      "text": "A bipolar mood episode may involve manic and depressive features concurrently.",
+      "category": "sitewide-neurodivergence",
+      "topic": "bipolar-and-creativity",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "NIMH: Bipolar Disorder",
+        "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder",
+        "checkedOn": "2026-12-16",
+        "type": "public_health"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "tabId": "t.0",
+        "archiveSection": "bipolar-and-creativity.md",
+        "entry": 23,
+        "startIndex": 10246,
+        "endIndex": 10340,
+        "numberedParagraphVerified": true,
+        "revisionId": "AHj4eMRnwuezgo_BO5M47lN3wApGQNvg4Fy4zqRwbbi2YEpuplDtSziGdGq5OVdDSXzkKusv6zujJn_lk_6JT3EGksZDWWBdyl9J607G8A",
+        "previousSupplement": "bc1e9b08c479cc4ed96eb09bdfabeec191819810",
+        "archiveParagraphStart": 10246,
+        "rangeConvention": "Google Docs connector paragraph range, current revision"
+      },
+      "stage": "review_only",
+      "semanticReview": "Distinct from existing bipolar types and rapid cycling: concurrent features are not alternating episodes."
+    },
+    {
+      "id": "SDD-REC-A-BIPOLAR-DIAGNOSTIC-DELAY-26",
+      "title": "Bipolar II diagnostic delay",
+      "text": "Bipolar II may take years to identify if treatment is sought for depression but previous hypomania has not been recognised.",
+      "category": "sitewide-neurodivergence",
+      "topic": "bipolar-and-creativity",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "NIMH: Bipolar Disorder",
+        "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder",
+        "checkedOn": "2026-12-16",
+        "type": "public_health"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "tabId": "t.0",
+        "archiveSection": "bipolar-and-creativity.md",
+        "entry": 26,
+        "startIndex": 10637,
+        "endIndex": 10813,
+        "numberedParagraphVerified": true,
+        "revisionId": "AHj4eMRnwuezgo_BO5M47lN3wApGQNvg4Fy4zqRwbbi2YEpuplDtSziGdGq5OVdDSXzkKusv6zujJn_lk_6JT3EGksZDWWBdyl9J607G8A",
+        "previousSupplement": "bc1e9b08c479cc4ed96eb09bdfabeec191819810",
+        "archiveParagraphStart": 10637,
+        "rangeConvention": "Google Docs connector paragraph range, current revision"
+      },
+      "stage": "review_only",
+      "semanticReview": "Distinct from bipolar II definition and lived-experience diagnosis research: explains one cause of delayed recognition."
+    },
+    {
+      "id": "SDD-REC-A-BIPOLAR-DIFFERENTIAL-27",
+      "title": "Bipolar differential assessment",
+      "text": "During bipolar assessment, clinicians may rule out medical conditions such as thyroid disease that can cause similar symptoms.",
+      "category": "sitewide-neurodivergence",
+      "topic": "bipolar-and-creativity",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "NIMH: Bipolar Disorder",
+        "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder",
+        "checkedOn": "2026-12-16",
+        "type": "public_health"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "tabId": "t.0",
+        "archiveSection": "bipolar-and-creativity.md",
+        "entry": 27,
+        "startIndex": 10814,
+        "endIndex": 11031,
+        "numberedParagraphVerified": true,
+        "revisionId": "AHj4eMRnwuezgo_BO5M47lN3wApGQNvg4Fy4zqRwbbi2YEpuplDtSziGdGq5OVdDSXzkKusv6zujJn_lk_6JT3EGksZDWWBdyl9J607G8A",
+        "previousSupplement": "bc1e9b08c479cc4ed96eb09bdfabeec191819810",
+        "archiveParagraphStart": 10814,
+        "rangeConvention": "Google Docs connector paragraph range, current revision"
+      },
+      "stage": "review_only",
+      "semanticReview": "Distinct from ADHD differential assessment: thyroid disease is specifically relevant to bipolar differential assessment."
+    }
+  ],
+  "validation": {
+    "headMatches": true,
+    "allPriorPatchesParsed": true,
+    "baselineCountAndBlob": true,
+    "stagedCount": true,
+    "priorDistinctIdsAndTexts": true,
+    "archiveRangesMatched": true,
+    "newDistinctIds": true,
+    "newDistinctNormalizedTexts": true,
+    "allLearningOnly": true,
+    "sourceFieldsValid": true,
+    "syntheticDuplicateIdDetected": true,
+    "syntheticNormalizedDuplicateDetected": true,
+    "syntheticLearningLaneRejectsWhisper": true,
+    "syntheticWhisperPositiveControl": true
+  },
+  "limitations": [
+    "Semantic review targeted these five records using related-topic and nearest-token matches; not exhaustive semantic deduplication of the existing corpus.",
+    "Paragraph offsets were refreshed from the current Google Docs revision, not original markdown byte offsets.",
+    "Synthetic eligibility checks mirror the relevant runtime gate but are not actual application runtime execution.",
+    "Original archives remain unavailable; historical 1387 is not a unique-record count."
+  ]
+}
