@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-15",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodivergent-strengths-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-A-STRENGTHS-WHITE-SHAH-01-02-04",
+      "title": "Creativity measures and preferences in a small ADHD study",
+      "text": "In a 2011 study of 60 college students, those with ADHD reported more creative accomplishments and preferred generating ideas, while comparison participants more often preferred clarifying and developing ideas. These were group findings from a small sample.",
+      "source": {
+        "title": "Eckerd College research release on White and Shah (2011), Creativity is an upside to ADHD",
+        "url": "https://www.eurekalert.org/news-releases/790107",
+        "type": "institutional_research_release",
+        "checkedOn": "2026-12-15",
+        "relatedPublication": "https://doi.org/10.1016/j.paid.2010.12.015"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodivergent-strengths-research.md",
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "entries": [
+          1,
+          2,
+          4
+        ],
+        "paragraphRanges": [
+          [
+            28714,
+            29057
+          ],
+          [
+            29058,
+            29307
+          ],
+          [
+            29477,
+            29678
+          ]
+        ],
+        "reviewNote": "Consolidated linked entries. Corrected archive's description of achievement questionnaires as creativity tests. Institutional release corroborates findings; publication metadata separately confirmed, full text not independently assessed."
+      }
+    },
+    {
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodivergent-strengths-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-A-STRENGTHS-TAYLOR-05",
+      "title": "Creativity and co-occurring ADHD",
+      "text": "A preregistered 2025 study of 352 adults found comparable divergent-thinking performance in autistic and nonautistic groups. The difference in self-reported creative accomplishments was no longer evident after the researchers accounted for ADHD.",
+      "source": {
+        "title": "Taylor et al. (2025), Enhanced creativity in autism is due to co-occurring attention-deficit/hyperactivity disorder",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39786819/",
+        "type": "peer_reviewed_study",
+        "checkedOn": "2026-12-15",
+        "relatedPublication": "https://orca.cardiff.ac.uk/id/eprint/176711/"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodivergent-strengths-research.md",
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "entries": [
+          5
+        ],
+        "paragraphRanges": [
+          [
+            29679,
+            30166
+          ]
+        ],
+        "reviewNote": "Primary abstract corroborated by institutional repository. Statistical adjustment is not proof of causation; proposed mechanisms excluded."
+      }
+    }
+  ],
+  "archiveDisposition": [
+    {
+      "section": "neurodivergent-strengths-research.md",
+      "entries": [
+        3,
+        6
+      ],
+      "status": "excluded_as_speculative_explanation",
+      "reason": "Researcher interpretation and proposed mechanisms are not independently established findings."
+    }
+  ],
+  "validation": {
+    "priorCommit": "987151a3bd3b75feb59da1d1224355c2b83a96e5",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorJsonPatchesParsed": 75,
+    "priorStagedCount": 236,
+    "priorCombinedCount": 489,
+    "combinedCount": 491,
+    "combinedDistinctIds": 491,
+    "combinedDistinctNormalizedTexts": 491,
+    "normalization": "NFKC lowercase, non-letter/number runs collapsed",
+    "nearest": [
+      {
+        "id": "SDD-REC-A-STRENGTHS-WHITE-SHAH-01-02-04",
+        "matches": [
+          {
+            "id": "SDD-FV-0142",
+            "text": "In a study of personal accounts from people with bipolar I, participants described social support and companionship as helpful parts of recovery.",
+            "score": 0.17777777777777778
+          },
+          {
+            "id": "SDD-REC-A-TIME-SONUGABARKE-21",
+            "text": "A 2010 study of 71 young people with ADHD, their 71 siblings and 50 comparison participants found that timing, inhibition and delay-related difficulties could occur independently. The authors called for replication in larger samples.",
+            "score": 0.16071428571428573
+          },
+          {
+            "id": "SDD-REC-A-TIME-MARX-16-17-27",
+            "text": "A 2022 meta-analysis of 55 studies found that participants with ADHD had more difficulty distinguishing very short intervals and showed greater variation in estimates of intervals lasting several seconds. Attention and motivation were implicated in reproduction tasks.",
+            "score": 0.15789473684210525
+          },
+          {
+            "id": "SDD-REC-A-TIME-ZHENG-14-15",
+            "text": "A 2022 review of 27 studies, involving 1,620 young people with ADHD and 1,249 comparison participants, found greater timing errors and variability in the ADHD groups, along with a tendency to overestimate intervals.",
+            "score": 0.14814814814814814
+          },
+          {
+            "id": "SDD-REC-A-TIME-BARKLEY-20",
+            "text": "A 2001 study comparing 104 young adults with ADHD and 64 controls found shorter reproductions of 15- and 60-second intervals in the ADHD group. Reproduction errors remained greater on several tasks after adjustment for IQ and certain co-occurring conditions.",
+            "score": 0.14754098360655737
+          },
+          {
+            "id": "SDD-REC-D-WEAR-01",
+            "text": "In a 2019 qualitative study of autistic adults, participants included playing with a necklace among examples of stimming.",
+            "score": 0.14285714285714285
+          }
+        ],
+        "sameSource": []
+      },
+      {
+        "id": "SDD-REC-A-STRENGTHS-TAYLOR-05",
+        "matches": [
+          {
+            "id": "SDD-REC-A-TIME-POOLE-11-12",
+            "text": "In a 2022 study of 58 autistic and 91 non-autistic adults, performance on auditory and visual timing tests was broadly comparable between groups, despite differences in self-reported everyday timing experiences.",
+            "score": 0.2765957446808511
+          },
+          {
+            "id": "SDD-REC-A-TIME-BARKLEY-20",
+            "text": "A 2001 study comparing 104 young adults with ADHD and 64 controls found shorter reproductions of 15- and 60-second intervals in the ADHD group. Reproduction errors remained greater on several tasks after adjustment for IQ and certain co-occurring conditions.",
+            "score": 0.1864406779661017
+          },
+          {
+            "id": "SDD-REC-F-CAT-07",
+            "text": "In the 2023 laboratory study, the researchers found that during low-frequency vibrations, the cat vocal folds stayed closed for an unusually large fraction of each cycle, a pattern comparable to human vocal fry.",
+            "score": 0.16666666666666666
+          },
+          {
+            "id": "SDD-REC-A-TIME-SONUGABARKE-21",
+            "text": "A 2010 study of 71 young people with ADHD, their 71 siblings and 50 comparison participants found that timing, inhibition and delay-related difficulties could occur independently. The authors called for replication in larger samples.",
+            "score": 0.16071428571428573
+          },
+          {
+            "id": "SDD-REC-A-TIME-JACKSON-22",
+            "text": "A 2016 meta-analysis covering 3,913 participants in 25 comparisons found that the ADHD groups placed less relative value on delayed monetary rewards than control groups on average. The reported standardized difference was 0.43.",
+            "score": 0.16071428571428573
+          },
+          {
+            "id": "SDD-REC-A-TIME-METCALFE-19",
+            "text": "A 2024 meta-analysis of ADHD timing research found that age moderated the measured group difference; working memory was a moderator in samples younger than 18 but not in adult samples.",
+            "score": 0.15384615384615385
+          }
+        ],
+        "sameSource": []
+      }
+    ],
+    "semanticReview": "Reviewed prior inventory for creativity, divergent thinking, White/Shah, Taylor and focused interests. Neither candidate duplicates existing focused interests benefits entry. The candidates describe different studies and outcomes. Not an exhaustive global semantic review.",
+    "syntheticTests": {
+      "accept": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "eligibleRejected": true,
+      "wrongLaneRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true,
+      "repeatCandidateRejected": true
+    },
+    "syntheticTestScope": "In-memory record validation only; no runtime integration tests."
+  },
+  "limitations": [
+    "Original social and implementation archives not recovered; laptop confirmed offline.",
+    "Remaining strengths entries require review; historical reported total unreconciled.",
+    "No runtime import, publishing, deletion, customer data access or rewards."
+  ]
+}
