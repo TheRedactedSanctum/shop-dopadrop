@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-16",
+  "status": "provenance supplement and pending candidates; no staged additions",
+  "priorCommit": "eceda266a3077d76d445aa0a5e1aeeed38b96a4e",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "baselineCount": 253,
+  "priorReportedStaged": 252,
+  "priorReportedCombined": 505,
+  "historicalReportedTotal": 1387,
+  "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+  "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+  "revisionId": "AIABs59TQex0weVCfmu1BDlJOClG3LK8auMzGfe5XG8Wn1Z1GxkzA17UopdkGUpCMEgQq0D9DVdjk2Xr6NDHKInFvG_Dp2BmZk2RabE6Kw",
+  "tabId": "t.0",
+  "provenanceSupplement": [
+    {
+      "id": "SDD-REC-A-ADHD-HISTORY-03-32",
+      "paragraphRanges": [
+        {
+          "entry": 3,
+          "startIndex": 6356,
+          "endIndex": 6719,
+          "numberedParagraphVerified": true
+        },
+        {
+          "entry": 32,
+          "startIndex": 824,
+          "endIndex": 1007,
+          "numberedParagraphVerified": true
+        }
+      ]
+    },
+    {
+      "id": "SDD-REC-A-ADHD-ASSESSMENT-09-33",
+      "paragraphRanges": [
+        {
+          "entry": 9,
+          "startIndex": 5504,
+          "endIndex": 5710,
+          "numberedParagraphVerified": true
+        },
+        {
+          "entry": 33,
+          "startIndex": 1007,
+          "endIndex": 1126,
+          "numberedParagraphVerified": true
+        }
+      ]
+    },
+    {
+      "id": "SDD-REC-A-ADHD-ADJUSTMENTS-26",
+      "paragraphRanges": [
+        {
+          "entry": 26,
+          "startIndex": 2433,
+          "endIndex": 2675,
+          "numberedParagraphVerified": true
+        }
+      ]
+    },
+    {
+      "id": "SDD-REC-A-BIPOLAR-GENETICS-04-25",
+      "paragraphRanges": [
+        {
+          "entry": 4,
+          "startIndex": 11874,
+          "endIndex": 12016,
+          "numberedParagraphVerified": true
+        },
+        {
+          "entry": 25,
+          "startIndex": 10445,
+          "endIndex": 10637,
+          "numberedParagraphVerified": true
+        }
+      ]
+    }
+  ],
+  "pendingCandidates": [
+    {
+      "id": "SDD-REC-A-ADHD-DEMANDS-12",
+      "text": "ADHD symptoms can vary over time and may become more pronounced as everyday demands increase.",
+      "topic": "adhd-basics-and-history",
+      "category": "sitewide-neurodivergence",
+      "lane": "learn",
+      "eligible": false,
+      "source": {
+        "title": "CDC: ADHD in Adults",
+        "url": "https://www.cdc.gov/adhd/articles/adhd-across-the-lifetime.html",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "tabId": "t.0",
+        "archiveSection": "adhd-basics-and-history.md",
+        "entry": 12,
+        "startIndex": 5974,
+        "endIndex": 6101,
+        "numberedParagraphVerified": true
+      },
+      "status": "source_checked_uniqueness_pending_not_counted"
+    },
+    {
+      "id": "SDD-REC-A-BIPOLAR-ONSET-18",
+      "text": "Bipolar disorder symptoms most commonly begin in the late teenage years or early adulthood, though they can also appear during childhood.",
+      "topic": "bipolar-and-creativity",
+      "category": "sitewide-neurodivergence",
+      "lane": "learn",
+      "eligible": false,
+      "source": {
+        "title": "NIMH: Bipolar Disorder",
+        "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "tabId": "t.0",
+        "archiveSection": "bipolar-and-creativity.md",
+        "entry": 18,
+        "startIndex": 9321,
+        "endIndex": 9466,
+        "numberedParagraphVerified": true
+      },
+      "status": "source_checked_uniqueness_pending_not_counted"
+    },
+    {
+      "id": "SDD-REC-A-BIPOLAR-MIXED-23",
+      "text": "Mood episodes in bipolar disorder can include features of both mania and depression at the same time.",
+      "topic": "bipolar-and-creativity",
+      "category": "sitewide-neurodivergence",
+      "lane": "learn",
+      "eligible": false,
+      "source": {
+        "title": "NIMH: Bipolar Disorder",
+        "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "tabId": "t.0",
+        "archiveSection": "bipolar-and-creativity.md",
+        "entry": 23,
+        "startIndex": 10246,
+        "endIndex": 10341,
+        "numberedParagraphVerified": true
+      },
+      "status": "source_checked_uniqueness_pending_not_counted"
+    },
+    {
+      "id": "SDD-REC-A-BIPOLAR-DIAGNOSTIC-DELAY-26",
+      "text": "Bipolar II disorder may remain undiagnosed for years when someone seeks help for depression and earlier hypomanic episodes are not recognized.",
+      "topic": "bipolar-and-creativity",
+      "category": "sitewide-neurodivergence",
+      "lane": "learn",
+      "eligible": false,
+      "source": {
+        "title": "NIMH: Bipolar Disorder",
+        "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "tabId": "t.0",
+        "archiveSection": "bipolar-and-creativity.md",
+        "entry": 26,
+        "startIndex": 10637,
+        "endIndex": 10814,
+        "numberedParagraphVerified": true
+      },
+      "status": "source_checked_uniqueness_pending_not_counted"
+    },
+    {
+      "id": "SDD-REC-A-BIPOLAR-DIFFERENTIAL-27",
+      "text": "Thyroid disease can produce symptoms that resemble those of bipolar disorder; clinicians may investigate other medical explanations during assessment.",
+      "topic": "bipolar-and-creativity",
+      "category": "sitewide-neurodivergence",
+      "lane": "learn",
+      "eligible": false,
+      "source": {
+        "title": "NIMH: Bipolar Disorder",
+        "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "tabId": "t.0",
+        "archiveSection": "bipolar-and-creativity.md",
+        "entry": 27,
+        "startIndex": 10814,
+        "endIndex": 11032,
+        "numberedParagraphVerified": true
+      },
+      "status": "source_checked_uniqueness_pending_not_counted"
+    }
+  ],
+  "validation": {
+    "priorRangesVerified": true,
+    "candidateRangesVerified": true,
+    "baselineCount": true,
+    "baselineBlobMatches": true,
+    "candidateIdsDistinct": true,
+    "candidateTextDistinct": true,
+    "noBaselineIdOrTextDuplicate": true,
+    "allLearningOnly": true
+  },
+  "limitations": [
+    "Complete comparison against all 80 preceding JSON files not completed in this run; bulk connector calls exceeded tool call limit. Candidates are not included in recovered totals.",
+    "Exact offsets are Google Docs tab paragraph indices, not original markdown byte offsets.",
+    "No runtime tests or runtime integration.",
+    "Original social and implementation archive search did not recover original archive bytes; device offline."
+  ]
+}
