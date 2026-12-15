@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-15",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-THUNBERG-08",
+      "title": "From a school strike to a global movement",
+      "text": "At age 15 in August 2018, Greta Thunberg began the school strike that grew into Fridays for Future. TIME named her its Person of the Year in 2019.",
+      "category": "sitewide-neurodivergence",
+      "topic": "famous-neurodivergent-people",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "TIME: Greta Thunberg, Person of the Year 2019",
+        "url": "https://time.com/5748136/greta-thunberg-person-of-the-year-2019/",
+        "corroboration": "https://fridaysforfuture.org/what-we-do/who-we-are/",
+        "type": "publication",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "famous-neurodivergent-people.md",
+        "entry": 8,
+        "startIndex": 5966,
+        "endIndex": 6084,
+        "delivery": "Google Docs text paragraphs; original Markdown bytes not obtained",
+        "reviewNote": "Movement's own history supports start and age; TIME's December 11, 2019 announcement confirms award. No diagnosis or causal claim included."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "validation": {
+    "priorCommit": "88b56cef0966ec84beb4b34a5f0dbe6cb248b662",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "baselineDistinctIds": 253,
+    "priorJsonFilesParsed": 68,
+    "priorStagedBatchCounts": [
+      37,
+      33,
+      44,
+      53,
+      46
+    ],
+    "priorStagedCount": 213,
+    "priorCombinedCount": 466,
+    "screening": "68 preceding JSON files parsed at fixed commit in five batches; all serialized JSON and runtime text screened for Thunberg or Fridays for Future, with no hits. Candidate ID includes THUNBERG and normalized claim contains both search terms. Targeted semantic screening, not global uniqueness certification.",
+    "normalization": "NFKC lowercase; punctuation and whitespace collapsed",
+    "syntheticTests": {
+      "accepted": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "eligibleRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true,
+      "repeatCandidateRejected": true
+    },
+    "syntheticTestScope": "253 runtime rows and candidate fixture; not application runtime suite",
+    "combinedExpected": 467
+  },
+  "limitations": [
+    "Original social and implementation archives not located by scoped Library and Drive search.",
+    "Desktop Commander reports laptop offline.",
+    "Other biography entries pending; no private health details or speculative diagnoses included.",
+    "Original Markdown bytes not obtained; document paragraph provenance retained.",
+    "Conservative learning-only classification; no Gremlin eligibility.",
+    "Historical 1387 total and global semantic reconciliation remain unresolved; no runtime tests run.",
+    "No originals deleted; no customer data, rewards, publication or paid external research services."
+  ]
+}
