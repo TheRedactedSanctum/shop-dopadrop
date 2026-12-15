@@ -1,0 +1,210 @@
+{
+  "date": "2026-12-16",
+  "status": "review_only_not_imported",
+  "priorCommit": "034d92ea139b62ad38cdeb5f1c20e46aafc7d4c0",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "baselineCount": 253,
+  "priorStagedCount": 262,
+  "stagedCountThisRun": 4,
+  "combinedCount": 519,
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-ADHD-RECOGNITION-16",
+      "title": "Recognition of ADHD in girls",
+      "text": "The NHS notes that ADHD may be identified less frequently in girls than boys, in part because inattentive symptoms may be less readily noticed.",
+      "category": "sitewide-neurodivergence",
+      "topic": "adhd-assessment",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "ADHD in children and young people — NHS",
+        "url": "https://www.nhs.uk/conditions/adhd-children-teenagers/",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "revisionId": "AIABs59TQex0weVCfmu1BDlJOClG3LK8auMzGfe5XG8Wn1Z1GxkzA17UopdkGUpCMEgQq0D9DVdjk2Xr6NDHKInFvG_Dp2BmZk2RabE6Kw",
+        "archiveSection": "adhd-basics-and-history.md",
+        "entries": [
+          16
+        ],
+        "paragraphRanges": [
+          {
+            "entry": 16,
+            "startIndex": 3798,
+            "endIndex": 3987,
+            "tabId": "t.0"
+          }
+        ]
+      },
+      "semanticReview": "Distinct from accounts of adult women's experiences of diagnosis; addresses one possible reason for childhood under-recognition."
+    },
+    {
+      "id": "SDD-REC-A-ADHD-PRESCHOOL-17",
+      "title": "Preschool behaviour and assessment",
+      "text": "High activity, distractibility and impulsivity in children younger than five do not by themselves establish ADHD; fatigue or stress can also contribute to these behaviours.",
+      "category": "sitewide-neurodivergence",
+      "topic": "adhd-assessment",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "ADHD in children and young people — NHS",
+        "url": "https://www.nhs.uk/conditions/adhd-children-teenagers/",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "revisionId": "AIABs59TQex0weVCfmu1BDlJOClG3LK8auMzGfe5XG8Wn1Z1GxkzA17UopdkGUpCMEgQq0D9DVdjk2Xr6NDHKInFvG_Dp2BmZk2RabE6Kw",
+        "archiveSection": "adhd-basics-and-history.md",
+        "entries": [
+          17
+        ],
+        "paragraphRanges": [
+          {
+            "entry": 17,
+            "startIndex": 3988,
+            "endIndex": 4167,
+            "tabId": "t.0"
+          }
+        ]
+      },
+      "semanticReview": "Adds age-specific developmental context beyond the existing general differential assessment record."
+    },
+    {
+      "id": "SDD-REC-A-ADHD-FAMILIAL-11-18",
+      "title": "Familial patterns of ADHD",
+      "text": "ADHD tends to run in families, and genetic differences contribute to its likelihood. Its causes are not completely understood.",
+      "category": "sitewide-neurodivergence",
+      "topic": "adhd-basics-and-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "ADHD in children and young people — NHS",
+        "url": "https://www.nhs.uk/conditions/adhd-children-teenagers/",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "revisionId": "AIABs59TQex0weVCfmu1BDlJOClG3LK8auMzGfe5XG8Wn1Z1GxkzA17UopdkGUpCMEgQq0D9DVdjk2Xr6NDHKInFvG_Dp2BmZk2RabE6Kw",
+        "archiveSection": "adhd-basics-and-history.md",
+        "entries": [
+          11,
+          18
+        ],
+        "paragraphRanges": [
+          {
+            "entry": 11,
+            "startIndex": 5847,
+            "endIndex": 5973,
+            "tabId": "t.0"
+          },
+          {
+            "entry": 18,
+            "startIndex": 4168,
+            "endIndex": 4372,
+            "tabId": "t.0"
+          }
+        ]
+      },
+      "semanticReview": "No equivalent ADHD-specific familial record identified; existing bipolar genetics record addresses a different condition."
+    },
+    {
+      "id": "SDD-REC-A-BIPOLAR-CYCLOTHYMIA-19",
+      "title": "What cyclothymia means",
+      "text": "Cyclothymia involves recurring hypomanic and depressive symptoms that fall short of full episodes in severity or duration.",
+      "category": "sitewide-neurodivergence",
+      "topic": "bipolar-types",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "Bipolar Disorder — National Institute of Mental Health",
+        "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "revisionId": "AIABs59TQex0weVCfmu1BDlJOClG3LK8auMzGfe5XG8Wn1Z1GxkzA17UopdkGUpCMEgQq0D9DVdjk2Xr6NDHKInFvG_Dp2BmZk2RabE6Kw",
+        "archiveSection": "bipolar-and-creativity.md",
+        "entries": [
+          19
+        ],
+        "paragraphRanges": [
+          {
+            "entry": 19,
+            "startIndex": 9466,
+            "endIndex": 9723,
+            "tabId": "t.0"
+          }
+        ]
+      },
+      "semanticReview": "Adds cyclothymia, absent from the existing bipolar I versus II comparison. Does not repeat the other subtype definitions."
+    }
+  ],
+  "archiveDisposition": [
+    {
+      "section": "adhd-basics-and-history.md",
+      "entries": [
+        11,
+        18
+      ],
+      "status": "consolidated",
+      "note": "Only shared genetic contribution supported and retained; ancillary risk-factor list not carried forward."
+    },
+    {
+      "section": "bipolar-and-creativity.md",
+      "entries": [
+        19
+      ],
+      "status": "partial_recovery",
+      "note": "Only cyclothymia added; existing bipolar I and II definitions not repeated."
+    }
+  ],
+  "validation": {
+    "checks": {
+      "branchHead": true,
+      "baselineBlob": true,
+      "baselineCount": true,
+      "priorFiles": true,
+      "priorCount": true,
+      "priorUnique": true,
+      "combinedUnique": true,
+      "allCandidatesValid": true,
+      "syntheticIdCollisionRejected": true,
+      "syntheticTextCollisionRejected": true,
+      "syntheticLaneViolationRejected": true,
+      "syntheticMissingSourceRejected": true
+    },
+    "archiveRanges": "Manually checked against five exact numbered paragraphs returned by a successful Google Docs retrieval during this run. Later retrieval hit HTTP 429, so previously retrieved revision and offsets were used.",
+    "semanticReview": "Targeted manual review of full-corpus keyword matches and related ADHD/bipolar records; not exhaustive semantic review.",
+    "sourceCorrectionApplied": "SDD-REC-FG-FLEECE-10",
+    "runtimeRegression": "not run"
+  },
+  "editorialDecisions": [
+    "Preschool claim is developmental context, not a diagnostic rule.",
+    "Girls' under-recognition phrased as a possible explanation, not a universal difference.",
+    "Combined familial genetic entries without causal claims.",
+    "Cyclothymia definition limited to duration or severity thresholds."
+  ],
+  "limitations": [
+    "Scoped Library and Drive searches did not return the original social and implementation archives; 13 Symphony research documents remain discoverable.",
+    "Laptop confirmed offline; no local files inspected.",
+    "Historical 1387 count not reconciled; no inference of unique missing records."
+  ]
+}
