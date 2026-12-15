@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-15",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-TIME-METTE-26",
+      "title": "Mixed results in adult timing research",
+      "text": "A February 2023 review of a decade of adult ADHD timing studies found few studies, differing methods and inconsistent results for time estimation and reproduction. The author called for further research.",
+      "topic": "time-blindness-and-time-perception",
+      "source": {
+        "title": "Mette (2023), Time Perception in Adult ADHD: Findings from a Decade—A Review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36833791/",
+        "type": "peer_reviewed_review",
+        "checkedOn": "2026-12-15"
+      },
+      "category": "sitewide-neurodivergence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "time-blindness-and-time-perception.md",
+        "entries": [
+          26
+        ],
+        "paragraphRanges": [
+          [
+            25139,
+            25399
+          ]
+        ],
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "reviewNote": "Distinct review of methodological inconsistency, not another estimate of magnitude."
+      }
+    },
+    {
+      "id": "SDD-REC-A-STRENGTHS-NAS-28-29",
+      "title": "Focused interests and reported benefits",
+      "text": "The National Autistic Society describes how autistic people may develop expertise through focused interests and report benefits such as enjoyment, relaxation, motivation, social connections and opportunities to learn skills.",
+      "topic": "neurodivergent-strengths-research",
+      "source": {
+        "title": "National Autistic Society: Focused and dedicated interests",
+        "url": "https://www.autism.org.uk/advice-and-guidance/about-autism/focused-and-dedicated-interests",
+        "type": "community_guidance",
+        "checkedOn": "2026-12-15"
+      },
+      "category": "sitewide-neurodivergence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodivergent-strengths-research.md",
+        "entries": [
+          28,
+          29
+        ],
+        "paragraphRanges": [
+          [
+            26827,
+            27034
+          ],
+          [
+            27035,
+            27317
+          ]
+        ],
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "reviewNote": "Combined overlapping entries; reported benefits are not universal or proof of a causal effect."
+      }
+    }
+  ],
+  "archiveDisposition": [
+    {
+      "section": "neurodivergent-strengths-research.md",
+      "entries": [
+        32
+      ],
+      "status": "duplicate",
+      "existingId": "SDD-FV-0238",
+      "reason": "Monotropism already covered; retain original."
+    },
+    {
+      "section": "time-blindness-and-time-perception.md",
+      "entries": [
+        24,
+        25
+      ],
+      "status": "held",
+      "reason": "Medical treatment and commentary claims not independently verified this run."
+    }
+  ],
+  "validation": {
+    "priorCommit": "5b16da7f4cbe998bc4a63bd886cf6499a6e61040",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorJsonPatchesParsed": 74,
+    "priorStagedCount": 234,
+    "priorCombinedCount": 487,
+    "combinedCount": 489,
+    "combinedDistinctIds": 489,
+    "combinedDistinctNormalizedTexts": 489,
+    "normalization": "NFKC lowercase, non-letter/number runs collapsed",
+    "nearest": [
+      {
+        "id": "SDD-REC-A-TIME-METTE-26",
+        "matches": [
+          {
+            "id": "SDD-REC-A-TIME-METCALFE-19",
+            "text": "A 2024 meta-analysis of ADHD timing research found that age moderated the measured group difference; working memory was a moderator in samples younger than 18 but not in adult samples.",
+            "score": 0.14705882352941177
+          },
+          {
+            "id": "SDD-REC-A-TIME-ZHENG-14-15",
+            "text": "A 2022 review of 27 studies, involving 1,620 young people with ADHD and 1,249 comparison participants, found greater timing errors and variability in the ADHD groups, along with a tendency to overestimate intervals.",
+            "score": 0.14285714285714285
+          },
+          {
+            "id": "SDD-FV-0194",
+            "text": "At McLean Hospital, a lived-experience advisory panel helped shape research priorities and methods for studies of DID.",
+            "score": 0.10344827586206896
+          },
+          {
+            "id": "SDD-FV-0133",
+            "text": "One global review produced different adult ADHD estimates depending on whether a history of childhood onset was required.",
+            "score": 0.1
+          },
+          {
+            "id": "SDD-REC-A-TIME-SONUGABARKE-21",
+            "text": "A 2010 study of 71 young people with ADHD, their 71 siblings and 50 comparison participants found that timing, inhibition and delay-related difficulties could occur independently. The authors called for replication in larger samples.",
+            "score": 0.0975609756097561
+          },
+          {
+            "id": "SDD-FV-0123",
+            "text": "Sperm whales communicate using groups of clicks called codas. Researchers have found that the timing varies with the exchange.",
+            "score": 0.09090909090909091
+          }
+        ],
+        "sameSource": []
+      },
+      {
+        "id": "SDD-REC-A-STRENGTHS-NAS-28-29",
+        "matches": [
+          {
+            "id": "SDD-REC-A-MOVEMENT-SPECIALISTERNE-22",
+            "text": "On 2 April 2015 the United Nations highlighted employment opportunities for autistic people. That April, Microsoft announced an autism hiring pilot with Specialisterne.",
+            "score": 0.08571428571428572
+          },
+          {
+            "id": "SDD-FV-0083",
+            "text": "Autistic-led guidance from Reframing Autism asks people not to assume that rocking or flapping needs to be stopped.",
+            "score": 0.0625
+          },
+          {
+            "id": "SDD-FV-0010",
+            "text": "Reframing Autism’s advice for supporting autistic people: ask about the person’s sensory and communication preferences rather than assuming.",
+            "score": 0.06060606060606061
+          },
+          {
+            "id": "SDD-FV-0063",
+            "text": "Studies give very different estimates of how many autistic people also have ADHD. There isn’t one agreed percentage.",
+            "score": 0.06060606060606061
+          },
+          {
+            "id": "SDD-FV-0142",
+            "text": "In a study of personal accounts from people with bipolar I, participants described social support and companionship as helpful parts of recovery.",
+            "score": 0.058823529411764705
+          },
+          {
+            "id": "SDD-FV-0238",
+            "text": "Monotropism is a theory that describes attention as tending to concentrate strongly on a small number of interests or activities at a time. It is not a separate diagnosis.",
+            "score": 0.058823529411764705
+          }
+        ],
+        "sameSource": []
+      }
+    ],
+    "semanticReview": "Mette addresses inconsistency and sparse evidence rather than effect size or moderators; NAS benefits are distinct from prior monotropism definition, employment initiatives and stimming guidance.",
+    "syntheticTests": {
+      "accept": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "eligibleRejected": true,
+      "wrongLaneRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true,
+      "repeatCandidateRejected": true
+    },
+    "syntheticTestScope": "In-memory record validation only, not runtime integration tests."
+  },
+  "limitations": [
+    "Original social and implementation archives not retrieved; laptop offline.",
+    "Remaining strengths entries require review; historical total unreconciled; no exhaustive global semantic review.",
+    "No runtime import, publication, deletion, customer data access or rewards."
+  ]
+}
