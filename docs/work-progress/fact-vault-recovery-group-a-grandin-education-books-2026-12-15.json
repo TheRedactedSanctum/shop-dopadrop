@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-15",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-GRANDIN-04",
+      "title": "Temple Grandin's academic path",
+      "text": "Temple Grandin completed a psychology degree in 1970, a master's in animal science in 1975 and a doctorate in animal science in 1989.",
+      "category": "sitewide-neurodivergence",
+      "topic": "famous-neurodivergent-people",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Colorado State University Libraries: Papers of Temple Grandin",
+        "url": "https://archives.colostate.edu/repositories/2/resources/447",
+        "corroboration": "https://libguides.franklinpierce.edu/templegrandin",
+        "type": "university_archive",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "famous-neurodivergent-people.md",
+        "entry": 4,
+        "startIndex": 5157,
+        "endIndex": 5339,
+        "delivery": "Google Docs text paragraphs; original Markdown bytes not obtained",
+        "reviewNote": "Academic dates corroborated by university records; employment start date omitted."
+      },
+      "stage": "review_only_not_imported"
+    },
+    {
+      "id": "SDD-REC-A-GRANDIN-05",
+      "title": "Two books by Temple Grandin",
+      "text": "Temple Grandin published Thinking in Pictures in 1995 and co-authored The Autistic Brain with Richard Panek in 2013.",
+      "category": "sitewide-neurodivergence",
+      "topic": "famous-neurodivergent-people",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "source": {
+        "title": "Wellcome Collection: Thinking in pictures (1995), first edition",
+        "url": "https://wellcomecollection.org/works/v83v82zm",
+        "corroboration": "https://content.www.wellcomecollection.org/works/mwkpguq6",
+        "type": "library_catalog",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "famous-neurodivergent-people.md",
+        "entry": 5,
+        "startIndex": 5340,
+        "endIndex": 5466,
+        "delivery": "Google Docs text paragraphs; original Markdown bytes not obtained",
+        "reviewNote": "Both publications and co-author checked against catalogue records; no clinical claims inferred."
+      },
+      "stage": "review_only_not_imported"
+    }
+  ],
+  "disposition": {
+    "4": "accepted, dates and subject verified",
+    "5": "accepted, publications verified",
+    "other": "Other biography entries remain pending; no inference from private medical records or unverified diagnoses."
+  },
+  "validation": {
+    "priorCommit": "8d15ae3fe45b049087b57650f1cb0678033ff38a",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "baselineDistinctIds": 253,
+    "priorJsonFilesParsed": 67,
+    "priorStagedBatchCounts": [
+      45,
+      45,
+      58,
+      63
+    ],
+    "priorStagedCount": 211,
+    "priorCombinedCount": 464,
+    "screening": "All 67 preceding work-progress JSON files parsed across four separate batches at the fixed prior commit. All serialized JSON searched for Grandin, Thinking in Pictures, Autistic Brain, Franklin Pierce; zero hits. Both candidate IDs include GRANDIN and their texts contain Grandin; thus exact ID and these normalized texts have no matches in the screened corpus. Runtime 253 records searched for the same terms; zero hits. Targeted semantic review only; not a global uniqueness certificate.",
+    "normalization": "NFKC lowercase; punctuation and whitespace collapsed",
+    "syntheticTests": {
+      "bothAccepted": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "eligibleRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true,
+      "candidatePairDistinct": true
+    },
+    "syntheticTestScope": "253 runtime rows and the two new candidate fixtures; not the application runtime suite",
+    "combinedExpected": 466
+  },
+  "limitations": [
+    "Original social and implementation archives not located in current scoped Library and Drive searches.",
+    "Desktop Commander lists the laptop offline.",
+    "Original Markdown bytes not obtained; Google Docs text provenance retained.",
+    "All additions learning-only by conservative editorial decision.",
+    "Historical 1387 total and global semantic reconciliation remain unresolved; no runtime tests run.",
+    "No originals deleted; no customer data, rewards, publication or paid external research services."
+  ]
+}
