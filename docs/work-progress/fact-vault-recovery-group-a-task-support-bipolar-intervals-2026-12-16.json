@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-16",
+  "status": "review_only_not_imported",
+  "priorCommit": "867d25997622033ed948a70b875957e763078a2a",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "baselineCount": 253,
+  "priorStagedCount": 270,
+  "stagedCountThisRun": 2,
+  "combinedCount": 525,
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-ADHD-TASK-SUPPORT-20",
+      "title": "Short task intervals and clear instructions",
+      "text": "The NHS suggests supporting children and young people with ADHD by breaking tasks into 15–20 minute periods with breaks, giving one simple instruction at a time, and keeping task lists visible.",
+      "category": "sitewide-neurodivergence",
+      "topic": "adhd-adjustments",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "ADHD in children and young people — NHS",
+        "url": "https://www.nhs.uk/conditions/adhd-children-teenagers/",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "revisionId": "AIABs59TQex0weVCfmu1BDlJOClG3LK8auMzGfe5XG8Wn1Z1GxkzA17UopdkGUpCMEgQq0D9DVdjk2Xr6NDHKInFvG_Dp2BmZk2RabE6Kw",
+        "archiveSection": "adhd-basics-and-history.md",
+        "entries": [
+          20
+        ],
+        "paragraphRanges": [
+          {
+            "entry": 20,
+            "startIndex": 4534,
+            "endIndex": 4810,
+            "tabId": "t.0"
+          }
+        ]
+      },
+      "semanticReview": "Distinct from general educational accommodations (SDD-FV-0188), adult workplace adjustments (SDD-REC-A-ADHD-ADJUSTMENTS-26), and Pomodoro history (SDD-FV-0068). Presented as an example, not a universal prescription."
+    },
+    {
+      "id": "SDD-REC-A-BIPOLAR-BETWEEN-EPISODES-24",
+      "title": "Mood between bipolar episodes",
+      "text": "People with bipolar disorder can have periods when their mood returns to its usual baseline between episodes, although ongoing symptoms can occur.",
+      "category": "sitewide-neurodivergence",
+      "topic": "bipolar-episodes",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "Bipolar Disorder — National Institute of Mental Health",
+        "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "revisionId": "AIABs59TQex0weVCfmu1BDlJOClG3LK8auMzGfe5XG8Wn1Z1GxkzA17UopdkGUpCMEgQq0D9DVdjk2Xr6NDHKInFvG_Dp2BmZk2RabE6Kw",
+        "archiveSection": "bipolar-and-creativity.md",
+        "entries": [
+          24
+        ],
+        "paragraphRanges": [
+          {
+            "entry": 24,
+            "startIndex": 10341,
+            "endIndex": 10444,
+            "tabId": "t.0"
+          }
+        ]
+      },
+      "semanticReview": "Distinct from the episodic definition SDD-FV-0018 and rapid cycling SDD-FV-0141; avoids implying everyone has symptom-free intervals."
+    }
+  ],
+  "archiveDisposition": [
+    {
+      "section": "bipolar-and-creativity.md",
+      "entries": [
+        21
+      ],
+      "status": "withheld_overlap",
+      "note": "Overlaps previously staged delayed recognition record; avoid separate productivity framing."
+    },
+    {
+      "section": "adhd-basics-and-history.md",
+      "entries": [
+        20
+      ],
+      "status": "recovered"
+    },
+    {
+      "section": "bipolar-and-creativity.md",
+      "entries": [
+        24
+      ],
+      "status": "recovered"
+    }
+  ],
+  "validation": {
+    "checks": {
+      "branchMatchesCheckpoint": true,
+      "baselineBlob": true,
+      "baselineCount": true,
+      "priorFiles": true,
+      "priorCount": true,
+      "priorUnique": true,
+      "combinedUnique": true,
+      "allCandidatesValid": true,
+      "syntheticIdCollisionRejected": true,
+      "syntheticTextCollisionRejected": true,
+      "syntheticLaneViolationRejected": true,
+      "syntheticMissingSourceRejected": true
+    },
+    "sourceCorrectionApplied": "SDD-REC-FG-FLEECE-10",
+    "semanticReview": "Targeted comparison of relevant baseline and staged texts; exact IDs and normalized texts checked across entire corpus. Not exhaustive semantic reconciliation.",
+    "runtimeRegression": "not run"
+  },
+  "limitations": [
+    "Original social and implementation archives not found in current Library search.",
+    "Desktop Commander reported laptop offline; no local directories inspected.",
+    "Historical 1387 figure remains unreconciled. No runtime import."
+  ]
+}
