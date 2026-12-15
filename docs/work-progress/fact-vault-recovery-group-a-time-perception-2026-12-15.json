@@ -1,0 +1,291 @@
+{
+  "date": "2026-12-15",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-TIME-POOLE-11-12",
+      "title": "Laboratory timing and everyday experience",
+      "text": "In a 2022 study of 58 autistic and 91 non-autistic adults, performance on auditory and visual timing tests was broadly comparable between groups, despite differences in self-reported everyday timing experiences.",
+      "category": "sitewide-neurodivergence",
+      "topic": "time-blindness-and-time-perception",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Poole et al. (2022), Time perception in autistic adults",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35467931/",
+        "type": "peer_reviewed_research",
+        "checkedOn": "2026-12-15",
+        "corroboration": "https://research.manchester.ac.uk/en/publications/time-perception-in-autistic-adults-interval-and-event-timing-judg/"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "time-blindness-and-time-perception.md",
+        "entries": [
+          11,
+          12
+        ],
+        "paragraphRanges": [
+          [
+            20237,
+            20475
+          ],
+          [
+            20476,
+            20643
+          ]
+        ],
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "reviewNote": "Consolidate the same study; not evidence that all autistic people have identical timing experiences."
+      }
+    },
+    {
+      "id": "SDD-REC-A-TIME-ZHENG-14-15",
+      "title": "Timing research in young people with ADHD",
+      "text": "A 2022 review of 27 studies, involving 1,620 young people with ADHD and 1,249 comparison participants, found greater timing errors and variability in the ADHD groups, along with a tendency to overestimate intervals.",
+      "category": "sitewide-neurodivergence",
+      "topic": "time-blindness-and-time-perception",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Zheng et al. (2022), Time Perception Deficits in Children and Adolescents with ADHD: A Meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33302769/",
+        "type": "peer_reviewed_research",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "time-blindness-and-time-perception.md",
+        "entries": [
+          14,
+          15
+        ],
+        "paragraphRanges": [
+          [
+            21848,
+            22199
+          ],
+          [
+            22200,
+            22371
+          ]
+        ],
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "reviewNote": "Group-level experimental findings; do not infer individual accuracy or compare effect sizes as if they were directly interchangeable."
+      }
+    },
+    {
+      "id": "SDD-REC-A-TIME-MARX-16-17-27",
+      "title": "Timing tasks across ADHD studies",
+      "text": "A 2022 meta-analysis of 55 studies found that participants with ADHD had more difficulty distinguishing very short intervals and showed greater variation in estimates of intervals lasting several seconds. Attention and motivation were implicated in reproduction tasks.",
+      "category": "sitewide-neurodivergence",
+      "topic": "time-blindness-and-time-perception",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Marx et al. (2022), Meta-analysis: Altered Perceptual Timing Abilities in Attention-Deficit/Hyperactivity Disorder",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34923055/",
+        "type": "peer_reviewed_research",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "time-blindness-and-time-perception.md",
+        "entries": [
+          16,
+          17,
+          27
+        ],
+        "paragraphRanges": [
+          [
+            22372,
+            22685
+          ],
+          [
+            22686,
+            22886
+          ],
+          [
+            16316,
+            16615
+          ]
+        ],
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "reviewNote": "Consolidate three entries; omit speculative everyday waiting mechanism and diagnostic extrapolation."
+      }
+    },
+    {
+      "id": "SDD-REC-A-TIME-METCALFE-19",
+      "title": "Age and working memory in timing research",
+      "text": "A 2024 meta-analysis of ADHD timing research found that age moderated the measured group difference; working memory was a moderator in samples younger than 18 but not in adult samples.",
+      "category": "sitewide-neurodivergence",
+      "topic": "time-blindness-and-time-perception",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Metcalfe et al. (2024), Time-Perception Deficits in Attention-Deficit/Hyperactivity Disorder: A Systematic Review and Meta-Analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38145491/",
+        "type": "peer_reviewed_research",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "time-blindness-and-time-perception.md",
+        "entries": [
+          19
+        ],
+        "paragraphRanges": [
+          [
+            23133,
+            23401
+          ]
+        ],
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "reviewNote": "Retain distinct moderator result rather than another general timing-deficit claim. Underlying study samples may overlap other meta-analyses; not independent replications."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "3ca5fd250ed147a0f60235860f36c0ecd468ae29",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorJsonPatchesParsed": 72,
+    "priorStagedCount": 226,
+    "priorCombinedCount": 479,
+    "priorDistinctIds": 479,
+    "priorDistinctNormalizedTexts": 479,
+    "combinedExpected": 483,
+    "normalization": "NFKC lowercase, non-letter/number runs collapsed",
+    "screening": "All preceding records screened by ID, normalized text, topic and timing keywords; candidate token-similarity nearest matches recorded. The four retained claims distinguish autism task/questionnaire findings, youth ADHD timing, short-interval timing and age/working-memory moderators. Meta-analyses can share underlying samples.",
+    "nearest": [
+      {
+        "id": "SDD-REC-A-TIME-POOLE-11-12",
+        "matches": [
+          {
+            "id": "SDD-REC-D-WEAR-04-06",
+            "text": "In a 2019 study, some autistic adults reported changing or suppressing stimming in response to anticipated negative judgments from others.",
+            "score": 0.13333333333333333
+          },
+          {
+            "id": "SDD-FV-0237",
+            "text": "In a study of first-hand accounts, some autistic adults described difficulty noticing hunger, fullness or thirst. This describes their experiences, not every autistic person.",
+            "score": 0.11764705882352941
+          },
+          {
+            "id": "SDD-FV-0011",
+            "text": "Autistic adults in one interview study described stimming as a way to handle overwhelming sensations and emotions.",
+            "score": 0.11538461538461539
+          },
+          {
+            "id": "SDD-FV-0012",
+            "text": "In interviews and focus groups, autistic adults described using stimming to communicate strong feelings.",
+            "score": 0.1111111111111111
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-A-TIME-ZHENG-14-15",
+        "matches": [
+          {
+            "id": "SDD-FV-0150",
+            "text": "In interviews with people diagnosed with DID, participants described conflicts involving emotions, goals or actions. The researchers found several distinct patterns, not one uniform experience.",
+            "score": 0.15151515151515152
+          },
+          {
+            "id": "SDD-REC-D-WEAR-07",
+            "text": "Participants in a 2019 study described greater acceptance of stimming among people familiar with them or knowledgeable about autism.",
+            "score": 0.12903225806451613
+          },
+          {
+            "id": "SDD-FV-0123",
+            "text": "Sperm whales communicate using groups of clicks called codas. Researchers have found that the timing varies with the exchange.",
+            "score": 0.125
+          },
+          {
+            "id": "SDD-FV-0132",
+            "text": "An early storytelling experiment found mixed-neurotype groups passed on fewer details. A larger replication with 311 people found no difference in how many details the different groups passed on.",
+            "score": 0.12121212121212122
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-A-TIME-MARX-16-17-27",
+        "matches": [
+          {
+            "id": "SDD-REC-B-SPIN-05",
+            "text": "A classroom study published online in 2018 found that spinner use was associated with poorer observed attention among participating young children with ADHD during both phases of a behavioural intervention.",
+            "score": 0.10869565217391304
+          },
+          {
+            "id": "SDD-FV-0063",
+            "text": "Studies give very different estimates of how many autistic people also have ADHD. There isn’t one agreed percentage.",
+            "score": 0.10526315789473684
+          },
+          {
+            "id": "SDD-FV-0150",
+            "text": "In interviews with people diagnosed with DID, participants described conflicts involving emotions, goals or actions. The researchers found several distinct patterns, not one uniform experience.",
+            "score": 0.09523809523809523
+          },
+          {
+            "id": "SDD-REC-D-WEAR-07",
+            "text": "Participants in a 2019 study described greater acceptance of stimming among people familiar with them or knowledgeable about autism.",
+            "score": 0.075
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-A-TIME-METCALFE-19",
+        "matches": [
+          {
+            "id": "SDD-REC-B-FOCUS-01",
+            "text": "In a 2009 study of working memory, researchers measured movement 16 times per second with wrist and ankle sensors in 23 boys aged 8 to 12, including 12 with ADHD.",
+            "score": 0.125
+          },
+          {
+            "id": "SDD-REC-EF-CRUNCH-03",
+            "text": "A 1958 study, as reported in a later account of food sound research, found that bread wrapped in cellophane was judged fresher than bread wrapped in wax paper.",
+            "score": 0.125
+          },
+          {
+            "id": "SDD-REC-B-FOCUS-04",
+            "text": "In Rapport and colleagues' 2009 experiment, both groups of boys moved more during working-memory tasks than during control activities. This small study did not establish that moving improves learning.",
+            "score": 0.10256410256410256
+          },
+          {
+            "id": "SDD-FV-0123",
+            "text": "Sperm whales communicate using groups of clicks called codas. Researchers have found that the timing varies with the exchange.",
+            "score": 0.09375
+          }
+        ]
+      }
+    ],
+    "syntheticTests": {
+      "accept": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "eligibleRejected": true,
+      "wrongLaneRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true,
+      "repeatCandidateRejected": true
+    },
+    "syntheticTestScope": "In-memory validation against pinned inventory, not application runtime tests"
+  },
+  "limitations": [
+    "Original social and implementation archives remain unrecovered; authorized local laptop offline.",
+    "Targeted semantic screening, not exhaustive global semantic audit.",
+    "Historical 1,387 total unreconciled; no runtime integration, deletion, publication, customer data or rewards."
+  ]
+}
