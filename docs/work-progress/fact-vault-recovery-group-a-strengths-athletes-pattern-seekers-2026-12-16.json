@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-16",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-STRENGTHS-ATHLETES-07",
+      "title": "ADHD in elite sport research",
+      "text": "A 2019 narrative review and a 2026 International Olympic Committee consensus statement both noted that ADHD may be more prevalent in elite athletes in certain sports than in the general population, while emphasizing the limited research on elite athletes.",
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodivergent-strengths-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Mental health in elite athletes: International Olympic Committee consensus statement (2026)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13479675/",
+        "type": "consensus_statement",
+        "checkedOn": "2026-12-16"
+      },
+      "corroboratingSources": [
+        {
+          "title": "Attention-deficit/hyperactivity disorder in elite athletes: a narrative review (2019)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31097459/"
+        }
+      ],
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodivergent-strengths-research.md",
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "entries": [
+          7
+        ],
+        "paragraphRanges": [
+          [
+            30331,
+            30623
+          ]
+        ],
+        "reviewNote": "Original 2021 study not identified; retained only the limited prevalence claim independently supported by 2019 and 2026 reviews. Omitted athletic enhancement and causal claims."
+      }
+    },
+    {
+      "id": "SDD-REC-A-STRENGTHS-PATTERN-SEEKERS-20",
+      "title": "Pattern recognition and invention hypothesis",
+      "text": "In his 2020 book The Pattern Seekers, Simon Baron-Cohen proposed that recognizing conditional patterns is important to human invention and hypothesized a connection with autism. This is a theoretical argument, not proof of a universal autistic strength or a basis for diagnosing historical figures.",
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodivergent-strengths-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Penguin Books Australia, The Pattern Seekers (2020 ebook edition)",
+        "url": "https://www.penguin.com.au/books/the-pattern-seekers-9780241242193",
+        "type": "publisher_book_description",
+        "checkedOn": "2026-12-16"
+      },
+      "corroboratingSources": [
+        {
+          "title": "Autism and talent: the cognitive and neural basis of systemizing (2017)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29398930/"
+        }
+      ],
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodivergent-strengths-research.md",
+        "delivery": "Google Docs paragraph text retrieved; original Markdown bytes unavailable",
+        "entries": [
+          20
+        ],
+        "paragraphRanges": [
+          [
+            34378,
+            34740
+          ]
+        ],
+        "reviewNote": "Verified attribution of hypothesis against publisher and author review, not the truth of the evolutionary or genetic hypothesis. No retrospective diagnoses."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "fec59447ab8fedd09a8de0551b6ff27151e9f79a",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorJsonPatchesParsed": 78,
+    "priorStagedCount": 246,
+    "priorCombinedCount": 499,
+    "combinedCount": 501,
+    "combinedDistinctIds": 501,
+    "combinedDistinctNormalizedTexts": 501,
+    "nearest": [
+      {
+        "id": "SDD-REC-A-STRENGTHS-ATHLETES-07",
+        "matches": [
+          {
+            "id": "SDD-REC-E-GUM-07-10",
+            "text": "A 2011 review of chewing gum studies reported more consistent findings for perceived alertness than for cognitive performance, while the evidence on acute stress was less clear.",
+            "score": 0.1346153846153846
+          },
+          {
+            "id": "SDD-FV-0006",
+            "text": "Autism and ADHD can occur in the same person. AuDHD is shorthand for that combination, not a separate diagnosis.",
+            "score": 0.13043478260869565
+          },
+          {
+            "id": "SDD-REC-A-TIME-METCALFE-19",
+            "text": "A 2024 meta-analysis of ADHD timing research found that age moderated the measured group difference; working memory was a moderator in samples younger than 18 but not in adult samples.",
+            "score": 0.12962962962962962
+          },
+          {
+            "id": "SDD-REC-LOCAL-SPACING-01",
+            "text": "In a 2008 fact-learning experiment involving more than 1,350 people, the most effective interval between initial study and review generally became longer when the final test was further away.",
+            "score": 0.125
+          },
+          {
+            "id": "SDD-FV-0106",
+            "text": "A wooden metronome in the Smithsonian collection has both a timing scale and a bell.",
+            "score": 0.12195121951219512
+          }
+        ],
+        "sameSource": []
+      },
+      {
+        "id": "SDD-REC-A-STRENGTHS-PATTERN-SEEKERS-20",
+        "matches": [
+          {
+            "id": "SDD-FV-0006",
+            "text": "Autism and ADHD can occur in the same person. AuDHD is shorthand for that combination, not a separate diagnosis.",
+            "score": 0.17647058823529413
+          },
+          {
+            "id": "SDD-REC-F-CAT-07",
+            "text": "In the 2023 laboratory study, the researchers found that during low-frequency vibrations, the cat vocal folds stayed closed for an unusually large fraction of each cycle, a pattern comparable to human vocal fry.",
+            "score": 0.14285714285714285
+          },
+          {
+            "id": "SDD-REC-E-CHEW-11-13",
+            "text": "US regulation 21 CFR 177.2600 lists specified silicone elastomers for repeated food-contact rubber articles and restricts ingredients to quantities needed for their intended function in the article. This does not establish the safety of a finished chewable product.",
+            "score": 0.12857142857142856
+          },
+          {
+            "id": "SDD-FV-0146",
+            "text": "In one lived-experience study, people with BPD wanted clinicians to explain the assessment and connect the diagnosis to a clear plan for support.",
+            "score": 0.125
+          },
+          {
+            "id": "SDD-REC-A-MOVEMENT-RIMLAND-19-20",
+            "text": "Bernard Rimland's 1964 book challenged the idea that a lack of parental affection caused autism, a theory Bruno Bettelheim later defended in 1967. Modern evidence does not support parenting as a cause of autism.",
+            "score": 0.125
+          }
+        ],
+        "sameSource": []
+      }
+    ],
+    "semanticReview": "Reviewed nearest text matches and targeted topic search across all 499 preceding records; no equivalent athletic prevalence or attributed book hypothesis identified. Global semantic review remains incomplete.",
+    "syntheticTests": {
+      "accept": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "eligibleRejected": true,
+      "wrongLaneRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true,
+      "repeatCandidateRejected": true
+    },
+    "syntheticTestScope": "In-memory staging validator only; no runtime tests."
+  },
+  "limitations": [
+    "Original 2021 athlete study not located; hypothesis attribution only, not proven mechanism.",
+    "Original social and implementation archive bytes remain unrecovered; laptop offline.",
+    "Historical reported total not reconciled. No runtime integration or publication."
+  ]
+}
