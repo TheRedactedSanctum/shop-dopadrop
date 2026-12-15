@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-15",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodiversity-movement-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-A-MOVEMENT-RIMLAND-19-20",
+      "title": "A discredited explanation of autism",
+      "text": "Bernard Rimland's 1964 book challenged the idea that a lack of parental affection caused autism, a theory Bruno Bettelheim later defended in 1967. Modern evidence does not support parenting as a cause of autism.",
+      "source": {
+        "title": "Arizona State University Embryo Project Encyclopedia: Infantile Autism (1964), by Bernard Rimland",
+        "url": "https://embryo.asu.edu/pages/infantile-autism-syndrome-and-its-implications-neural-theory-behavior-1964-bernard-rimland",
+        "corroboration": "https://www.healthdirect.gov.au/conditions/disability-and-developmental-disorders/autism",
+        "type": "university_historical_reference_and_public_health",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodiversity-movement-history.md",
+        "delivery": "Google Docs paragraph text retrieved this run; original Markdown bytes not recovered",
+        "entries": [
+          19,
+          20
+        ],
+        "startIndex": 14908,
+        "endIndex": 15335,
+        "reviewNote": "Merged related historical claims. Omitted unsupported priority and case-history allegations. Explicitly rejected discredited parental-causation hypothesis."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "b9d0a8de401977828c3122872b46c16288b4e027",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorJsonFilesParsed": 72,
+    "priorStagedCount": 222,
+    "priorCombinedCount": 475,
+    "priorDistinctIds": 475,
+    "priorDistinctNormalizedTexts": 475,
+    "screening": "70 complete added JSON patches parsed with line-count validation; two remaining unchanged JSON files read separately earlier this run. No matching historical names or parental-causation keywords; nearest records reviewed and distinct. The closest item concerns ODD, not autism.",
+    "normalization": "NFKC lowercase, non-letter/number runs collapsed",
+    "nearest": [
+      {
+        "id": "SDD-FV-0244",
+        "text": "In one study of two ODD treatments, parental warmth predicted greater gains in everyday skills for children in one of the treatment groups. That finding does not establish a cause of ODD.",
+        "score": 0.10810810810810811
+      },
+      {
+        "id": "SDD-REC-A-MOVEMENT-WING-CONTINUUM-18",
+        "text": "In 1981, Lorna Wing proposed viewing autism as a continuum rather than as narrowly separate categories, an idea reflected in the later autism spectrum concept.",
+        "score": 0.07894736842105263
+      },
+      {
+        "id": "SDD-REC-A-MOVEMENT-KANNER-ASPERGER-15",
+        "text": "Leo Kanner's 1943 report described 11 children; Hans Asperger's 1944 paper presented four case histories. These were historical descriptions that helped shape later autism research.",
+        "score": 0.06818181818181818
+      },
+      {
+        "id": "SDD-FV-0006",
+        "text": "Autism and ADHD can occur in the same person. AuDHD is shorthand for that combination, not a separate diagnosis.",
+        "score": 0.06060606060606061
+      },
+      {
+        "id": "SDD-FV-0008",
+        "text": "Autism is called a spectrum because people can have a wide range of traits, strengths and support needs.",
+        "score": 0.058823529411764705
+      }
+    ],
+    "syntheticTests": {
+      "accept": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "eligibleRejected": true,
+      "wrongLaneRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true,
+      "repeatCandidateRejected": true
+    },
+    "syntheticTestScope": "In-memory checks against actual pinned inventory; not application runtime tests",
+    "combinedExpected": 476
+  },
+  "limitations": [
+    "Original social and implementation archives not recovered; Library search repeated, laptop offline.",
+    "Google Docs read succeeded and later retry hit HTTP 429; provenance retained from successful read.",
+    "Targeted semantic review only; historical reported total remains unreconciled.",
+    "No runtime integration, customer data, rewards, deletion or publication."
+  ]
+}
