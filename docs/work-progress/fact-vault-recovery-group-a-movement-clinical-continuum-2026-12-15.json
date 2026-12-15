@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-15",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodiversity-movement-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-A-MOVEMENT-KANNER-ASPERGER-15",
+      "title": "Two historical clinical reports",
+      "text": "Leo Kanner's 1943 report described 11 children; Hans Asperger's 1944 paper presented four case histories. These were historical descriptions that helped shape later autism research.",
+      "source": {
+        "title": "SAGE: Autism Spectrum Disorders: General Overview",
+        "url": "https://sk.sagepub.com/hnbk/edvol/embed/hdbk_developmentaldisorders/chpt/autism-spectrum-disorders-general-overview",
+        "corroboration": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8531066/",
+        "type": "scholarly_historical_review",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodiversity-movement-history.md",
+        "delivery": "Google Docs paragraph text; original Markdown bytes not recovered",
+        "entry": 15,
+        "startIndex": 14065,
+        "endIndex": 14372,
+        "reviewNote": "Retained documented dates and case counts only. Omitted unverified independence and etymology claims; not a claim of first discovery or endorsement of historical clinical terminology."
+      }
+    },
+    {
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodiversity-movement-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-A-MOVEMENT-WING-CONTINUUM-18",
+      "title": "An early autism spectrum concept",
+      "text": "In 1981, Lorna Wing proposed viewing autism as a continuum rather than as narrowly separate categories, an idea reflected in the later autism spectrum concept.",
+      "source": {
+        "title": "Autism's heterogeneity in historical perspective: from challenge to opportunity (2023)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10435077/",
+        "corroboration": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8531066/",
+        "type": "peer_reviewed_historical_review",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodiversity-movement-history.md",
+        "delivery": "Google Docs paragraph text; original Markdown bytes not recovered",
+        "entry": 18,
+        "startIndex": 14728,
+        "endIndex": 14907,
+        "reviewNote": "Paraphrased the concept; omitted the original quote and unsupported claim about acceptance only in the 1990s. Distinct from the already-staged Wing translation/terminology record and DSM dates."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "783fabc542fabaaecbecea412a8670283b9bcf45",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "baselineDistinctIds": 253,
+    "priorJsonFilesParsed": 71,
+    "priorStagedCount": 220,
+    "priorCombinedCount": 473,
+    "priorDistinctIds": 473,
+    "priorDistinctNormalizedTexts": 473,
+    "legacyTopLevelFactRecords": 0,
+    "screening": "All 69 added JSON files reconstructed from the pinned GitHub compare response; checked each patch's added-line count and parsed it. Two unchanged work-progress JSON files read separately. Compared candidate IDs and normalized full texts against all 473 runtime/staged records. Reviewed historical name/date/continuum matches, and ranked token-set overlap. Earlier staged Wing record concerns a 1981 term and 1991 translation, not the spectrum concept; DSM record covers diagnostic editions, not original clinical case counts.",
+    "normalization": "NFKC lowercase, non-letter/number runs collapsed",
+    "nearest": [
+      {
+        "id": "SDD-REC-A-MOVEMENT-KANNER-ASPERGER-15",
+        "matches": [
+          {
+            "id": "SDD-FV-0194",
+            "text": "At McLean Hospital, a lived-experience advisory panel helped shape research priorities and methods for studies of DID.",
+            "score": 0.09375
+          },
+          {
+            "id": "SDD-REC-EF-CRUNCH-03",
+            "text": "A 1958 study, as reported in a later account of food sound research, found that bread wrapped in cellophane was judged fresher than bread wrapped in wax paper.",
+            "score": 0.08333333333333333
+          },
+          {
+            "id": "SDD-REC-A-MOVEMENT-ASPERGER-DSM-17",
+            "text": "The DSM-III introduced infantile autism as a diagnosis distinct from schizophrenia in 1980; the DSM-IV included Asperger's disorder in 1994.",
+            "score": 0.06060606060606061
+          },
+          {
+            "id": "SDD-REC-A-MOVEMENT-WING-16",
+            "text": "Lorna Wing proposed the term Asperger syndrome in 1981. The first English translation of Asperger's 1944 article appeared in 1991.",
+            "score": 0.058823529411764705
+          }
+        ]
+      },
+      {
+        "id": "SDD-REC-A-MOVEMENT-WING-CONTINUUM-18",
+        "matches": [
+          {
+            "id": "SDD-REC-A-MOVEMENT-WING-16",
+            "text": "Lorna Wing proposed the term Asperger syndrome in 1981. The first English translation of Asperger's 1944 article appeared in 1991.",
+            "score": 0.14814814814814814
+          },
+          {
+            "id": "SDD-FV-0010",
+            "text": "Reframing Autism’s advice for supporting autistic people: ask about the person’s sensory and communication preferences rather than assuming.",
+            "score": 0.10344827586206896
+          },
+          {
+            "id": "SDD-FV-0006",
+            "text": "Autism and ADHD can occur in the same person. AuDHD is shorthand for that combination, not a separate diagnosis.",
+            "score": 0.07407407407407407
+          },
+          {
+            "id": "SDD-FV-0008",
+            "text": "Autism is called a spectrum because people can have a wide range of traits, strengths and support needs.",
+            "score": 0.07407407407407407
+          }
+        ]
+      }
+    ],
+    "relevant": [
+      {
+        "id": "SDD-FV-0008",
+        "title": "Autism Spectrum",
+        "text": "Autism is called a spectrum because people can have a wide range of traits, strengths and support needs."
+      },
+      {
+        "id": "SDD-REC-A-MOVEMENT-WING-16",
+        "title": "A translation and a historical diagnostic term",
+        "text": "Lorna Wing proposed the term Asperger syndrome in 1981. The first English translation of Asperger's 1944 article appeared in 1991."
+      },
+      {
+        "id": "SDD-REC-A-MOVEMENT-ASPERGER-DSM-17",
+        "title": "Changes in the diagnostic manual",
+        "text": "The DSM-III introduced infantile autism as a diagnosis distinct from schizophrenia in 1980; the DSM-IV included Asperger's disorder in 1994."
+      },
+      {
+        "id": "SDD-REC-D-SIL-15",
+        "title": "Dow Corning founded",
+        "text": "Corning Glass Works and Dow Chemical established Dow Corning in 1943 to develop silicone materials."
+      }
+    ],
+    "syntheticTests": {
+      "accept": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "eligibleRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true,
+      "repeatCandidateRejected": true,
+      "distinctNewBatch": true
+    },
+    "syntheticTestScope": "In-memory fixture checks against actual pinned runtime and staging records; no application runtime tests",
+    "combinedExpected": 475
+  },
+  "limitations": [
+    "Targeted semantic comparison for the new candidates only; no exhaustive global semantic review.",
+    "Original social and implementation archives not recovered. Known CSV copies previously reconciled; original Markdown bytes unavailable.",
+    "Laptop reported offline during this run.",
+    "No production integration, publishing, rewards, customer data access, deletion or paid external research; historical 1387 total remains unreconciled."
+  ]
+}
