@@ -1,0 +1,281 @@
+{
+  "date": "2026-12-16",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-ADHD-HISTORY-03-32",
+      "title": "ADHD terminology in the DSM",
+      "text": "The American Psychiatric Association used the name attention deficit disorder (with or without hyperactivity) in DSM-III in 1980, and introduced the name attention-deficit/hyperactivity disorder in its 1987 revision.",
+      "category": "sitewide-neurodivergence",
+      "topic": "adhd-basics-and-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "The history of attention deficit hyperactivity disorder",
+        "url": "https://link.springer.com/article/10.1007/s12402-010-0045-8",
+        "type": "review",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "archiveSection": "adhd-basics-and-history.md",
+        "entries": [
+          3,
+          32
+        ],
+        "delivery": "Google Docs tab text retrieved in this run; original Markdown bytes unavailable. Exact paragraph ranges not included after repeat read was rate limited.",
+        "reviewNote": "Consolidated two archive entries; omitted the unsupported claim about when doctors first labelled attention difficulties. Distinct from baseline older-name fact SDD-FV-0085."
+      }
+    },
+    {
+      "id": "SDD-REC-A-ADHD-ASSESSMENT-09-33",
+      "title": "No single ADHD diagnostic test",
+      "text": "There is no single test that establishes an ADHD diagnosis. A clinical assessment also considers other possible explanations for similar symptoms, including sleep disorders, anxiety, depression and some learning disabilities.",
+      "category": "sitewide-neurodivergence",
+      "topic": "adhd-basics-and-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "CDC: Diagnosing ADHD",
+        "url": "https://www.cdc.gov/adhd/diagnosis/index.html",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "archiveSection": "adhd-basics-and-history.md",
+        "entries": [
+          9,
+          33
+        ],
+        "delivery": "Google Docs tab text retrieved in this run; original Markdown bytes unavailable. Exact paragraph ranges not included after repeat read was rate limited.",
+        "reviewNote": "Consolidated overlapping entries; distinct from SDD-FV-0240, which concerns a particular questionnaire study."
+      }
+    },
+    {
+      "id": "SDD-REC-A-ADHD-ADJUSTMENTS-26",
+      "title": "Examples of ADHD accommodations",
+      "text": "The UK NHS lists a quieter workspace, instructions in both written and spoken form, and assistance with organizing tasks as examples of adjustments for people with ADHD at work or in education.",
+      "category": "sitewide-neurodivergence",
+      "topic": "adhd-basics-and-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "NHS: ADHD in adults",
+        "url": "https://www.nhs.uk/conditions/adhd-adults/",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "archiveSection": "adhd-basics-and-history.md",
+        "entries": [
+          26
+        ],
+        "delivery": "Google Docs tab text retrieved in this run; original Markdown bytes unavailable. Exact paragraph ranges not included after repeat read was rate limited.",
+        "reviewNote": "Specific examples, not a claim about Australian legal entitlements; distinct from SDD-FV-0134 qualitative workplace study and SDD-FV-0188 general guideline recommendation."
+      }
+    },
+    {
+      "id": "SDD-REC-A-BIPOLAR-GENETICS-04-25",
+      "title": "Genetics and bipolar disorder",
+      "text": "Many genes contribute to the likelihood of bipolar disorder, but genetics alone cannot explain who develops it: research on identical twins shows that one twin may develop the condition while the other does not.",
+      "category": "sitewide-neurodivergence",
+      "topic": "bipolar-and-creativity",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "NIMH: Bipolar Disorder",
+        "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "archiveSection": "bipolar-and-creativity.md",
+        "entries": [
+          4,
+          25
+        ],
+        "delivery": "Google Docs tab text retrieved in this run; original Markdown bytes unavailable. Exact paragraph ranges not included after repeat read was rate limited.",
+        "reviewNote": "Consolidated two entries; excluded precise variant counts not supported by the cited public health page."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "8b052e302e6b53af77e0a536e263bf622cd9bf18",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "priorJsonPatchesParsed": 79,
+    "priorStagedCount": 248,
+    "priorCombinedCount": 501,
+    "combinedCount": 505,
+    "combinedDistinctIds": 505,
+    "combinedDistinctNormalizedTexts": 505,
+    "nearest": [
+      {
+        "id": "SDD-REC-A-ADHD-HISTORY-03-32",
+        "matches": [
+          {
+            "id": "SDD-REC-A-MOVEMENT-ASPERGER-DSM-17",
+            "text": "The DSM-III introduced infantile autism as a diagnosis distinct from schizophrenia in 1980; the DSM-IV included Asperger's disorder in 1994.",
+            "score": 0.2
+          },
+          {
+            "id": "SDD-FV-0003",
+            "text": "In adults, ADHD hyperactivity can show up as restlessness rather than the running or climbing people often associate with children.",
+            "score": 0.13513513513513514
+          },
+          {
+            "id": "SDD-FV-0135",
+            "text": "The American Academy of Child and Adolescent Psychiatry includes training for parents or caregivers among the support options for families dealing with ODD.",
+            "score": 0.13157894736842105
+          },
+          {
+            "id": "SDD-FV-0186",
+            "text": "Interviews with 57 teens with ADHD, autism or both identified sensory mismatch and pressure to mask among the themes in how they described upsetting experiences.",
+            "score": 0.12195121951219512
+          },
+          {
+            "id": "SDD-FV-0023",
+            "text": "Dissociative identity disorder is the current name for what used to be called multiple personality disorder.",
+            "score": 0.12121212121212122
+          }
+        ],
+        "sameSource": []
+      },
+      {
+        "id": "SDD-REC-A-ADHD-ASSESSMENT-09-33",
+        "matches": [
+          {
+            "id": "SDD-FV-0006",
+            "text": "Autism and ADHD can occur in the same person. AuDHD is shorthand for that combination, not a separate diagnosis.",
+            "score": 0.16666666666666666
+          },
+          {
+            "id": "SDD-FV-0085",
+            "text": "ADD is an older name for ADHD, not a separate diagnosis in current terminology.",
+            "score": 0.15789473684210525
+          },
+          {
+            "id": "SDD-FV-0020",
+            "text": "Manic depression is an older name for bipolar disorder.",
+            "score": 0.11428571428571428
+          },
+          {
+            "id": "SDD-FV-0146",
+            "text": "In one lived-experience study, people with BPD wanted clinicians to explain the assessment and connect the diagnosis to a clear plan for support.",
+            "score": 0.10638297872340426
+          },
+          {
+            "id": "SDD-FV-0005",
+            "text": "A clinician assessing adult ADHD looks at both current symptoms and childhood history.",
+            "score": 0.10256410256410256
+          }
+        ],
+        "sameSource": []
+      },
+      {
+        "id": "SDD-REC-A-ADHD-ADJUSTMENTS-26",
+        "matches": [
+          {
+            "id": "SDD-FV-0188",
+            "text": "Australia’s ADHD guideline includes changes at school, university or work as part of supporting someone with ADHD, not just strategies aimed at the individual.",
+            "score": 0.18181818181818182
+          },
+          {
+            "id": "SDD-REC-A-TIME-SONUGABARKE-21",
+            "text": "A 2010 study of 71 young people with ADHD, their 71 siblings and 50 comparison participants found that timing, inhibition and delay-related difficulties could occur independently. The authors called for replication in larger samples.",
+            "score": 0.16981132075471697
+          },
+          {
+            "id": "SDD-FV-0003",
+            "text": "In adults, ADHD hyperactivity can show up as restlessness rather than the running or climbing people often associate with children.",
+            "score": 0.16666666666666666
+          },
+          {
+            "id": "SDD-FV-0243",
+            "text": "In an Australian study of 26 people recently diagnosed with bipolar disorder, participants described both positive and negative reactions and questions about what the diagnosis meant for their future.",
+            "score": 0.16326530612244897
+          },
+          {
+            "id": "SDD-FV-0142",
+            "text": "In a study of personal accounts from people with bipolar I, participants described social support and companionship as helpful parts of recovery.",
+            "score": 0.16279069767441862
+          }
+        ],
+        "sameSource": []
+      },
+      {
+        "id": "SDD-REC-A-BIPOLAR-GENETICS-04-25",
+        "matches": [
+          {
+            "id": "SDD-FV-0152",
+            "text": "The rainbow on a comb jelly can come from light bending around the rows of tiny structures it uses to swim, not from the animal making light.",
+            "score": 0.12244897959183673
+          },
+          {
+            "id": "SDD-FV-0239",
+            "text": "In one study of women diagnosed with ADHD in adulthood, many described the diagnosis as validating and said it helped them be kinder to themselves.",
+            "score": 0.12
+          },
+          {
+            "id": "SDD-FV-0238",
+            "text": "Monotropism is a theory that describes attention as tending to concentrate strongly on a small number of interests or activities at a time. It is not a separate diagnosis.",
+            "score": 0.11764705882352941
+          },
+          {
+            "id": "SDD-REC-EF-TASTE-02",
+            "text": "Taste buds occur not just on the tongue, but also on the roof of the mouth and in the throat.",
+            "score": 0.11627906976744186
+          },
+          {
+            "id": "SDD-FV-0244",
+            "text": "In one study of two ODD treatments, parental warmth predicted greater gains in everyday skills for children in one of the treatment groups. That finding does not establish a cause of ODD.",
+            "score": 0.11538461538461539
+          }
+        ],
+        "sameSource": [
+          {
+            "id": "SDD-FV-0140",
+            "text": "Bipolar I involves mania. Bipolar II involves hypomania and major depression but no history of mania; the depressive episodes can still be very disruptive."
+          },
+          {
+            "id": "SDD-FV-0141",
+            "text": "In bipolar disorder, rapid cycling refers to four or more mood episodes in a year, not minute-to-minute changes in mood."
+          }
+        ]
+      }
+    ],
+    "semanticReview": "Targeted topic review and nearest token-overlap matches reviewed. Existing related baseline claims cover different details; global semantic deduplication remains incomplete.",
+    "syntheticTests": {
+      "accept": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "eligibleRejected": true,
+      "wrongLaneRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true,
+      "repeatCandidateRejected": true
+    },
+    "syntheticTestScope": "In-memory staging validator only; no runtime tests."
+  },
+  "limitations": [
+    "Repeat Google Docs read returned HTTP 429; original numbered entry references retained without exact paragraph ranges.",
+    "Original social and implementation archives not located in library or Drive searches; local device offline.",
+    "Historical total unreconciled; no runtime integration or publication."
+  ]
+}
