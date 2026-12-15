@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-16",
+  "status": "review_only_not_imported",
+  "priorCommit": "0fe54901d3129b0162208f81af9b9b75ea695efd",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "baselineCount": 253,
+  "priorStagedCount": 266,
+  "stagedCountThisRun": 4,
+  "combinedCount": 523,
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-ADHD-INATTENTION-23",
+      "title": "Everyday examples of adult inattention",
+      "text": "In adults with ADHD, inattention can include repeatedly misplacing necessary belongings, struggling to complete tasks, and difficulty organizing time.",
+      "category": "sitewide-neurodivergence",
+      "topic": "adhd-symptoms",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "ADHD in adults — NHS",
+        "url": "https://www.nhs.uk/conditions/adhd-adults/",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "revisionId": "AIABs59TQex0weVCfmu1BDlJOClG3LK8auMzGfe5XG8Wn1Z1GxkzA17UopdkGUpCMEgQq0D9DVdjk2Xr6NDHKInFvG_Dp2BmZk2RabE6Kw",
+        "archiveSection": "adhd-basics-and-history.md",
+        "entries": [
+          23
+        ],
+        "paragraphRanges": [
+          {
+            "entry": 23,
+            "startIndex": 1869,
+            "endIndex": 2058,
+            "tabId": "t.0"
+          }
+        ]
+      },
+      "semanticReview": "Adds concrete inattention examples; general executive-function, timing-study, and workplace-adjustment records do not describe this symptom cluster."
+    },
+    {
+      "id": "SDD-REC-A-ADHD-IMPULSIVITY-24",
+      "title": "Everyday examples of adult impulsivity",
+      "text": "The NHS lists excessive talking and making decisions without considering their consequences among possible hyperactive-impulsive ADHD symptoms in adults.",
+      "category": "sitewide-neurodivergence",
+      "topic": "adhd-symptoms",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "ADHD in adults — NHS",
+        "url": "https://www.nhs.uk/conditions/adhd-adults/",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "revisionId": "AIABs59TQex0weVCfmu1BDlJOClG3LK8auMzGfe5XG8Wn1Z1GxkzA17UopdkGUpCMEgQq0D9DVdjk2Xr6NDHKInFvG_Dp2BmZk2RabE6Kw",
+        "archiveSection": "adhd-basics-and-history.md",
+        "entries": [
+          24
+        ],
+        "paragraphRanges": [
+          {
+            "entry": 24,
+            "startIndex": 2059,
+            "endIndex": 2238,
+            "tabId": "t.0"
+          }
+        ]
+      },
+      "semanticReview": "Retains speaking and decision examples only; restlessness already covered by SDD-FV-0003."
+    },
+    {
+      "id": "SDD-REC-A-ADHD-MULTISETTING-34",
+      "title": "ADHD assessment across settings",
+      "text": "ADHD assessment considers whether symptoms are present across at least two settings and interfere with functioning, rather than relying on behaviour in a single setting alone.",
+      "category": "sitewide-neurodivergence",
+      "topic": "adhd-assessment",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "Attention deficit hyperactivity disorder — Healthdirect Australia",
+        "url": "https://www.healthdirect.gov.au/conditions/disability-and-developmental-disorders/attention-deficit-disorder-add-or-adhd",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "revisionId": "AIABs59TQex0weVCfmu1BDlJOClG3LK8auMzGfe5XG8Wn1Z1GxkzA17UopdkGUpCMEgQq0D9DVdjk2Xr6NDHKInFvG_Dp2BmZk2RabE6Kw",
+        "archiveSection": "adhd-basics-and-history.md",
+        "entries": [
+          34
+        ],
+        "paragraphRanges": [
+          {
+            "entry": 34,
+            "startIndex": 1126,
+            "endIndex": 1352,
+            "tabId": "t.0"
+          }
+        ]
+      },
+      "semanticReview": "Adds cross-setting functional impairment criterion; distinct from prior childhood-history, questionnaire and differential-assessment records. Omits original universal six-symptom threshold, which does not apply to all age groups."
+    },
+    {
+      "id": "SDD-REC-A-BIPOLAR-MANIA-22",
+      "title": "Thought and speech changes during mania",
+      "text": "During a manic episode, a person may experience racing thoughts and unusually rapid speech that moves between many ideas.",
+      "category": "sitewide-neurodivergence",
+      "topic": "bipolar-episodes",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "Bipolar Disorder — National Institute of Mental Health",
+        "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk",
+        "documentUrl": "https://docs.google.com/document/d/1YAvlo9qzTt-4mB4xFVo8Qyms2t0Swk2TsEN_3TRCbTk/edit",
+        "revisionId": "AIABs59TQex0weVCfmu1BDlJOClG3LK8auMzGfe5XG8Wn1Z1GxkzA17UopdkGUpCMEgQq0D9DVdjk2Xr6NDHKInFvG_Dp2BmZk2RabE6Kw",
+        "archiveSection": "bipolar-and-creativity.md",
+        "entries": [
+          22
+        ],
+        "paragraphRanges": [
+          {
+            "entry": 22,
+            "startIndex": 10066,
+            "endIndex": 10245,
+            "tabId": "t.0"
+          }
+        ]
+      },
+      "semanticReview": "Adds thought and speech changes; omits reduced sleep already present in SDD-FV-0019. Does not imply creativity or enhanced performance."
+    }
+  ],
+  "archiveDisposition": [
+    {
+      "section": "bipolar-and-creativity.md",
+      "entries": [
+        17,
+        1
+      ],
+      "status": "partial_overlap_no_addition",
+      "existingRecord": "SDD-FV-0020",
+      "note": "Historical terminology already present; no new record from this claim."
+    },
+    {
+      "section": "bipolar-and-creativity.md",
+      "entries": [
+        20
+      ],
+      "status": "duplicate",
+      "existingRecord": "SDD-FV-0141"
+    },
+    {
+      "section": "bipolar-and-creativity.md",
+      "entries": [
+        22
+      ],
+      "status": "partial_recovery",
+      "existingRecord": "SDD-FV-0019",
+      "note": "Omitted decreased need for sleep."
+    },
+    {
+      "section": "adhd-basics-and-history.md",
+      "entries": [
+        24
+      ],
+      "status": "partial_recovery",
+      "existingRecord": "SDD-FV-0003",
+      "note": "Omitted restlessness."
+    }
+  ],
+  "validation": {
+    "checks": {
+      "branchMatchesCheckpoint": true,
+      "baselineBlob": true,
+      "baselineCount": true,
+      "priorFiles": true,
+      "priorCount": true,
+      "correctionApplied": true,
+      "priorUnique": true,
+      "combinedUnique": true,
+      "allCandidatesValid": true,
+      "syntheticIdCollisionRejected": true,
+      "syntheticTextCollisionRejected": true,
+      "syntheticLaneViolationRejected": true,
+      "syntheticMissingSourceRejected": true
+    },
+    "archiveRanges": "Exact numbered paragraphs and revision retrieved via Google Docs earlier in this run.",
+    "semanticReview": "Manual targeted review of all related record texts returned by keyword screening of the entire 519-record comparison corpus; not exhaustive semantic review.",
+    "runtimeRegression": "not run",
+    "sourceCorrectionApplied": "SDD-REC-FG-FLEECE-10"
+  },
+  "limitations": [
+    "Scoped library searches returned previously examined CSVs and index; social and implementation archives not located. Drive search for social archive returned Master List metadata only; not established as fact archive. All 13 research documents remain discoverable.",
+    "Desktop Commander returned offline; no local directory inspected.",
+    "Historical 1387 figure not reconciled; not treated as unique missing records.",
+    "Original content remains unchanged; review only."
+  ]
+}
