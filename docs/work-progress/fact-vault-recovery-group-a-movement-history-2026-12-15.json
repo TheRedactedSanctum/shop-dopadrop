@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-15",
+  "status": "review-only staging; no runtime integration",
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodiversity-movement-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-A-MOVEMENT-SINCLAIR-10",
+      "title": "A landmark self-advocacy essay",
+      "text": "Jim Sinclair's essay Don't Mourn for Us appeared in the Autism Network International newsletter Our Voice in 1993, based on a talk at that year's autism conference in Toronto.",
+      "source": {
+        "title": "Jim Sinclair: Don't Mourn for Us",
+        "url": "https://www.autreat.com/dont_mourn.html",
+        "corroboration": "https://www.larry-arnold.net/Autonomy/article/AR1/Abstract.htm",
+        "type": "primary_historical",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodiversity-movement-history.md",
+        "delivery": "Google Docs paragraph text; original Markdown bytes not recovered",
+        "entry": 10,
+        "startIndex": 13026,
+        "endIndex": 13286,
+        "reviewNote": "Publication and conference metadata verified in original author text and 2012 journal republication. No essay passages reproduced."
+      }
+    },
+    {
+      "category": "sitewide-neurodivergence",
+      "topic": "neurodiversity-movement-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "id": "SDD-REC-A-MOVEMENT-BLUME-01-07-14",
+      "title": "Neurodiversity has collective roots",
+      "text": "The concept of neurodiversity developed through autistic community discussions in the 1990s. Harvey Blume used the term in print in 1998, and Judy Singer examined the subject in her 1998 thesis and a 1999 book chapter.",
+      "source": {
+        "title": "Botha et al. (2024): The neurodiversity concept was developed collectively",
+        "url": "https://www.stir.ac.uk/research/hub/publication/1995097",
+        "doi": "10.1177/13623613241237871",
+        "corroboration": "https://www.autism.org.uk/advice-and-guidance/identity/the-neurodiversity-movement",
+        "type": "research",
+        "checkedOn": "2026-12-15"
+      },
+      "provenance": {
+        "documentId": "1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI",
+        "documentUrl": "https://docs.google.com/document/d/1pFvOd7l5L_UouwAWHs8cSQ1jG2xfq8oMIc1RLswrORI/edit",
+        "archiveSection": "neurodiversity-movement-history.md",
+        "delivery": "Google Docs paragraph text; original Markdown bytes not recovered",
+        "entries": [
+          1,
+          7,
+          14
+        ],
+        "paragraphRanges": [
+          {
+            "startIndex": 9992,
+            "endIndex": 10234
+          },
+          {
+            "startIndex": 11377,
+            "endIndex": 11759
+          },
+          {
+            "startIndex": 13752,
+            "endIndex": 14064
+          }
+        ],
+        "reviewNote": "Consolidated three overlapping archival entries; corrected sole-inventor attribution using the 2024 peer-reviewed historical correction. No claim that any one individual coined the term."
+      }
+    }
+  ],
+  "validation": {
+    "priorCommit": "aa57c2f55401144b685aedd5d9d478f45a3c9d0f",
+    "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+    "baselineCount": 253,
+    "baselineDistinctIds": 253,
+    "priorJsonFilesParsed": 69,
+    "priorStagedBatchCounts": [
+      38,
+      39,
+      49,
+      49,
+      39
+    ],
+    "priorStagedCount": 214,
+    "priorCombinedCount": 467,
+    "screening": "All 69 previous work-progress JSON files parsed at fixed checkpoint in five batches. All serialized JSON and baseline records screened case-insensitively for Sinclair, Mourn for Us, Harvey Blume, Judy Singer, neurodiversity movement/concept, NeuroTribes, Tony Langdon and Independent Living; zero matches. Candidate IDs contain SINCLAIR or BLUME (Blume candidate text contains Harvey Blume); prior screen covers the candidate claims and normalized duplicates by their distinctive terms, but does not constitute an exhaustive normalized-text comparison against all staged records. Baseline and within-batch exact normalized comparison performed. Targeted semantic review only.",
+    "normalization": "NFKC lowercase; punctuation and whitespace collapsed",
+    "syntheticTests": {
+      "accepted": true,
+      "duplicateIdRejected": true,
+      "normalizedDuplicateRejected": true,
+      "eligibleRejected": true,
+      "missingSourceRejected": true,
+      "missingProvenanceRejected": true,
+      "repeatCandidateRejected": true,
+      "distinctNewBatch": true
+    },
+    "syntheticTestScope": "Actual baseline plus candidate fixtures, not application runtime tests",
+    "combinedExpected": 469
+  },
+  "limitations": [
+    "Library search returned existing importer, index backups and baseline CSV; original social and implementation archives not recovered in scoped search.",
+    "Drive archive paragraph text retrieved; other movement entries remain pending.",
+    "Desktop Commander reports laptop offline.",
+    "Historical 1387 count, global semantic deduplication and full runtime regression testing unresolved.",
+    "No customer data, rewards, publication, deletion or paid research services."
+  ]
+}
