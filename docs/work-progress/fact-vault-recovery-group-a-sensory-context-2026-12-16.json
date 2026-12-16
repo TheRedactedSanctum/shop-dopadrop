@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-16",
+  "status": "review_only_not_imported",
+  "priorCommit": "ec0ef94c99ae323ccdce5c73038ba1a05970cd6b",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "baselineCount": 253,
+  "priorStagedCount": 286,
+  "stagedCountThisRun": 5,
+  "combinedCount": 544,
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-SENSORY-SPD-21",
+      "title": "Sensory processing terminology",
+      "text": "The National Autistic Society distinguishes sensory differences that can be identified and supported from sensory processing disorder, which it says is not a formal diagnosis in the medical literature.",
+      "category": "sitewide-neurodivergence",
+      "topic": "sensory-assessment",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "National Autistic Society: Autism and sensory processing",
+        "url": "https://www.autism.org.uk/advice-and-guidance/about-autism/sensory-processing",
+        "type": "community_guidance",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w",
+        "documentUrl": "https://docs.google.com/document/d/12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Sensory processing, stimming, hyperfocus and executive function (123 entries)",
+        "archiveSection": "sensory-processing.md",
+        "entries": [
+          21
+        ],
+        "revisionId": "AIABs5-LmLm7jLVkJDDt9EPMV7TM3jk6cBP9XWbPyg3W3fcxfev3eC25AziLGuxHKV4Z8A27cPSNpwK3F81zqHR8MAbcHtVsCksV7K24OA",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 21,
+            "startIndex": 374,
+            "endIndex": 561
+          }
+        ],
+        "exportModifiedAt": "2026-12-09T18:42:30.490Z"
+      },
+      "semanticReview": "Different from the baseline spectrum and sensitivity definitions and the staged Dunn model; concerns diagnostic terminology rather than sensitivity patterns."
+    },
+    {
+      "id": "SDD-REC-A-SENSORY-MIXED-SOUND-23",
+      "title": "Sound sensitivity depends on context",
+      "text": "A person may enjoy a loud concert yet be distressed by sudden noise. The National Autistic Society uses this example to illustrate why responses within one sense may vary.",
+      "category": "sitewide-neurodivergence",
+      "topic": "sensory-processing",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "National Autistic Society: Autism and sensory processing",
+        "url": "https://www.autism.org.uk/advice-and-guidance/about-autism/sensory-processing",
+        "type": "community_guidance",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w",
+        "documentUrl": "https://docs.google.com/document/d/12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Sensory processing, stimming, hyperfocus and executive function (123 entries)",
+        "archiveSection": "sensory-processing.md",
+        "entries": [
+          23
+        ],
+        "revisionId": "AIABs5-LmLm7jLVkJDDt9EPMV7TM3jk6cBP9XWbPyg3W3fcxfev3eC25AziLGuxHKV4Z8A27cPSNpwK3F81zqHR8MAbcHtVsCksV7K24OA",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 23,
+            "startIndex": 816,
+            "endIndex": 999
+          }
+        ],
+        "exportModifiedAt": "2026-12-09T18:42:30.490Z"
+      },
+      "semanticReview": "Extends SDD-FV-0009 from differences across kinds of input to contextual variation within hearing; distinct from auditory anatomy and Dunn's four patterns."
+    },
+    {
+      "id": "SDD-REC-A-SENSORY-ENVIRONMENTS-26-27",
+      "title": "Complex sensory environments",
+      "text": "Shopping centres and schools can combine glare, overlapping sounds, crowds and temperature discomfort, making these environments challenging for some autistic people.",
+      "category": "sitewide-neurodivergence",
+      "topic": "sensory-accessibility",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "National Autistic Society: Autism and sensory processing",
+        "url": "https://www.autism.org.uk/advice-and-guidance/about-autism/sensory-processing",
+        "type": "community_guidance",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w",
+        "documentUrl": "https://docs.google.com/document/d/12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Sensory processing, stimming, hyperfocus and executive function (123 entries)",
+        "archiveSection": "sensory-processing.md",
+        "entries": [
+          26,
+          27
+        ],
+        "revisionId": "AIABs5-LmLm7jLVkJDDt9EPMV7TM3jk6cBP9XWbPyg3W3fcxfev3eC25AziLGuxHKV4Z8A27cPSNpwK3F81zqHR8MAbcHtVsCksV7K24OA",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 26,
+            "startIndex": 1574,
+            "endIndex": 1756
+          },
+          {
+            "entry": 27,
+            "startIndex": 1757,
+            "endIndex": 1928
+          }
+        ],
+        "exportModifiedAt": "2026-12-09T18:42:30.490Z"
+      },
+      "semanticReview": "Existing museum access examples concern accommodations at named venues; this covers simultaneous environmental demands in everyday settings."
+    },
+    {
+      "id": "SDD-REC-A-SENSORY-TOLERANCE-28",
+      "title": "Sensory tolerance can change",
+      "text": "Some autistic people report that fatigue, stress or poor physical health reduces their tolerance of sensory input at particular times.",
+      "category": "sitewide-neurodivergence",
+      "topic": "sensory-processing",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "National Autistic Society: Autism and sensory processing",
+        "url": "https://www.autism.org.uk/advice-and-guidance/about-autism/sensory-processing",
+        "type": "community_guidance",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w",
+        "documentUrl": "https://docs.google.com/document/d/12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Sensory processing, stimming, hyperfocus and executive function (123 entries)",
+        "archiveSection": "sensory-processing.md",
+        "entries": [
+          28
+        ],
+        "revisionId": "AIABs5-LmLm7jLVkJDDt9EPMV7TM3jk6cBP9XWbPyg3W3fcxfev3eC25AziLGuxHKV4Z8A27cPSNpwK3F81zqHR8MAbcHtVsCksV7K24OA",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 28,
+            "startIndex": 1929,
+            "endIndex": 2110
+          }
+        ],
+        "exportModifiedAt": "2026-12-09T18:42:30.490Z"
+      },
+      "semanticReview": "SDD-FV-0184 addresses long-lasting autistic burnout; this concerns day-to-day fluctuation and not a diagnosis of burnout."
+    },
+    {
+      "id": "SDD-REC-A-SENSORY-DIARY-31",
+      "title": "Mapping sensory patterns",
+      "text": "The National Autistic Society suggests a diary of sensory triggers, energy fluctuations and helpful recovery strategies as one way to recognise an individual's sensory patterns.",
+      "category": "sitewide-neurodivergence",
+      "topic": "sensory-accessibility",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "National Autistic Society: Autism and sensory processing",
+        "url": "https://www.autism.org.uk/advice-and-guidance/about-autism/sensory-processing",
+        "type": "community_guidance",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w",
+        "documentUrl": "https://docs.google.com/document/d/12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Sensory processing, stimming, hyperfocus and executive function (123 entries)",
+        "archiveSection": "sensory-processing.md",
+        "entries": [
+          31
+        ],
+        "revisionId": "AIABs5-LmLm7jLVkJDDt9EPMV7TM3jk6cBP9XWbPyg3W3fcxfev3eC25AziLGuxHKV4Z8A27cPSNpwK3F81zqHR8MAbcHtVsCksV7K24OA",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 31,
+            "startIndex": 2490,
+            "endIndex": 2682
+          }
+        ],
+        "exportModifiedAt": "2026-12-09T18:42:30.490Z"
+      },
+      "semanticReview": "Different from asking about preferences in SDD-FV-0010 or museum sensory maps; a personal record of changing experiences."
+    }
+  ],
+  "validation": {
+    "checks": {
+      "branchMatchesCheckpoint": true,
+      "baselineBlob": true,
+      "baselineCount": true,
+      "priorFiles": true,
+      "priorCount": true,
+      "correctionApplied": true,
+      "priorUnique": true,
+      "archiveEntries": true,
+      "allCandidatesValid": true,
+      "combinedUnique": true,
+      "syntheticIdCollisionRejected": true,
+      "syntheticTextCollisionRejected": true,
+      "syntheticLaneViolationRejected": true,
+      "syntheticMissingSourceRejected": true
+    },
+    "sourceCorrectionApplied": "SDD-REC-FG-FLEECE-10",
+    "semanticReview": "Targeted review of related records; full inventory checked for ID and normalized-text collisions; not exhaustive semantic reconciliation.",
+    "runtimeRegression": "Not executed; four synthetic collision/lane/source checks only."
+  },
+  "editorialDecisions": [
+    "Merged archive entries 26 and 27; retained contextual guidance with attribution; omitted claims about specific products and uncertain neural connectivity. All additions learning-only."
+  ],
+  "limitations": [
+    "Original social and implementation archives remain unlocated in scoped searches. Laptop reported offline.",
+    "Historical 1387 not verified as unique records.",
+    "No production import or full runtime regression."
+  ]
+}
