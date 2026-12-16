@@ -1,0 +1,240 @@
+{
+  "date": "2026-12-16",
+  "status": "review_only_not_imported",
+  "priorCommit": "2be4cec545eb4adbb504f6b60eadbd85f88b0fc9",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "baselineCount": 253,
+  "priorStagedCount": 308,
+  "stagedCountThisRun": 4,
+  "combinedInventoryCount": 565,
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-SLEEP-SOCIAL-CUES-20",
+      "title": "Social cues and bedtime",
+      "text": "For some autistic people, difficulty recognising when others go to bed as a cue for their own sleep routine may contribute to sleep difficulties.",
+      "category": "sitewide-neurodivergence",
+      "topic": "sleep-and-neurodivergence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "National Autistic Society: Sleep – a guide for autistic adults",
+        "url": "https://www.autism.org.uk/advice-and-guidance/physical-health/sleep/autistic-adults",
+        "type": "community_guidance",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI",
+        "documentUrl": "https://docs.google.com/document/d/1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Dopamine, sleep and masking (80 entries)",
+        "archiveSection": "sleep-and-neurodivergence.md",
+        "entries": [
+          20
+        ],
+        "revisionId": "AIABs59J_I4xb3sa-6AHcFbZHO7qfp7vXpwWIC01As_Cnm0le0YRGeNnR8YYqcBhFUQbCwWrDg1xMJ-QRw1yqObmhqoccall0aTHSBcoaA",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 20,
+            "startIndex": 7537,
+            "endIndex": 7712
+          }
+        ],
+        "originalSourceUrl": "https://www.autism.org.uk/advice-and-guidance/topics/physical-health/sleep/autistic-adults"
+      },
+      "semanticReview": "Distinct from circadian delay and comparative childhood sleep research; concerns social cues to bedtime."
+    },
+    {
+      "id": "SDD-REC-A-SLEEP-DIARY-23",
+      "title": "Sleep diaries and pattern recognition",
+      "text": "A sleep diary can help identify patterns and potential influences on sleep, and give a health professional a clearer picture of recurring difficulties.",
+      "category": "sitewide-neurodivergence",
+      "topic": "sleep-and-neurodivergence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "National Autistic Society: Sleep – a guide for autistic adults",
+        "url": "https://www.autism.org.uk/advice-and-guidance/physical-health/sleep/autistic-adults",
+        "type": "community_guidance",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI",
+        "documentUrl": "https://docs.google.com/document/d/1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Dopamine, sleep and masking (80 entries)",
+        "archiveSection": "sleep-and-neurodivergence.md",
+        "entries": [
+          23
+        ],
+        "revisionId": "AIABs59J_I4xb3sa-6AHcFbZHO7qfp7vXpwWIC01As_Cnm0le0YRGeNnR8YYqcBhFUQbCwWrDg1xMJ-QRw1yqObmhqoccall0aTHSBcoaA",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 23,
+            "startIndex": 8119,
+            "endIndex": 8278
+          }
+        ],
+        "originalSourceUrl": "https://www.autism.org.uk/advice-and-guidance/topics/physical-health/sleep/autistic-adults"
+      },
+      "semanticReview": "Distinct from general sensory diaries and timing tasks: specifically tracking sleep and sharing observations with clinicians."
+    },
+    {
+      "id": "SDD-REC-A-MASKING-SOCIAL-PRESSURE-20-27",
+      "title": "Social pressures behind masking",
+      "text": "Autistic people describe masking as a response to social pressure, including attempts to avoid discrimination or rejection and gain acceptance at school or work. These reported motivations do not mean anyone should be expected to mask.",
+      "category": "sitewide-neurodivergence",
+      "topic": "masking-and-camouflaging",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "National Autistic Society: Masking",
+        "url": "https://www.autism.org.uk/advice-and-guidance/behaviour/masking",
+        "type": "community_guidance",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI",
+        "documentUrl": "https://docs.google.com/document/d/1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Dopamine, sleep and masking (80 entries)",
+        "archiveSection": "masking-and-camouflaging.md",
+        "entries": [
+          20,
+          27
+        ],
+        "revisionId": "AIABs59J_I4xb3sa-6AHcFbZHO7qfp7vXpwWIC01As_Cnm0le0YRGeNnR8YYqcBhFUQbCwWrDg1xMJ-QRw1yqObmhqoccall0aTHSBcoaA",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 20,
+            "startIndex": 14843,
+            "endIndex": 15110
+          },
+          {
+            "entry": 27,
+            "startIndex": 16445,
+            "endIndex": 16755
+          }
+        ],
+        "originalSourceUrl": "https://www.autism.org.uk/advice-and-guidance/topics/behaviour/masking"
+      },
+      "semanticReview": "Distinct from masking awareness, prevalence, burnout and longitudinal outcomes; concerns reported motives, not a recommendation."
+    },
+    {
+      "id": "SDD-REC-A-MASKING-ASSESSMENT-24-26",
+      "title": "Masking and autism assessment",
+      "text": "Masking may make autistic characteristics less visible during assessment. The National Autistic Society advises against basing autism assessment referrals on appearance alone.",
+      "category": "sitewide-neurodivergence",
+      "topic": "masking-and-camouflaging",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "National Autistic Society: Masking",
+        "url": "https://www.autism.org.uk/advice-and-guidance/behaviour/masking",
+        "type": "community_guidance",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI",
+        "documentUrl": "https://docs.google.com/document/d/1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Dopamine, sleep and masking (80 entries)",
+        "archiveSection": "masking-and-camouflaging.md",
+        "entries": [
+          24,
+          26
+        ],
+        "revisionId": "AIABs59J_I4xb3sa-6AHcFbZHO7qfp7vXpwWIC01As_Cnm0le0YRGeNnR8YYqcBhFUQbCwWrDg1xMJ-QRw1yqObmhqoccall0aTHSBcoaA",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 24,
+            "startIndex": 15871,
+            "endIndex": 16038
+          },
+          {
+            "entry": 26,
+            "startIndex": 16281,
+            "endIndex": 16445
+          }
+        ],
+        "originalSourceUrl": "https://www.autism.org.uk/advice-and-guidance/topics/behaviour/masking"
+      },
+      "semanticReview": "Distinct from general developmental recognition and masking awareness: specifically concerns referral and assessment decisions."
+    }
+  ],
+  "validation": {
+    "checks": {
+      "branchMatchesCheckpoint": true,
+      "baselineBlob": true,
+      "baselineCount": true,
+      "priorStagedCount": true,
+      "baselineUniqueIds": true,
+      "baselineUniqueTexts": true,
+      "archiveRangesWellFormed": true,
+      "targetFilterCoverage": true,
+      "candidateValidation": true,
+      "syntheticIdCollisionRejected": true,
+      "syntheticTextCollisionRejected": true,
+      "syntheticLaneViolationRejected": true,
+      "syntheticMissingSourceRejected": true
+    },
+    "priorFileBatches": [
+      [
+        0,
+        12,
+        48
+      ],
+      [
+        12,
+        24,
+        41
+      ],
+      [
+        24,
+        36,
+        28
+      ],
+      [
+        36,
+        48,
+        29
+      ],
+      [
+        48,
+        60,
+        37
+      ],
+      [
+        60,
+        72,
+        39
+      ],
+      [
+        72,
+        84,
+        42
+      ],
+      [
+        84,
+        95,
+        44
+      ]
+    ],
+    "method": "95 checkpoint JSON files parsed in eight separate batches; all staged ID/title/text/topic screened for sleep, bedtime, social cue, masking, camouflage, dopamine and basal ganglia. Counts and relevant matching records carried into candidate validation. Exact ID and normalized text comparisons against all baseline and all ten matching staged records. Targeted manual semantic review, not global semantic uniqueness. Four synthetic negative checks. Source archive paragraph ranges transcribed from successful read earlier this run; second Docs read rate limited.",
+    "runtimeRegression": "Not run; synthetic checks only."
+  },
+  "editorialDecisions": [
+    "Consolidated archive masking motives and referral entries. Kept all claims learning-only; avoided universal medical recommendations and unsupported mechanisms."
+  ],
+  "limitations": [
+    "Original social and implementation archives not located; local device confirmed offline. Historical 1,387 unreconciled; exhaustive global semantic review and full application runtime regression outstanding."
+  ]
+}
