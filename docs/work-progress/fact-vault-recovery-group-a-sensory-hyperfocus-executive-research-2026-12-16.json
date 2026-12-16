@@ -1,0 +1,289 @@
+{
+  "date": "2026-12-16",
+  "status": "review_only_not_imported",
+  "priorCommit": "fc1fbd69163b4223a4fcfb4666270f98c629f12f",
+  "comparisonBase": "7dfa62d2889cc7826b4d9dc3e9da856a4b3e430d",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "baselineCount": 253,
+  "priorStagedCount": 291,
+  "stagedCountThisRun": 6,
+  "combinedCount": 550,
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-SENSORY-SCHEERER-19",
+      "title": "Five sensory profiles in one study",
+      "text": "In 2021, Scheerer and colleagues analysed sensory questionnaires from 599 autistic participants aged 1 to 21 and identified five clusters, including taste and smell sensitivity and movement difficulties with low energy. These are research groupings, not fixed individual types.",
+      "category": "sitewide-neurodivergence",
+      "topic": "sensory-processing",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "Scheerer et al. (2021): Exploring sensory phenotypes in autism spectrum disorder",
+        "url": "https://link.springer.com/article/10.1186/s13229-021-00471-5",
+        "type": "research",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w",
+        "documentUrl": "https://docs.google.com/document/d/12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Sensory processing, stimming, hyperfocus and executive function (123 entries)",
+        "archiveSection": "sensory-processing.md",
+        "entries": [
+          19
+        ],
+        "revisionId": "AHj4eMQPwU7msjQ4e4wSrxlySXsvckgDGsi-VfQVtq5epa1IKcuyFxGo155f0AqZ0jNz0Ms5n3Zit7RsA2GTMbsxmzq3uICpyISAX3KaKg",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 19,
+            "startIndex": 6799,
+            "endIndex": 7121
+          }
+        ],
+        "exportModifiedAt": "2026-12-09T18:42:30.490Z"
+      },
+      "semanticReview": "Different from Dunn's conceptual four-pattern model; empirical clustering study. Corrected archive's description of all participants as children."
+    },
+    {
+      "id": "SDD-REC-A-HYPERFOCUS-HUPFELD-14",
+      "title": "Hyperfocus in two adult samples",
+      "text": "In a 2019 study with samples of 251 and 372 adults, higher ADHD symptom scores were associated with more frequent self-reported hyperfocus during school activities, hobbies and screen use.",
+      "category": "sitewide-neurodivergence",
+      "topic": "hyperfocus-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "Hupfeld, Abagis and Shah (2019): Living in the zone: hyperfocus in adult ADHD",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30267329/",
+        "type": "research",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w",
+        "documentUrl": "https://docs.google.com/document/d/12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Sensory processing, stimming, hyperfocus and executive function (123 entries)",
+        "archiveSection": "hyperfocus-and-interest-based-attention.md",
+        "entries": [
+          14
+        ],
+        "revisionId": "AHj4eMQPwU7msjQ4e4wSrxlySXsvckgDGsi-VfQVtq5epa1IKcuyFxGo155f0AqZ0jNz0Ms5n3Zit7RsA2GTMbsxmzq3uICpyISAX3KaKg",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 14,
+            "startIndex": 18849,
+            "endIndex": 19161
+          }
+        ],
+        "exportModifiedAt": "2026-12-09T18:42:30.490Z"
+      },
+      "semanticReview": "Different study and sample from SDD-FV-0187; measures symptom scores, not diagnostic certainty."
+    },
+    {
+      "id": "SDD-REC-A-HYPERFOCUS-ASHINOFF-15",
+      "title": "Defining hyperfocus in research",
+      "text": "A review published in 2021 by Ashinoff and Abu-Akel found that researchers had not established a shared definition of hyperfocus, which made comparisons across studies difficult.",
+      "category": "sitewide-neurodivergence",
+      "topic": "hyperfocus-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "Ashinoff and Abu-Akel (2021): Hyperfocus: the forgotten frontier of attention",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31541305/",
+        "type": "review",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w",
+        "documentUrl": "https://docs.google.com/document/d/12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Sensory processing, stimming, hyperfocus and executive function (123 entries)",
+        "archiveSection": "hyperfocus-and-interest-based-attention.md",
+        "entries": [
+          15
+        ],
+        "revisionId": "AHj4eMQPwU7msjQ4e4wSrxlySXsvckgDGsi-VfQVtq5epa1IKcuyFxGo155f0AqZ0jNz0Ms5n3Zit7RsA2GTMbsxmzq3uICpyISAX3KaKg",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 15,
+            "startIndex": 19161,
+            "endIndex": 19422
+          }
+        ],
+        "exportModifiedAt": "2026-12-09T18:42:30.490Z"
+      },
+      "semanticReview": "Distinct methodological point, not a definition of hyperfocus or an association with ADHD traits."
+    },
+    {
+      "id": "SDD-REC-A-HYPERFOCUS-GROEN-17",
+      "title": "Hyperfocus is not exclusive to ADHD",
+      "text": "In a 2020 study, ADHD trait scores correlated with reported hyperfocus frequency in 1,124 adults. However, the 78 participants with diagnosed ADHD did not differ from matched controls in overall frequency or duration, suggesting hyperfocus is not exclusive to ADHD.",
+      "category": "sitewide-neurodivergence",
+      "topic": "hyperfocus-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "Groen et al. (2020): Testing the relation between ADHD and hyperfocus experiences",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33126147/",
+        "type": "research",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w",
+        "documentUrl": "https://docs.google.com/document/d/12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Sensory processing, stimming, hyperfocus and executive function (123 entries)",
+        "archiveSection": "hyperfocus-and-interest-based-attention.md",
+        "entries": [
+          17
+        ],
+        "revisionId": "AHj4eMQPwU7msjQ4e4wSrxlySXsvckgDGsi-VfQVtq5epa1IKcuyFxGo155f0AqZ0jNz0Ms5n3Zit7RsA2GTMbsxmzq3uICpyISAX3KaKg",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 17,
+            "startIndex": 19541,
+            "endIndex": 19938
+          }
+        ],
+        "exportModifiedAt": "2026-12-09T18:42:30.490Z"
+      },
+      "semanticReview": "Distinct matched clinical comparison, qualifies Hupfeld and SDD-FV-0187 instead of repeating their trait-association findings."
+    },
+    {
+      "id": "SDD-REC-A-EF-WILLCUTT-20-21-22",
+      "title": "Executive function findings vary across individuals",
+      "text": "A 2005 meta-analysis of 83 studies found group-level differences in executive skills, including inhibition, sustained attention, working memory and planning. The authors cautioned that executive difficulties alone cannot explain every case of ADHD.",
+      "category": "sitewide-neurodivergence",
+      "topic": "executive-function-research",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "Willcutt et al. (2005): Validity of the executive function theory of attention-deficit/hyperactivity disorder: a meta-analytic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15950006/",
+        "type": "meta_analysis",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w",
+        "documentUrl": "https://docs.google.com/document/d/12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Sensory processing, stimming, hyperfocus and executive function (123 entries)",
+        "archiveSection": "executive-function.md",
+        "entries": [
+          20,
+          21,
+          22
+        ],
+        "revisionId": "AHj4eMQPwU7msjQ4e4wSrxlySXsvckgDGsi-VfQVtq5epa1IKcuyFxGo155f0AqZ0jNz0Ms5n3Zit7RsA2GTMbsxmzq3uICpyISAX3KaKg",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 20,
+            "startIndex": 24767,
+            "endIndex": 25016
+          },
+          {
+            "entry": 21,
+            "startIndex": 25016,
+            "endIndex": 25129
+          },
+          {
+            "entry": 22,
+            "startIndex": 25129,
+            "endIndex": 25354
+          }
+        ],
+        "exportModifiedAt": "2026-12-09T18:42:30.490Z"
+      },
+      "semanticReview": "Beyond SDD-FV-0004's basic definition; includes evidence scope and lack of universality. Consolidates overlapping findings from same paper."
+    },
+    {
+      "id": "SDD-REC-A-EF-KOFLER-32-33-37",
+      "title": "Reaction time variability in ADHD research",
+      "text": "A 2013 review of 319 studies found that reaction times varied more within ADHD groups than in typically developing comparison groups. After accounting for variability, average response speed was not slower; the pattern also appeared in other clinical groups.",
+      "category": "sitewide-neurodivergence",
+      "topic": "reaction-time-variability",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "Kofler et al. (2013): Reaction time variability in ADHD: a meta-analytic review of 319 studies",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23872284/",
+        "type": "meta_analysis",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w",
+        "documentUrl": "https://docs.google.com/document/d/12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Sensory processing, stimming, hyperfocus and executive function (123 entries)",
+        "archiveSection": "executive-function.md",
+        "entries": [
+          32,
+          33,
+          37
+        ],
+        "revisionId": "AHj4eMQPwU7msjQ4e4wSrxlySXsvckgDGsi-VfQVtq5epa1IKcuyFxGo155f0AqZ0jNz0Ms5n3Zit7RsA2GTMbsxmzq3uICpyISAX3KaKg",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 32,
+            "startIndex": 22258,
+            "endIndex": 22480
+          },
+          {
+            "entry": 33,
+            "startIndex": 22480,
+            "endIndex": 22637
+          },
+          {
+            "entry": 37,
+            "startIndex": 23249,
+            "endIndex": 23460
+          }
+        ],
+        "exportModifiedAt": "2026-12-09T18:42:30.490Z"
+      },
+      "semanticReview": "Different from time estimation and working memory tasks; combines three archive entries about a single review and avoids diagnostic or treatment claims."
+    }
+  ],
+  "validation": {
+    "checks": {
+      "branchMatchesCheckpoint": true,
+      "baselineBlob": true,
+      "baselineCount": true,
+      "priorFiles": true,
+      "priorCount": true,
+      "correctionApplied": true,
+      "priorUnique": true,
+      "archiveEntries": true,
+      "allCandidatesValid": true,
+      "combinedUnique": true,
+      "syntheticIdCollisionRejected": true,
+      "syntheticTextCollisionRejected": true,
+      "syntheticLaneViolationRejected": true,
+      "syntheticMissingSourceRejected": true
+    },
+    "sourceCorrectionApplied": "SDD-REC-FG-FLEECE-10",
+    "semanticReview": "Targeted review of related baseline and staged research records; global ID and normalized-text check; not exhaustive semantic review.",
+    "runtimeRegression": "Not run; four synthetic collision, lane and missing-source tests executed."
+  },
+  "editorialDecisions": [
+    "Consolidated related findings from Willcutt and Kofler into one entry each; omitted treatment, causal and speculative claims. Corrected age range in Scheerer archive. Replaced secondary citations with original study publications or abstracts; retained study-specific limitations. All additions learning-only.",
+    "Initial validation rejected an incorrect hyperfocus section label; corrected to the actual archive heading and reran checks before writing."
+  ],
+  "limitations": [
+    "Laptop reported offline by Desktop Commander in this run. Library and Drive searches did not locate original social or implementation archives.",
+    "Historical 1387 not verified as unique. No production import or full runtime regression."
+  ]
+}
