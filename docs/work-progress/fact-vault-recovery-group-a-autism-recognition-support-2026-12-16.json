@@ -1,0 +1,240 @@
+{
+  "date": "2026-12-16",
+  "status": "review_only_not_imported",
+  "priorCommit": "ff73f3db9189f28d19319b22c9d9e62b8079c47f",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "baselineCount": 253,
+  "priorStagedCount": 281,
+  "stagedCountThisRun": 5,
+  "combinedCount": 539,
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-AUTISM-GROUPS-22",
+      "title": "Autism across populations",
+      "text": "Autism is found across racial, ethnic and socioeconomic groups. This does not mean identification rates or access to assessment are equal across groups.",
+      "category": "sitewide-neurodivergence",
+      "topic": "autism-prevalence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "CDC: Data and Statistics on Autism Spectrum Disorder",
+        "url": "https://www.cdc.gov/autism/data-research/index.html",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI",
+        "documentUrl": "https://docs.google.com/document/d/1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Autism original text (41 entries)",
+        "archiveSection": "autism-basics-and-history.md",
+        "entries": [
+          22
+        ],
+        "revisionId": "AIABs59fbVL070byToDIuEF7D91JqbRFj9mtgYqBesyFh7Mru91DbbLVwGaDohyHpJ0lC2yEwYe6CcfOJEwyouSrZlsrFoU1nU6eHCQgng",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 22,
+            "startIndex": 5361,
+            "endIndex": 5461
+          }
+        ],
+        "exportModifiedAt": "2026-12-09T18:40:15.519Z"
+      },
+      "semanticReview": "Separate from overall prevalence, sex ratios and developmental disability survey; caveat avoids implying equal identification."
+    },
+    {
+      "id": "SDD-REC-A-AUTISM-TRAIT-OVERLAP-12-34",
+      "title": "Individual traits are not a diagnosis",
+      "text": "Some characteristics associated with autism also occur in people who are not autistic, and autistic people do not necessarily show every example on a list of signs.",
+      "category": "sitewide-neurodivergence",
+      "topic": "autism-assessment",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "CDC: Signs and Symptoms of Autism Spectrum Disorder",
+        "url": "https://www.cdc.gov/autism/signs-symptoms/index.html",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI",
+        "documentUrl": "https://docs.google.com/document/d/1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Autism original text (41 entries)",
+        "archiveSection": "autism-basics-and-history.md",
+        "entries": [
+          12,
+          34
+        ],
+        "revisionId": "AIABs59fbVL070byToDIuEF7D91JqbRFj9mtgYqBesyFh7Mru91DbbLVwGaDohyHpJ0lC2yEwYe6CcfOJEwyouSrZlsrFoU1nU6eHCQgng",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 12,
+            "startIndex": 6876,
+            "endIndex": 7065
+          },
+          {
+            "entry": 34,
+            "startIndex": 420,
+            "endIndex": 617
+          }
+        ],
+        "exportModifiedAt": "2026-12-09T18:40:15.519Z"
+      },
+      "semanticReview": "Distinct from broad spectrum definition SDD-FV-0008 and ADHD questionnaire study SDD-FV-0240; concerns limits of individual autism signs."
+    },
+    {
+      "id": "SDD-REC-A-AUTISM-DEVELOPMENTAL-ONSET-05-08",
+      "title": "Early development and later recognition",
+      "text": "Autism-related differences generally emerge in early childhood, but an autism diagnosis can be made at any age.",
+      "category": "sitewide-neurodivergence",
+      "topic": "autism-across-lifespan",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "NIMH: Autism Spectrum Disorder",
+        "url": "https://www.nimh.nih.gov/health/topics/autism-spectrum-disorders-asd",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI",
+        "documentUrl": "https://docs.google.com/document/d/1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Autism original text (41 entries)",
+        "archiveSection": "autism-basics-and-history.md",
+        "entries": [
+          5,
+          8
+        ],
+        "revisionId": "AIABs59fbVL070byToDIuEF7D91JqbRFj9mtgYqBesyFh7Mru91DbbLVwGaDohyHpJ0lC2yEwYe6CcfOJEwyouSrZlsrFoU1nU6eHCQgng",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 5,
+            "startIndex": 8692,
+            "endIndex": 8919
+          },
+          {
+            "entry": 8,
+            "startIndex": 9460,
+            "endIndex": 9850
+          }
+        ],
+        "exportModifiedAt": "2026-12-09T18:40:15.519Z"
+      },
+      "semanticReview": "Distinct from ADHD lifespan fact SDD-FV-0002 and historical autism classifications; omit unverified precise screening ages."
+    },
+    {
+      "id": "SDD-REC-A-AUTISM-COEXISTING-33",
+      "title": "Recognising autism alongside other conditions",
+      "text": "In adults, coexisting conditions such as anxiety, ADHD or a learning disability can make autistic characteristics more difficult to recognise.",
+      "category": "sitewide-neurodivergence",
+      "topic": "autism-assessment",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "NHS: Signs of autism in adults",
+        "url": "https://www.nhs.uk/conditions/autism/signs-in-adults/",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI",
+        "documentUrl": "https://docs.google.com/document/d/1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Autism original text (41 entries)",
+        "archiveSection": "autism-basics-and-history.md",
+        "entries": [
+          33
+        ],
+        "revisionId": "AIABs59fbVL070byToDIuEF7D91JqbRFj9mtgYqBesyFh7Mru91DbbLVwGaDohyHpJ0lC2yEwYe6CcfOJEwyouSrZlsrFoU1nU6eHCQgng",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 33,
+            "startIndex": 3342,
+            "endIndex": 3531
+          }
+        ],
+        "exportModifiedAt": "2026-12-09T18:40:15.519Z"
+      },
+      "semanticReview": "Distinct from SDD-FV-0006 and SDD-FV-0063 (co-occurrence itself) and ADHD assessment differential; focuses on recognition of autism."
+    },
+    {
+      "id": "SDD-REC-A-AUTISM-EARLY-SUPPORT-41",
+      "title": "Timely access to support",
+      "text": "NIMH reports that receiving appropriate services and support in childhood can benefit the long-term health and well-being of autistic people.",
+      "category": "sitewide-neurodivergence",
+      "topic": "autism-support",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "NIMH: Autism Spectrum Disorder",
+        "url": "https://www.nimh.nih.gov/health/topics/autism-spectrum-disorders-asd",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI",
+        "documentUrl": "https://docs.google.com/document/d/1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Autism original text (41 entries)",
+        "archiveSection": "autism-basics-and-history.md",
+        "entries": [
+          41
+        ],
+        "revisionId": "AIABs59fbVL070byToDIuEF7D91JqbRFj9mtgYqBesyFh7Mru91DbbLVwGaDohyHpJ0lC2yEwYe6CcfOJEwyouSrZlsrFoU1nU6eHCQgng",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 41,
+            "startIndex": 1657,
+            "endIndex": 1918
+          }
+        ],
+        "exportModifiedAt": "2026-12-09T18:40:15.519Z"
+      },
+      "semanticReview": "Distinct from SDD-REC-A-MOVEMENT-SUPPORT-25 (goals of affirming support) and sensory accessibility guidance; no claim about a specific therapy."
+    }
+  ],
+  "validation": {
+    "checks": {
+      "branchMatchesCheckpoint": true,
+      "baselineBlob": true,
+      "baselineCount": true,
+      "priorFiles": true,
+      "priorCount": true,
+      "correctionApplied": true,
+      "priorUnique": true,
+      "archiveEntries": true,
+      "allCandidatesValid": true,
+      "combinedUnique": true,
+      "syntheticIdCollisionRejected": true,
+      "syntheticTextCollisionRejected": true,
+      "syntheticLaneViolationRejected": true,
+      "syntheticMissingSourceRejected": true
+    },
+    "sourceCorrectionApplied": "SDD-REC-FG-FLEECE-10",
+    "semanticReview": "Targeted manual comparison to relevant runtime and staged records; exact ID and normalized text checks across full inventory; not exhaustive semantic reconciliation.",
+    "runtimeRegression": "not executed; four synthetic collision and lane/source checks only"
+  },
+  "editorialDecisions": [
+    "Consolidated entries 5 and 8, and 12 and 34; no precise screening threshold asserted.",
+    "Excluded product benefit assertions and broad causal claims. Source wording paraphrased. All additions learning-only."
+  ],
+  "limitations": [
+    "Original social and implementation archives still not located in scoped Library and Drive search; laptop reported offline.",
+    "Historical total 1387 unverified as unique records.",
+    "No production import or full runtime tests."
+  ]
+}
