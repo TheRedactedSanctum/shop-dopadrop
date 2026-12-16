@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-16",
+  "status": "review_only_not_imported",
+  "priorCommit": "d952eb0564b236499579fe0b9e7911488987b57b",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "baselineCount": 253,
+  "priorStagedCount": 272,
+  "stagedCountThisRun": 4,
+  "combinedCount": 529,
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-AUTISM-ADDM-21-25",
+      "title": "Identified autism prevalence across monitoring sites",
+      "text": "Across CDC monitoring sites, identified autism prevalence among eight-year-olds was about 1 in 150 in 2000 and 1 in 31 in 2022. In 2022, the 16 sites reported estimates ranging from 9.7 to 53.1 per 1,000 children. These surveillance estimates do not necessarily represent the entire US population.",
+      "category": "sitewide-neurodivergence",
+      "topic": "autism-prevalence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "CDC: Data and Statistics on Autism Spectrum Disorder",
+        "url": "https://www.cdc.gov/autism/data-research/index.html",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI",
+        "documentUrl": "https://docs.google.com/document/d/1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Autism original text (41 entries)",
+        "archiveSection": "autism-basics-and-history.md",
+        "entries": [
+          3,
+          21,
+          25
+        ],
+        "exportModifiedAt": "2026-12-09T18:40:15.519Z",
+        "retrievalMethod": "Drive text export; original numbered entries retained, no Docs paragraph indices asserted"
+      },
+      "semanticReview": "Consolidates overlapping archive prevalence entries. Distinct from adult ADHD estimates SDD-FV-0133 and general autism spectrum SDD-FV-0008. No inference about causes of the trend.",
+      "supportingSources": [
+        {
+          "title": "CDC MMWR: Prevalence and Early Identification of Autism Spectrum Disorder, 16 Sites, 2022",
+          "url": "https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm"
+        },
+        {
+          "title": "CDC: Facts About CDC's ADDM Network",
+          "url": "https://www.cdc.gov/autism/communication-resources/addm-network-factsheet.html"
+        }
+      ]
+    },
+    {
+      "id": "SDD-REC-A-AUTISM-MASKING-AWARENESS-35",
+      "title": "Masking is not always conscious",
+      "text": "Some autistic people adapt their behaviour in ways that make autistic traits less noticeable without necessarily being aware that they are masking.",
+      "category": "sitewide-neurodivergence",
+      "topic": "autism-masking",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "NHS: Signs of autism in children",
+        "url": "https://www.nhs.uk/conditions/autism/signs-in-children/",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI",
+        "documentUrl": "https://docs.google.com/document/d/1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Autism original text (41 entries)",
+        "archiveSection": "autism-basics-and-history.md",
+        "entries": [
+          35
+        ],
+        "exportModifiedAt": "2026-12-09T18:40:15.519Z",
+        "retrievalMethod": "Drive text export; original numbered entries retained, no Docs paragraph indices asserted"
+      },
+      "semanticReview": "Distinct from burnout and masking pressure records SDD-FV-0185 and SDD-FV-0186 and intentional suppression of stimming SDD-REC-D-WEAR-04-06; focuses on awareness."
+    },
+    {
+      "id": "SDD-REC-A-AUTISM-LANGUAGE-40",
+      "title": "Different language styles",
+      "text": "The NHS lists an advanced vocabulary and a formal speaking style among possible characteristics of some older autistic children and young people. These are examples, not requirements for an autism diagnosis.",
+      "category": "sitewide-neurodivergence",
+      "topic": "autism-communication",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "NHS: Signs of autism in children",
+        "url": "https://www.nhs.uk/conditions/autism/signs-in-children/",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI",
+        "documentUrl": "https://docs.google.com/document/d/1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Autism original text (41 entries)",
+        "archiveSection": "autism-basics-and-history.md",
+        "entries": [
+          40
+        ],
+        "exportModifiedAt": "2026-12-09T18:40:15.519Z",
+        "retrievalMethod": "Drive text export; original numbered entries retained, no Docs paragraph indices asserted"
+      },
+      "semanticReview": "Distinct from general communication preferences SDD-FV-0010 and storytelling transmission SDD-FV-0132. Avoids implying a universal language ability."
+    },
+    {
+      "id": "SDD-REC-A-AUTISM-VACCINE-EVIDENCE-06",
+      "title": "Evidence on vaccines and autism",
+      "text": "A 1998 publication that suggested a connection between vaccination and autism was subsequently discredited and withdrawn. The World Health Organization's September 2026 evidence review reaffirms that the best available research does not support a causal relationship between vaccination and autism.",
+      "category": "sitewide-neurodivergence",
+      "topic": "autism-research-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "WHO: Vaccines, thiomersal and autism spectrum disorder: evidence review 2010–2025",
+        "url": "https://www.who.int/publications/i/item/9789240123533",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI",
+        "documentUrl": "https://docs.google.com/document/d/1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Autism original text (41 entries)",
+        "archiveSection": "autism-basics-and-history.md",
+        "entries": [
+          6,
+          19
+        ],
+        "exportModifiedAt": "2026-12-09T18:40:15.519Z",
+        "retrievalMethod": "Drive text export; original numbered entries retained, no Docs paragraph indices asserted"
+      },
+      "semanticReview": "No vaccine-related record was found in the prior corpus; distinct from SDD-REC-A-MOVEMENT-RIMLAND-19-20 on outdated parenting theories. Historical detail corroborated by WHO vaccine safety Q&A.",
+      "supportingSources": [
+        {
+          "title": "WHO: Vaccines and immunization: Vaccine safety",
+          "url": "https://www.who.int/news-room/questions-and-answers/item/vaccines-and-immunization-vaccine-safety"
+        }
+      ]
+    }
+  ],
+  "archiveDisposition": [
+    {
+      "entries": [
+        3,
+        21,
+        25
+      ],
+      "status": "consolidated",
+      "note": "US site-based prevalence only; UK estimate withheld; no causal trend inference."
+    },
+    {
+      "entries": [
+        35,
+        40
+      ],
+      "status": "recovered"
+    },
+    {
+      "entries": [
+        6,
+        19
+      ],
+      "status": "consolidated_partial",
+      "note": "Vaccination evidence only; no claim about every medication or other potential cause."
+    }
+  ],
+  "validation": {
+    "checks": {
+      "branchMatchesCheckpoint": true,
+      "baselineBlob": true,
+      "baselineCount": true,
+      "priorFiles": true,
+      "priorCount": true,
+      "correctionApplied": true,
+      "priorUnique": true,
+      "archiveAnchors": true,
+      "allCandidatesValid": true,
+      "combinedUnique": true,
+      "syntheticIdCollisionRejected": true,
+      "syntheticTextCollisionRejected": true,
+      "syntheticLaneViolationRejected": true,
+      "syntheticMissingSourceRejected": true
+    },
+    "sourceCorrectionApplied": "SDD-REC-FG-FLEECE-10",
+    "semanticReview": "Targeted manual review against all prior relevant records; normalized text and IDs checked over full corpus. Not exhaustive semantic equivalence testing.",
+    "runtimeRegression": "not run"
+  },
+  "limitations": [
+    "Docs text endpoint returned HTTP 429 for preceding archive request; used Drive text export for original numbered provenance instead. No paragraph offsets asserted.",
+    "Original social and implementation archives not found in renewed Library search; laptop offline.",
+    "Historical 1387 figure remains unreconciled; no runtime import, customer data, rewards, publishing or paid service."
+  ]
+}
