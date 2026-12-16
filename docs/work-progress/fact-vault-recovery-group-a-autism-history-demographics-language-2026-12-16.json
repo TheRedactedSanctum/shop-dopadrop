@@ -1,0 +1,185 @@
+{
+  "date": "2026-12-16",
+  "status": "review_only_not_imported",
+  "priorCommit": "883d245ca2b3a67e072fd839f39511eece58648f",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "baselineCount": 253,
+  "priorStagedCount": 276,
+  "stagedCountThisRun": 5,
+  "combinedCount": 534,
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-AUTISM-BLEULER-01",
+      "title": "An older meaning of autism",
+      "text": "In 1911, Eugen Bleuler introduced the term autism in his work on schizophrenia. That historical usage differs from today's developmental diagnosis.",
+      "category": "sitewide-neurodivergence",
+      "topic": "autism-research-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "University of Oregon: Autism history timeline",
+        "url": "https://waynemorsecenter.uoregon.edu/timeline",
+        "type": "university_history",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI",
+        "documentUrl": "https://docs.google.com/document/d/1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Autism original text (41 entries)",
+        "archiveSection": "autism-basics-and-history.md",
+        "entries": [
+          1
+        ],
+        "exportModifiedAt": "2026-12-09T18:40:15.519Z",
+        "retrievalMethod": "Drive readable text export, numbered entry retained"
+      },
+      "semanticReview": "Distinct from Kanner/Asperger reports and DSM-III/IV dates; excludes the archive's overly simple attribution of the modern meaning to Kanner."
+    },
+    {
+      "id": "SDD-REC-A-AUTISM-DSM5-02",
+      "title": "A change in diagnostic classification",
+      "text": "In 2013, DSM-5 replaced earlier separate categories, including autistic disorder, Asperger's disorder and PDD-NOS, with the umbrella diagnosis of autism spectrum disorder.",
+      "category": "sitewide-neurodivergence",
+      "topic": "autism-research-history",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "OECD: Diagnosing autism in children and adolescents (2026)",
+        "url": "https://www.oecd.org/en/publications/2026/03/policy-responses-to-rising-autism-diagnoses-in-childhood_68d7860e/full-report/diagnosing-autism-in-children-and-adolescents_110af984.html",
+        "type": "institutional_report",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI",
+        "documentUrl": "https://docs.google.com/document/d/1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Autism original text (41 entries)",
+        "archiveSection": "autism-basics-and-history.md",
+        "entries": [
+          2
+        ],
+        "exportModifiedAt": "2026-12-09T18:40:15.519Z",
+        "retrievalMethod": "Drive readable text export, numbered entry retained"
+      },
+      "semanticReview": "Distinct from SDD-REC-A-MOVEMENT-ASPERGER-DSM-17 (1980 and 1994) and SDD-FV-0008 (spectrum definition)."
+    },
+    {
+      "id": "SDD-REC-A-AUTISM-ADDM-SEX-23",
+      "title": "Identification rates by sex in one surveillance year",
+      "text": "Across the CDC's 16 surveillance sites in 2022, the identified prevalence of autism among eight-year-olds was 3.4 times higher for boys than girls. This is a surveillance estimate, not an explanation of the difference.",
+      "category": "sitewide-neurodivergence",
+      "topic": "autism-prevalence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "CDC MMWR: Prevalence and Early Identification of Autism Spectrum Disorder, 16 Sites, 2022",
+        "url": "https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI",
+        "documentUrl": "https://docs.google.com/document/d/1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Autism original text (41 entries)",
+        "archiveSection": "autism-basics-and-history.md",
+        "entries": [
+          23
+        ],
+        "exportModifiedAt": "2026-12-09T18:40:15.519Z",
+        "retrievalMethod": "Drive readable text export, numbered entry retained"
+      },
+      "semanticReview": "Distinct demographic comparison, not the overall site and year estimates in SDD-REC-A-AUTISM-ADDM-21-25. Omit causal speculation about masking."
+    },
+    {
+      "id": "SDD-REC-A-AUTISM-DEVELOPMENTAL-SURVEY-24",
+      "title": "Developmental disabilities in a national survey",
+      "text": "A US national survey covering 2009–2017 estimated that about 17% of children aged 3–17 had at least one of ten surveyed developmental disabilities, based on diagnoses reported by parents.",
+      "category": "sitewide-neurodivergence",
+      "topic": "developmental-disability-prevalence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "CDC: Data and Statistics on Autism Spectrum Disorder",
+        "url": "https://www.cdc.gov/autism/data-research/index.html",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI",
+        "documentUrl": "https://docs.google.com/document/d/1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Autism original text (41 entries)",
+        "archiveSection": "autism-basics-and-history.md",
+        "entries": [
+          24
+        ],
+        "exportModifiedAt": "2026-12-09T18:40:15.519Z",
+        "retrievalMethod": "Drive readable text export, numbered entry retained"
+      },
+      "semanticReview": "Different survey population, period and outcome from CDC autism surveillance and ADHD-specific prevalence. Corroborated by Zablotsky et al. 2019, https://pmc.ncbi.nlm.nih.gov/articles/PMC7076808/."
+    },
+    {
+      "id": "SDD-REC-A-AUTISM-LITERAL-LANGUAGE-27",
+      "title": "Literal interpretation of language",
+      "text": "Some autistic adults may interpret expressions literally and find idiomatic language harder to understand. This is one possible communication difference, not a universal trait.",
+      "category": "sitewide-neurodivergence",
+      "topic": "autism-communication",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only",
+      "source": {
+        "title": "NHS: Signs of autism in adults",
+        "url": "https://www.nhs.uk/conditions/autism/signs-in-adults/",
+        "type": "public_health",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI",
+        "documentUrl": "https://docs.google.com/document/d/1d2Ul_aNAKCan_yisuInFnkjayxddXd1qeecV-izQbpI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Autism original text (41 entries)",
+        "archiveSection": "autism-basics-and-history.md",
+        "entries": [
+          27
+        ],
+        "exportModifiedAt": "2026-12-09T18:40:15.519Z",
+        "retrievalMethod": "Drive readable text export, numbered entry retained"
+      },
+      "semanticReview": "Distinct from formal vocabulary (SDD-REC-A-AUTISM-LANGUAGE-40), communication preferences and storytelling research. Retain only the language part of original entry."
+    }
+  ],
+  "validation": {
+    "checks": {
+      "branchMatchesCheckpoint": true,
+      "baselineBlob": true,
+      "baselineCount": true,
+      "priorFiles": true,
+      "priorCount": true,
+      "correctionApplied": true,
+      "priorUnique": true,
+      "archiveEntries": true,
+      "allCandidatesValid": true,
+      "combinedUnique": true,
+      "syntheticIdCollisionRejected": true,
+      "syntheticTextCollisionRejected": true,
+      "syntheticLaneViolationRejected": true,
+      "syntheticMissingSourceRejected": true
+    },
+    "sourceCorrectionApplied": "SDD-REC-FG-FLEECE-10",
+    "semanticReview": "Targeted manual review of relevant records; IDs and normalized text checked across all 529 preceding records. Not exhaustive semantic equivalence testing.",
+    "runtimeRegression": "not run; these are synthetic data validation checks only"
+  },
+  "limitations": [
+    "No runtime integration or publishing.",
+    "Reported 1387 total not verified against original records.",
+    "Original social and implementation archives remain unrecovered; laptop reported offline.",
+    "Other autism archive entries remain subject to review."
+  ]
+}
