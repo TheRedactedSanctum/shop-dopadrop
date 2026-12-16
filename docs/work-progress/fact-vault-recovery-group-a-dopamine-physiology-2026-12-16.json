@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-16",
+  "status": "review_only_not_imported",
+  "priorCommit": "bc1e6edfc56f7db2776c573da10dc1ae72a9c52d",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "baselineCount": 253,
+  "priorStagedCount": 301,
+  "stagedCountThisRun": 3,
+  "combinedInventoryCount": 557,
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-DOPAMINE-CATECHOLAMINES-08",
+      "title": "Dopamine is part of a family of chemical messengers",
+      "text": "Dopamine is one of the catecholamines, a family of chemical messengers derived from the amino acid tyrosine. It is a biological precursor of noradrenaline and adrenaline.",
+      "category": "sitewide-neurodivergence",
+      "topic": "dopamine-and-the-brain",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Physiology, Catecholamines (StatPearls, updated 11 December 2024)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK507716/",
+        "type": "clinical_reference",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI",
+        "documentUrl": "https://docs.google.com/document/d/1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Dopamine, sleep and masking (80 entries)",
+        "archiveSection": "dopamine-and-the-brain.md",
+        "entries": [
+          8
+        ],
+        "revisionId": "AHj4eMQiA2gh_9ljmYQVCMMkADaCUXMO0GDbMYrhnZB80gHXhqZaeh2x2Rjzi2lKCw8qoznBM_TBp3v9I2Ku1iGxCdJwv48IiDgfGGHA8A",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 8,
+            "startIndex": 4563,
+            "endIndex": 4773
+          }
+        ],
+        "originalSourceUrl": "https://www.britannica.com/science/dopamine"
+      },
+      "semanticReview": "Distinct from Carlsson's historical neurotransmitter discovery: concerns the biochemical relationship among naturally occurring catecholamines."
+    },
+    {
+      "id": "SDD-REC-A-DOPAMINE-NEUROHORMONE-15",
+      "title": "Dopamine also acts as a hormone",
+      "text": "Dopamine functions as a messenger between nerve cells, but it also acts as a hormone. The hypothalamus releases dopamine as a neurohormone.",
+      "category": "sitewide-neurodivergence",
+      "topic": "dopamine-and-the-brain",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Cleveland Clinic: Dopamine (reviewed 23 March 2022)",
+        "url": "https://my.clevelandclinic.org/health/articles/22581-dopamine",
+        "type": "clinical_reference",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI",
+        "documentUrl": "https://docs.google.com/document/d/1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Dopamine, sleep and masking (80 entries)",
+        "archiveSection": "dopamine-and-the-brain.md",
+        "entries": [
+          15
+        ],
+        "revisionId": "AHj4eMQiA2gh_9ljmYQVCMMkADaCUXMO0GDbMYrhnZB80gHXhqZaeh2x2Rjzi2lKCw8qoznBM_TBp3v9I2Ku1iGxCdJwv48IiDgfGGHA8A",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 15,
+            "startIndex": 379,
+            "endIndex": 614
+          }
+        ],
+        "originalSourceUrl": "https://my.clevelandclinic.org/health/articles/22581-dopamine"
+      },
+      "semanticReview": "Distinct from the prior movement-control discovery: concerns dopamine's additional endocrine function."
+    },
+    {
+      "id": "SDD-REC-A-DOPAMINE-REINFORCEMENT-20",
+      "title": "Dopamine and reinforcement",
+      "text": "Dopamine signalling helps reinforce learning from rewarding experiences and contributes to the tendency to repeat those experiences. It is not simply a measure of pleasure.",
+      "category": "sitewide-neurodivergence",
+      "topic": "dopamine-and-the-brain",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Cleveland Clinic: Dopamine (reviewed 23 March 2022)",
+        "url": "https://my.clevelandclinic.org/health/articles/22581-dopamine",
+        "type": "clinical_reference",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI",
+        "documentUrl": "https://docs.google.com/document/d/1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Dopamine, sleep and masking (80 entries)",
+        "archiveSection": "dopamine-and-the-brain.md",
+        "entries": [
+          20
+        ],
+        "revisionId": "AHj4eMQiA2gh_9ljmYQVCMMkADaCUXMO0GDbMYrhnZB80gHXhqZaeh2x2Rjzi2lKCw8qoznBM_TBp3v9I2Ku1iGxCdJwv48IiDgfGGHA8A",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 20,
+            "startIndex": 1541,
+            "endIndex": 1769
+          }
+        ],
+        "originalSourceUrl": "https://my.clevelandclinic.org/health/articles/22581-dopamine"
+      },
+      "semanticReview": "Distinct from the Carlsson record: concerns reinforcement and learning rather than movement. No claims about raising dopamine or self-treatment."
+    }
+  ],
+  "validation": {
+    "checks": {
+      "branchMatchesCheckpoint": true,
+      "baselineBlob": true,
+      "baselineCount": true,
+      "priorStagedCount": true,
+      "archiveSection": true,
+      "archiveRanges": true,
+      "candidateValidation": true,
+      "syntheticIdCollisionRejected": true,
+      "syntheticTextCollisionRejected": true,
+      "syntheticLaneViolationRejected": true,
+      "syntheticMissingSourceRejected": true
+    },
+    "priorFileBatches": [
+      [
+        0,
+        9,
+        41
+      ],
+      [
+        9,
+        18,
+        24
+      ],
+      [
+        18,
+        27,
+        30
+      ],
+      [
+        27,
+        36,
+        22
+      ],
+      [
+        36,
+        45,
+        20
+      ],
+      [
+        45,
+        54,
+        27
+      ],
+      [
+        54,
+        63,
+        28
+      ],
+      [
+        63,
+        72,
+        32
+      ],
+      [
+        72,
+        81,
+        31
+      ],
+      [
+        81,
+        90,
+        25
+      ],
+      [
+        90,
+        93,
+        21
+      ]
+    ],
+    "method": "Read 93 fixed-checkpoint JSON files in 11 batches. Recounted staged arrays, screened titles, texts and IDs for dopamine, Carlsson, Greengard, Kandel, neurotransmitter, hypothalamus, hormone, reward system and tyrosine; only the Carlsson record matched in staged arrays. Compared candidate IDs and normalized texts with all baseline records and identified staged match. Candidate-level targeted review, not a fresh exhaustive global semantic or uniqueness audit.",
+    "runtimeRegression": "Not run; synthetic validator checks executed."
+  },
+  "editorialDecisions": [
+    "Excluded repeated Carlsson discovery, simplified dopamine-level disease associations, medication claims, and unsupported implications for products or self-treatment. Replaced inaccessible Britannica citation for entry 8 with the verified StatPearls reference; original URL retained. All three entries learning-only."
+  ],
+  "limitations": [
+    "Original social and implementation archives not located in renewed Library and Drive searches. Local laptop offline. Historical 1,387 remains unreconciled. Full runtime regression and exhaustive semantic review outstanding."
+  ]
+}
