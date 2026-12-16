@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-16",
+  "status": "review_only_not_imported",
+  "priorCommit": "1e1f6cd29661f8faf711c5617e87c79166926dec",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "baselineCount": 253,
+  "priorStagedCount": 297,
+  "stagedCountThisRun": 4,
+  "combinedInventoryCount": 554,
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-STIMMING-CROSS-SPECIES-02",
+      "title": "Repetitive movements across species",
+      "text": "A 2021 literature review noted that stereotyped repetitive movements occur in other species as well as in typical stages of human development.",
+      "category": "sitewide-neurodivergence",
+      "topic": "stimming-science",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Keller et al. (2021): Stereotypies in the Autism Spectrum Disorder: Can We Rely on an Ethological Model?",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34201177/",
+        "type": "review",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w",
+        "documentUrl": "https://docs.google.com/document/d/12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Sensory processing, stimming, hyperfocus and executive function (123 entries)",
+        "archiveSection": "stimming-science.md",
+        "entries": [
+          2
+        ],
+        "revisionId": "AHj4eMQPwU7msjQ4e4wSrxlySXsvckgDGsi-VfQVtq5epa1IKcuyFxGo155f0AqZ0jNz0Ms5n3Zit7RsA2GTMbsxmzq3uICpyISAX3KaKg",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 2,
+            "startIndex": 11801,
+            "endIndex": 12001
+          }
+        ]
+      },
+      "semanticReview": "Distinct comparative observation; not a claim about identical mechanisms or all human stims."
+    },
+    {
+      "id": "SDD-REC-A-STIMMING-ECHOLALIA-19",
+      "title": "Echolalia and communication",
+      "text": "Repeated speech or sounds, known as echolalia, can be a form of auditory stimming; the National Autistic Society notes that it can also have a communicative role.",
+      "category": "sitewide-neurodivergence",
+      "topic": "stimming-science",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "National Autistic Society: Repeated movements and behaviour (stimming)",
+        "url": "https://www.autism.org.uk/advice-and-guidance/about-autism/repeated-movements-and-behaviour-stimming",
+        "type": "community_guidance",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w",
+        "documentUrl": "https://docs.google.com/document/d/12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Sensory processing, stimming, hyperfocus and executive function (123 entries)",
+        "archiveSection": "stimming-science.md",
+        "entries": [
+          19
+        ],
+        "revisionId": "AHj4eMQPwU7msjQ4e4wSrxlySXsvckgDGsi-VfQVtq5epa1IKcuyFxGo155f0AqZ0jNz0Ms5n3Zit7RsA2GTMbsxmzq3uICpyISAX3KaKg",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 19,
+            "startIndex": 8626,
+            "endIndex": 8793
+          }
+        ]
+      },
+      "semanticReview": "Distinct from SDD-FV-0012 on expression of strong feelings: specific speech phenomenon."
+    },
+    {
+      "id": "SDD-REC-A-STIMMING-INDIVIDUAL-MEANING-21",
+      "title": "A movement can have different meanings",
+      "text": "Rocking may help one autistic person manage distress, while another person rocks simply because the movement feels pleasant. The purpose of stimming cannot be assumed from its appearance alone.",
+      "category": "sitewide-neurodivergence",
+      "topic": "stimming-science",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "National Autistic Society: Repeated movements and behaviour (stimming)",
+        "url": "https://www.autism.org.uk/advice-and-guidance/about-autism/repeated-movements-and-behaviour-stimming",
+        "type": "community_guidance",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w",
+        "documentUrl": "https://docs.google.com/document/d/12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Sensory processing, stimming, hyperfocus and executive function (123 entries)",
+        "archiveSection": "stimming-science.md",
+        "entries": [
+          21
+        ],
+        "revisionId": "AHj4eMQPwU7msjQ4e4wSrxlySXsvckgDGsi-VfQVtq5epa1IKcuyFxGo155f0AqZ0jNz0Ms5n3Zit7RsA2GTMbsxmzq3uICpyISAX3KaKg",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 21,
+            "startIndex": 9001,
+            "endIndex": 9134
+          }
+        ]
+      },
+      "semanticReview": "Extends SDD-FV-0011 and SDD-FV-0083 with the distinct point that the same movement may serve different purposes."
+    },
+    {
+      "id": "SDD-REC-A-STIMMING-OCD-PURPOSE-24",
+      "title": "Similar actions can serve different purposes",
+      "text": "Stimming and obsessive-compulsive behaviour can look alike but may have different motivations. Sensory enjoyment may motivate a stim, while an OCD compulsion may be driven by a felt need to act or a feared consequence.",
+      "category": "sitewide-neurodivergence",
+      "topic": "stimming-science",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "National Autistic Society: Repeated movements and behaviour (stimming)",
+        "url": "https://www.autism.org.uk/advice-and-guidance/about-autism/repeated-movements-and-behaviour-stimming",
+        "type": "community_guidance",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w",
+        "documentUrl": "https://docs.google.com/document/d/12Wrywth7QiaoUjFHiKKkPiLgrriJr55OHX62p_j-96w/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Sensory processing, stimming, hyperfocus and executive function (123 entries)",
+        "archiveSection": "stimming-science.md",
+        "entries": [
+          24
+        ],
+        "revisionId": "AHj4eMQPwU7msjQ4e4wSrxlySXsvckgDGsi-VfQVtq5epa1IKcuyFxGo155f0AqZ0jNz0Ms5n3Zit7RsA2GTMbsxmzq3uICpyISAX3KaKg",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 24,
+            "startIndex": 9639,
+            "endIndex": 10025
+          }
+        ]
+      },
+      "semanticReview": "Distinct comparison of motivations, beyond baseline OCD definitions and brief relief of anxiety; not a diagnostic test."
+    }
+  ],
+  "validation": {
+    "checks": {
+      "branchMatchesCheckpoint": true,
+      "baselineBlob": true,
+      "baselineCount": true,
+      "priorStagedArrayCount": true,
+      "archiveRanges": true,
+      "archiveSection": true,
+      "candidateValidation": true,
+      "syntheticIdCollisionRejected": true,
+      "syntheticTextCollisionRejected": true,
+      "syntheticLaneViolationRejected": true,
+      "syntheticMissingSourceRejected": true
+    },
+    "priorFileBatches": [
+      [
+        0,
+        8,
+        36
+      ],
+      [
+        8,
+        17,
+        24
+      ],
+      [
+        17,
+        26,
+        31
+      ],
+      [
+        26,
+        35,
+        22
+      ],
+      [
+        35,
+        44,
+        20
+      ],
+      [
+        44,
+        53,
+        27
+      ],
+      [
+        53,
+        62,
+        28
+      ],
+      [
+        62,
+        71,
+        32
+      ],
+      [
+        71,
+        80,
+        31
+      ],
+      [
+        80,
+        89,
+        25
+      ],
+      [
+        89,
+        92,
+        21
+      ]
+    ],
+    "method": "Re-read 92 JSON files at fixed checkpoint in 11 batches; counted staged arrays. Screened staged titles/text/IDs for stimming, stereotypies, echolalia, compulsions, repetitive behaviour, rocking, masking and related terms, then manually reviewed matching records; new candidate IDs and normalized texts checked against baseline and identified relevant staged records. Not a fresh exhaustive global uniqueness test; unrelated historical records and source corrections were not revalidated.",
+    "runtimeRegression": "Not run; synthetic validator checks executed in this run."
+  },
+  "editorialDecisions": [
+    "Kept four distinct claims, excluded speculative shared neural mechanisms and overlapping or unsupported claims. All four learning-only; no Gremlin eligibility.",
+    "Clinical guidance and animal literature review phrased with attribution, not as universal clinical conclusions."
+  ],
+  "limitations": [
+    "Historical 1,387 reported total not reconciled. Original social and implementation archives not located by renewed Library and Drive searches. Laptop listed offline. Full runtime and exhaustive semantic regression not run."
+  ]
+}
