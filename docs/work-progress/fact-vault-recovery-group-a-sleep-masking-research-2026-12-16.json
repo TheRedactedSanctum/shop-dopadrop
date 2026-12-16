@@ -1,0 +1,247 @@
+{
+  "date": "2026-12-16",
+  "status": "review_only_not_imported",
+  "priorCommit": "57f94275b192d98edd6b955317e5fd44ba110017",
+  "baselineBlob": "015f31d6ac2da8a47cbdf00c91e9012dbd5816e1",
+  "baselineCount": 253,
+  "priorStagedCount": 304,
+  "stagedCountThisRun": 4,
+  "combinedInventoryCount": 561,
+  "historicalReportedTotal": 1387,
+  "staged": [
+    {
+      "id": "SDD-REC-A-SLEEP-BERENGUER-01-02",
+      "title": "Comparative research on childhood sleep difficulties",
+      "text": "A study published online in December 2023 compared 122 children aged 7–12. Parents reported differences in most categories of sleep difficulty between the autistic and ADHD groups and the typically developing group; these were group-level findings, not diagnostic criteria.",
+      "category": "sitewide-neurodivergence",
+      "topic": "sleep-and-neurodivergence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Berenguer et al., Autism Research (online 29 December 2023; February 2024 issue)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38158389/",
+        "type": "primary_research",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI",
+        "documentUrl": "https://docs.google.com/document/d/1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Dopamine, sleep and masking (80 entries)",
+        "archiveSection": "sleep-and-neurodivergence.md",
+        "entries": [
+          1,
+          2
+        ],
+        "revisionId": "AIABs59J_I4xb3sa-6AHcFbZHO7qfp7vXpwWIC01As_Cnm0le0YRGeNnR8YYqcBhFUQbCwWrDg1xMJ-QRw1yqObmhqoccall0aTHSBcoaA",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 1,
+            "startIndex": 9369,
+            "endIndex": 9789
+          },
+          {
+            "entry": 2,
+            "startIndex": 9790,
+            "endIndex": 9964
+          }
+        ],
+        "originalSourceUrl": "https://www.healthday.com/healthpro-news/neurology/sleep-disorders-differ-for-autism-adhd-versus-typical-development"
+      },
+      "semanticReview": "Different study and outcome from existing bipolar sleep-loss and weighted-blanket trial records. Archive entries 1 and 2 consolidated; only the broader comparative finding retained."
+    },
+    {
+      "id": "SDD-REC-A-SLEEP-CIRCADIAN-04-07",
+      "title": "ADHD and later sleep timing",
+      "text": "Some people with ADHD experience a later sleep-wake rhythm. Research has not found a single consistent pattern of sleep abnormalities across everyone with ADHD.",
+      "category": "sitewide-neurodivergence",
+      "topic": "sleep-and-neurodivergence",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "Sleep Foundation: ADHD and Sleep (updated 10 December 2026)",
+        "url": "https://www.sleepfoundation.org/mental-health/adhd-and-sleep",
+        "type": "clinical_reference",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI",
+        "documentUrl": "https://docs.google.com/document/d/1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Dopamine, sleep and masking (80 entries)",
+        "archiveSection": "sleep-and-neurodivergence.md",
+        "entries": [
+          4,
+          7
+        ],
+        "revisionId": "AIABs59J_I4xb3sa-6AHcFbZHO7qfp7vXpwWIC01As_Cnm0le0YRGeNnR8YYqcBhFUQbCwWrDg1xMJ-QRw1yqObmhqoccall0aTHSBcoaA",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 4,
+            "startIndex": 10173,
+            "endIndex": 10479
+          },
+          {
+            "entry": 7,
+            "startIndex": 10810,
+            "endIndex": 11105
+          }
+        ],
+        "originalSourceUrl": "https://www.sleepfoundation.org/mental-health/adhd-and-sleep"
+      },
+      "semanticReview": "Distinct from general ADHD assessment and bipolar sleep loss; archive entries 4 and 7 combined, speculative mechanisms omitted."
+    },
+    {
+      "id": "SDD-REC-A-MASKING-LONGITUDINAL-12-13",
+      "title": "Longitudinal evidence on autistic camouflaging",
+      "text": "A 2025 study followed 332 autistic adults across two assessments about two years apart. It found no strong evidence that camouflaging predicted worsening mental health over that period. The researchers cautioned that the findings do not establish cause and effect.",
+      "category": "sitewide-neurodivergence",
+      "topic": "masking-and-camouflaging",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "van der Putten et al., Autism (published online 28 June 2025)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40579935/",
+        "type": "primary_research",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI",
+        "documentUrl": "https://docs.google.com/document/d/1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Dopamine, sleep and masking (80 entries)",
+        "archiveSection": "masking-and-camouflaging.md",
+        "entries": [
+          12,
+          13
+        ],
+        "revisionId": "AIABs59J_I4xb3sa-6AHcFbZHO7qfp7vXpwWIC01As_Cnm0le0YRGeNnR8YYqcBhFUQbCwWrDg1xMJ-QRw1yqObmhqoccall0aTHSBcoaA",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 12,
+            "startIndex": 20034,
+            "endIndex": 20205
+          },
+          {
+            "entry": 13,
+            "startIndex": 20206,
+            "endIndex": 20585
+          }
+        ],
+        "originalSourceUrl": "https://journals.sagepub.com/doi/10.1177/13623613251347104"
+      },
+      "semanticReview": "Specific longitudinal evidence differs from the existing masking-awareness and burnout records; does not deny individual experiences or assert masking is harmless."
+    },
+    {
+      "id": "SDD-REC-A-MASKING-PREVALENCE-23",
+      "title": "Uncertain prevalence of autistic masking",
+      "text": "The National Autistic Society notes that the prevalence of autistic masking remains uncertain, in part because it is difficult to measure across situations and life stages.",
+      "category": "sitewide-neurodivergence",
+      "topic": "masking-and-camouflaging",
+      "lane": "learn",
+      "eligible": false,
+      "reviewStatus": "source_checked",
+      "stage": "review_only_not_imported",
+      "source": {
+        "title": "National Autistic Society: Masking",
+        "url": "https://www.autism.org.uk/advice-and-guidance/behaviour/masking",
+        "type": "community_guidance",
+        "checkedOn": "2026-12-16"
+      },
+      "provenance": {
+        "documentId": "1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI",
+        "documentUrl": "https://docs.google.com/document/d/1Np4py_08ocb8M94mpvbLVi6bJxaQl13jdXx65ETjOOI/edit",
+        "archiveTitle": "Symphony Fact Vault — Phase 2 — Dopamine, sleep and masking (80 entries)",
+        "archiveSection": "masking-and-camouflaging.md",
+        "entries": [
+          23
+        ],
+        "revisionId": "AIABs59J_I4xb3sa-6AHcFbZHO7qfp7vXpwWIC01As_Cnm0le0YRGeNnR8YYqcBhFUQbCwWrDg1xMJ-QRw1yqObmhqoccall0aTHSBcoaA",
+        "tabId": "t.0",
+        "paragraphRanges": [
+          {
+            "entry": 23,
+            "startIndex": 15638,
+            "endIndex": 15870
+          }
+        ],
+        "originalSourceUrl": "https://www.autism.org.uk/advice-and-guidance/topics/behaviour/masking"
+      },
+      "semanticReview": "Distinct from awareness and definition of masking: concerns prevalence measurement uncertainty; no claim that research questionnaires establish diagnostic criteria."
+    }
+  ],
+  "validation": {
+    "checks": {
+      "branchMatchesCheckpoint": true,
+      "baselineBlob": true,
+      "baselineCount": true,
+      "priorStagedCount": true,
+      "baselineUniqueIds": true,
+      "baselineUniqueTexts": true,
+      "archiveCount": true,
+      "archiveRanges": true,
+      "targetFilterCoverage": true,
+      "candidateValidation": true,
+      "syntheticIdCollisionRejected": true,
+      "syntheticTextCollisionRejected": true,
+      "syntheticLaneViolationRejected": true,
+      "syntheticMissingSourceRejected": true
+    },
+    "priorFileBatches": [
+      [
+        0,
+        10,
+        43
+      ],
+      [
+        10,
+        23,
+        42
+      ],
+      [
+        23,
+        36,
+        31
+      ],
+      [
+        36,
+        49,
+        36
+      ],
+      [
+        49,
+        62,
+        33
+      ],
+      [
+        62,
+        75,
+        49
+      ],
+      [
+        75,
+        88,
+        37
+      ],
+      [
+        88,
+        94,
+        33
+      ]
+    ],
+    "method": "Read 94 fixed-checkpoint fact-vault JSON files in eight batches; counted staged arrays and screened all staged ID/title/text/topic/source titles for sleep, circadian, melatonin, masking, camouflag, Berenguer, van der Putten and 332. All candidate IDs and texts contain screening terms. Candidate IDs and normalized text checked against the complete baseline and all matching staged records; targeted semantic review performed. Not a fresh exhaustive global semantic audit.",
+    "runtimeRegression": "Not run; synthetic validation cases executed."
+  },
+  "editorialDecisions": [
+    "Consolidated overlapping original entries. Replaced secondary reporting of Berenguer with primary abstract and retained original URL. Excluded medication, speculative mechanisms and unqualified causal claims. All records remain learning-only."
+  ],
+  "limitations": [
+    "Original social and implementation archives not recovered in Library and Drive searches; local device offline. Historical count 1387 remains unreconciled. Full runtime testing and exhaustive semantic deduplication outstanding."
+  ]
+}
