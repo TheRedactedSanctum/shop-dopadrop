@@ -1,5 +1,5 @@
 import { DAILY_CONTENT, GUARDIAN_MILESTONES, campaignDay, CAMPAIGN_START } from './rabbitContent.js';
-import { guardianAvailability, journeyPhase } from './rabbitJourneyGate.js';
+import { journeyPhase } from './rabbitJourneyGate.js';
 import { factForDay } from './encounterVault.js';
 import { recordDailyResult } from './rabbitDailyGuard.js';
 
@@ -15,7 +15,6 @@ export function assertRiddleAccess(state, key, request = {}, now = new Date()) {
     const index = RIDDLE_KEEPERS.indexOf(key);
     if (index < 0) throw new Error('UNKNOWN_GUARDIAN');
     if (state.foundCount < GUARDIAN_MILESTONES[index].threshold || (state.forestState.encounters?.length || 0) < index) throw new Error('FOREST_STAGE_LOCKED');
-    if (!guardianAvailability(key, request.timeZone, now).available) throw new Error('FOREST_TIME_LOCKED');
     if (key === 'tanglebright' && !['lair', 'reward'].includes(journeyPhase(state, 'cave'))) throw new Error('TAVERN_OR_CATACOMBS_REQUIRED');
 }
 export function nextCharacterRiddle(state, key, now = new Date()) {

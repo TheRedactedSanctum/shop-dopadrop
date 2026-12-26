@@ -132,6 +132,9 @@ export function buildForestDialogue(state = {}, request = {}) {
     const index = requestedIndex >= 0 && requestedIndex <= completed
         ? requestedIndex : Math.min(completed, GUARDIAN_MILESTONES.length - 1);
     const stage = GUARDIAN_MILESTONES[index];
+    // The forest never reveals the cave finale; the cave's own gate does.
+    if (index === 3) return { ...base, guardian: null, locked: false, choices: [] };
+
     if ((Number(state.foundCount) || 0) < stage.threshold) {
         if (!completed) return base;
         return {
@@ -155,7 +158,7 @@ export function buildForestDialogue(state = {}, request = {}) {
             `revisit-${previous.characterId}`, `Visit ${previous.label}`, previous.characterId, 'entry'
         ));
     });
-    if (visited && completed < GUARDIAN_MILESTONES.length && entry) choices.push(storyChoice(
+    if (visited && completed < 3 && entry && Number(state.foundCount || 0) >= GUARDIAN_MILESTONES[completed].threshold) choices.push(storyChoice(
         'story-current', 'Return to the current guardian', GUARDIAN_MILESTONES[completed].characterId, 'entry'
     ));
     return {

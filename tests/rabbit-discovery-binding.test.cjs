@@ -79,7 +79,7 @@ function baseDeps(overrides = {}) {
             : [],
         beginButtonChallenge: async buttonId => ({ buttonId, token: `token-${buttonId}` }),
         findButton: async buttonId => ({ newFind: true, found: buttonId - 31, required: 50 }),
-        getHuntState: async () => ({ nextButtonId: 32, nextPage: '/about' }),
+        getHuntState: async () => ({ unlockedButtonLimit: 40, nextButtonId: 32, nextPage: '/about' }),
         ...overrides
     };
 }
@@ -90,8 +90,8 @@ test('all placed marks remain visible while the next mark advances and saved mar
     const { elements, $w } = makeWixElements(['rabbitDiscovery32', 'rabbitDiscovery33', 'rabbitDiscovery34']);
     const bind = loadBinder(baseDeps({
         getHuntState: async () => (++stateCall === 1
-            ? { foundIds: [], nextButtonId: 32, nextPage: '/about' }
-            : { foundIds: [32], nextButtonId: 33, nextPage: '/about' }),
+            ? { foundIds: [], unlockedButtonLimit: 40, nextButtonId: 32, nextPage: '/about' }
+            : { foundIds: [32], unlockedButtonLimit: 40, nextButtonId: 33, nextPage: '/about' }),
         findButton: async (buttonId, route, token) => {
             foundCalls.push([buttonId, route, token]);
             return { newFind: true, found: 32, required: 50 };
@@ -156,7 +156,7 @@ test('shared category template collapses every physical slot before binding', as
         elementIdsForRoute: route => route.startsWith('/category/')
             ? ['rabbitDiscoveryHeading', 'rabbitDiscoveryGrid', 'rabbitDiscoveryFooter']
             : [],
-        getHuntState: async () => ({ nextButtonId: 8, nextPage: '/category/desk-workspace-fidgets' })
+        getHuntState: async () => ({ unlockedButtonLimit: 40, nextButtonId: 8, nextPage: '/category/desk-workspace-fidgets' })
     }));
 
     const result = await bind($w);
@@ -192,7 +192,7 @@ test('a Wix router prefix is included when binding category discoveries', async 
         wixLocationFrontend: { prefix: 'category', path: ['all-products'] },
         placementsForRoute: value => value === route ? categorySlots : [],
         elementIdsForRoute: value => value === route ? ['rabbitDiscoveryHeading'] : [],
-        getHuntState: async () => ({ nextButtonId: 5, nextPage: route })
+        getHuntState: async () => ({ unlockedButtonLimit: 40, nextButtonId: 5, nextPage: route })
     }));
     const result = await bind($w);
     assert.equal(result.bound, true);
@@ -213,7 +213,7 @@ test('a missing future category control does not disable the currently placed di
             'rabbitDiscoveryHeading', 'rabbitDiscoveryGrid', 'rabbitDiscoveryFooter'
         ],
         getHuntState: async () => ({
-            nextButtonId: 8,
+            unlockedButtonLimit: 40, nextButtonId: 8,
             nextPage: '/category/desk-workspace-fidgets'
         })
     }));
@@ -225,24 +225,23 @@ test('a missing future category control does not disable the currently placed di
     assert.equal(elements['#rabbitDiscoveryGrid'].collapsed, false);
 });
 
-test('signed-out native routes expose one sign-in slot and activate it after login', async () => {
+test('signed-out native routes hide later marks and activate after shared login', async () => {
     let loginPrompts = 0;
-    let loggedIn = false;
+    let loggedIn = false; let onLogin;
     const { elements, $w } = makeWixElements(['rabbitDiscovery32', 'rabbitDiscovery33', 'rabbitDiscovery34']);
     const bind = loadBinder(baseDeps({
         authentication: {
             loggedIn: async () => loggedIn,
-            promptLogin: async () => { loginPrompts += 1; loggedIn = true; }
+            promptLogin: async () => { loginPrompts += 1; loggedIn = true; }, onLogin: fn => { onLogin = fn; }
         }
     }));
 
     const result = await bind($w);
     assert.equal(result.bound, true);
-    assert.equal(elements['#rabbitDiscovery32'].collapsed, false);
-    assert.match(elements['#rabbitDiscovery32'].label, /Sign in/);
+    assert.equal(elements['#rabbitDiscovery32'].collapsed, true);
     assert.equal(loginPrompts, 0);
-    await elements['#rabbitDiscovery32'].clickHandler();
-    assert.equal(loginPrompts, 1);
+    loggedIn = true; onLogin(); await new Promise(resolve => setImmediate(resolve));
+    assert.equal(loginPrompts, 0);
     assert.equal(elements['#rabbitDiscovery32'].label, 'A Grimroot mark');
 });
 
@@ -290,7 +289,7 @@ test('future and completed marks remain visible without granting another discove
     const bind = loadBinder(baseDeps({
         getHuntState: async () => {
             stateReads += 1;
-            return { foundIds: [32], nextButtonId: 33, nextPage: '/about' };
+            return { foundIds: [32], unlockedButtonLimit: 40, nextButtonId: 33, nextPage: '/about' };
         },
         beginButtonChallenge: async () => { challenges += 1; },
         findButton: async () => { finds += 1; }
@@ -316,7 +315,7 @@ test('saved image marks remain visible but stop keyboard and handler activation'
         elementIdsForRoute: () => ['rabbitDiscovery32'],
         getHuntState: async () => {
             stateReads += 1;
-            return { foundIds: [32], nextButtonId: 33, nextPage: '/about' };
+            return { foundIds: [32], unlockedButtonLimit: 40, nextButtonId: 33, nextPage: '/about' };
         },
         beginButtonChallenge: async () => assert.fail('saved image requested a challenge'),
         findButton: async () => assert.fail('saved image requested a discovery')
@@ -331,11 +330,11 @@ test('saved image marks remain visible but stop keyboard and handler activation'
 
 test('a fresh authoritative state restores a previously saved mark when it is unfinished', async () => {
     const { elements, $w } = makeWixElements(['rabbitDiscovery32', 'rabbitDiscovery33', 'rabbitDiscovery34']);
-    let state = { foundIds: [32], nextButtonId: 33, nextPage: '/about' };
+    let state = { foundIds: [32], unlockedButtonLimit: 40, nextButtonId: 33, nextPage: '/about' };
     const bind = loadBinder(baseDeps({ getHuntState: async () => state }));
     await bind($w);
     assert.equal(elements['#rabbitDiscovery32'].enabled, false);
-    state = { foundIds: [], nextButtonId: 32, nextPage: '/about' };
+    state = { foundIds: [], unlockedButtonLimit: 40, nextButtonId: 32, nextPage: '/about' };
     await bind($w);
     assert.equal(elements['#rabbitDiscovery32'].enabled, true);
     assert.equal(elements['#rabbitDiscovery32'].tabIndex, 0);
@@ -354,8 +353,8 @@ test('a fast double tap saves the mark while the first tap is still arming it', 
             return { newFind: true, found: 32, required: 50 };
         },
         getHuntState: async () => foundCalls.length
-            ? { foundIds: [32], nextButtonId: 33, nextPage: '/about' }
-            : { foundIds: [], nextButtonId: 32, nextPage: '/about' }
+            ? { foundIds: [32], unlockedButtonLimit: 40, nextButtonId: 33, nextPage: '/about' }
+            : { foundIds: [], unlockedButtonLimit: 40, nextButtonId: 32, nextPage: '/about' }
     }));
 
     await bind($w);
@@ -404,6 +403,8 @@ test('all 46 Wix native marks bind and save on the second touch, using one synth
         assert.equal(mark.enabled, false);
         await mark.clickHandler();
         assert.equal(publicState(state).found, buttonId);
+        const guardians={20:'mothkeeper:wait',30:'rootwhisper:protect',40:'grumblebark:listen'};
+        if (guardians[buttonId]) state.forestState.encounters.push(guardians[buttonId]);
     }
     assert.equal(publicState(state).caveUnlocked, true);
 });

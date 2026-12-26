@@ -14,23 +14,23 @@ const state = (foundCount, encounters = []) => ({ foundCount, forestState: { enc
 
 test('Forest milestones lock and unlock at 20, 30, 40 and 50 discoveries', () => {
     const cases = [
-        [0, [], true, 'mothkeeper'],
-        [19, [], true, 'mothkeeper'],
+        [0, [], true, null],
+        [19, [], true, null],
         [20, [], false, 'mothkeeper'],
         [30, sequence.slice(0, 1), false, 'rootwhisper'],
         [40, sequence.slice(0, 2), false, 'grumblebark'],
-        [50, sequence.slice(0, 3), false, 'tanglebright']
+        [50, sequence.slice(0, 3), false, null]
     ];
     for (const [foundCount, encounters, locked, guardian] of cases) {
         const view = buildForestStageView(state(foundCount, encounters));
         assert.equal(view.locked, locked);
-        assert.equal(view.guardian.id, guardian);
-        assert.equal(view.choices.length, locked ? 0 : 1);
+        assert.equal(view.guardian?.id || null, guardian);
+        assert.equal(view.choices.length, locked || guardian === null ? 0 : 1);
     }
 });
 
 test('each completed canonical prefix advances exactly one guardian', () => {
-    for (let completed = 0; completed < sequence.length; completed += 1) {
+    for (let completed = 0; completed < sequence.length - 1; completed += 1) {
         const view = buildForestStageView(state(50, sequence.slice(0, completed)));
         assert.equal(view.progress.current, completed);
         assert.equal(view.choices[0].characterId, sequence[completed].split(':')[0]);

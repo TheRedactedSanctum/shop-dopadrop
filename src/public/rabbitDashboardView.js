@@ -30,6 +30,7 @@
 
     function primaryLabel(snapshot, found) {
         switch (snapshot.nextAction) {
+        case 'complete_guardian': return 'Complete the unlocked encounter';
         case 'find_next_secret': return `Find secret ${found + 1}`;
         case 'enter_cave': return 'Enter The Last Ember';
         case 'talk_to_lootgrem': return 'Talk to Lootgrem';

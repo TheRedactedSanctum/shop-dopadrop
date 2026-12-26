@@ -115,6 +115,7 @@ $w.onReady(function () {
                 const dashboard = await getMyRabbitDashboard();
                 const safePath = value => typeof value === 'string' && /^\/(?!\/)/.test(value) ? value : '/';
                 const destinations = {
+                    complete_guardian: dashboard.pathways?.forest,
                     enter_cave: dashboard.pathways?.cave,
                     talk_to_lootgrem: dashboard.pathways?.cave,
                     claim_checkout_code: dashboard.pathways?.cave,

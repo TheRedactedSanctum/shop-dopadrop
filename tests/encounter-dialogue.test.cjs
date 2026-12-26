@@ -47,7 +47,7 @@ test('story requests cannot bypass a guardian milestone or a canonical encounter
     for (const request of [{}, { guardianKey: 'tanglebright', branch: 'fact' }, { guardianKey: 'grumblebark', branch: 'crew' }]) {
         const view = buildForestDialogue(state(19), request);
         assert.equal(view.locked, true);
-        assert.equal(view.guardian.id, 'mothkeeper');
+        assert.equal(view.guardian, null);
         assert.deepEqual(view.choices, []);
         assert.equal(view.fact, undefined);
     }
@@ -57,7 +57,7 @@ test('story requests cannot bypass a guardian milestone or a canonical encounter
 });
 
 test('each unlocked guardian has sourced read-only branches and one canonical next action', () => {
-    for (let index = 0; index < keys.length; index += 1) {
+    for (let index = 0; index < keys.length - 1; index += 1) {
         const member = state(50, sequence.slice(0, index));
         const before = JSON.stringify(member);
         const entry = buildForestDialogue(member);
@@ -77,7 +77,7 @@ test('each unlocked guardian has sourced read-only branches and one canonical ne
 test('finished guardians can be revisited without advancing or resetting progress', () => {
     const member = state(50, sequence);
     const before = JSON.stringify(member);
-    for (let index = 0; index < keys.length; index += 1) {
+    for (let index = 0; index < keys.length - 1; index += 1) {
         const view = buildForestDialogue(member, { guardianKey: keys[index], branch: 'entry' });
         assert.equal(view.guardian.id, keys[index]);
         assert.equal(view.guardian.ordinal, index + 1);

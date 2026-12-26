@@ -21,7 +21,7 @@ function moduleInVm(path, bindings, enableFakeRewards = false) {
     vm.runInContext(source.replace(/^import[\s\S]*?;\r?\n/gm, '').replace(/export /g, '') + `\n;globalThis.api = {${names.join(',')}};`, context);
     return context.api;
 }
-const core = moduleInVm('src/backend/rabbitCore.js', { ...content, ...details });
+const core = moduleInVm('src/backend/rabbitCore.js', { ...content, ...details, ...require('../src/backend/rabbitProgression.js') });
 function backend(initial = {}, { enableFakeRewards = false, earn } = {}) {
     const records = new Map(Object.entries(initial));
     let writes = 0, providerCalls = 0, now = Date.parse('2026-10-30T00:00:00Z');
@@ -65,7 +65,7 @@ function backend(initial = {}, { enableFakeRewards = false, earn } = {}) {
             }
         },
         elevate: fn => fn, randomBytes: crypto.randomBytes,
-        recordDopaActivity: async () => {}, rabbitActivityFacts: () => ({})
+        recordDopaActivity: async () => {}, rabbitActivityFacts: () => ({}), GUARDIAN_VOICES: {}
     }, enableFakeRewards);
     return { api, records, counts: () => ({ writes, providerCalls }), advance: () => { now += 6000; } };
 }
@@ -92,6 +92,8 @@ test('offline backend persists all 50 challenges/finds across reloads and unlock
         assert.equal(reloaded.found, id);
         assert.equal(reloaded.caveUnlocked, id === 50);
         await assert.rejects(b.api.findButton(id, content.HUNT_ROUTE[id - 1], issued.token));
+        const stages={20:['mothkeeper','wait'],30:['rootwhisper','protect'],40:['grumblebark','listen']};
+        if(stages[id]){assert.equal(reloaded.guardianRequired,true); await assert.rejects(b.api.beginButtonChallenge(id+1,content.HUNT_ROUTE[id]),/HUNT_GUARDIAN_REQUIRED/); await b.api.forestEncounter(...stages[id],{});}
     }
     assert.equal((await b.api.getHuntState()).nextButtonId, null);
     assert.equal(b.counts().providerCalls, 0);
@@ -286,7 +288,7 @@ function discoveryFixture({ logged = false, cancel = false, failState = false, f
             promptLogin: async () => { if (cancel) throw Error('LOGIN_CANCELLED'); logged = true; },
             onLogin: fn => { loginCallback = fn; }
         },
-        getHuntState: async () => { reads++; if (failState) throw Error('OFFLINE'); return { foundIds: Array.from({ length: found }, (_, i) => i + 1), nextButtonId: found + 1, nextPage: '/category/all-products' }; },
+        getHuntState: async () => { reads++; if (failState) throw Error('OFFLINE'); return { foundIds: Array.from({ length: found }, (_, i) => i + 1), unlockedButtonLimit: 20, nextButtonId: found + 1, nextPage: '/category/all-products' }; },
         beginButtonChallenge: async () => { challengeCalls++; return { token: 'offline-token' }; },
         findButton: async () => { finds++; found++; if (failStateAfterFind) failState = true; return { found, required: 50, caveUnlocked: false }; }
     });
@@ -295,24 +297,22 @@ function discoveryFixture({ logged = false, cancel = false, failState = false, f
     return { api, $w, button: buttons.rabbitDiscoveryHeading, buttons, active, status, click: () => active().click(), login: () => { logged = true; return loginCallback(); }, counts: () => ({ reads, challengeCalls, finds }), recover: () => { failState = false; cancel = false; } };
 }
 
-test('native discovery signs in before protected read and recovers cancellation without progression', async () => {
+test('native discovery remains hidden before shared login then resumes saved state', async () => {
     const f = discoveryFixture({ cancel: true });
     await f.api.bindRabbitDiscovery(f.$w);
-    assert.match(f.button.label, /Sign in/); assert.equal(f.counts().reads, 0);
-    await f.click(); assert.equal(f.counts().reads, 0); assert.equal(f.counts().finds, 0);
-    f.recover(); await f.click();
-    assert.match(f.button.label, /Grimroot mark/); assert.equal(f.counts().finds, 0);
-    await Promise.all([f.click(), f.click()]);
-    assert.equal(f.counts().challengeCalls, 1); assert.equal(f.counts().finds, 1);
-    assert.equal(f.active().accessibility.ariaLabel, 'Grimroot Trials discovery 6, next in order');
+    assert.equal(f.button.collapsed,true); assert.equal(f.counts().reads,0);
+    f.recover(); f.login(); await new Promise(resolve=>setImmediate(resolve));
+    assert.match(f.button.label,/Grimroot mark/); assert.equal(f.counts().finds,0);
+    await Promise.all([f.click(),f.click()]);
+    assert.equal(f.counts().challengeCalls,1);assert.equal(f.counts().finds,1);
+    assert.equal(f.active().accessibility.ariaLabel,'Grimroot Trials discovery 6, next in order');
 });
-
-test('native discovery state failure exposes retry without silently hiding the control', async () => {
-    const f = discoveryFixture({ logged: true, failState: true });
-    await f.api.bindRabbitDiscovery(f.$w);
-    assert.equal(f.button.collapsed, false); assert.match(f.button.label, /Retry/);
-    f.recover(); await f.click(); assert.match(f.button.label, /Grimroot mark/);
-    assert.equal(f.counts().finds, 0);
+test('native discovery state failure hides undisclosed marks until authoritative retry', async () => {
+    const f=discoveryFixture({logged:true,failState:true});
+    const binding=await f.api.bindRabbitDiscovery(f.$w);
+    assert.equal(f.button.collapsed,true);
+    f.recover(); await binding.refresh(); assert.match(f.button.label,/Grimroot mark/);
+    assert.equal(f.counts().finds,0);
 });
 
 test('gem login replies using dashboard protocol and also refreshes homepage member gate', () => {
@@ -331,7 +331,7 @@ test('Forest and Daily resume exactly once after cancelled or successful member 
             bindRabbitDiscovery: () => {},
             bindRabbitQuestionView: () => { binds++; return { reload: async () => {} }; }
         });
-        for (const fn of ready) assert.equal(fn(), undefined);
+        for (const fn of ready) await fn();
         await new Promise(resolve => setImmediate(resolve));
         assert.equal(binds, 0);
         loginHandler(); loginHandler();

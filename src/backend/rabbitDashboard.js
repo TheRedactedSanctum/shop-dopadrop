@@ -27,6 +27,7 @@ function integers(value) {
 }
 
 function nextAction(hunt) {
+    if (hunt.guardianRequired) return 'complete_guardian';
     if (!hunt.caveUnlocked) return 'find_next_secret';
     if (!hunt.caveEntered) return 'enter_cave';
     if (hunt.rewardStatus === 'reconciliation_required') return 'reward_support_required';

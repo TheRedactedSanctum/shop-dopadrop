@@ -1,4 +1,4 @@
-import { forestJourneyView, guardianAvailability, journeySnapshot, journeyPhase, advanceJourneyState } from './rabbitJourneyGate';
+import { forestJourneyView, journeySnapshot, journeyPhase, advanceJourneyState } from './rabbitJourneyGate';
 import { webMethod, Permissions } from 'wix-web-module';
 import wixData from 'wix-data';
 import { currentMember } from 'wix-members-backend';
@@ -119,6 +119,7 @@ export const beginButtonChallenge = webMethod(Permissions.SiteMember, async (but
     const state = await load(id);
     const expected = publicState(state);
     const requestedId = Number(buttonId);
+    if (expected.guardianRequired) throw new Error('HUNT_GUARDIAN_REQUIRED');
     if (requestedId !== expected.nextButtonId) throw new Error('HUNT_STEP_OUT_OF_SEQUENCE');
     if (pagePath !== expected.nextPage) throw new Error('WRONG_HUNT_PAGE');
     const issued = issueChallenge(state, {
@@ -141,6 +142,7 @@ export const beginButtonChallenge = webMethod(Permissions.SiteMember, async (but
 export const findButton = webMethod(Permissions.SiteMember, async (buttonId, pagePath, challengeToken) => {
     const id = await memberId();
     const before = await load(id);
+    if (publicState(before).guardianRequired) throw new Error('HUNT_GUARDIAN_REQUIRED');
     const verified = verifyChallenge(before.activeChallenge, {
         memberId: id,
         buttonId: Number(buttonId),
@@ -214,7 +216,6 @@ export const getCaveLore = webMethod(Permissions.SiteMember, async (request = {}
 export const forestEncounter = webMethod(Permissions.SiteMember, async (characterId, actionId, request = {}) => {
     const id = await memberId();
     const state = await load(id);
-    if (!guardianAvailability(characterId, request.timeZone).available) throw new Error('FOREST_TIME_LOCKED');
     if (characterId === 'tanglebright' && journeyPhase(state, 'cave') !== 'lair') throw new Error('TAVERN_OR_CATACOMBS_REQUIRED');
     const encounterNumber = state.forestState?.encounters?.length || 0;
     const requiredThreshold = HUNT_STAGES[encounterNumber]?.threshold;
@@ -250,7 +251,7 @@ export const getDailyContent = webMethod(Permissions.SiteMember, async () => {
         mode: 'forest', eyebrow: 'The Omens Retreat · Trail junction',
         progress: { current: state.forestState.completedDays.length, total: 30 },
         question: 'The riddles travel with their keepers.',
-        hint: 'Speak to Kaylix, Rootwhisper and Grumblebark in the forest, or Tanglebright in the lair. Each keeps their own part of the thirty-riddle chronicle. This junction keeps discovery 46 on its original trail.',
+        hint: 'Speak to the unlocked forest keepers. Their riddles reveal as the journey progresses. This junction keeps discovery 46 on its original trail.',
         choices: [{ id: 'forest', label: 'Talk to the forest guardians', action: 'dialogue' },
             ...(count >= 3 ? [{ id: 'tavern', label: 'Rest at the tavern', action: 'dialogue' }] : []),
             ...(state.foundCount === 50 ? [{ id: 'cave', label: 'Follow the cave path to Tanglebright', action: 'dialogue' }] : [])],
@@ -260,7 +261,7 @@ export const getDailyContent = webMethod(Permissions.SiteMember, async () => {
 });
 
 // Retire the old stand-alone submission path: no alternate endpoint can bypass
-// character ownership, guardian milestones, local time or the lair journey.
+// character ownership, guardian milestones or the lair journey.
 export const solveDailyContent = webMethod(Permissions.SiteMember, async () => {
     throw new Error('RIDDLES_LIVE_WITH_CHARACTERS');
 });

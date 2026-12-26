@@ -51,7 +51,10 @@ test('daily choices remain ordered while private fields are discarded', () => {
 test('artwork paths are selected only from fixed mode and guardian allowlists', () => {
     const forest = buildQuestionView({ ...daily, mode: 'forest', guardianKey: 'mothkeeper' });
     assert.equal(forest.artwork.environment, 'assets/rabbit-hole/forest-night-v3.webp');
-    assert.equal(forest.artwork.environmentDay, 'assets/rabbit-hole/forest-day-v3.webp');
+    assert.equal(forest.artwork.environmentDay, 'assets/rabbit-hole/forest-night-v3.webp');
+    const root = buildQuestionView({ ...daily, mode: 'forest', guardianKey: 'rootwhisper' });
+    assert.equal(root.artwork.environmentDay, 'assets/rabbit-hole/forest-day-v3.webp');
+    assert.equal(root.artwork.environmentNight, root.artwork.environmentDay);
     assert.equal(forest.artwork.environmentNight, 'assets/rabbit-hole/forest-night-v3.webp');
     assert.equal(forest.artwork.guardian, 'assets/rabbit-hole/mothkeeper.webp');
     assert.equal(forest.artwork.guardianAlt, 'Mothkeeper, guardian of the Grimroot Trials');

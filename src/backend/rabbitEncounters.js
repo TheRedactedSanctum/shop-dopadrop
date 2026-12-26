@@ -1,4 +1,5 @@
 import { createHash } from 'crypto';
+import { guardianDisclosed } from './rabbitProgression.js';
 import { journeyPhase } from './rabbitJourneyGate.js';
 
 const COLLECTION = 'RabbitHuntEncounters';
@@ -30,6 +31,9 @@ function digest(value) {
 export function encounterOffer(state, day, route) {
     const scene = SCENES.get(route);
     if (!scene || state.foundCount < scene[4]) return null;
+    const keeper = scene[0] === 'Kaylix' ? 'mothkeeper' : scene[0] === 'Rootwhisper' ? 'rootwhisper' : null;
+    if (keeper && !guardianDisclosed(state, keeper)) return null;
+    if (!keeper && journeyPhase(state, 'cave') !== 'reward') return null;
     if (route === '/rabbit-hole-cave' && !['lair', 'reward'].includes(journeyPhase(state, 'cave'))) return null;
     if (parseInt(digest(JSON.stringify([state.memberId, day, route])).slice(0, 8), 16) % 4 !== 0) return null;
     const [character, title, description, fragment] = scene;

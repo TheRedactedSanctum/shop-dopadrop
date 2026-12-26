@@ -36,16 +36,16 @@ export function buildForestStageView(state = {}) {
         completed: false,
         locked,
         progress,
-        guardian: {
+        guardian: locked || completed === 3 ? null : {
             id: stage.characterId,
             label: stage.label,
             threshold: stage.threshold,
             difficulty: stage.difficulty
         },
         prompt: locked
-            ? `${stage.label} appears after ${stage.threshold} discoveries.`
-            : encounter.name,
-        choices: locked ? [] : [{
+            ? `An undisclosed encounter unlocks after ${stage.threshold} discoveries.`
+            : completed === 3 ? 'The next encounter waits beyond the cave trail.' : encounter.name,
+        choices: locked || completed === 3 ? [] : [{
             id: `${stage.characterId}-${stage.actionId}`,
             label: actionLabel(stage.actionId),
             characterId: stage.characterId,

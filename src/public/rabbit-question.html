@@ -117,7 +117,7 @@ const portal=document.getElementById('portal');
 let sceneRevision=0;
 let sceneIdentity='';
 let latestArtwork=null;
-const localEnvironment=artwork=>{const hour=new Date().getHours();return hour>=6&&hour<18?artwork.environmentDay:artwork.environmentNight};
+const storyEnvironment=artwork=>artwork.environment;
 const animateScene=async(node,frames,duration)=>{
   if(quietScene||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const animation=node.animate(frames,{duration,fill:'forwards',easing:'ease-in-out'});
@@ -126,7 +126,7 @@ const animateScene=async(node,frames,duration)=>{
 const showScene=async artwork=>{
   latestArtwork=artwork;
   const identity=artwork.environment+'|'+(artwork.guardian||'');
-  if(identity===sceneIdentity){environment.src=localEnvironment(artwork);return}
+  if(identity===sceneIdentity){environment.src=storyEnvironment(artwork);return}
   sceneIdentity=identity;
   const revision=++sceneRevision;
   [portal,guardian,environment].forEach(node=>node.getAnimations().forEach(animation=>animation.cancel()));
@@ -142,7 +142,7 @@ const showScene=async artwork=>{
   guardian.getAnimations().forEach(animation=>animation.cancel());
   await animateScene(environment,[{opacity:1},{opacity:0}],200);
   if(revision!==sceneRevision)return;
-  environment.src=localEnvironment(artwork);
+  environment.src=storyEnvironment(artwork);
   document.body.dataset.character=(artwork.guardian||'').split('/').pop().split('.')[0].replace(/-v\d+$/,'');
   await animateScene(environment,[{opacity:0},{opacity:1}],250);
   if(revision!==sceneRevision)return;
@@ -158,8 +158,6 @@ const showScene=async artwork=>{
   await animateScene(portal,[{opacity:1,transform:'scaleX(1)'},{opacity:0,transform:'scaleX(0)'}],300);
 };
 // Follow the player's device timezone, including when a sleeping tab is resumed.
-setInterval(()=>{if(latestArtwork)environment.src=localEnvironment(latestArtwork)},60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&latestArtwork)environment.src=localEnvironment(latestArtwork)});
 const render=view=>{
   pending=view.status.kind==='pending';
   quietScene=view.quiet;document.body.classList.toggle('quiet',quietScene);
