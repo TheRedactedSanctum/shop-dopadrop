@@ -77,9 +77,9 @@ test('all 30 original riddles have exactly one keeper and character views never 
     }
 });
 
-test('answers respect owner, unlock sequence, local day/night, lair, release and per-character order', () => {
+test('answers respect owner, unlock sequence, story-independent time, lair, release and per-character order', () => {
     assert.throws(() => characterRiddleView(member(19, []), 'mothkeeper', request, now), /STAGE_LOCKED/);
-    assert.throws(() => characterRiddleView(member(), 'rootwhisper', request, now), /TIME_LOCKED/);
+    assert.doesNotThrow(() => characterRiddleView(member(), 'rootwhisper', request, now));
     assert.throws(() => characterRiddleView(member(), 'tanglebright', request, now), /CATACOMBS_REQUIRED/);
     assert.throws(() => answerCharacterRiddle(member(), 'mothkeeper', 2, 0, request, now), /NOT_AVAILABLE/);
     assert.throws(() => answerCharacterRiddle(member(), 'mothkeeper', 5, 0, request, now), /PREVIOUS_CHARACTER/);

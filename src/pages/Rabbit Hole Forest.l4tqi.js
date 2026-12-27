@@ -5,10 +5,12 @@ import { bindRabbitDiscovery } from 'public/rabbitDiscovery';
 import { bindRabbitQuestionView } from 'public/rabbitQuestionBridge';
 
 let reloadForestQuestion = async () => {};
+let refreshForestDiscoveries = async () => {};
 
-$w.onReady(() => bindRabbitDiscovery($w, {
-    onFound: () => reloadForestQuestion()
-}));
+$w.onReady(async () => {
+    const binding = await bindRabbitDiscovery($w, { onFound: () => reloadForestQuestion() });
+    if (binding?.refresh) refreshForestDiscoveries = binding.refresh;
+});
 
 $w.onReady(function () {
     let initialized = false;
@@ -19,7 +21,7 @@ $w.onReady(function () {
         }
         initialized = true;
 
-    const context = extra => ({ ...extra, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone });
+    const context = extra => ({ ...extra });
     let stage;
     let choiceMap = new Map();
     let activeStory = {};
@@ -50,7 +52,7 @@ $w.onReady(function () {
             fact: view.fact,
             hint: view.hint || (view.guardian
                 ? `${view.guardian.difficulty} path · unlocks at ${view.guardian.threshold} discoveries`
-                : 'Every guardian has answered.'),
+                : view.locked ? 'The next encounter is undisclosed until its stage unlocks.' : 'Follow the unlocked trail.'),
             choices: (view.choices || []).map(choice => ({
                 id: choice.id,
                 label: choice.label,
@@ -85,10 +87,11 @@ $w.onReady(function () {
             try {
                 activeStory = {};
                 const outcome = await forestEncounter(choice.characterId, choice.actionId, context());
+                await refreshForestDiscoveries().catch(() => {});
                 return { outcome, next: await getForestContent(context()) };
             } catch (error) {
                 const message = String(error?.message || error || '');
-                if (message.includes('FOREST_PREDECESSOR_REQUIRED') || message.includes('FOREST_STAGE_LOCKED') || message.includes('FOREST_TIME_LOCKED')) {
+                if (message.includes('FOREST_PREDECESSOR_REQUIRED') || message.includes('FOREST_STAGE_LOCKED')) {
                     return { stale: true, next: await getForestContent(context()) };
                 }
                 throw error;
@@ -115,8 +118,6 @@ $w.onReady(function () {
         })
     });
     reloadForestQuestion = questionView.reload;
-    // Re-check local day/night while the forest stays open.
-    setInterval(() => questionView.reload(), 60000);
     };
     // Do not await the login modal from onReady, and continue after login.
     authentication.onLogin(initialize);

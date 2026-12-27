@@ -84,6 +84,12 @@ export async function bindRabbitDiscovery($w, options = {}) {
         slots.forEach(slot => {
             if (!slot.button) return;
             const found = foundIds.has(slot.buttonId);
+            const unlocked = found || slot.buttonId <= Number(nextState?.unlockedButtonLimit || 0);
+            if (!unlocked) {
+                setInteractive(slot, false);
+                slot.button.collapse();
+                return;
+            }
             setInteractive(slot, !found);
             const next = !found && slot.buttonId === nextState?.nextButtonId && nextState.nextPage === route;
             slot.button.customClassList?.remove('dopa-discovery-next', 'dopa-discovery-found', 'dopa-discovery-touched');
@@ -105,19 +111,25 @@ export async function bindRabbitDiscovery($w, options = {}) {
     if (!availableSlots.length) {
         return { bound: false, reason: 'EDITOR_ELEMENT_MISSING', missingElementId: slots[0]?.elementId, route };
     }
-    const signInSlot = () => expose(availableSlots[0], 'Sign in to enter The Grimroot Trials', 'Sign in to enter The Grimroot Trials');
+    const signInSlot = () => {
+        const first = availableSlots.find(slot => slot.buttonId === 1);
+        collapseAll();
+        return first ? expose(first, 'Sign in to enter The Grimroot Trials', 'Sign in to enter The Grimroot Trials') : null;
+    };
     const retrySlot = (preferred, message) => {
         activeButtonId = null;
         challenges.clear();
-        const slot = preferred?.button && !foundIds.has(preferred.buttonId)
+        const eligible = candidate => !foundIds.has(candidate.buttonId) && (lastState ? candidate.buttonId <= Number(lastState.unlockedButtonLimit || 0) : candidate.buttonId === 1);
+        const slot = preferred?.button && eligible(preferred)
             ? preferred
-            : availableSlots.find(candidate => !foundIds.has(candidate.buttonId));
+            : availableSlots.find(eligible);
         // A failed refresh must not turn a saved discovery into a retry button.
         if (!slot) return null;
         if (lastState) {
             availableSlots.forEach(candidate => {
                 candidate.button.customClassList?.remove('dopa-discovery-next', 'dopa-discovery-touched');
-                candidate.button.expand();
+                if (foundIds.has(candidate.buttonId) || candidate.buttonId <= Number(lastState.unlockedButtonLimit || 0)) candidate.button.expand();
+                else candidate.button.collapse();
             });
             slot.button.customClassList?.add('dopa-discovery-touched');
             setInteractive(slot, true);
@@ -181,7 +193,7 @@ export async function bindRabbitDiscovery($w, options = {}) {
                 const result = await findButton(slot.buttonId, route, challenge.token);
                 challenges.delete(slot.buttonId);
                 setStatus(slot, result.caveUnlocked
-                    ? 'All 50 discoveries are complete. Tanglebright is waiting.'
+                    ? 'All 50 discoveries are complete. Follow the unlocked cave trail.'
                     : `Discovery ${result.found} of ${result.required} saved.`);
                 const nextState = await getHuntState();
                 activate(nextState);
@@ -213,9 +225,9 @@ export async function bindRabbitDiscovery($w, options = {}) {
                 route
             };
         }
-        return { bound: true, buttonId: activeButtonId, route };
+        return { bound: true, buttonId: activeButtonId, route, refresh };
     } catch (error) {
         retrySlot(null, 'Hunt state unavailable. Your saved progress has not been changed.');
-        return { bound: true, buttonId: null, route };
+        return { bound: true, buttonId: null, route, refresh };
     }
 }

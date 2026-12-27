@@ -68,7 +68,9 @@
         const meta = Array.isArray(snapshot.meta)
             ? snapshot.meta.map(value => cleanText(value, 100)).filter(Boolean).slice(0, 2)
             : [];
-        const guardian = GUARDIANS[cleanText(snapshot.guardianKey, 64).toLowerCase()] || null;
+        const guardianKey = cleanText(snapshot.guardianKey, 64).toLowerCase();
+        const guardian = snapshot.mode === 'forest' && guardianKey === 'tanglebright' ? null : GUARDIANS[guardianKey] || null;
+        const environment = snapshot.mode === 'forest' && guardianKey === 'rootwhisper' ? DAY_ENVIRONMENTS.forest : ENVIRONMENTS[snapshot.mode];
 
         return {
             valid: true,
@@ -86,9 +88,9 @@
             meta,
             status: { kind: statusKind, message: cleanText(snapshot.status?.message, 500) },
             artwork: {
-                environment: ENVIRONMENTS[snapshot.mode],
-                environmentDay: DAY_ENVIRONMENTS[snapshot.mode] || ENVIRONMENTS[snapshot.mode],
-                environmentNight: ENVIRONMENTS[snapshot.mode],
+                environment,
+                environmentDay: environment,
+                environmentNight: environment,
                 guardian: guardian ? guardian[0] : null,
                 guardianAlt: guardian ? guardian[1] : ''
             },

@@ -1,3 +1,4 @@
+import { requiresGuardian, guardianDisclosed } from './rabbitProgression.js';
 import { HUNT_ROUTE } from './rabbitContent.js';
 import { hasForestPrelude, journeyPhase } from './rabbitJourneyGate.js';
 
@@ -9,6 +10,8 @@ const TALES = [
     ['The biased measuring tape', '“843 years, allegedly,” Grumblebark told the hearth. “And not one sensible chair.” The smallest chair in the room creaked. He accused it of taking sides.'],
     ['The empty chair', 'A chair waits beside the fire. No test, no price, no need to explain yourself. The wilds can wait while you take up exactly as much space as you need.']
 ];
+const taleVisible = (state, i) => i === 3 || guardianDisclosed(state, ['mothkeeper', 'rootwhisper', 'grumblebark'][i]);
+const brewVisible = (state, i) => i < 2 || guardianDisclosed(state, 'grumblebark');
 const pick = (id, label) => ({ id, label, action: 'dialogue' });
 const back = () => pick('hub', 'Back to the hearth');
 
@@ -33,37 +36,37 @@ export function tavernSnapshot(state, branch = 'hub') {
         status: { kind: 'ready', message: 'Explore at your own pace. Your discoveries are already saved to your account.' }
     };
     if (branch === 'recap') return { ...snapshot, question: 'Where was I?',
-        hint: `${found}/50 discoveries; ${completed}/4 encounters; ${state.forestState.completedDays?.length || 0}/30 character riddles. You have met ${completed ? NAMES.slice(0, completed).join(', ') : 'no guardians yet'}. ${found < 50 ? `Next: discovery ${found + 1}, on ${HUNT_ROUTE[found]}.` : journeyPhase(state, 'cave') === 'catacombs' ? 'Next: pass through the Catacombs of Glory.' : completed === 4 ? 'Your final conversation is saved in The Last Ember.' : 'Next: Tanglebright’s lair beyond the Catacombs of Glory.'}`,
+        hint: `${found}/50 discoveries; ${completed}/4 encounters; ${state.forestState.completedDays?.length || 0}/30 character riddles. You have met ${completed ? NAMES.slice(0, completed).join(', ') : 'no guardians yet'}. ${requiresGuardian(state) ? 'Next: complete the unlocked forest encounter.' : found < 50 ? `Next: discovery ${found + 1}, on ${HUNT_ROUTE[found]}.` : journeyPhase(state, 'cave') === 'catacombs' ? 'Next: pass through the Catacombs of Glory.' : completed === 4 ? 'Your final conversation is saved in The Last Ember.' : 'Next: The lair beyond the Catacombs of Glory.'}`,
         choices: [pick('resume', 'Take me to my next step'), pick('map', 'Open the route board'), back()] };
     if (branch === 'journal') return { ...snapshot, question: 'Your “where was I?” journal',
         hint: 'Personal notes for this member account. Write a reminder, a theory, or what you want to do next. Notes save only when you choose Save notes.',
         editor: { label: 'My trail notes', value: tavern.notes, revision: tavern.revision, maxLength: 1500 },
         choices: [pick('save-notes', 'Save notes to my account'), back()] };
     if (branch === 'map') return { ...snapshot, question: 'The route board',
-        hint: 'The tavern welcomes every signed-in wanderer. Kaylix: daytime, 6 am–6 pm. Rootwhisper: night, 6 pm–6 am. Then Grumblebark → this tavern → 50 discoveries → Catacombs of Glory → Tanglebright’s lair. Times follow your device’s local timezone. Doors keep their existing locks.',
+        hint: 'The tavern welcomes every signed-in wanderer. Encounters and discovery groups unlock in sequence. The forest changes with your story, not the clock.',
         details: [
-            { title: `Forest guardians · ${Math.min(completed, 3)}/3 complete`, text: 'Meet Kaylix, Rootwhisper and Grumblebark in order. Completed guardians can be revisited at their local times.' },
+            { title: `Forest guardians · ${Math.min(completed, 3)}/3 complete`, text: 'Meet the unlocked guardians in order. Completed guardians can be revisited at any time.' },
             { title: tavern.checkpointAt || state.forestState.fragments.includes('journey:tavern') ? 'Hearth checkpoint · recorded' : 'Hearth checkpoint · waiting', text: 'Rest whenever you like to confirm a checkpoint on your account.' },
-            { title: hasForestPrelude(state) ? 'Cave departure · forest encounters complete' : 'Cave departure · forest encounters pending', text: hasForestPrelude(state) ? 'Rest after Grumblebark to record the onward journey stop.' : 'Enjoy the tavern now; return after Grumblebark before taking the cave path.' },
+            { title: hasForestPrelude(state) ? 'Cave departure · forest encounters complete' : 'Cave departure · forest encounters pending', text: hasForestPrelude(state) ? 'Rest after the final forest encounter to record the onward journey stop.' : 'Enjoy the tavern now; return after the final forest encounter before taking the cave path.' },
             { title: `${found}/50 discoveries`, text: found < 50 ? 'Find the remaining marks to unseal the catacombs.' : 'Every discovery is saved.' },
             { title: state.forestState.fragments.includes('journey:catacombs') ? 'Catacombs of Glory · crossed' : 'Catacombs of Glory · ahead', text: 'The old passages lead deeper into the cave.' },
-            { title: completed === 4 ? 'Tanglebright · encountered' : 'Tanglebright · waiting in the lair', text: 'The final antagonist remains beyond the catacombs.' }
+            { title: completed === 4 ? 'Tanglebright · encountered' : 'Undisclosed encounter · waiting in the lair', text: 'The final encounter is revealed when you reach the lair.' }
         ],
-        choices: [pick('forest', 'Revisit the forest guardians'), pick('next-mark', found < 50 ? `Find discovery ${found + 1}` : 'Revisit the completed hunt'), pick('cave', found < 50 ? 'Inspect the sealed cave path' : 'Enter the cave and catacombs'), back()] };
+        choices: [pick('forest', 'Revisit the forest guardians'), pick('next-mark', requiresGuardian(state) ? 'Complete the unlocked encounter' : found < 50 ? `Find discovery ${found + 1}` : 'Revisit the completed hunt'), pick('cave', found < 50 ? 'Inspect the sealed cave path' : 'Enter the cave and catacombs'), back()] };
     if (branch === 'keepsakes') {
         const fragments = (state.forestState.fragments || []).filter(value => !value.startsWith('journey:'));
         return { ...snapshot, question: 'The keepsake shelf',
             hint: fragments.length ? `${fragments.length} earned keepsakes. This shelf reflects what you have actually collected.` : 'An empty shelf is still yours. Earned fragments will appear here as your journey grows.',
             details: fragments.map(value => ({ title: value, text: 'Collected on your saved journey.' })), choices: [back()] };
     }
-    if (branch === 'stories') return { ...snapshot, question: 'Stories beside the fire', hint: 'No answers, no timer. Pick a little tale and stay awhile.', choices: [...TALES.map(([title], index) => pick(`tale-${index}`, title)), back()] };
-    if (/^tale-[0-3]$/.test(branch)) {
+    if (branch === 'stories') return { ...snapshot, question: 'Stories beside the fire', hint: 'No answers, no timer. Pick a little tale and stay awhile.', choices: [...TALES.flatMap(([title], index) => taleVisible(state, index) ? [pick(`tale-${index}`, title)] : []), back()] };
+    if (/^tale-[0-3]$/.test(branch) && taleVisible(state, Number(branch.slice(-1)))) {
         const [title, tale] = TALES[Number(branch.slice(-1))];
         return { ...snapshot, question: title, hint: tale, choices: [pick('stories', 'Another fireside story'), back()] };
     }
     if (branch === 'brews') return { ...snapshot, question: 'Something imaginary and warm?',
-        hint: tavern.brew ? `${tavern.brew} is waiting at your place. No coins, points or purchases involved.` : 'The kettle has questionable manners. The drinks are fictional; the welcome is not.',
-        choices: [...BREWS.map((brew, index) => pick(`brew-${index}`, brew)), back()] };
+        hint: tavern.brew && brewVisible(state, BREWS.indexOf(tavern.brew)) ? `${tavern.brew} is waiting at your place. No coins, points or purchases involved.` : 'The kettle has questionable manners. The drinks are fictional; the welcome is not.',
+        choices: [...BREWS.flatMap((brew, index) => brewVisible(state, index) ? [pick(`brew-${index}`, brew)] : []), back()] };
     if (branch === 'quiet') return { ...snapshot, question: 'The quiet corner',
         hint: 'No countdown. No required breathing exercise. Let your shoulders settle if you want, or simply sit. Quiet mode stills the scene and dims the background; your device’s reduced-motion preference is always respected.',
         choices: [pick(tavern.quiet ? 'quiet-off' : 'quiet-on', tavern.quiet ? 'Return to the usual scene' : 'Make this a still, quieter scene'), back()] };
@@ -76,8 +79,10 @@ export function tavernSnapshot(state, branch = 'hub') {
 export function tavernDestination(state, action) {
     if (action === 'forest') return '/rabbit-hole-forest';
         if (action === 'cave') return '/rabbit-hole-cave';
+    if (action === 'next-mark' && requiresGuardian(state)) return '/rabbit-hole-forest';
     if (action === 'next-mark') return HUNT_ROUTE[state.foundCount] || '/rabbit-hole-forest';
     if (action === 'resume') {
+        if (requiresGuardian(state)) return '/rabbit-hole-forest';
         if (!hasForestPrelude(state)) return HUNT_ROUTE[state.foundCount] || '/rabbit-hole-forest';
         if (!state.forestState.fragments.includes('journey:tavern')) return null;
         return state.foundCount < 50 ? HUNT_ROUTE[state.foundCount] : '/rabbit-hole-cave';
@@ -100,7 +105,7 @@ export function applyTavernAction(state, action, input = {}, now = new Date()) {
         }
         branch = 'journal';
     } else if (['quiet-on', 'quiet-off'].includes(action)) { tavern.quiet = action === 'quiet-on'; branch = 'quiet'; }
-    else if (/^brew-[0-2]$/.test(action)) { tavern.brew = BREWS[Number(action.slice(-1))]; branch = 'brews'; }
+    else if (/^brew-[0-2]$/.test(action) && brewVisible(state, Number(action.slice(-1)))) { tavern.brew = BREWS[Number(action.slice(-1))]; branch = 'brews'; }
     else throw new Error('INVALID_TAVERN_ACTION');
     state.forestState.tavern = tavern;
     return { state, branch };

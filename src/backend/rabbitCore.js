@@ -1,4 +1,5 @@
-import { HUNT_ROUTE, HUNT_STAGES, TOTAL_BUTTONS } from './rabbitContent.js';
+import { HUNT_ROUTE, TOTAL_BUTTONS } from './rabbitContent.js';
+import { requiresGuardian, unlockedButtonLimit, nextHuntStage } from './rabbitProgression.js';
 import { normaliseRabbitDetails } from './rabbitState.js';
 
 export function normaliseState(item = {}) {
@@ -20,6 +21,7 @@ export function addFind(item, buttonId, pagePath) {
         throw new Error('UNKNOWN_BUTTON');
     }
     const state = normaliseState(item);
+    if (requiresGuardian(state)) throw new Error('HUNT_GUARDIAN_REQUIRED');
     const expectedId = state.foundCount + 1;
     const expectedPath = HUNT_ROUTE[expectedId - 1];
     if (buttonId !== expectedId) throw new Error('HUNT_STEP_OUT_OF_SEQUENCE');
@@ -37,6 +39,7 @@ export function addFind(item, buttonId, pagePath) {
 export function publicState(item) {
     const state = normaliseState(item);
     const nextId = state.foundCount + 1;
+    const blocked = requiresGuardian(state);
     const rewardChoice = ['checkout_code', 'loyalty_points'].includes(state.rewardChoice) ? state.rewardChoice : null;
     return {
         foundIds: state.foundIds,
@@ -46,9 +49,11 @@ export function publicState(item) {
         caveEntered: state.caveEntered,
         rewardStatus: state.rewardStatus,
         rewardChoice,
-        nextButtonId: nextId <= TOTAL_BUTTONS ? nextId : null,
-        nextPage: nextId <= TOTAL_BUTTONS ? HUNT_ROUTE[nextId - 1] : null,
-        stage: HUNT_STAGES.find(stage => nextId <= stage.threshold) || HUNT_STAGES.at(-1),
+        unlockedButtonLimit: unlockedButtonLimit(state),
+        guardianRequired: blocked,
+        nextButtonId: !blocked && nextId <= TOTAL_BUTTONS ? nextId : null,
+        nextPage: !blocked && nextId <= TOTAL_BUTTONS ? HUNT_ROUTE[nextId - 1] : null,
+        stage: nextHuntStage(state),
         forest: state.forestState,
         lootgrem: state.caveUnlocked ? state.lootgremState : null
     };
