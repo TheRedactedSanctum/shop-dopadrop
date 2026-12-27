@@ -254,7 +254,7 @@ export const getDailyContent = webMethod(Permissions.SiteMember, async () => {
         hint: 'Speak to the unlocked forest keepers. Their riddles reveal as the journey progresses. This junction keeps discovery 46 on its original trail.',
         choices: [{ id: 'forest', label: 'Talk to the forest guardians', action: 'dialogue' },
             ...(count >= 3 ? [{ id: 'tavern', label: 'Rest at the tavern', action: 'dialogue' }] : []),
-            ...(state.foundCount === 50 ? [{ id: 'cave', label: 'Follow the cave path to Tanglebright', action: 'dialogue' }] : [])],
+            ...(state.foundCount === 50 ? [{ id: 'cave', label: 'Follow the cave path', action: 'dialogue' }] : [])],
         meta: ['30 CHARACTER RIDDLES', 'SAVED MEMBER PROGRESS'],
         status: { kind: 'ready', message: 'Your previously solved riddles are still collected.' }
     };

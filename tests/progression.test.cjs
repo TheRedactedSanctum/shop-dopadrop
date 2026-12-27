@@ -129,3 +129,10 @@ test('discovery renderer actually hides future groups, enables next mark after r
  assert.equal(buttons.get('#rabbitDiscovery30').visible,true);assert.equal(buttons.get('#rabbitDiscovery31').visible,false);
  current=publicState(state(30,2));await b.refresh();assert.equal(buttons.get('#rabbitDiscovery31').visible,true);assert.equal(buttons.get('#rabbitDiscovery41').visible,false);
 });
+
+test('daily trail junction never identifies the undisclosed cave guardian',()=>{
+ const s=fs.readFileSync('src/backend/rabbitHole.web.js','utf8');
+ const daily=s.slice(s.indexOf('export const getDailyContent'),s.indexOf('export const solveDailyContent'));
+ assert.match(daily,/Follow the cave path/);
+ assert.doesNotMatch(daily,/tanglebright/i);
+});
