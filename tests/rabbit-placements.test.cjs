@@ -33,7 +33,7 @@ test('placement distribution uses editable storefront, support, policy and adven
         '/', '/category/all-products', '/category/desk-workspace-fidgets',
         '/category/movement-balance', '/about', '/contact', '/shipping-policy',
         '/refund-policy', '/privacy-policy', '/rabbit-hole-forest',
-        '/rabbit-hole-daily', '/blog', '/grimroot-gift-card-trail', '/accessibility-statement'
+        '/rabbit-hole-daily', '/blog', '/blank-1', '/accessibility-statement'
     ]) assert.ok(routes.has(route), `${route} has no discovery placement`);
     for (const removedRoute of ['/profile/my/profile', '/my-orders', '/account-settings', '/notifications', '/gift-card']) {
         assert.equal(routes.has(removedRoute), false, `${removedRoute} must not own a discovery placement`);
@@ -100,7 +100,7 @@ test('native route templates bind placement-aware authenticated discovery contro
         assert.doesNotMatch(read(removedController), /bindRabbitDiscovery/,
             `${removedController} still binds a redistributed discovery`);
     }
-    assert.match(read('src/pages/masterPage.js'), /currentRoute\(\) === '\/grimroot-gift-card-trail'.*bindRabbitDiscovery/);
+    assert.match(read('src/pages/masterPage.js'), /currentRoute\(\) === '\/blank-1'.*bindRabbitDiscovery/);
     const giftShop = read('src/pages/GIFT CARD.t7j18.js');
     assert.doesNotMatch(giftShop, /bindRabbitDiscovery/);
     assert.match(giftShop, /rabbitDiscovery48.*collapse/);
