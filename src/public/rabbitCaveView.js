@@ -50,14 +50,16 @@ export function caveSnapshot(state = {}, dialogue, status) {
             choices:[{id:'reward',label:'Return to the fire',action:'dialogue'}],status:status||{kind:'ready',message:'Your journey is saved.'}};
         if(terminal){
             const terminalStatus=state.terminalRewardStatus;
+            const invitation=state.terminalStoryInvitation===true?[{id:'continue_alchemise_journey',label:'Continue the story in Alchemise Collective',action:'dialogue'}]:[];
+            const invitationHint=invitation.length?' The next story is optional, and opens the public Alchemise Journey without transferring your account or progress.':'';
             if(terminalStatus==='awarded'||terminalStatus==='reconciliation_required')return {...base,progress:{current:3,total:3},
                 question:terminalStatus==='awarded'?'Your final 250 loyalty points are recorded.':'Your final reward needs reconciliation.',
-                hint:terminalStatus==='awarded'?'Eleven completed runs. Ten prestige cycles. No further reward can be issued.':'Do not repeat an uncertain reward claim.',
-                choices:[],status:status||{kind:terminalStatus==='awarded'?'completed':'locked',message:terminalStatus}};
+                hint:(terminalStatus==='awarded'?'Eleven completed runs. Ten prestige cycles. No further reward can be issued.':'Do not repeat an uncertain reward claim.')+invitationHint,
+                choices:invitation,status:invitation.length?{kind:'ready',message:terminalStatus==='awarded'?'Your Grimroot story is complete.':'The optional story is separate from your unresolved reward.'}:status||{kind:terminalStatus==='awarded'?'completed':'locked',message:terminalStatus}};
             return {...base,progress:{current:3,total:3},question:'Eleven journeys. Ten prestiges. One final treasure.',
-                hint:'Your final run earns the one-time 250 loyalty point bonus (A$25). There is no further prestige or extra 500-point reward. No existing points are removed.',
-                choices:state.terminalAvailability?.ok?[{id:'claim_terminal_bonus',label:state.terminalRewardEnabled===true?'Confirm final 250-point reward':'Check final reward availability (disabled)',action:'dialogue'}]:[],
-                status:status||{kind:state.terminalAvailability?.ok?'ready':'locked',message:state.terminalAvailability?.ok?'Your final reward has not been issued.':'Complete and confirm this final story ending first.'}};
+                hint:'Your final run earns the one-time 250 loyalty point bonus (A$25). There is no further prestige or extra 500-point reward. No existing points are removed.'+invitationHint,
+                choices:[...(state.terminalAvailability?.ok?[{id:'claim_terminal_bonus',label:state.terminalRewardEnabled===true?'Confirm final 250-point reward':'Check final reward availability (disabled)',action:'dialogue'}]:[]),...invitation],
+                status:status||{kind:state.terminalAvailability?.ok||invitation.length?'ready':'locked',message:state.terminalAvailability?.ok?'Your final reward has not been issued.':'Complete and confirm this final story ending first.'}};
         }
         const available=state.prestigeAvailability?.ok===true;
         return {...base,progress:{current:2,total:3},question:`Prestige ${cycle+1} of 10?`,

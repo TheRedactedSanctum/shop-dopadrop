@@ -451,6 +451,7 @@ test('actual backend completes 11 full 50-mark runs, 10 prestige transitions and
    s=await b.api.chooseFinaleEnding({runId:s.runId,expectedVersion:s.runRevision,ending:'hearthkeeper'});
    s=await b.api.confirmFinaleEnding({runId:s.runId,expectedVersion:s.runRevision,ending:'hearthkeeper'});
    assert.equal(s.runEntitlementPoints,cycle===10?250:500);assert.equal(s.runEntitlementStatus,cycle===10?'terminal_bonus':'earned');
+   if(cycle<10)assert.deepEqual(JSON.parse(JSON.stringify(await b.api.getTerminalStoryInvitation())),{available:false});
    if(cycle===0){s=await b.api.chooseLootgrem('reward','claim');s=await b.api.chooseFinaleLoyaltyPath('prestige');}
    else await assert.rejects(b.api.chooseLootgrem('reward','claim'),/INITIAL_REWARD_ALREADY_RESOLVED/);
    if(cycle<10){
@@ -467,6 +468,20 @@ test('actual backend completes 11 full 50-mark runs, 10 prestige transitions and
       assert.ok(b.records.get(key).prestigeRunHistory.every(r=>r.earnedEntitlementPoints===500&&r.relinquishedEntitlementPoints===500&&r.walletPointsAwarded===0&&r.walletPointsDebited===0));
    }else{
       const req={runId:s.runId,expectedVersion:s.runRevision};await assert.rejects(b.api.claimPrestige(req),/LIMIT_REACHED/);
+      // Actual terminal completion qualifies for an optional story even with
+      // every production reward and conditional provider flag disabled.
+      const disabled=backend(Object.fromEntries(b.records));disabled.advance(12*24*60*60*1000);
+      const invitation=await disabled.api.getTerminalStoryInvitation();
+      assert.equal(invitation.available,true);assert.equal(invitation.url,'https://alchemise-collective.probablykodama.chatgpt.site/#journey');
+      assert.deepEqual(Object.keys(invitation).sort(),['available','url']);
+      const controller=caveController(disabled);
+      const invitationView=await controller.options.load();
+      assert.ok(invitationView.choices.some(c=>c.id==='continue_alchemise_journey'));
+      assert.equal(controller.destinations.length,0);
+      await controller.options.submit({action:'dialogue',choiceId:'continue_alchemise_journey'});
+      assert.deepEqual(controller.destinations,[invitation.url]);
+      assert.deepEqual(disabled.counts(),{writes:0,providerCalls:0});
+
       const outcomes=await Promise.allSettled([b.api.claimTerminalBonus(req),b.api.claimTerminalBonus(req)]);
       assert.equal(outcomes.filter(x=>x.value?.alreadyAwarded===false).length,1);
       assert.equal(earned.length,1);assert.equal(earned[0].amount,250);assert.equal(earned[0].idempotencyKey,'rabbit-hole-terminal:offline-test-member');

@@ -1,6 +1,6 @@
 import { authentication } from 'wix-members-frontend';
 import wixLocationFrontend from 'wix-location-frontend';
-import { enterCave, chooseLootgrem, claimReward, claimCheckoutCode, claimPrestige, claimTerminalBonus, chooseFinaleLoyaltyPath, chooseFinaleEnding, confirmFinaleEnding, getCaveLore, getJourneyStage, advanceJourney, forestEncounter, solveCharacterRiddle } from 'backend/rabbitHole.web';
+import { enterCave, chooseLootgrem, claimReward, claimCheckoutCode, claimPrestige, claimTerminalBonus, getTerminalStoryInvitation, chooseFinaleLoyaltyPath, chooseFinaleEnding, confirmFinaleEnding, getCaveLore, getJourneyStage, advanceJourney, forestEncounter, solveCharacterRiddle } from 'backend/rabbitHole.web';
 import { bindRabbitQuestionView } from 'public/rabbitQuestionBridge';
 import { caveSnapshot } from 'public/rabbitCaveView';
 
@@ -116,6 +116,13 @@ $w.onReady(function () {
                 return { state: await chooseFinaleLoyaltyPath(action.choiceId === 'loyalty_take' ? 'take_points' : 'prestige') };
             if (action.choiceId === 'change_loyalty_path') return { state: await chooseLootgrem(currentNode, 'claim') };
             if(action.choiceId==='confirm_next_prestige')return {claim:await claimPrestige({runId:state.runId,expectedVersion:state.runRevision})};
+            if(action.choiceId==='continue_alchemise_journey'){
+                const invitation=await getTerminalStoryInvitation();
+                const fixedUrl='https://alchemise-collective.probablykodama.chatgpt.site/#journey';
+                if(invitation?.available!==true||invitation.url!==fixedUrl)throw Error('STORY_INVITATION_UNAVAILABLE');
+                wixLocationFrontend.to(fixedUrl);
+                return {storyOpened:true};
+            }
             if(action.choiceId==='claim_terminal_bonus')return {claim:await claimTerminalBonus({runId:state.runId,expectedVersion:state.runRevision}),terminal:true};
             if (action.choiceId === 'confirm_reward') {
                 const result = state.rewardChoice === 'checkout_code' ? await claimCheckoutCode() :

@@ -89,3 +89,14 @@ export function verifiedPrestigeEndings(state,receipt,now=new Date()){
        completed>=time(last.prestigeAt)&&ended>=completed&&ended<=time(now))result.add(state.runEnding);
     return [...result];
 }
+
+// Optional story bridge, not a reward or an account integration. The public URL
+// is fixed and carries no member identifier, token, balance or progress data.
+export const ALCHEMISE_JOURNEY_URL='https://alchemise-collective.probablykodama.chatgpt.site/#journey';
+export function terminalStoryInvitation(state,firstReceipt,initialClaim,now=new Date()){
+    try{
+        assertInitialPrestigeLedger(initialClaim,firstReceipt,state?.memberId);
+        assertTerminalBonus(state,firstReceipt,{runId:state.runId,expectedVersion:state.version},now);
+        return {available:true,url:ALCHEMISE_JOURNEY_URL};
+    }catch(error){return {available:false};}
+}
