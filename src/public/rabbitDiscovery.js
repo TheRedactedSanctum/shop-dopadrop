@@ -55,6 +55,8 @@ export const NATIVE_DECOY_SLOTS = Object.freeze(DECOY_ROUTES.flatMap((route,inde
     DECOY_ELEMENT_IDS.map((elementId,offset) => Object.freeze({route,elementId,decoyId:'D'+String(5+index*2+offset).padStart(2,'0')}))));
 export const decoysForRoute = route => NATIVE_DECOY_SLOTS.filter(slot => slot.route === route);
 function prepareDecoys($w, route) {
+    // Keep the original draft Image placements recoverable during Button conversion.
+    for (const id of ['rabbitDecoyArtA','rabbitDecoyArtB']) optionalElement($w, `#${id}`)?.collapse?.();
     const routeSlots = decoysForRoute(route);
     const decoys = [];
     let visible = false;
@@ -66,13 +68,13 @@ function prepareDecoys($w, route) {
         const slot = routeSlots[index];
         if (!slot) return;
         // Linked or unexpected elements fail closed; genuine marks never enter this binding.
-        if (image.type !== '$w.Image' || image.link || typeof image.alt !== 'string' ||
-            typeof image.onClick !== 'function') return;
-        image.alt = 'Mysterious gem';
-        if ('clickAction' in image) image.clickAction = 'none';
+        const button = image.type === '$w.Button';
+        if ((!button && (image.type !== '$w.Image' || typeof image.alt !== 'string')) || image.link || typeof image.onClick !== 'function') return;
+        if (button) image.label = 'Mystery discovery';
+        else { image.alt = 'Mystery discovery'; if ('clickAction' in image) image.clickAction = 'none'; }
         if (image.accessibility) {
-            image.accessibility.ariaLabel = 'Mysterious gem';
-            image.accessibility.role = 'button';
+            image.accessibility.ariaLabel = 'Mystery discovery';
+            if (!button) image.accessibility.role = 'button';
         }
         NATIVE_DECOY_SLOTS.forEach(other => image.customClassList?.remove(`dopa-decoy-${other.decoyId.toLowerCase()}`));
         image.customClassList?.add('dopa-discovery-decoy', `dopa-discovery-decoy-${index + 1}`, `dopa-decoy-${slot.decoyId.toLowerCase()}`);
@@ -92,7 +94,7 @@ function prepareDecoys($w, route) {
         image.onClick(press);
         // Native Wix onClick provides pointer/tap; where the element also
         // supports key events, Enter and Space use the same local press path.
-        image.onKeyPress?.(event => {
+        if (!button) image.onKeyPress?.(event => {
             if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
                 event.preventDefault?.();
                 return press();
