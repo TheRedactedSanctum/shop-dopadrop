@@ -1,10 +1,41 @@
 import wixData from 'wix-data';
 import wixLocationFrontend from 'wix-location-frontend';
+import wixWindowFrontend from 'wix-window-frontend';
+import { local } from 'wix-storage-frontend';
 import { authentication } from 'wix-members-frontend';
 import {
     beginButtonChallenge, claimReward, chooseLootgrem, enterCave, findButton, forestEncounter,
     getDailyContent, getHuntState, solveDailyContent
 } from 'backend/rabbitHole.web';
+
+// Only the native Home page schedules this popup. Its Editor automatic trigger
+// must remain disabled. Store the impression before opening it, so closing,
+// revisiting or reloading never opens another automatic copy in this browser.
+const welcomePopupKey = 'dopaWelcomeBonusSeen:v1';
+const onHomeRoute = () => {
+    const path = wixLocationFrontend.path;
+    if (!Array.isArray(path)) return false;
+    const route = path.filter(Boolean).join('/');
+    return route === '' || route === 'home';
+};
+$w.onReady(function () {
+    if (wixWindowFrontend.rendering.env !== 'browser' || !onHomeRoute()) return;
+    try {
+        if (local.getItem(welcomePopupKey)) return;
+    } catch (_) {
+        return; // If persistent storage is unavailable, fail closed.
+    }
+    setTimeout(() => {
+        if (!onHomeRoute()) return;
+        try {
+            if (local.getItem(welcomePopupKey)) return;
+            local.setItem(welcomePopupKey, 'seen');
+            // Some browsers deny persistence without throwing; avoid a repeated popup.
+            if (local.getItem(welcomePopupKey) !== 'seen') return;
+            Promise.resolve(wixWindowFrontend.openLightbox('Center')).catch(() => {});
+        } catch (_) { /* Never disrupt Home, or retry a failed popup. */ }
+    }, 8000);
+});
 
 // Shop-DopaDrop: existing homepage, existing catalogue, no database writes.
 $w.onReady(function () {
