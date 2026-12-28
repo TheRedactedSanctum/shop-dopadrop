@@ -157,7 +157,7 @@ test('information-only discovery 48 master hook binds the exact new route and ne
         assert.equal(bindings.length, expected);
     }
 });
-test('global gem only replaces legacy launcher after custom element readiness and keeps authenticated tracker',async()=>{
+test('global gem only replaces legacy launcher after authenticated dashboard render and keeps tracker',async()=>{
     const ready=[],posted=[],listeners={},attrs={};let legacyListener,prompts=0,collapsed=0;
     const legacy={expand(){},show(){},collapse(){collapsed++},onMessage(fn){legacyListener=fn},postMessage(msg){posted.push(msg)}};
     const shell={on(event,fn){listeners[event]=fn},setAttribute(k,v){attrs[k]=v},customClassList:{add(){}}};
@@ -177,7 +177,13 @@ test('global gem only replaces legacy launcher after custom element readiness an
     await listeners['rabbit-action']({detail:{type:'rabbit-hole-action',action:'sign-in'}});
     assert.equal(attrs['rabbit-result'],undefined);
     listeners['rabbit-shell-ready']();listeners['rabbit-shell-ready']();
+    assert.equal(collapsed,0);
+    await listeners['rabbit-shell-open']();
+    assert.equal(collapsed,0);
+    assert.equal(JSON.parse(attrs['rabbit-result']).message.payload.progress.found,50);
+    listeners['rabbit-shell-rendered']();
     assert.equal(collapsed,1);
+    assert.equal(attrs['rabbit-result'],'');
     await listeners['rabbit-action']({detail:{type:'rabbit-hole-action',action:'sign-in'}});
     assert.equal(JSON.parse(attrs['rabbit-result']).message.payload.progress.found,50);
     const oldCount=posted.length;
