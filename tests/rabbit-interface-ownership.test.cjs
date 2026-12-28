@@ -19,10 +19,13 @@ test('Home uses html3 for the hunt and does not create a second header widget', 
 test('the shared header owns the single gemstone launcher', () => {
     const source = read('src/pages/masterPage.js');
 
-    assert.match(source, /const rabbitWidget = \$w\(['"]#html2['"]\)/);
+    assert.match(source, /const shell = optional\('#grimrootFloatingGem'\)/);
+    assert.match(source, /const legacy = optional\('#html2'\)/);
+    assert.match(source, /legacy\?\.collapse\?\.\(\)/);
+    assert.match(source, /rabbitWidget = legacy/);
     assert.match(source, /rabbit-widget\.html\?v=/);
-    assert.match(source, /rabbitWidget\.expand\(\)/);
-    assert.match(source, /rabbitWidget\.show\(\)/);
+    assert.match(source, /rabbitWidget\.expand\?\.\(\)/);
+    assert.match(source, /rabbitWidget\.show\?\.\(\)/);
     assert.doesNotMatch(source, /rabbitWidget\.collapse\(\)/);
 });
 
@@ -78,10 +81,10 @@ test('the cave page cannot directly issue a live reward', () => {
 });
 
 test('the compact widget has one complete document and one small login control', () => {
-    // GitHub Pages can keep the previous widget while the next version is tested in Wix.
+    // The served and source widgets now intentionally share byte-identical shell and whisper support.
     for (const [file, scriptCount] of [
         ['src/public/rabbit-widget.html', 4],
-        ['docs/rabbit-widget.html', 3]
+        ['docs/rabbit-widget.html', 4]
     ]) {
         const widget = read(file);
         assert.equal((widget.match(/<\/html>/gi) || []).length, 1, file);
@@ -192,6 +195,7 @@ test('the member dashboard renders when window.status is the browser status stri
     const context = {
         ...elements,
         status: '',
+        URLSearchParams, location: {search:''},
         parent,
         document: {
             activeElement: null,
@@ -468,7 +472,7 @@ test('the gem collects the displayed Sydney day and renders the saved journal wi
         createElement: () => ({})
     };
     const window = { addEventListener: (_event, handler) => { message = handler; } };
-    vm.runInNewContext(script, { document, window, parent });
+    vm.runInNewContext(script, { document, window, parent, shellMode:false });
     const reply = (action, payload, ok = true) => message({ source: parent, data: { type: 'RABBIT_WIDGET_RESULT', action, ok, payload } });
     const day = '2026-11-30';
     reply('encounters', { offer: { day, title: 'The Lantern That Blinked', character: 'Kaylix', description: 'A tiny light waits.' }, journal: [] });
