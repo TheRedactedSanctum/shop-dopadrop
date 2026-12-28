@@ -82,6 +82,7 @@ $w.onReady(function () {
     const actions = new Set(['dashboard','dashboard-next','sign-in','state','encounters','collect-encounter','enter-cave','forest','tavern','daily-clue','welcome-closed']);
     let shellReady = false, panelReady = false, shellOpen = false, shellVerified = false, awaitingDashboardAck = false;
     let openAttempt = 0;
+    const panelUrl = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-native-panel-20261228&shell=1';
     const restoreLegacy = () => { if (supportsLegacy) try { legacy.expand?.(); legacy.show?.(); } catch (_) {} };
     const postLegacy = message => { if (supportsLegacy) legacy.postMessage(message); };
     const setStatus = value => { if (nativeReady) console.info('[Grimroot bridge]', value); };
@@ -99,7 +100,8 @@ $w.onReady(function () {
         awaitingDashboardAck = false;
         ++openAttempt;
         if (panelReady) try { panel.postMessage({type:'RABBIT_WIDGET_SHELL_RESET'}); } catch (_) {}
-        try { panel.collapse(); panel.hide?.(); } catch (_) {}
+        panelReady = false;
+        try { panel.collapse(); panel.hide?.(); panel.src = panelUrl; } catch (_) {}
         try { shell.setAttribute('rabbit-panel','closed:'+openAttempt); } catch (_) {}
         if (!shellVerified) restoreLegacy();
         setStatus('bridge-ready');
@@ -110,9 +112,10 @@ $w.onReady(function () {
         awaitingDashboardAck = false;
         const attempt = ++openAttempt;
         setStatus('dashboard-requested');
+        panelReady = false;
         try {
+            panel.src = panelUrl + '&open=1&cycle=' + Date.now() + '-' + attempt;
             panel.expand(); panel.show?.();
-            if (panelReady) panel.postMessage({type:'RABBIT_WIDGET_SHELL_OPEN'});
         } catch (_) { closePanel(); return; }
         // A failed frame never leaves an obstructing, undismissable surface.
         if (typeof setTimeout === 'function') setTimeout(() => {
@@ -152,7 +155,7 @@ $w.onReady(function () {
                     if (data.action === 'collect-encounter' && typeof data.day !== 'string') return;
                     return handler({data}, postShell);
                 });
-                panel.src = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-native-panel-20261228&shell=1';
+                panel.src = panelUrl;
                 panel.collapse(); panel.hide?.();
                 shell.on('rabbit-shell-ready', () => { shellReady=true; setStatus('bridge-ready'); });
                 // Dispatched from the physical click, not a cross-frame window message.
