@@ -159,3 +159,7 @@ form[aria-label="Contact us"] input:focus-visible, form[aria-label="Contact us"]
 /* In direct live rendering, transparent native wrapper cannot intercept clicks.
    Actual focus/click targets live in the custom element's shadow DOM. */
 [data-testid="custom-element"]:has(grimroot-floating-gem){pointer-events:none!important;overflow:visible!important}
+
+/* The supported native HTML dashboard is mounted only while open; its bounded rectangle is interactive. */
+:is(.dopa-grimroot-panel,.wixui-dopa-grimroot-panel){position:fixed!important;left:auto!important;top:auto!important;right:12px!important;bottom:12px!important;width:min(360px,calc(100vw - 24px))!important;height:min(410px,calc(100dvh - 24px))!important;z-index:9991!important}
+:is(.dopa-grimroot-panel,.wixui-dopa-grimroot-panel) iframe{width:100%!important;height:100%!important;border:0}
