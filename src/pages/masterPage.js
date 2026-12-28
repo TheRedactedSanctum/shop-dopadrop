@@ -73,25 +73,36 @@ $w.onReady(function () {
     const optional = id => { try { return $w(id); } catch (_) { return null; } };
     const shell = optional('#grimrootFloatingGem');
     const legacy = optional('#html2');
-    let rabbitWidget;
-    if (shell && typeof shell.on === 'function' && typeof shell.setAttribute === 'function') {
-        // The global header owns the floating custom element exactly once.
-        legacy?.collapse?.();
-        let sequence = 0;
-        rabbitWidget = {
-            onMessage: handler => shell.on('rabbit-action', event => handler({data: event.detail})),
-            postMessage: message => shell.setAttribute('rabbit-result', JSON.stringify({sequence: ++sequence, message}))
-        };
-    } else {
-        // Rollback path while the new global component is being staged.
-        rabbitWidget = legacy;
-        if (!rabbitWidget || typeof rabbitWidget.onMessage !== 'function') return;
-        rabbitWidget.src = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-whispers-20261130';
-        try {
-            rabbitWidget.expand?.();
-            rabbitWidget.show?.();
-        } catch (_) { /* component visibility is controlled by layout */ }
+    const supportsShell = shell && typeof shell.on === 'function' && typeof shell.setAttribute === 'function';
+    const supportsLegacy = legacy && typeof legacy.onMessage === 'function';
+    if (!supportsShell && !supportsLegacy) return;
+    let shellReady = false;
+    let sequence = 0;
+    if (supportsLegacy) {
+        // Never collapse the existing launcher until the new code actually responds.
+        legacy.src = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-whispers-20261130';
+        try { legacy.expand?.(); legacy.show?.(); } catch (_) {}
     }
+    const rabbitWidget = {
+        onMessage: handler => {
+            if (supportsLegacy) legacy.onMessage(event => { if (!shellReady) return handler(event); });
+            if (!supportsShell) return;
+            try {
+                shell.on('rabbit-action', event => { if (shellReady) return handler({data: event.detail}); });
+                shell.on('rabbit-shell-ready', () => {
+                    if (shellReady) return;
+                    shellReady = true;
+                    try { legacy?.collapse?.(); } catch (_) {}
+                });
+                shell.customClassList?.add('dopa-grimroot-host');
+                shell.setAttribute('rabbit-bind', 'ready');
+            } catch (_) { /* legacy remains available */ }
+        },
+        postMessage: message => {
+            if (shellReady) shell.setAttribute('rabbit-result', JSON.stringify({sequence: ++sequence, message}));
+            else if (supportsLegacy) legacy.postMessage(message);
+        }
+    };
     let welcomeMemberId;
     const showSignupWelcome = async () => {
         const member = await currentMember.getMember();
