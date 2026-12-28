@@ -150,3 +150,12 @@ form[aria-label="Contact us"] input:focus-visible, form[aria-label="Contact us"]
 
 /* Native custom element wrapper does not block page controls once rendered directly. */
 .dopa-grimroot-host:has(grimroot-floating-gem),grimroot-floating-gem.dopa-grimroot-host{pointer-events:none!important}
+
+/* Wix native wrappers for the two mutually exclusive Grimroot launchers. Preview
+   wraps custom elements in a sandboxed iframe; live directly renders the tag. */
+[data-testid="custom-element"][id$="_r_comp-my6tvm3q"],
+#comp-my6td7x8[data-testid="custom-element"],
+[data-testid="custom-element"]:has(grimroot-floating-gem){z-index:9990!important}
+/* In direct live rendering, transparent native wrapper cannot intercept clicks.
+   Actual focus/click targets live in the custom element's shadow DOM. */
+[data-testid="custom-element"]:has(grimroot-floating-gem){pointer-events:none!important;overflow:visible!important}
