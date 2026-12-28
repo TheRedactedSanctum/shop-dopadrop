@@ -157,3 +157,30 @@ test('information-only discovery 48 master hook binds the exact new route and ne
         assert.equal(bindings.length, expected);
     }
 });
+test('global gem only replaces legacy launcher after custom element readiness and keeps authenticated tracker',async()=>{
+    const ready=[],posted=[],listeners={},attrs={};let legacyListener,prompts=0,collapsed=0;
+    const legacy={expand(){},show(){},collapse(){collapsed++},onMessage(fn){legacyListener=fn},postMessage(msg){posted.push(msg)}};
+    const shell={on(event,fn){listeners[event]=fn},setAttribute(k,v){attrs[k]=v},customClassList:{add(){}}};
+    const $w=id=>id==='Text'||id==='Section'?[]:id==='#html2'?legacy:id==='#grimrootFloatingGem'?shell:{collapse(){},onMessage(){}};
+    $w.onReady=fn=>ready.push(fn);
+    const context={$w,console,wixLocationFrontend:{baseUrl:'https://www.shop--dopadrop.com.au',to(){}},
+        authentication:{loggedIn:()=>true,async promptLogin(){prompts++}},
+        currentRoute:()=>'/',bindRabbitDiscovery(){throw new Error('Wrong route')},
+        getMyRabbitDashboard:async()=>({progress:{found:50,required:50}})};
+    vm.runInNewContext(read('src/pages/masterPage.js').replace(/^import .*;\r?\n/gm,''),context);
+    for(const callback of ready)await callback();
+    assert.equal(attrs['rabbit-bind'],'ready');
+    assert.equal(collapsed,0);
+    await legacyListener({data:{type:'rabbit-hole-action',action:'sign-in'}});
+    assert.equal(posted.at(-1).payload.progress.found,50);
+    assert.equal(prompts,0);
+    await listeners['rabbit-action']({detail:{type:'rabbit-hole-action',action:'sign-in'}});
+    assert.equal(attrs['rabbit-result'],undefined);
+    listeners['rabbit-shell-ready']();listeners['rabbit-shell-ready']();
+    assert.equal(collapsed,1);
+    await listeners['rabbit-action']({detail:{type:'rabbit-hole-action',action:'sign-in'}});
+    assert.equal(JSON.parse(attrs['rabbit-result']).message.payload.progress.found,50);
+    const oldCount=posted.length;
+    await legacyListener({data:{type:'rabbit-hole-action',action:'sign-in'}});
+    assert.equal(posted.length,oldCount);assert.equal(prompts,0);
+});
