@@ -39,7 +39,7 @@ test('Wix embeds use the current hosted asset cache revision', () => {
     const homeSource = read('src/pages/Home.c1dmp.js');
 
     assert.match(masterSource, /theredactedsanctum\.github\.io\/shop-dopadrop\/rabbit-widget\.html\?v=grimroot-whispers-20261130/);
-    assert.match(homeSource, /theredactedsanctum\.github\.io\/shop-dopadrop\/\?v=grimroot-saved-inactive-20261127/);
+    assert.match(homeSource, /theredactedsanctum\.github\.io\/shop-dopadrop\/\?v=grimroot-marks-eager-20261228/);
 });
 
 test('the embedded Home header owns one account link and native member bars are removed', () => {
