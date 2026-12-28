@@ -117,6 +117,7 @@ test('authenticated tavern endpoints load and save only the current member, with
     const context = {
         ...content, ...core.api,
         ...require('../src/backend/rabbitJourneyGate.js'),
+        ...require('../src/backend/rabbitConditionalMemberStore.js'),
         ...require('../src/backend/rabbitTavern.js'),
         ...require('../src/backend/rabbitCharacterRiddles.js'),
         Date, console,

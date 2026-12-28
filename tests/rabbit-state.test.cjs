@@ -9,7 +9,8 @@ test('missing nested hunt state receives safe complete defaults', () => {
         forestState: { bonds: {}, fragments: [], encounters: [], completedDays: [], tavern: normaliseTavern() },
         lootgremState: { node: 'welcome', claimAuthorized: false },
         rewardStatus: 'not_eligible',
-        rewardChoice: null
+        rewardChoice: null,
+        rewardLoyaltyBranch: null
     });
 });
 

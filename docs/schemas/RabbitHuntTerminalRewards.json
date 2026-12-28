@@ -1,0 +1,7 @@
+{
+  "collectionId":"RabbitHuntTerminalRewards",
+  "displayName":"Rabbit Hunt Terminal Rewards",
+  "permissions":{"read":"PRIVILEGED","insert":"PRIVILEGED","update":"PRIVILEGED","remove":"PRIVILEGED"},
+  "fields":{"memberId":"text","runId":"text","runVersion":"number","amount":"number","idempotencyKey":"text","status":"text","transactionId":"text"},
+  "indexes":["memberId"]
+}
