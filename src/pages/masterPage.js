@@ -4,7 +4,7 @@ import { authentication, currentMember } from 'wix-members-frontend';
 import { collectMyHiddenEncounter, getHuntState, getMyHiddenEncounters, getMyRabbitDashboard } from 'backend/rabbitHole.web';
 import { bindRabbitDiscovery, currentRoute } from 'public/rabbitDiscovery';
 // The new non-purchasing trail uses the shared binder, independent of its generated page-code filename.
-$w.onReady(() => { if (currentRoute() === '/grimroot-gift-card-trail') return bindRabbitDiscovery($w); });
+$w.onReady(() => { if (currentRoute() === '/blank-1') return bindRabbitDiscovery($w); });
 // Shared Shop-DopaDrop branding. Existing Wix store and member controls stay native.
 $w.onReady(function () {
     // Obsolete hunt placeholders can also remain on member pages that no
