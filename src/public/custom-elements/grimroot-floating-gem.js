@@ -40,7 +40,7 @@
   persist(){try{localStorage.setItem(KEY,JSON.stringify(this.position))}catch{}}
   sendOpen(){this.frame.contentWindow.postMessage({type:'RABBIT_WIDGET_SHELL_OPEN'},WIDGET_ORIGIN)}
   open(){if(this.opened)return;this.opened=true;this.button.hidden=true;this.button.setAttribute('aria-expanded','true');this.frame.hidden=false;if(!this.frame.getAttribute('src'))this.frame.src=WIDGET_URL;else if(this.ready)this.sendOpen();}
-  close(){this.opened=false;this.frame.hidden=true;this.button.hidden=false;this.button.setAttribute('aria-expanded','false');this.button.focus()}
+  close(){this.opened=false;this.ready=false;this.frame.hidden=true;this.frame.removeAttribute('src');this.button.hidden=false;this.button.setAttribute('aria-expanded','false');this.button.focus()}
   attributeChangedCallback(name,old,value){if(name!=='rabbit-result'||old===value||!this.frame||!value)return;try{const envelope=JSON.parse(value);if(envelope.message?.type==='RABBIT_WIDGET_RESULT'||envelope.message?.type==='DOPA_SIGNUP_WELCOME')this.frame.contentWindow.postMessage(envelope.message,WIDGET_ORIGIN)}catch{}}
  }
  customElements.define(TAG,GrimrootFloatingGem);
