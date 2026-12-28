@@ -161,7 +161,7 @@ test('global gem only replaces legacy launcher after custom element readiness an
     const ready=[],posted=[],listeners={},attrs={};let legacyListener,prompts=0,collapsed=0;
     const legacy={expand(){},show(){},collapse(){collapsed++},onMessage(fn){legacyListener=fn},postMessage(msg){posted.push(msg)}};
     const shell={on(event,fn){listeners[event]=fn},setAttribute(k,v){attrs[k]=v},customClassList:{add(){}}};
-    const $w=id=>id==='Text'||id==='Section'?[]:id==='#html2'?legacy:id==='#grimrootFloatingGem'?shell:{collapse(){},onMessage(){}};
+    const $w=id=>id==='Text'||id==='Section'?[]:id==='#html2'?legacy:id==='#grimrootFloatingGemHome'?shell:{collapse(){},onMessage(){}};
     $w.onReady=fn=>ready.push(fn);
     const context={$w,console,wixLocationFrontend:{baseUrl:'https://www.shop--dopadrop.com.au',to(){}},
         authentication:{loggedIn:()=>true,async promptLogin(){prompts++}},
