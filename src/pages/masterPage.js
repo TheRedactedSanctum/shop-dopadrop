@@ -100,7 +100,7 @@ $w.onReady(function () {
         ++openAttempt;
         if (panelReady) try { panel.postMessage({type:'RABBIT_WIDGET_SHELL_RESET'}); } catch (_) {}
         try { panel.collapse(); panel.hide?.(); } catch (_) {}
-        try { shell.setAttribute('rabbit-panel','closed'); } catch (_) {}
+        try { shell.setAttribute('rabbit-panel','closed:'+openAttempt); } catch (_) {}
         if (!shellVerified) restoreLegacy();
         setStatus('bridge-ready');
     };

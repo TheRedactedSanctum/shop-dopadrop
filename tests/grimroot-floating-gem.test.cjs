@@ -55,7 +55,7 @@ test('component fixture exercises actual pointer and final release, keyboard, di
  btn.handlers.click({detail:1});assert.equal(gem.opened,false);assert.equal(btn.style.left,'196px');
  assert.ok(storage.size===1);btn.handlers.keydown({key:'ArrowLeft',preventDefault(){}});assert.equal(btn.style.left,'180px');
  btn.handlers.click({detail:0});assert.equal(gem.opened,true);assert.equal(btn.hidden,true);assert.equal(gem.lastEvent.type,'rabbit-shell-open');
- gem.attributeChangedCallback('rabbit-panel',null,'closed');assert.equal(gem.opened,false);assert.equal(btn.hidden,false);assert.equal(btn.focused,true);
+ gem.attributeChangedCallback('rabbit-panel',null,'closed:2');assert.equal(gem.opened,false);assert.equal(btn.hidden,false);assert.equal(btn.focused,true);
  gem.disconnectedCallback();assert.equal(listeners.size,0);
 });
 test('native panel roundtrip gates legacy replacement on authoritative readback and rendered ACK; closes without stale data',async()=>{
@@ -75,7 +75,7 @@ test('native panel roundtrip gates legacy replacement on authoritative readback 
  await panel.listener({data:{type:'rabbit-hole-action',action:'claimReward'}});assert.equal(calls,0);
  await panel.listener({data:{type:'rabbit-hole-action',action:'dashboard'}});assert.equal(calls,1);assert.equal(legacy.collapsed,false);assert.equal(panelPosted.at(-1).payload.progress.found,50);
  await panel.listener({data:{type:'RABBIT_WIDGET_SHELL_RENDERED'}});assert.equal(legacy.collapsed,true);assert.equal(status.at(-1),'dashboard-rendered');
- await panel.listener({data:{type:'RABBIT_WIDGET_SHELL_CLOSE'}});assert.equal(panel.collapsed,true);assert.equal(panelPosted.at(-1).type,'RABBIT_WIDGET_SHELL_RESET');assert.equal(attrs['rabbit-panel'],'closed');
+ await panel.listener({data:{type:'RABBIT_WIDGET_SHELL_CLOSE'}});assert.equal(panel.collapsed,true);assert.equal(panelPosted.at(-1).type,'RABBIT_WIDGET_SHELL_RESET');assert.match(attrs['rabbit-panel'],/^closed:/);
  loggedIn=false;logout();assert.equal(legacy.collapsed,false);assert.equal(posted.at(-1).error,'MEMBER_LOGIN_REQUIRED');
  handlers['rabbit-shell-open']();await panel.listener({data:{type:'rabbit-hole-action',action:'dashboard'}});assert.equal(calls,1);assert.equal(panelPosted.at(-1).ok,false);
  await panel.listener({data:{type:'RABBIT_WIDGET_SHELL_RENDERED'}});assert.equal(legacy.collapsed,false);
@@ -85,4 +85,5 @@ test('native launcher wrappers are elevated without transparent interception and
  assert.match(css,/\[data-testid="custom-element"\]:has\(grimroot-floating-gem\)\{pointer-events:none!important;overflow:visible!important\}/);
  assert.match(shell,/:host\{[^}]*pointer-events:none\}/);assert.match(shell,/\.gem\{pointer-events:auto\}/);
  assert.match(css,/\.dopa-grimroot-panel,\.wixui-dopa-grimroot-panel\)\{position:fixed!important;[^}]*width:min\(360px,calc\(100vw - 24px\)\)!important/);
+ assert.match(css,/div:has\(>wix-iframe iframe\[src\*="theredactedsanctum\.github\.io\/shop-dopadrop\/rabbit-widget\.html"\]\[src\*="shell=1"\]\)\{position:fixed!important/);
 });

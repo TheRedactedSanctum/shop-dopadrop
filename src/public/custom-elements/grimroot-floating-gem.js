@@ -32,7 +32,7 @@
   persist(){try{localStorage.setItem(KEY,JSON.stringify(this.position))}catch{}}
   open(){if(this.opened||this.getAttribute('rabbit-bind')!=='ready')return;this.opened=true;this.button.hidden=true;this.button.setAttribute('aria-expanded','true');this.dispatchEvent(new CustomEvent('rabbit-shell-open',{bubbles:true,composed:true}))}
   close(){if(!this.button)return;this.opened=false;this.button.hidden=false;this.button.setAttribute('aria-expanded','false');this.button.focus()}
-  attributeChangedCallback(name,old,value){if(old===value)return;if(name==='rabbit-bind')this.signalReady();else if(name==='rabbit-panel'&&value==='closed')this.close()}
+  attributeChangedCallback(name,old,value){if(old===value)return;if(name==='rabbit-bind')this.signalReady();else if(name==='rabbit-panel'&&typeof value==='string'&&value.startsWith('closed:'))this.close()}
  }
  customElements.define(TAG,GrimrootFloatingGem);
 })();
