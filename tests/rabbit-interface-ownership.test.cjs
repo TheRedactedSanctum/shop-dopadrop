@@ -22,7 +22,8 @@ test('the shared header owns the single gemstone launcher', () => {
     assert.match(source, /const shell = currentRoute\(\) === '\/' \? optional\('#grimrootFloatingGemHome'\) : optional\('#grimrootFloatingGem'\)/);
     assert.match(source, /const legacy = optional\('#html2'\)/);
     assert.match(source, /legacy\?\.collapse\?\.\(\)/);
-    assert.match(source, /if \(!shellVerified\) return handler\(event, postLegacy\)/);
+    assert.match(source, /if \(!shellVerified && !nativeTracker\?\.isRendered\(\)\) return handler\(event, postLegacy\)/);
+    assert.match(source, /currentRoute\(\) === '\/' \? optional\('#grimrootNativeTrackerHome'\) : optional\('#grimrootNativeTracker'\)/);
     assert.match(source, /if \(!awaitingDashboardAck\) return/);
     assert.match(source, /data\.type === 'RABBIT_WIDGET_SHELL_RENDERED'/);
     assert.match(source, /panel\.onMessage\(/);
