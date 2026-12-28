@@ -70,14 +70,39 @@ $w.onReady(function () {
 // embed still contains the hunt, but its internal HUD is hidden so there is
 // exactly one visible control.
 $w.onReady(function () {
-    const rabbitWidget = $w('#html2');
-    if (!rabbitWidget) return;
-    rabbitWidget.src = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-whispers-20261130';
-    try {
-        if (typeof rabbitWidget.expand === 'function') rabbitWidget.expand();
-        if (typeof rabbitWidget.show === 'function') rabbitWidget.show();
-    } catch (_) { /* component visibility is controlled by the header layout */ }
-    if (typeof rabbitWidget.onMessage !== 'function') return;
+    const optional = id => { try { return $w(id); } catch (_) { return null; } };
+    const shell = optional('#grimrootFloatingGem');
+    const legacy = optional('#html2');
+    const supportsShell = shell && typeof shell.on === 'function' && typeof shell.setAttribute === 'function';
+    const supportsLegacy = legacy && typeof legacy.onMessage === 'function';
+    if (!supportsShell && !supportsLegacy) return;
+    let shellReady = false;
+    let sequence = 0;
+    if (supportsLegacy) {
+        // Never collapse the existing launcher until the new code actually responds.
+        legacy.src = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-whispers-20261130';
+        try { legacy.expand?.(); legacy.show?.(); } catch (_) {}
+    }
+    const rabbitWidget = {
+        onMessage: handler => {
+            if (supportsLegacy) legacy.onMessage(event => { if (!shellReady) return handler(event); });
+            if (!supportsShell) return;
+            try {
+                shell.on('rabbit-action', event => { if (shellReady) return handler({data: event.detail}); });
+                shell.on('rabbit-shell-ready', () => {
+                    if (shellReady) return;
+                    shellReady = true;
+                    try { legacy?.collapse?.(); } catch (_) {}
+                });
+                shell.customClassList?.add('dopa-grimroot-host');
+                shell.setAttribute('rabbit-bind', 'ready');
+            } catch (_) { /* legacy remains available */ }
+        },
+        postMessage: message => {
+            if (shellReady) shell.setAttribute('rabbit-result', JSON.stringify({sequence: ++sequence, message}));
+            else if (supportsLegacy) legacy.postMessage(message);
+        }
+    };
     let welcomeMemberId;
     const showSignupWelcome = async () => {
         const member = await currentMember.getMember();
@@ -89,6 +114,9 @@ $w.onReady(function () {
     };
     const checkSignupWelcome = () => showSignupWelcome().catch(() => {});
     authentication.onLogin?.(checkSignupWelcome);
+    authentication.onLogout?.(() => rabbitWidget.postMessage({
+        type: 'RABBIT_WIDGET_RESULT', action: 'dashboard', ok: false, error: 'MEMBER_LOGIN_REQUIRED'
+    }));
     rabbitWidget.onMessage(async event => {
         const data = event.data || {};
         if (data.type !== 'rabbit-hole-action') return;
@@ -101,7 +129,7 @@ $w.onReady(function () {
                 return;
             }
             if (data.action === 'sign-in') {
-                if (!authentication.loggedIn()) await authentication.promptLogin();
+                if (!(await authentication.loggedIn())) await authentication.promptLogin();
                 rabbitWidget.postMessage({
                     type: 'RABBIT_WIDGET_RESULT', action: 'dashboard', ok: true,
                     payload: await getMyRabbitDashboard()
