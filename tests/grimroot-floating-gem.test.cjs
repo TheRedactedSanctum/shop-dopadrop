@@ -85,4 +85,5 @@ test('native launcher wrappers are elevated without transparent interception and
  assert.match(css,/\[data-testid="custom-element"\]:has\(grimroot-floating-gem\)\{pointer-events:none!important;overflow:visible!important\}/);
  assert.match(shell,/:host\{[^}]*pointer-events:none\}/);assert.match(shell,/\.gem\{pointer-events:auto\}/);
  assert.match(css,/\.dopa-grimroot-panel,\.wixui-dopa-grimroot-panel\)\{position:fixed!important;[^}]*width:min\(360px,calc\(100vw - 24px\)\)!important/);
+ assert.match(css,/div:has\(>wix-iframe iframe\[src\*="theredactedsanctum\.github\.io\/shop-dopadrop\/rabbit-widget\.html"\]\[src\*="shell=1"\]\)\{position:fixed!important/);
 });
