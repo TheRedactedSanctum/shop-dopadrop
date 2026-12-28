@@ -13,7 +13,7 @@ async function getId() {
     } catch (_) { return null; }
 }
 
-// Call from the actual UW-13 Wix page onReady after assigning #forgottenChronicleEmbed.
+// Call from the actual UW-13 Wix page onReady after assigning #html1.
 // The iframe's own event handler is the only bridge; no client member identity is accepted.
 export function bindChronicleReader(frame) {
     let epoch = 0;
