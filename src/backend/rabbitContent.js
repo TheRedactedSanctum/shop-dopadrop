@@ -59,7 +59,7 @@ placeStatic('/accessibility-statement', 'adventure', 'assistance footer');
 placeStatic('/rabbit-hole-forest', 'adventure', 'forest path');
 placeStatic('/rabbit-hole-daily', 'adventure', 'daily chronicle');
 placeStatic('/blog', 'adventure', 'brain dump archive');
-placeStatic('/gift-card', 'adventure', 'gift card artwork');
+placeStatic('/grimroot-gift-card-trail', 'adventure', 'gift card artwork (no purchase)');
 placeStatic('/accessibility-statement', 'adventure', 'accessibility promise');
 placeStatic('/rabbit-hole-forest', 'adventure', 'Tanglebright threshold');
 
