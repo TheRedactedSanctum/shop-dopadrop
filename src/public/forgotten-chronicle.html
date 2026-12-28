@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Forgotten Chronicle</title>
+<style>
+:root{color-scheme:dark;--ink:#f4ead1;--gold:#f7c574;--moss:#c7dd8f;--paper:#24221c;--border:#82704e}
+*{box-sizing:border-box}body{margin:0;background:#11150f;color:var(--ink);font:1.065rem/1.7 Georgia,serif}
+main{margin:auto;max-width:850px;padding:clamp(18px,4vw,45px)}header{border-bottom:1px solid var(--border);padding-bottom:20px}
+.eyebrow{font:700 .8rem/1.4 system-ui,sans-serif;color:var(--moss);letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.15;margin:.5rem 0;color:var(--gold)}h2,h3{line-height:1.3;color:var(--gold)}
+.panel{padding:clamp(16px,4vw,32px);margin:20px 0;border:1px solid var(--border);border-radius:12px;background:var(--paper)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}button{min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--gold);border-radius:6px;background:#1d2819;color:var(--ink);font:600 .95rem system-ui,sans-serif;text-align:left;cursor:pointer}button:hover{background:#2f4028}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.5;cursor:default}button[aria-current="page"]{background:var(--gold);color:#17130c}
+.contents{display:grid;gap:8px;padding-left:0;list-style:none}.contents button{width:100%}.label{font:600 .85rem system-ui,sans-serif;color:var(--moss)}.fine{font-size:.87rem;color:#d5c2a2}article p{max-width:72ch}article+article{border-top:1px solid var(--border);padding-top:12px}footer{border-top:1px solid var(--border);padding:10px 0}#status{min-height:2.5rem}h2[tabindex="-1"]:focus{outline:none}
+</style></head>
+<body><main><header><p class="eyebrow">The Unwritten Wilds · The Grimroot Trials</p><h1>The Forgotten Chronicle</h1><p id="status" role="status" aria-live="polite">The Chronicle opens after your first prestige.</p></header>
+<div id="reader" class="panel" aria-busy="false"></div>
+<nav aria-label="Journey controls"><button id="map" type="button">Return to map</button></nav><footer><span id="edition" class="fine"></span></footer>
+</main><script>
+'use strict';
+const box=document.getElementById('reader'),status=document.getElementById('status'),edition=document.getElementById('edition');
+let seq=0, pending=0, selected={kind:'cover'}, currentContent=[];
+function text(tag,value,cls){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=value;return e}
+function action(label,fn){const b=text('button',label);b.type='button';b.addEventListener('click',fn);return b}
+function send(type,extra={}){if(parent!==window)parent.postMessage({type,...extra},'*')}
+function clear(message){box.replaceChildren();edition.textContent='';currentContent=[];status.textContent=message||'Checking your Chronicle access…';box.setAttribute('aria-busy','true')}
+function request(kind,chapterId){selected={kind,...(chapterId?{chapterId}:{})};clear();pending=++seq;send('CHRONICLE_READ',{seq:pending,...selected});const submitted=pending;setTimeout(()=>{if(pending===submitted){pending=0;renderClosed({message:'The Chronicle is unavailable at the moment. Your saved progress is unchanged.',actions:[]})}},10000);if(parent===window){pending=0;renderClosed({message:'Open the Chronicle from your Shop-DopaDrop member journey.',actions:[]})}}
+function renderClosed(data){box.replaceChildren(text('h2','The cover is closed'),text('p',data.message||'The Forgotten Chronicle opens after your first prestige.'));status.textContent=data.message||'The cover is closed.';edition.textContent='';currentContent=[];box.setAttribute('aria-busy','false');const choices=document.createElement('nav');choices.setAttribute('aria-label','Access options');(data.actions||[]).forEach(item=>{if(item.id==='sign-in')choices.append(action(item.label,()=>send('CHRONICLE_SIGN_IN')));if(item.id==='journey')choices.append(action(item.label,()=>send('CHRONICLE_JOURNEY')))});box.append(choices)}
+function showHeading(title){const h=text('h2',title);h.tabIndex=-1;box.append(h);return h}
+function navigation(){const nav=document.createElement('nav');nav.setAttribute('aria-label','Chronicle contents and archives');nav.append(action('Contents',()=>request('cover')),action('Secret leaves',()=>request('secrets')),action('My endings',()=>request('endings')));box.append(nav)}
+function render(data){if(!data||data.unlocked!==true){renderClosed(data||{});return}box.replaceChildren();box.setAttribute('aria-busy','false');edition.textContent='Chronicle edition '+data.edition;currentContent=Array.isArray(data.contents)?data.contents:[];status.textContent='The Chronicle is yours to read.';navigation();
+ if(data.chapter){const c=data.chapter;const h=showHeading(c.title);const article=document.createElement('article');c.paragraphs.forEach(p=>article.append(text('p',p)));box.append(article);const i=currentContent.findIndex(x=>x.id===c.id);const nav=document.createElement('nav');nav.setAttribute('aria-label','Chapter navigation');const prev=action('Previous chapter',()=>request('chapter',currentContent[i-1].id));prev.disabled=i<=0;const next=action('Next chapter',()=>request('chapter',currentContent[i+1].id));next.disabled=i<0||i>=currentContent.length-1;nav.append(prev,next);box.append(nav);h.focus({preventScroll:true});return}
+ if(data.endings){const h=showHeading('My endings');data.endings.forEach(item=>{const a=document.createElement('article');a.append(text('h3',item.title),text('p',item.experienced?'Experienced in your journeys':'Another possible ending','label'),text('p',item.text));box.append(a)});h.focus({preventScroll:true});return}
+ if(data.secrets){const h=showHeading('Secret leaves');data.secrets.forEach(item=>{const a=document.createElement('article');a.append(text('h3',item.title),text('p',item.collected?'Collected':'Uncollected','label'));if(item.collected&&typeof item.text==='string')a.append(text('p',item.text));box.append(a)});h.focus({preventScroll:true});return}
+ showHeading('Contents');const list=document.createElement('ol');list.className='contents';currentContent.forEach(item=>{const li=document.createElement('li');li.append(action(item.title,()=>request('chapter',item.id)));list.append(li)});box.append(list)}
+window.addEventListener('message',event=>{if(event.source!==parent||parent===window)return;const d=event.data;if(d?.type==='CHRONICLE_CLEAR'){selected={kind:'cover'};request('cover');return}if(d?.type!=='CHRONICLE_RESULT'||d.seq!==pending)return;pending=0;render(d.payload)});
+document.getElementById('map').addEventListener('click',()=>send('CHRONICLE_MAP'));
+function refresh(){if(document.visibilityState==='visible')request(selected.kind,selected.chapterId)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){pending=0;clear('Resume to recheck access.')}else refresh()});
+window.addEventListener('pageshow',refresh);
+window.addEventListener('focus',()=>{if(!pending)refresh()});
+window.addEventListener('pagehide',()=>{pending=0;clear('Resume to recheck access.')});
+request('cover');
+</script></body></html>
