@@ -144,6 +144,8 @@ form[aria-label="Contact us"] input:focus-visible, form[aria-label="Contact us"]
    Preserve the checked whitespace and no absolute offsets or overlays. */
 .dopa-discovery-decoy{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;box-sizing:border-box;border:2px solid #c8c52e!important;border-radius:24%!important;background-color:transparent!important;background-image:var(--rabbit-decoy-art)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;animation:none!important;pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important;user-select:none!important;transition:filter 100ms ease,border-color 100ms ease;}
 .dopa-discovery-decoy img{opacity:0!important;pointer-events:none!important;-webkit-user-drag:none!important}
+/* Native Button semantics without visible generic text; original pictures remain the button art. */
+.dopa-discovery-decoy .button__label,.dopa-discovery-decoy .wixui-button__label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .dopa-discovery-decoy:active,.dopa-discovery-decoy.dopa-gem-pressed{filter:brightness(1.35)!important;border-color:#fff200!important}
 .dopa-discovery-decoy:focus-visible,.dopa-discovery-decoy:focus-within{outline:2px solid #00e5ff!important;outline-offset:2px!important}
 @media(prefers-reduced-motion:reduce){.dopa-discovery-decoy{transition:none!important}}
