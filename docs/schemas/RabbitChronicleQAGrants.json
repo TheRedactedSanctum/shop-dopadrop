@@ -1,0 +1,23 @@
+{
+  "collectionId": "RabbitChronicleQAGrants",
+  "displayName": "Rabbit Chronicle QA Grants",
+  "permissions": {
+    "read": "PRIVILEGED",
+    "insert": "PRIVILEGED",
+    "update": "PRIVILEGED",
+    "remove": "PRIVILEGED"
+  },
+  "fields": {
+    "memberId": "text",
+    "loginEmail": "text",
+    "schemaVersion": "number",
+    "scope": "text",
+    "status": "text",
+    "issuer": "text",
+    "verifiedAccount": "boolean",
+    "previewPrestigeLevel": "number",
+    "authorizedAt": "datetime",
+    "expiresAt": "datetime",
+    "reason": "text"
+  }
+}
