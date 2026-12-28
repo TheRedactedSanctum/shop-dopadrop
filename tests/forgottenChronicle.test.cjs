@@ -176,3 +176,5 @@ test('temporary flagged QA grant covers only exact authenticated member, expires
     assert.equal(calls,2);
     denied(coreView(null,'other',{kind:'chapter',chapterId:'opening'},{},date,content,grant,member));
 });
+
+test('actual Wix page binds the designated embedded reader, not public content',()=>{const source=load('src/pages/Forgotten Chronicle.acapn.js');assert.match(source,/public\/forgottenChroniclePage/);assert.match(source,/bindChronicleReader\(\$w\('#html1'\)\)/);assert.doesNotMatch(source,/wixData|prestigeCount|reward/);});
