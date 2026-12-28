@@ -85,7 +85,7 @@ $w.onReady(function () {
     const restoreLegacy = () => { if (supportsLegacy) try { legacy.expand?.(); legacy.show?.(); } catch (_) {} };
     const postLegacy = message => { if (supportsLegacy) legacy.postMessage(message); };
     const clearResult = () => { if (supportsShell) try { shell.setAttribute('rabbit-result', ''); } catch (_) {} };
-    const setStatus = value => { if (supportsShell) try { shell.setAttribute('rabbit-status', value); } catch (_) {} };
+    const setStatus = value => { if (supportsShell) console.info('[Grimroot bridge]', value); };
     const postShell = message => {
         if (!shellReady || !shellOpen) return;
         if (message.type === 'RABBIT_WIDGET_RESULT' && message.action === 'dashboard') {
