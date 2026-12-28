@@ -2,6 +2,7 @@ import { HUNT_ROUTE, TOTAL_BUTTONS } from './rabbitContent.js';
 import { requiresGuardian, unlockedButtonLimit, nextHuntStage } from './rabbitProgression.js';
 import { normaliseRabbitDetails } from './rabbitState.js';
 import { prestigeAvailability } from './rabbitFinale.js';
+import { subsequentRunAvailability } from './rabbitPrestigeCycles.js';
 
 export function normaliseState(item = {}) {
     const foundIds = [...new Set((item.foundIds || []).map(Number).filter(id => Number.isInteger(id) && id >= 1 && id <= TOTAL_BUTTONS))].sort((a, b) => a - b);
@@ -59,7 +60,9 @@ export function publicState(item) {
         runEndingDraft: state.runEndingDraft || null,
         runEnding: state.runEndingConfirmed === true ? state.runEnding : null,
         runEndingConfirmed: state.runEndingConfirmed === true,
-        prestigeAvailability: state.caveUnlocked ? prestigeAvailability(state) : {ok:false,reason:'MAIN_QUEST_INCOMPLETE'},
+        prestigeAvailability: state.caveUnlocked ? (state.prestigeCount>0?subsequentRunAvailability(state):prestigeAvailability(state)) : {ok:false,reason:'MAIN_QUEST_INCOMPLETE'},
+        terminalAvailability: state.prestigeCount===10?subsequentRunAvailability(state,new Date(),true):{ok:false,reason:'TERMINAL_RUN_REQUIRED'},
+        terminalRewardStatus: state.terminalRewardStatus||'unclaimed',
         unlockedButtonLimit: unlockedButtonLimit(state),
         guardianRequired: blocked,
         nextButtonId: !prestigePending && !blocked && nextId <= TOTAL_BUTTONS ? nextId : null,

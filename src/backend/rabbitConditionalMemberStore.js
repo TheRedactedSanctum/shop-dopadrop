@@ -15,7 +15,7 @@ function proof(row,memberId) {
     const updated=dateValue(row._updatedDate);
     if(fence===null && (!updated||!Number.isFinite(updated.getTime())))throw new Error('STATE_LEGACY_VERSION_UNVERIFIED');
     return {exists:true,memberId,version,fence,runId,updated,rawVersion:row.version,rawMemberId:row.memberId,
-        commitState:row.prestigeCommitState??null};
+        commitState:row.prestigeCommitState??null,count:row.prestigeCount??0,history:JSON.stringify(row.prestigeRunHistory??[])};
 }
 function attach(row,expected) {
     const state=normaliseState(row);
@@ -53,7 +53,7 @@ export function createConditionalMemberStore({read,insert,update,fresh,makeId,cl
         if(row===null||row===undefined){
             const state=fresh(memberId);
             return attach({...state,_id:memberId,memberId,runId:mint(),version:1},
-                {exists:false,memberId,version:1,fence:null,runId:null,commitState:null});
+                {exists:false,memberId,version:1,fence:null,runId:null,commitState:null,count:0,history:'[]'});
         }
         const expected=proof(row,memberId);
         // Legacy progress remains intact; run is assigned server-side only when its first durable CAS succeeds.
@@ -68,7 +68,11 @@ export function createConditionalMemberStore({read,insert,update,fresh,makeId,cl
         const expected=assertLoaded(state);
         if(expected.commitState==='prepared'&&mode!=='release')throw new Error('PRESTIGE_RECONCILIATION_REQUIRED');
         if(mode==='ordinary'&&expected.runId!==null&&state.runId!==expected.runId)throw new Error('STATE_RUN_MISMATCH');
-        if(mode==='ordinary'&&(state.prestigeCommitState??null)!==expected.commitState)throw new Error('PRESTIGE_PROOF_INVALID');
+        if(mode==='ordinary'&&((state.prestigeCommitState??null)!==expected.commitState||(state.prestigeCount??0)!==expected.count||JSON.stringify(state.prestigeRunHistory??[])!==expected.history))throw new Error('PRESTIGE_PROOF_INVALID');
+        if(mode==='subsequent_replay'&&(!expected.exists||!expected.fence||expected.commitState!=='committed'||state.prestigeCommitState!=='committed'||
+            state.runId===expected.runId||state.prestigeCount!==expected.count+1||state.prestigeCount>10||state.prestigeReceiptId!==expected.memberId||
+            !Array.isArray(state.prestigeRunHistory)||state.prestigeRunHistory.length!==state.prestigeCount||
+            JSON.stringify(state.prestigeRunHistory.slice(0,-1))!==expected.history))throw new Error('PRESTIGE_PROOF_INVALID');
         if(mode==='replay'&&(!expected.exists||!expected.fence||!expected.runId||state.runId===expected.runId||
             state.prestigeCommitState!=='prepared'||state.prestigeCount!==1||state.prestigeReceiptId!==expected.memberId))
             throw new Error('PRESTIGE_PROOF_INVALID');
@@ -102,6 +106,11 @@ export function createConditionalMemberStore({read,insert,update,fresh,makeId,cl
             const meta=assertLoaded(next);
             if(meta.version!==expectedVersion||meta.runId!==expectedRunId)throw new Error('PRESTIGE_STALE_RUN');
             return write(next,'replay');
+        },
+        async compareAndSaveSubsequentReplay({expectedVersion,expectedRunId,next}){
+            const meta=assertLoaded(next);
+            if(meta.version!==expectedVersion||meta.runId!==expectedRunId)throw new Error('PRESTIGE_STALE_RUN');
+            return write(next,'subsequent_replay');
         },
         async releaseCommittedReplay({memberId,receipt}){
             const state=await load(memberId);

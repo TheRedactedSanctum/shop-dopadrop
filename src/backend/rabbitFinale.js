@@ -98,6 +98,8 @@ export function planFirstEntitlementPrestige(state, request = {}) {
     const next = {
         ...state, runId:request.successorRunId, prestigeCount:1, prestigeReceiptId:memberId,
         lifetimeRewardMode:'PRESTIGE', relinquishedInitialPoints:PRESTIGE_COST, prestigeCommitState:'prepared',
+        prestigeRunHistory:[{cycle:1,completedRunId:state.runId,successorRunId:request.successorRunId,ending:state.runEnding,
+            endingConfirmedAt:receipt.firstEndingConfirmedAt,prestigeAt:receipt.firstPrestigeCompletedAt}],
         foundIds:[], foundCount:0, caveUnlocked:false, caveEntered:false,
         forestState:{ bonds:{}, fragments:[], encounters:[], completedDays:[], tavern:retainedTavern },
         lootgremState:{node:'welcome',claimAuthorized:false}, rewardStatus:'not_eligible',

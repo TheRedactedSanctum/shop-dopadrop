@@ -43,7 +43,8 @@
     "runEnding": "text",
     "runEndingConfirmed": "boolean",
     "runEndingConfirmedAt": "datetime",
-    "prestigeCommitState": "text"
+    "prestigeCommitState": "text",
+    "prestigeRunHistory": "array"
   },
   "indexes": [
     "memberId"

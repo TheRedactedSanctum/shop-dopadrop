@@ -1,6 +1,6 @@
 import { authentication } from 'wix-members-frontend';
 import wixLocationFrontend from 'wix-location-frontend';
-import { enterCave, chooseLootgrem, claimReward, claimCheckoutCode, claimPrestige, chooseFinaleLoyaltyPath, chooseFinaleEnding, confirmFinaleEnding, getCaveLore, getJourneyStage, advanceJourney, forestEncounter, solveCharacterRiddle } from 'backend/rabbitHole.web';
+import { enterCave, chooseLootgrem, claimReward, claimCheckoutCode, claimPrestige, claimTerminalBonus, chooseFinaleLoyaltyPath, chooseFinaleEnding, confirmFinaleEnding, getCaveLore, getJourneyStage, advanceJourney, forestEncounter, solveCharacterRiddle } from 'backend/rabbitHole.web';
 import { bindRabbitQuestionView } from 'public/rabbitQuestionBridge';
 import { caveSnapshot } from 'public/rabbitCaveView';
 
@@ -23,7 +23,7 @@ $w.onReady(function () {
             meta: ['THE ALCHEMIST’S VAULT', 'NO REWARD CLAIMED'],
             status: status || { kind: 'ready', message: 'The offer waits while we talk.' }
         } : caveSnapshot(state, dialogue, status);
-        if (!loreView && snapshot.status.kind === 'ready' && !state.lootgrem?.claimAuthorized) {
+        if (!loreView && snapshot.status.kind === 'ready' && !state.lootgrem?.claimAuthorized && state.lootgrem?.node!=='reward') {
             snapshot.choices.push(
                 { id: 'story-riddle', label: 'Ask me your riddle', action: 'dialogue' },
                 { id: 'story-fact', label: 'One beautifully odd thing before the offer', action: 'dialogue' },
@@ -115,6 +115,8 @@ $w.onReady(function () {
             if (action.choiceId === 'loyalty_take' || action.choiceId === 'loyalty_prestige')
                 return { state: await chooseFinaleLoyaltyPath(action.choiceId === 'loyalty_take' ? 'take_points' : 'prestige') };
             if (action.choiceId === 'change_loyalty_path') return { state: await chooseLootgrem(currentNode, 'claim') };
+            if(action.choiceId==='confirm_next_prestige')return {claim:await claimPrestige({runId:state.runId,expectedVersion:state.runRevision})};
+            if(action.choiceId==='claim_terminal_bonus')return {claim:await claimTerminalBonus({runId:state.runId,expectedVersion:state.runRevision}),terminal:true};
             if (action.choiceId === 'confirm_reward') {
                 const result = state.rewardChoice === 'checkout_code' ? await claimCheckoutCode() :
                     state.rewardLoyaltyBranch === 'prestige' ? await claimPrestige({runId:state.runId,expectedVersion:state.runRevision}) : await claimReward();
@@ -134,7 +136,7 @@ $w.onReady(function () {
                     return render({kind:'completed',message:'Your replay has begun. No existing loyalty points were removed.'});
                 }
                 if (result.claim.status === 'awarded') {
-                    state.rewardStatus = 'awarded';
+                    if(result.terminal)state.terminalRewardStatus='awarded';else state.rewardStatus = 'awarded';
                     return render({ kind: 'completed', message: `${result.claim.points} loyalty points recorded.` });
                 }
                 if(result.claim.status==='code_issued'&&result.claim.code){state.rewardStatus='code_issued';return render({kind:'completed',message:`Your checkout code is ${result.claim.code}.`});}

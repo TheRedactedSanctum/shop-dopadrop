@@ -12,18 +12,19 @@ const ledger = require('../src/backend/rabbitClaimLedger.js');
 const challenge = require('../src/backend/rabbitChallenge.js');
 const { caveSnapshot } = require('../src/public/rabbitCaveView.js');
 const { buildQuestionView } = require('../src/public/rabbitQuestionView.js');
-function moduleInVm(path, bindings, enableFakeRewards = false, conditional = false, prestige = false) {
+function moduleInVm(path, bindings, enableFakeRewards = false, conditional = false, prestige = false, terminal = false) {
     let source = read(path);
     if(enableFakeRewards) source=source.replace('const REWARD_ISSUANCE_ENABLED = false','const REWARD_ISSUANCE_ENABLED = true');
     if(conditional) source=source.replace('const CONDITIONAL_STATE_WRITES_ENABLED = false','const CONDITIONAL_STATE_WRITES_ENABLED = true');
     if(prestige) source=source.replace('const PRESTIGE_REPLAY_ENABLED = false','const PRESTIGE_REPLAY_ENABLED = true');
+    if(terminal) source=source.replace('const TERMINAL_REWARD_ENABLED = false','const TERMINAL_REWARD_ENABLED = true');
     const names = [...source.matchAll(/export (?:async )?(?:function|const) (\w+)/g)].map(m => m[1]);
     const context = vm.createContext({ ...bindings, console });
     vm.runInContext(source.replace(/^import[\s\S]*?;\r?\n/gm, '').replace(/export /g, '') + `\n;globalThis.api = {${names.join(',')}};`, context);
     return context.api;
 }
-const core = moduleInVm('src/backend/rabbitCore.js', { ...content, ...details, ...require('../src/backend/rabbitProgression.js'), ...require('../src/backend/rabbitFinale.js') });
-function backend(initial = {}, { enableFakeRewards = false, conditional = false, prestige = false, earn } = {}) {
+const core = moduleInVm('src/backend/rabbitCore.js', { ...content, ...details, ...require('../src/backend/rabbitProgression.js'), ...require('../src/backend/rabbitFinale.js'), ...require('../src/backend/rabbitPrestigeCycles.js') });
+function backend(initial = {}, { enableFakeRewards = false, conditional = false, prestige = false, terminal = false, earn } = {}) {
     const records = new Map(Object.entries(initial));
     let writes = 0, providerCalls = 0, now = Date.parse('2026-10-30T00:00:00Z');
     const clone = x => JSON.parse(JSON.stringify(x));
@@ -39,6 +40,7 @@ function backend(initial = {}, { enableFakeRewards = false, conditional = false,
         ...content, ...core, ...reward, ...ledger, ...challenge, ...journey,
         ...require('../src/backend/rabbitFinale.js'), ...require('../src/backend/rabbitConditionalMemberStore.js'),
         ...require('../src/backend/rabbitEnding.js'), ...require('../src/backend/rabbitFinaleLedger.js'), ...require('../src/backend/rabbitWixPrestigeCommit.js'),
+        ...require('../src/backend/rabbitPrestigeCycles.js'), ...require('../src/backend/rabbitChronicle.js'), ...require('../src/backend/rabbitTerminalBonus.js'),
         Date: class extends Date { constructor(...a) { super(...(a.length ? a : [now])); } },
         webMethod: (_, fn) => fn, Permissions: { SiteMember: 'member' },
         currentMember: { getMember: async () => ({ _id: 'offline-test-member' }) },
@@ -77,7 +79,7 @@ function backend(initial = {}, { enableFakeRewards = false, conditional = false,
         },
         elevate: fn => fn, sdkAuth:{elevate:fn=>fn}, sdkItems:{update:sdkUpdate}, randomBytes: crypto.randomBytes,
         recordDopaActivity: async () => {}, rabbitActivityFacts: () => ({}), GUARDIAN_VOICES: {}
-    }, enableFakeRewards, conditional, prestige);
+    }, enableFakeRewards, conditional, prestige, terminal);
     return { api, records, counts: () => ({ writes, providerCalls }), advance: (ms=6000) => { now += ms; } };
 }
 const eligible = (extra = {}) => ({
@@ -397,4 +399,73 @@ test('actual cave endpoints migrate legacy run, confirm narrative, reserve first
  assert.equal(require('../src/backend/rabbitChronicle.js').isCommittedChronicleReceipt(receipt,'offline-test-member',new Date()),true);
  assert.equal(b.counts().providerCalls,0);
  await assert.rejects(b.api.claimPrestige({runId:run,expectedVersion:s.runRevision}));
+});
+
+test('conditional mode persists every real discovery challenge and guardian across 50 synthetic marks',async()=>{
+ const b=backend({}, {conditional:true,prestige:true});
+ for(let id=1;id<=50;id++){
+   b.advance();
+   const before=await b.api.getHuntState();
+   assert.equal(before.nextButtonId,id);
+   const issued=await b.api.beginButtonChallenge(id,content.HUNT_ROUTE[id-1]);
+   b.advance();
+   const found=await b.api.findButton(id,content.HUNT_ROUTE[id-1],issued.token);
+   assert.equal(found.found,id);
+   await assert.rejects(()=>b.api.findButton(id,content.HUNT_ROUTE[id-1],issued.token));
+   const guardians={20:['mothkeeper','wait'],30:['rootwhisper','protect'],40:['grumblebark','listen']};
+   if(guardians[id])await b.api.forestEncounter(...guardians[id],{});
+ }
+ const saved=await b.api.getHuntState();assert.equal(saved.found,50);assert.ok(saved.runId);
+ assert.equal((await b.api.getJourneyStage('cave')).phase,'tavern-required');
+ await b.api.advanceJourney('tavern','rest');await b.api.advanceJourney('cave','catacombs');
+ await b.api.forestEncounter('tanglebright','approach',{});
+ const cave=await b.api.enterCave();assert.equal(cave.caveUnlocked,true);assert.equal(cave.runId,saved.runId);
+ assert.equal(b.counts().providerCalls,0);
+});
+
+test('actual backend completes 11 full 50-mark runs, 10 prestige transitions and one 250-point terminal bonus',async()=>{
+ let earned=[];
+ const b=backend({}, {conditional:true,prestige:true,terminal:true,enableFakeRewards:true,earn:async(account,options)=>{
+    earned.push({account,...options});return {transactionId:'SYNTHETIC-TERMINAL-TXN'};
+ }});
+ let previousRun=null,firstProof=null;
+ for(let cycle=0;cycle<=10;cycle++){
+   for(let id=1;id<=50;id++){
+      b.advance();
+      const before=await b.api.getHuntState();assert.equal(before.nextButtonId,id);
+      const issued=await b.api.beginButtonChallenge(id,content.HUNT_ROUTE[id-1]);b.advance();
+      const found=await b.api.findButton(id,content.HUNT_ROUTE[id-1],issued.token);assert.equal(found.found,id);
+      const guardians={20:['mothkeeper','wait'],30:['rootwhisper','protect'],40:['grumblebark','listen']};if(guardians[id])await b.api.forestEncounter(...guardians[id],{});
+   }
+   await b.api.advanceJourney('tavern','rest');await b.api.advanceJourney('cave','catacombs');await b.api.forestEncounter('tanglebright','approach',{});
+   let s=await b.api.enterCave();assert.equal(s.prestigeCount,cycle);assert.notEqual(s.runId,previousRun);previousRun=s.runId;
+   s=await b.api.chooseLootgrem('welcome','reward');
+   s=await b.api.chooseFinaleEnding({runId:s.runId,expectedVersion:s.runRevision,ending:'hearthkeeper'});
+   s=await b.api.confirmFinaleEnding({runId:s.runId,expectedVersion:s.runRevision,ending:'hearthkeeper'});
+   if(cycle===0){s=await b.api.chooseLootgrem('reward','claim');s=await b.api.chooseFinaleLoyaltyPath('prestige');}
+   else await assert.rejects(b.api.chooseLootgrem('reward','claim'),/INITIAL_REWARD_ALREADY_RESOLVED/);
+   if(cycle<10){
+      const req={runId:s.runId,expectedVersion:s.runRevision};
+      await assert.rejects(b.api.claimPrestige(req),/COOLDOWN/);
+      b.advance(24*60*60*1000);
+      const result=await b.api.claimPrestige(req);assert.equal(result.prestigeCount,cycle+1);assert.equal(result.points,0);
+      assert.equal((await b.api.getHuntState()).found,0);
+      assert.equal(earned.length,0);
+      const receipt=b.records.get('RabbitHuntPrestigeReceipts:offline-test-member');
+      if(cycle===0)firstProof=JSON.stringify(receipt);else assert.equal(JSON.stringify(receipt),firstProof);
+      assert.equal(b.records.get(key).prestigeRunHistory.length,cycle+1);
+   }else{
+      const req={runId:s.runId,expectedVersion:s.runRevision};await assert.rejects(b.api.claimPrestige(req),/LIMIT_REACHED/);
+      const outcomes=await Promise.allSettled([b.api.claimTerminalBonus(req),b.api.claimTerminalBonus(req)]);
+      assert.equal(outcomes.filter(x=>x.value?.alreadyAwarded===false).length,1);
+      assert.equal(earned.length,1);assert.equal(earned[0].amount,250);assert.equal(earned[0].idempotencyKey,'rabbit-hole-terminal:offline-test-member');
+      assert.equal((await b.api.claimTerminalBonus(req)).alreadyAwarded,true);
+      assert.equal((await b.api.enterCave()).terminalRewardStatus,'awarded');
+      assert.equal(b.records.get('RabbitHuntClaims:offline-test-member').status,'prestiged');
+      assert.equal(JSON.stringify(b.records.get('RabbitHuntPrestigeReceipts:offline-test-member')),firstProof);
+   }
+ }
+ assert.equal(b.records.get(key).foundCount,50);
+ assert.equal(b.records.get(key).prestigeRunHistory.length,10);
+ assert.equal(b.counts().providerCalls,1);
 });

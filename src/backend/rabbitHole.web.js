@@ -25,6 +25,9 @@ import { createConditionalMemberStore, wixSdkConditionalOptions } from './rabbit
 import { selectNarrativeEnding, confirmNarrativeEnding } from './rabbitEnding';
 import { resolveInitialFinale } from './rabbitFinaleLedger';
 import { createWixPrestigeCommit } from './rabbitWixPrestigeCommit';
+import { readChronicleReceipt } from './rabbitChronicle';
+import { planSubsequentPrestige, assertTerminalBonus, assertInitialPrestigeLedger, TERMINAL_BONUS_POINTS } from './rabbitPrestigeCycles';
+import { createWixTerminalBonus, readTerminalBonus, terminalPublicStatus, resolveTerminalBonus } from './rabbitTerminalBonus';
 import {
     existingClaimResult, issueReservedPoints, lifetimeClaimantCount, loadRewardClaim,
     reserveRewardClaim
@@ -39,6 +42,7 @@ const REWARD_ISSUANCE_ENABLED = false;
 const PRESTIGE_REPLAY_ENABLED = false;
 // All state writers switch together after Wix sandbox proves the conditional update contract.
 const CONDITIONAL_STATE_WRITES_ENABLED = false;
+const TERMINAL_REWARD_ENABLED = false;
 function serverId(){ return randomBytes(24).toString('hex'); }
 const conditionalUpdate=(collection,item,options)=>sdkAuth.elevate(sdkItems.update)(collection,item,wixSdkConditionalOptions(options));
 
@@ -98,7 +102,10 @@ async function rewardState(state) {
     if (!claim) return state;
     // The initial entitlement is closed for a lifetime after true prestige. Do not
     // let an old terminal claim overwrite the new run's discovery state.
-    if(claim.status==='prestiged'&&state.lifetimeRewardMode==='PRESTIGE')return state;
+    if(claim.status==='prestiged'&&state.lifetimeRewardMode==='PRESTIGE'){
+        if(state.prestigeCount===10&&state.caveUnlocked) return {...state,terminalRewardStatus:terminalPublicStatus(await readTerminalBonus(wixData,state.memberId))};
+        return state;
+    }
     return {
         ...state,
         rewardStatus: claim.status === 'pending' ? 'reconciliation_required' : claim.status,
@@ -222,6 +229,8 @@ export const enterCave = webMethod(Permissions.SiteMember, async () => {
         dialogue: LOOTGREM_DIALOGUE[state.lootgremState.node],
         ...publicState(await rewardState(state)),
         rewardIssuanceEnabled: REWARD_ISSUANCE_ENABLED,
+        prestigeReplayEnabled: PRESTIGE_REPLAY_ENABLED&&CONDITIONAL_STATE_WRITES_ENABLED,
+        terminalRewardEnabled: TERMINAL_REWARD_ENABLED&&REWARD_ISSUANCE_ENABLED&&PRESTIGE_REPLAY_ENABLED&&CONDITIONAL_STATE_WRITES_ENABLED,
         endingSelectionEnabled: CONDITIONAL_STATE_WRITES_ENABLED,
         claimantCount: await readClaimantCount()
     };
@@ -269,6 +278,18 @@ export const chooseFinaleLoyaltyPath = webMethod(Permissions.SiteMember, async (
 
 export const claimPrestige = webMethod(Permissions.SiteMember, async (request={}) => {
     const state = await rewardState(await load(await memberId()));
+    if(state.prestigeCount>0){
+        if(!PRESTIGE_REPLAY_ENABLED||!CONDITIONAL_STATE_WRITES_ENABLED)return {status:'disabled',points:0};
+        conditionalStore.assertLoaded(state);
+        const receipt=await readChronicleReceipt(wixData,state.memberId);
+        assertInitialPrestigeLedger(await loadRewardClaim(wixData,state.memberId),receipt,state.memberId);
+        const plan=planSubsequentPrestige(state,receipt,{runId:request.runId,expectedVersion:request.expectedVersion,now:new Date(),successorRunId:serverId()});
+        const saved=await conditionalStore.compareAndSaveSubsequentReplay({expectedVersion:state.version,expectedRunId:state.runId,next:plan.next});
+        if(saved.prestigeCount!==plan.next.prestigeCount||saved.runId!==plan.next.runId||saved.foundCount!==0||
+           saved.loyaltyPoints!==state.loyaltyPoints||JSON.stringify(saved.prestigeRunHistory)!==JSON.stringify(plan.next.prestigeRunHistory))
+            throw Error('PRESTIGE_RECONCILIATION_REQUIRED');
+        return {status:'prestiged',points:0,prestigeCount:saved.prestigeCount,nextRoute:'/rabbit-hole-forest'};
+    }
     assertFinaleChoice(state, 'prestige');
     const availability = prestigeAvailability(state);
     if (!availability.ok) return { status: 'blocked', reason: availability.reason, availableAt: availability.availableAt || null, points:0 };
@@ -283,6 +304,25 @@ export const claimPrestige = webMethod(Permissions.SiteMember, async (request={}
     const outcome=await resolveInitialFinale({member:state,choice:'prestige',now:new Date(),successorRunId},adapter);
     // Never expose receipt, run fence, manuscript or a private ledger record.
     return {status:outcome.status,points:0,prestigeCount:1,nextRoute:'/rabbit-hole-forest'};
+});
+
+// Terminal reward is separate, once-only after the eleventh completed run.
+export const claimTerminalBonus=webMethod(Permissions.SiteMember,async(request={})=>{
+    if(!TERMINAL_REWARD_ENABLED||!REWARD_ISSUANCE_ENABLED||!CONDITIONAL_STATE_WRITES_ENABLED||!PRESTIGE_REPLAY_ENABLED)
+        return {status:'disabled',points:0};
+    const state=await rewardState(await load(await memberId()));
+    conditionalStore.assertLoaded(state);
+    const receipt=await readChronicleReceipt(wixData,state.memberId);
+    assertInitialPrestigeLedger(await loadRewardClaim(wixData,state.memberId),receipt,state.memberId);
+    assertTerminalBonus(state,receipt,{runId:request.runId,expectedVersion:request.expectedVersion},new Date());
+    const adapter=createWixTerminalBonus({data:wixData,sdkUpdate:conditionalUpdate,earnPoints:async({amount,idempotencyKey})=>{
+        if(amount!==TERMINAL_BONUS_POINTS)throw Error('TERMINAL_AMOUNT_INVALID');
+        const loyalty=await accounts.getCurrentMemberAccount(),accountId=loyalty?.account?._id||loyalty?.account?.id;
+        if(!accountId)throw Error('LOYALTY_ACCOUNT_REQUIRED');
+        return elevate(accounts.earnPoints)(accountId,{amount,description:'THE GRIMROOT TRIALS — final prestige treasure',
+            appId:GRIMROOT_LOYALTY_APP_ID,idempotencyKey});
+    }});
+    return resolveTerminalBonus({state,receipt,request:{runId:request.runId,expectedVersion:request.expectedVersion},now:new Date()},adapter);
 });
 
 export const getForestContent = webMethod(Permissions.SiteMember, async (request = {}) => {

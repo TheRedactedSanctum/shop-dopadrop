@@ -43,9 +43,28 @@ export function caveSnapshot(state = {}, dialogue, status) {
             choices:[...(state.runEndingDraft?[{id:'confirm_ending',label:'Confirm this story ending',action:'dialogue'}]:[]),...endings],
             status:status||{kind:'ready',message:state.runEndingDraft?'Your story ending choice is saved but not final.':'No story ending has been confirmed.'}};
     }
-    if(state.prestigeCount>0&&state.lootgrem?.node==='reward')return {...base,progress:{current:3,total:3},
-        question:'The next chapter is recorded.',hint:'Your original 500-point entitlement was relinquished for prestige. It cannot be awarded again. Further prestige rounds and the final reward are a separate progression.',
-        choices:[],status:status||{kind:'locked',message:'No repeat initial reward will be issued.'}};
+    if(state.prestigeCount>0){
+        const cycle=state.prestigeCount, terminal=cycle===10;
+        if(state.lootgrem?.node!=='reward')return {...base,progress:{current:1,total:3},
+            question:'Tanglebright remembers your return.',hint:`Run ${cycle+1} of 11. Your original reward is already resolved; no repeat initial reward will be issued.`,
+            choices:[{id:'reward',label:'Return to the fire',action:'dialogue'}],status:status||{kind:'ready',message:'Your journey is saved.'}};
+        if(terminal){
+            const terminalStatus=state.terminalRewardStatus;
+            if(terminalStatus==='awarded'||terminalStatus==='reconciliation_required')return {...base,progress:{current:3,total:3},
+                question:terminalStatus==='awarded'?'Your final 250 loyalty points are recorded.':'Your final reward needs reconciliation.',
+                hint:terminalStatus==='awarded'?'Eleven completed runs. Ten prestige cycles. No further reward can be issued.':'Do not repeat an uncertain reward claim.',
+                choices:[],status:status||{kind:terminalStatus==='awarded'?'completed':'locked',message:terminalStatus}};
+            return {...base,progress:{current:3,total:3},question:'Eleven journeys. Ten prestiges. One final treasure.',
+                hint:'You have earned a once-only final bonus of 250 loyalty points (A$25). No existing points are removed.',
+                choices:state.terminalAvailability?.ok?[{id:'claim_terminal_bonus',label:state.terminalRewardEnabled===true?'Confirm final 250-point reward':'Check final reward availability (disabled)',action:'dialogue'}]:[],
+                status:status||{kind:state.terminalAvailability?.ok?'ready':'locked',message:state.terminalAvailability?.ok?'Your final reward has not been issued.':'Complete and confirm this final story ending first.'}};
+        }
+        const available=state.prestigeAvailability?.ok===true;
+        return {...base,progress:{current:2,total:3},question:`Prestige ${cycle+1} of 10?`,
+            hint:'Replay this journey again after the 24-hour cooldown. No points are deducted and no additional initial reward is issued.',
+            choices:[...(available?[{id:'confirm_next_prestige',label:state.prestigeReplayEnabled===true?'Confirm next prestige and replay':'Check next prestige availability (disabled)',action:'dialogue'}]:[]),{id:'postpone_reward',label:'Not now — save my journey',action:'dialogue'}],
+            status:status||{kind:available?'ready':'locked',message:available?'Your next replay is ready.':state.prestigeAvailability?.reason==='PRESTIGE_COOLDOWN'?'The 24-hour cooldown has not finished.':'Your ending and run history must be verified.'}};
+    }
     const selected = state.lootgrem?.claimAuthorized && ['loyalty_points', 'checkout_code'].includes(state.rewardChoice);
     const backChoices = [
         {id:'change_reward',label:'Choose a different reward',action:'dialogue'},
@@ -73,7 +92,7 @@ export function caveSnapshot(state = {}, dialogue, status) {
             question:replay?'Confirm prestige and replay?':state.rewardChoice==='loyalty_points'?'Confirm your 500-point reward?':'Confirm 50% off one order (max A$50)?',
             hint,
             choices:[
-                ...(!blocked?[{id:'confirm_reward',label:issuanceEnabled?'Confirm reward or replay':'Check availability (currently disabled)',action:'dialogue'}]:[]),
+                ...(!blocked?[{id:'confirm_reward',label:(replay?state.prestigeReplayEnabled===true:issuanceEnabled)?'Confirm reward or replay':'Check availability (currently disabled)',action:'dialogue'}]:[]),
                 ...(state.rewardChoice==='loyalty_points'?[{id:'change_loyalty_path',label:'Change my loyalty choice',action:'dialogue'}]:[]),...backChoices
             ],status:status||{kind:'ready',message:'No reward has been issued or relinquished.'}
         };
