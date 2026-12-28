@@ -27,6 +27,9 @@ test('drag clamped position only and persist on release; never move open dashboa
  f.send('RABBIT_NATIVE_DRAG_START');await Promise.resolve();await Promise.resolve();
  f.send('RABBIT_NATIVE_DRAG',{dx:-2000,dy:-2000});f.send('RABBIT_NATIVE_DRAG_END');assert.ok(f.classes.has('dopa-tracker-x0'));assert.ok(f.classes.has('dopa-tracker-y0'));
  assert.deepEqual([...f.storage.values()],['{"x":0,"y":0}']);
+ f.send('RABBIT_NATIVE_NUDGE',{dx:1,dy:0});assert.ok(f.classes.has('dopa-tracker-x1'));assert.deepEqual([...f.storage.values()],['{"x":1,"y":0}']);
+ f.send('RABBIT_NATIVE_NUDGE',{dx:-1,dy:0});assert.ok(f.classes.has('dopa-tracker-x0'));
+ f.send('RABBIT_NATIVE_NUDGE',{dx:1,dy:1});assert.ok(f.classes.has('dopa-tracker-x0'));
  f.send('RABBIT_NATIVE_OPEN');f.send('RABBIT_NATIVE_DRAG_START');f.send('RABBIT_NATIVE_DRAG',{dx:2000,dy:2000});f.send('RABBIT_NATIVE_DRAG_END');assert.ok(f.classes.has('dopa-tracker-x0'));
  f.setRoute('/contact');const count=f.posts.length;f.send('rabbit-hole-action',{action:'dashboard'});assert.equal(count,f.posts.length);
 });
@@ -36,7 +39,7 @@ test('sign-out authority can enable login affordance without false member state 
 });
 test('native frame bounds and mirroring protect host interactions',()=>{
  const child=fs.readFileSync(path.resolve(__dirname,'../src/public/rabbit-native-tracker.html'),'utf8');assert.equal(child,fs.readFileSync(path.resolve(__dirname,'../docs/rabbit-native-tracker.html'),'utf8'));
- assert.match(child,/e\.source===parent/);assert.match(child,/touch-action:none/);assert.match(child,/setPointerCapture/);assert.match(child,/RABBIT_NATIVE_RENDERED/);assert.match(child,/if\(!shellCycle\|\|message.cycle!==shellCycle\)return/);
- const css=fs.readFileSync(path.resolve(__dirname,'../src/styles/global.css'),'utf8');assert.match(css,/dopa-native-tracker-host[^\n]+width:60px!important;height:60px!important/);assert.match(css,/div\[id\]:has\(> wix-iframe > div > iframe\[src\*="rabbit-native-tracker.html"\]\)/);assert.match(child,/RABBIT_NATIVE_LAYOUT_READY/);assert.match(css,/dopa-tracker-pending[^\n]+pointer-events:none!important/);assert.match(css,/dopa-tracker-open[^\n]+width:min\(360px,calc\(100vw - 24px\)\)/);
+ assert.match(child,/e\.source===parent/);assert.match(child,/touch-action:none/);assert.match(child,/setPointerCapture/);assert.match(child,/window.addEventListener\('pointermove',trackPointer,true\)/);assert.match(child,/RABBIT_NATIVE_NUDGE/);assert.match(child,/RABBIT_NATIVE_RENDERED/);assert.match(child,/if\(!shellCycle\|\|message.cycle!==shellCycle\)return/);
+ const css=fs.readFileSync(path.resolve(__dirname,'../src/styles/global.css'),'utf8');assert.match(css,/dopa-native-tracker-host[^\n]+width:60px!important;height:60px!important/);assert.match(css,/div\[id\]:has\(> wix-iframe > div > iframe\[src\*="rabbit-native-tracker.html"\]\)/);assert.match(child,/RABBIT_NATIVE_LAYOUT_READY/);assert.match(css,/div:has\(> main > section:is\(\.dopa-native-tracker-host/);assert.match(css,/dopa-tracker-pending[^\n]+pointer-events:none!important/);assert.match(css,/dopa-tracker-open[^\n]+width:min\(360px,calc\(100vw - 24px\)\)/);
  for(const match of child.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>new Function(match[1]));
 });

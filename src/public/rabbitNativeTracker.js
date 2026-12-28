@@ -27,6 +27,7 @@ export function bindNativeTracker(frame, {positioner, surface, storage, bounding
     };
     const emit=message=>{if(rendered)send(message);};
     const persist=()=>{try{storage.setItem(KEY,JSON.stringify(pos));}catch(_){}};
+    const dragAck=phase=>send({type:'RABBIT_NATIVE_DRAG_ACK',phase,x:pos.x,y:pos.y});
     cls.add('dopa-native-tracker-host');cls.add('dopa-tracker-'+surface);hide();place();
     frame.onMessage(event=>{
         const data=event?.data;if(!active()||!data||typeof data!=='object')return;
@@ -49,16 +50,20 @@ export function bindNativeTracker(frame, {positioner, surface, storage, bounding
             if(!rendered||open)return;open=true;drag=null;cls.add('dopa-tracker-open');send({type:'RABBIT_NATIVE_OPENED'});return;
         }
         if(data.type==='RABBIT_NATIVE_CLOSE'){if(!open)return;send({type:'RABBIT_NATIVE_RESET'});invalidate();return;}
+        if(data.type==='RABBIT_NATIVE_NUDGE'){
+            if(open||!rendered||![-1,0,1].includes(data.dx)||![-1,0,1].includes(data.dy)||Math.abs(data.dx)+Math.abs(data.dy)!==1)return;
+            pos={x:clamp(pos.x+data.dx),y:clamp(pos.y+data.dy)};place();persist();dragAck('keyboard');return;
+        }
         if(data.type==='RABBIT_NATIVE_DRAG_START'){
-            if(open||!rendered)return;const now={start:{...pos},size:null,token:cycle,dx:0,dy:0};drag=now;
-            Promise.resolve(boundingRect()).then(value=>{if(drag!==now||now.token!==cycle)return;let w=value?.window?.width,h=value?.window?.height;if(Number.isFinite(w)&&Number.isFinite(h))now.size={w:Math.max(80,w),h:Math.max(80,h)};move(now);if(now.ended){persist();drag=null;}}).catch(()=>{});
+            if(open||!rendered)return;const now={start:{...pos},size:{w:724,h:724},token:cycle,dx:0,dy:0};drag=now;dragAck('start');
+            Promise.resolve().then(boundingRect).then(value=>{if(drag!==now||now.token!==cycle)return;let w=value?.window?.width,h=value?.window?.height;if(Number.isFinite(w)&&Number.isFinite(h))now.size={w:Math.max(80,w),h:Math.max(80,h)};move(now);dragAck('measured');if(now.ended){persist();drag=null;dragAck('end');}}).catch(()=>{});
             return;
         }
         if(data.type==='RABBIT_NATIVE_DRAG'){
             if(open||!rendered||!drag||!Number.isFinite(data.dx)||!Number.isFinite(data.dy))return;
-            drag.dx=Math.max(-4000,Math.min(4000,data.dx));drag.dy=Math.max(-4000,Math.min(4000,data.dy));move(drag);return;
+            drag.dx=Math.max(-4000,Math.min(4000,data.dx));drag.dy=Math.max(-4000,Math.min(4000,data.dy));move(drag);dragAck('move');return;
         }
-        if(data.type==='RABBIT_NATIVE_DRAG_END'){if(drag&&rendered&&!open){drag.ended=true;if(drag.size){move(drag);persist();drag=null;}}return;}
+        if(data.type==='RABBIT_NATIVE_DRAG_END'){if(drag&&rendered&&!open){drag.ended=true;if(drag.size){move(drag);persist();drag=null;dragAck('end');}}return;}
         if(data.type!=='rabbit-hole-action'||!actions.has(data.action))return;
         if(data.action!=='dashboard'&&!rendered)return;
         if(data.action==='collect-encounter'&&(!open||typeof data.day!=='string'))return;
