@@ -2,7 +2,9 @@ import wixLocationFrontend from 'wix-location-frontend';
 import { local } from 'wix-storage-frontend';
 import { authentication, currentMember } from 'wix-members-frontend';
 import { collectMyHiddenEncounter, getHuntState, getMyHiddenEncounters, getMyRabbitDashboard } from 'backend/rabbitHole.web';
-import { currentRoute } from 'public/rabbitDiscovery';
+import { bindRabbitDiscovery, currentRoute } from 'public/rabbitDiscovery';
+// The non-purchasing Wix draft trail is deliberately separate from the restricted purchasing page.
+$w.onReady(() => { if (currentRoute() === '/blank-1') return bindRabbitDiscovery($w); });
 // Shared Shop-DopaDrop branding. Existing Wix store and member controls stay native.
 $w.onReady(function () {
     // Obsolete hunt placeholders can also remain on member pages that no

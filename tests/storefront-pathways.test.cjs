@@ -67,6 +67,8 @@ test('the member gem does not prompt an already signed-in player to log in again
         $w, console,
         wixLocationFrontend: { baseUrl: 'https://www.shop--dopadrop.com.au', to() {} },
         authentication: { loggedIn: () => true, async promptLogin() { prompts++; } },
+        currentRoute: () => '/',
+        bindRabbitDiscovery: () => { throw new Error('Discovery 48 binder must not run on Home'); },
         getMyRabbitDashboard: async () => ({ progress: { found: 44, required: 50 } })
     };
     vm.runInNewContext(read('src/pages/masterPage.js').replace(/^import .*;\r?\n/gm, ''), context);
@@ -140,4 +142,18 @@ test('missing live product URLs cannot erase a working featured product link', (
     vm.runInNewContext(source + '\nrender({ products: [{ name: "Featured product", url: "" }], collections: [] });', context);
     const article = nodes.productsGrid.children[0];
     assert.equal(article.children.at(-1).dataset.route, '/product-page/featured-product');
+});
+
+
+test('information-only discovery 48 master hook binds the exact new route and never the purchasing page', async () => {
+    const master = read('src/pages/masterPage.js').replace(/^import .*;\r?\n/gm, '');
+    for (const [route, expected] of [['/blank-1', 1], ['/gift-card', 0], ['/', 0]]) {
+        const ready = [], bindings = [];
+        const $w = () => { throw new Error('The route-only hook must only pass the Wix selector'); };
+        $w.onReady = callback => ready.push(callback);
+        vm.runInNewContext(master, { $w, currentRoute: () => route,
+            bindRabbitDiscovery: selector => { assert.equal(selector, $w); bindings.push(route); } });
+        await ready[0]();
+        assert.equal(bindings.length, expected);
+    }
 });

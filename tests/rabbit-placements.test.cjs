@@ -33,9 +33,9 @@ test('placement distribution uses editable storefront, support, policy and adven
         '/', '/category/all-products', '/category/desk-workspace-fidgets',
         '/category/movement-balance', '/about', '/contact', '/shipping-policy',
         '/refund-policy', '/privacy-policy', '/rabbit-hole-forest',
-        '/rabbit-hole-daily', '/blog', '/gift-card', '/accessibility-statement'
+        '/rabbit-hole-daily', '/blog', '/blank-1', '/accessibility-statement'
     ]) assert.ok(routes.has(route), `${route} has no discovery placement`);
-    for (const removedRoute of ['/profile/my/profile', '/my-orders', '/account-settings', '/notifications']) {
+    for (const removedRoute of ['/profile/my/profile', '/my-orders', '/account-settings', '/notifications', '/gift-card']) {
         assert.equal(routes.has(removedRoute), false, `${removedRoute} must not own a discovery placement`);
     }
     assert.equal(HUNT_PLACEMENTS.filter(item => item.route === '/').length, 4);
@@ -86,7 +86,7 @@ test('native route templates bind placement-aware authenticated discovery contro
         'src/pages/Contact.sdtlj.js', 'src/pages/Shipping policy.rrbon.js',
         'src/pages/Refund Policy.pf6as.js', 'src/pages/Privacy Policy.wcw8y.js',
         'src/pages/Rabbit Hole Forest.l4tqi.js', 'src/pages/Rabbit Hole Daily.i6ju2.js',
-        'src/pages/Blog.ejdl4.js', 'src/pages/GIFT CARD.t7j18.js',
+        'src/pages/Blog.ejdl4.js',
         'src/pages/Accessibility Statement.ymbtc.js'
     ];
     for (const controller of bindings) {
@@ -100,6 +100,10 @@ test('native route templates bind placement-aware authenticated discovery contro
         assert.doesNotMatch(read(removedController), /bindRabbitDiscovery/,
             `${removedController} still binds a redistributed discovery`);
     }
+    assert.match(read('src/pages/masterPage.js'), /currentRoute\(\) === '\/blank-1'.*bindRabbitDiscovery/);
+    const giftShop = read('src/pages/GIFT CARD.t7j18.js');
+    assert.doesNotMatch(giftShop, /bindRabbitDiscovery/);
+    assert.match(giftShop, /rabbitDiscovery48.*collapse/);
     const helper = read('src/public/rabbitDiscovery.js');
     assert.match(helper, /placementsForRoute/);
     assert.doesNotMatch(helper, /#rabbitDiscoveryButton/);
@@ -200,4 +204,32 @@ test('both homepage embeds send one authenticated two-touch save for each of mar
         }
         assert.equal(requests.length, 8);
     }
+});
+
+
+test('existing 47/50 journey resumes on the information-only gift trail, never the restricted shop', () => {
+    const { addFind, publicState } = require('../src/backend/rabbitCore.js');
+    const prior = {
+        foundIds: Array.from({ length: 47 }, (_, index) => index + 1),
+        forestState: { encounters: ['mothkeeper:wait', 'rootwhisper:protect', 'grumblebark:listen'] },
+        version: 47
+    };
+    const before = publicState(prior);
+    assert.equal(before.found, 47);
+    assert.equal(before.nextButtonId, 48);
+    assert.equal(before.nextPage, '/blank-1');
+    assert.throws(() => addFind(prior, 48, '/gift-card'), /WRONG_HUNT_PAGE/);
+    assert.throws(() => addFind(prior, 49, '/accessibility-statement'), /HUNT_STEP_OUT_OF_SEQUENCE/);
+    const after48 = addFind(prior, 48, '/blank-1').state;
+    assert.equal(prior.foundIds.length, 47);
+    assert.deepEqual(after48.foundIds.slice(0, 47), prior.foundIds);
+    assert.equal(publicState(after48).nextPage, '/accessibility-statement');
+    const after49 = addFind(after48, 49, '/accessibility-statement').state;
+    assert.equal(publicState(after49).nextPage, '/rabbit-hole-forest');
+    const after50 = addFind(after49, 50, '/rabbit-hole-forest').state;
+    assert.equal(publicState(after50).found, 50);
+    assert.equal(publicState(after50).caveUnlocked, true);
+    // Eligibility is not reward issuance or final-guardian completion.
+    assert.equal(after50.rewardStatus, 'eligible');
+    assert.equal(after50.forestState.encounters.length, 3);
 });
