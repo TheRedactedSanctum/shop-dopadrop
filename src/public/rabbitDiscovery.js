@@ -22,22 +22,56 @@ function optionalElement($w, id) {
 // Decorations have no hunt IDs, event handlers, challenge or reward path.
 // Place the two Image elements in a verified clear artwork/whitespace band in Wix.
 const DECOY_ELEMENT_IDS = ['rabbitDecoyA', 'rabbitDecoyB'];
-function prepareDecoys($w) {
+// D01–D04 belong to the four Home artwork bands. The category template shares
+// two physical image elements, but each exact canonical route owns unique IDs.
+const DECOY_ROUTES = Object.freeze([
+    "/category/all-products",
+    "/category/desk-workspace-fidgets",
+    "/category/hand-fidgets-spinners",
+    "/category/sensory-rings-chains-wearables",
+    "/category/chew-oral-sensory",
+    "/category/tactile-textured-sensory",
+    "/category/weighted-deep-pressure",
+    "/category/visual-light-stimulation",
+    "/category/auditory-rhythm-tools",
+    "/category/focus-calm-tools",
+    "/category/stim-toys-squishies",
+    "/category/sensory-kits-bundles",
+    "/category/movement-balance",
+    "/about",
+    "/contact",
+    "/shipping-policy",
+    "/refund-policy",
+    "/privacy-policy",
+    "/accessibility-statement",
+    "/rabbit-hole-forest",
+    "/rabbit-hole-daily",
+    "/blog",
+    "/blank-1"
+]);
+export const NATIVE_DECOY_SLOTS = Object.freeze(DECOY_ROUTES.flatMap((route,index) =>
+    DECOY_ELEMENT_IDS.map((elementId,offset) => Object.freeze({route,elementId,decoyId:'D'+String(5+index*2+offset).padStart(2,'0')}))));
+export const decoysForRoute = route => NATIVE_DECOY_SLOTS.filter(slot => slot.route === route);
+function prepareDecoys($w, route) {
+    const routeSlots = decoysForRoute(route);
     const decoys = [];
     DECOY_ELEMENT_IDS.forEach((id, index) => {
         const image = optionalElement($w, `#${id}`);
         if (!image) return;
         image.collapse?.();
+        const slot = routeSlots[index];
+        if (!slot) return;
         // Wrong element types or linked images fail closed.
         if (image.type !== '$w.Image' || image.link || typeof image.alt !== 'string') return;
         image.alt = '';
         if ('tabIndex' in image) image.tabIndex = -1;
-        image.customClassList?.add('dopa-discovery-decoy', `dopa-discovery-decoy-${index + 1}`);
+        NATIVE_DECOY_SLOTS.forEach(other => image.customClassList?.remove(`dopa-decoy-${other.decoyId.toLowerCase()}`));
+        image.customClassList?.add('dopa-discovery-decoy', `dopa-discovery-decoy-${index + 1}`, `dopa-decoy-${slot.decoyId.toLowerCase()}`);
         decoys.push(image);
     });
     return visibleRealCount => {
         // Never show isolated stray decorations without a real, visible mark.
-        const show = visibleRealCount === 1 && decoys.length === DECOY_ELEMENT_IDS.length;
+        const show = visibleRealCount > 0 && routeSlots.length === DECOY_ELEMENT_IDS.length && decoys.length === DECOY_ELEMENT_IDS.length;
         decoys.forEach(image => show ? image.expand?.() : image.collapse?.());
     };
 }
@@ -53,7 +87,7 @@ export async function bindRabbitDiscovery($w, options = {}) {
     }
     const route = currentRoute();
     const placements = placementsForRoute(route);
-    const updateDecoys = prepareDecoys($w);
+    const updateDecoys = prepareDecoys($w, route);
     const physicalButtons = new Map(elementIdsForRoute(route).map(elementId => [
         elementId, optionalElement($w, `#${elementId}`)
     ]));
@@ -244,6 +278,8 @@ export async function bindRabbitDiscovery($w, options = {}) {
     if (typeof authentication.onLogin === 'function') authentication.onLogin(() => {
         if (!inFlight) refresh().catch(error => retrySlot(null, String(error?.message || error)));
     });
+
+    authentication.onLogout?.(() => updateDecoys(0));
 
     try {
         const activeSlot = await refresh();
