@@ -334,7 +334,10 @@ test('native discovery state failure hides undisclosed marks until authoritative
 });
 
 test('gem login replies using dashboard protocol and also refreshes homepage member gate', () => {
-    assert.match(read('src/pages/masterPage.js'), /action: 'dashboard', ok: true,[\s\S]*payload: await getMyRabbitDashboard\(\)/);
+    const master = read('src/pages/masterPage.js');
+    assert.match(master, /await reply\(true, await getMyRabbitDashboard\(\), undefined, 'dashboard'\)/);
+    assert.match(master, /if \(!\(await sessionStillCurrent\(snapshot\)\)\) return;/);
+    assert.match(master, /sendReply\(\{type:'RABBIT_WIDGET_RESULT', action, ok, payload, error\}\)/);
     assert.match(read('src/pages/Home.c1dmp.js'), /authentication\.onLogin\(\(\) => view\.postMessage\(\{ type: 'RABBIT_LOGIN_RESULT', ok: true \}\)\)/);
 });
 
