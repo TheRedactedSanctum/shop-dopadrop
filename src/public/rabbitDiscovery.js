@@ -19,6 +19,29 @@ function optionalElement($w, id) {
     try { return $w(id); } catch (_) { return null; }
 }
 
+// Decorations have no hunt IDs, event handlers, challenge or reward path.
+// Place the two Image elements in a verified clear artwork/whitespace band in Wix.
+const DECOY_ELEMENT_IDS = ['rabbitDecoyA', 'rabbitDecoyB'];
+function prepareDecoys($w) {
+    const decoys = [];
+    DECOY_ELEMENT_IDS.forEach((id, index) => {
+        const image = optionalElement($w, `#${id}`);
+        if (!image) return;
+        image.collapse?.();
+        // Wrong element types or linked images fail closed.
+        if (image.type !== '$w.Image' || image.link || typeof image.alt !== 'string') return;
+        image.alt = '';
+        if ('tabIndex' in image) image.tabIndex = -1;
+        image.customClassList?.add('dopa-discovery-decoy', `dopa-discovery-decoy-${index + 1}`);
+        decoys.push(image);
+    });
+    return visibleRealCount => {
+        // Never show isolated stray decorations without a real, visible mark.
+        const show = visibleRealCount === 1 && decoys.length === DECOY_ELEMENT_IDS.length;
+        decoys.forEach(image => show ? image.expand?.() : image.collapse?.());
+    };
+}
+
 function statusElementId(elementId) {
     return elementId.replace(/^rabbitDiscovery/, 'rabbitDiscoveryStatus');
 }
@@ -30,6 +53,7 @@ export async function bindRabbitDiscovery($w, options = {}) {
     }
     const route = currentRoute();
     const placements = placementsForRoute(route);
+    const updateDecoys = prepareDecoys($w);
     const physicalButtons = new Map(elementIdsForRoute(route).map(elementId => [
         elementId, optionalElement($w, `#${elementId}`)
     ]));
@@ -51,7 +75,10 @@ export async function bindRabbitDiscovery($w, options = {}) {
     let inFlight = false;
     let armingButtonId = null;
     let secondTapQueued = false;
-    const collapseAll = () => slots.forEach(slot => slot.button?.collapse());
+    const collapseAll = () => {
+        slots.forEach(slot => slot.button?.collapse());
+        updateDecoys(0);
+    };
     const setStatus = (slot, message) => {
         if (slot.status) slot.status.text = message;
     };
@@ -81,6 +108,7 @@ export async function bindRabbitDiscovery($w, options = {}) {
         (nextState?.foundIds || []).forEach(id => foundIds.add(Number(id)));
         activeButtonId = null;
         challenges.clear();
+        let visibleRealCount = 0;
         slots.forEach(slot => {
             if (!slot.button) return;
             const found = foundIds.has(slot.buttonId);
@@ -103,7 +131,9 @@ export async function bindRabbitDiscovery($w, options = {}) {
                 ? `Grimroot Trials discovery ${slot.buttonId}, already saved`
                 : `Grimroot Trials discovery ${slot.buttonId}${next ? ', next in order' : ', waiting for earlier discoveries'}`;
             slot.button.expand();
+            visibleRealCount += 1;
         });
+        updateDecoys(visibleRealCount);
         return slots.find(slot => slot.buttonId === activeButtonId) || null;
     };
 
