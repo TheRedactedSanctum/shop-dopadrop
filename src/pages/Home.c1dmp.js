@@ -19,15 +19,15 @@ const onHomeRoute = () => {
     return route === '' || route === 'home';
 };
 $w.onReady(function () {
-    if (wixWindowFrontend.rendering.env !== 'browser' || !onHomeRoute()) return;
     try {
+        if (wixWindowFrontend.rendering.env !== 'browser' || !onHomeRoute()) return;
         if (local.getItem(welcomePopupKey)) return;
     } catch (_) {
         return; // If persistent storage is unavailable, fail closed.
     }
     setTimeout(() => {
-        if (!onHomeRoute()) return;
         try {
+            if (!onHomeRoute()) return;
             if (local.getItem(welcomePopupKey)) return;
             local.setItem(welcomePopupKey, 'seen');
             // Some browsers deny persistence without throwing; avoid a repeated popup.
