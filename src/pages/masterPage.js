@@ -73,27 +73,51 @@ $w.onReady(function () {
     const optional = id => { try { return $w(id); } catch (_) { return null; } };
     const shell = currentRoute() === '/' ? optional('#grimrootFloatingGemHome') : optional('#grimrootFloatingGem');
     const legacy = optional('#html2');
+    const panel = currentRoute() === '/' ? optional('#grimrootPanelHome') : optional('#grimrootPanel');
     const supportsShell = shell && typeof shell.on === 'function' && typeof shell.setAttribute === 'function';
+    const supportsPanel = panel && typeof panel.onMessage === 'function' && typeof panel.postMessage === 'function' && typeof panel.collapse === 'function' && typeof panel.expand === 'function';
     const supportsLegacy = legacy && typeof legacy.onMessage === 'function';
-    if (!supportsShell && !supportsLegacy) return;
-    let shellReady = false;
-    let shellOpen = false;
-    let shellVerified = false;
-    let awaitingDashboardAck = false;
-    let sequence = 0;
-    let bootstrap = 0;
+    const nativeReady = Boolean(supportsShell && supportsPanel);
+    if (!nativeReady && !supportsLegacy) return;
+    const actions = new Set(['dashboard','dashboard-next','sign-in','state','encounters','collect-encounter','enter-cave','forest','tavern','daily-clue','welcome-closed']);
+    let shellReady = false, panelReady = false, shellOpen = false, shellVerified = false, awaitingDashboardAck = false;
+    let openAttempt = 0;
     const restoreLegacy = () => { if (supportsLegacy) try { legacy.expand?.(); legacy.show?.(); } catch (_) {} };
     const postLegacy = message => { if (supportsLegacy) legacy.postMessage(message); };
-    const clearResult = () => { if (supportsShell) try { shell.setAttribute('rabbit-result', ''); } catch (_) {} };
-    const setStatus = value => { if (supportsShell) console.info('[Grimroot bridge]', value); };
+    const setStatus = value => { if (nativeReady) console.info('[Grimroot bridge]', value); };
     const postShell = message => {
-        if (!shellReady || !shellOpen) return;
+        if (!shellOpen || !panelReady) return;
         if (message.type === 'RABBIT_WIDGET_RESULT' && message.action === 'dashboard') {
             awaitingDashboardAck = message.ok === true && Boolean(message.payload?.progress);
             if (!awaitingDashboardAck) { shellVerified = false; restoreLegacy(); }
             setStatus(awaitingDashboardAck ? 'dashboard-sent' : 'dashboard-unavailable');
         }
-        shell.setAttribute('rabbit-result', JSON.stringify({sequence: ++sequence, message}));
+        panel.postMessage(message);
+    };
+    const closePanel = () => {
+        shellOpen = false;
+        awaitingDashboardAck = false;
+        ++openAttempt;
+        if (panelReady) try { panel.postMessage({type:'RABBIT_WIDGET_SHELL_RESET'}); } catch (_) {}
+        try { panel.collapse(); panel.hide?.(); } catch (_) {}
+        try { shell.setAttribute('rabbit-panel','closed'); } catch (_) {}
+        if (!shellVerified) restoreLegacy();
+        setStatus('bridge-ready');
+    };
+    const openPanel = () => {
+        if (!shellReady || shellOpen) return;
+        shellOpen = true;
+        awaitingDashboardAck = false;
+        const attempt = ++openAttempt;
+        setStatus('dashboard-requested');
+        try {
+            panel.expand(); panel.show?.();
+            if (panelReady) panel.postMessage({type:'RABBIT_WIDGET_SHELL_OPEN'});
+        } catch (_) { closePanel(); return; }
+        // A failed frame never leaves an obstructing, undismissable surface.
+        if (typeof setTimeout === 'function') setTimeout(() => {
+            if (shellOpen && attempt === openAttempt && !panelReady) { shellVerified=false; closePanel(); }
+        }, 8000);
     };
     if (supportsLegacy) {
         legacy.src = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-whispers-20261130';
@@ -102,56 +126,41 @@ $w.onReady(function () {
     const rabbitWidget = {
         onMessage: handler => {
             if (supportsLegacy) legacy.onMessage(event => { if (!shellVerified) return handler(event, postLegacy); });
-            if (!supportsShell) return;
+            if (!nativeReady) return;
             try {
-                shell.on('rabbit-shell-ready', () => {
-                    shellReady = true;
-                    setStatus('bridge-ready');
-                });
-                // Independent of the nested frame action message: the user opening
-                // the shell requests a fresh authoritative dashboard directly from Velo.
-                shell.on('rabbit-shell-open', async () => {
-                    if (!shellReady) return;
-                    shellOpen = true;
-                    awaitingDashboardAck = false;
-                    const request = ++bootstrap;
-                    setStatus('dashboard-requested');
-                    try {
-                        if (!(await authentication.loggedIn())) throw new Error('MEMBER_LOGIN_REQUIRED');
-                        const payload = await getMyRabbitDashboard();
-                        if (shellOpen && request === bootstrap) postShell({type:'RABBIT_WIDGET_RESULT', action:'dashboard', ok:true, payload});
-                    } catch (error) {
-                        if (shellOpen && request === bootstrap) postShell({type:'RABBIT_WIDGET_RESULT', action:'dashboard', ok:false, error:String(error?.message || error)});
+                // Wix's supported HtmlComponent channel is bound to this one
+                // explicitly configured HTTPS frame, not arbitrary window messages.
+                panel.onMessage(event => {
+                    const data = event.data;
+                    if (!data || typeof data !== 'object') return;
+                    if (data.type === 'RABBIT_WIDGET_SHELL_READY') {
+                        panelReady = true;
+                        if (shellOpen) panel.postMessage({type:'RABBIT_WIDGET_SHELL_OPEN'});
+                        return;
                     }
-                });
-                shell.on('rabbit-shell-rendered', () => {
-                    if (!shellOpen || !awaitingDashboardAck) return;
-                    awaitingDashboardAck = false;
-                    shellVerified = true;
-                    clearResult();
-                    setStatus('dashboard-rendered');
-                    try { legacy?.collapse?.(); } catch (_) {}
-                });
-                shell.on('rabbit-shell-closed', () => {
-                    shellOpen = false;
-                    awaitingDashboardAck = false;
-                    ++bootstrap;
-                    clearResult();
-                    if (!shellVerified) restoreLegacy();
-                    setStatus('bridge-ready');
-                });
-                shell.on('rabbit-action', event => {
-                    if (!shellReady || !shellOpen) return;
-                    let data = event.detail;
-                    try { if (typeof data === 'string') data = JSON.parse(data); } catch (_) { return; }
-                    if (!data || data.type !== 'rabbit-hole-action') return;
-                    // Dashboard bootstrap already runs directly on the shell-open event.
-                    if (data.action === 'dashboard') return;
+                    if (!shellOpen) return;
+                    if (data.type === 'RABBIT_WIDGET_SHELL_CLOSE') { closePanel(); return; }
+                    if (data.type === 'RABBIT_WIDGET_SHELL_RENDERED') {
+                        if (!awaitingDashboardAck) return;
+                        awaitingDashboardAck = false;
+                        shellVerified = true;
+                        setStatus('dashboard-rendered');
+                        try { legacy?.collapse?.(); } catch (_) {}
+                        return;
+                    }
+                    if (data.type !== 'rabbit-hole-action' || !actions.has(data.action)) return;
+                    if (data.action === 'collect-encounter' && typeof data.day !== 'string') return;
                     return handler({data}, postShell);
                 });
+                panel.src = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-native-panel-20261228&shell=1';
+                panel.collapse(); panel.hide?.();
+                shell.on('rabbit-shell-ready', () => { shellReady=true; setStatus('bridge-ready'); });
+                // Dispatched from the physical click, not a cross-frame window message.
+                shell.on('rabbit-shell-open', openPanel);
                 shell.customClassList?.add('dopa-grimroot-host');
+                panel.customClassList?.add('dopa-grimroot-panel');
                 shell.setAttribute('rabbit-bind', 'ready');
-            } catch (_) { restoreLegacy(); }
+            } catch (_) { try { closePanel(); } catch (_) {} restoreLegacy(); }
         },
         postMessage: message => {
             if (shellVerified && shellOpen) postShell(message);
@@ -172,12 +181,10 @@ $w.onReady(function () {
     authentication.onLogout?.(() => {
         shellVerified = false;
         awaitingDashboardAck = false;
-        ++bootstrap;
-        clearResult();
         restoreLegacy();
-        const message = { type: 'RABBIT_WIDGET_RESULT', action: 'dashboard', ok: false, error: 'MEMBER_LOGIN_REQUIRED' };
+        const message = {type:'RABBIT_WIDGET_RESULT', action:'dashboard', ok:false, error:'MEMBER_LOGIN_REQUIRED'};
         postLegacy(message);
-        if (shellOpen) postShell(message);
+        if (shellOpen) { postShell(message); closePanel(); }
     });
     rabbitWidget.onMessage(async (event, sendReply = rabbitWidget.postMessage) => {
         const data = event.data || {};

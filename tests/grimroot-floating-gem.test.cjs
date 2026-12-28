@@ -21,99 +21,68 @@ test('stored location handles corruption without preserving identity or game sta
  }
  assert.match(shell,/localStorage\.setItem\(KEY,JSON\.stringify\(this\.position\)\)/);
 });
-test('shell retains click, drag, keyboard, close and trusted widget origin',()=>{
- for(const marker of ['pointerdown','pointermove','pointerup','pointercancel','ArrowLeft','this.button.focus()','this.frame.hidden=true','e.source!==this.frame.contentWindow','e.origin!==WIDGET_ORIGIN','ACTIONS.has(d.action)','RABBIT_WIDGET_SHELL_READY'])assert.ok(shell.includes(marker),marker);
-});
-test('served widget stays byte-identical and existing member authorization remains',()=>{
- assert.equal(widget,read('docs/rabbit-widget.html'));
- assert.equal(shell,read('docs/grimroot-floating-gem.js'));
- for(const marker of ['RABBIT_WIDGET_SHELL_OPEN','RABBIT_WIDGET_SHELL_CLOSE','RABBIT_WIDGET_SHELL_READY'])assert.ok(widget.includes(marker));
- assert.ok(master.includes("if (!(await authentication.loggedIn())) throw new Error('MEMBER_LOGIN_REQUIRED')"));
- assert.ok(master.includes('getMyRabbitDashboard()'));assert.ok(master.includes('legacy?.collapse?.()'));assert.ok(master.includes("shell.on('rabbit-shell-ready'"));
- assert.ok(master.includes("authentication.onLogout?.("));assert.ok(!shell.includes('memberId'));
-});
 
-test('component fixture exercises pointer drag, keyboard, trusted open and fresh dashboard close',()=>{
- const listeners=new Map(), elements=new Map(), registry=new Map(), messages=[];
+test('shell uses direct physical click and no nested frame, member state or arbitrary origin relay',()=>{
+ for(const marker of ['pointerdown','pointermove','pointerup','pointercancel','ArrowLeft','this.button.focus()','rabbit-shell-open','rabbit-panel','addWindowListeners'])assert.ok(shell.includes(marker),marker);
+ assert.doesNotMatch(shell,/iframe|postMessage|memberId|rabbit-result/);
+ assert.equal(widget,read('docs/rabbit-widget.html'));assert.equal(shell,read('docs/grimroot-floating-gem.js'));
+ for(const marker of ['RABBIT_WIDGET_SHELL_OPEN','RABBIT_WIDGET_SHELL_CLOSE','RABBIT_WIDGET_SHELL_READY','RABBIT_WIDGET_SHELL_RENDERED','RABBIT_WIDGET_SHELL_RESET'])assert.ok(widget.includes(marker));
+ assert.match(master,/if \(!\(await authentication.loggedIn\(\)\)\) throw new Error\('MEMBER_LOGIN_REQUIRED'\)/);
+ assert.match(master,/panel\.onMessage\(/);assert.match(master,/panel\.postMessage\(/);assert.match(master,/actions\.has\(data.action\)/);
+});
+test('component fixture exercises actual pointer and final release, keyboard, direct open, fresh close',()=>{
+ const listeners=new Map(),registry=new Map(),storage=new Map();
  class FakeElement{
   constructor(){this.attrs=new Map();this.handlers={};this.style={};this.hidden=false;this.captures=new Set()}
   addEventListener(name,fn){this.handlers[name]=fn}
   setAttribute(name,val){this.attrs.set(name,String(val))}
   getAttribute(name){return this.attrs.get(name)||null}
-  removeAttribute(name){this.attrs.delete(name)}
-  set src(val){this.attrs.set('src',val)}
-  get src(){return this.attrs.get('src')}
   focus(){this.focused=true}
   setPointerCapture(id){this.captures.add(id)}
   hasPointerCapture(id){return this.captures.has(id)}
   releasePointerCapture(id){this.captures.delete(id)}
-  attachShadow(){this.shadowRoot={querySelector:tag=>elements.get(tag)};return this.shadowRoot}
+  attachShadow(){this.shadowRoot={querySelector:()=>btn};return this.shadowRoot}
   dispatchEvent(event){this.lastEvent=event}
  }
- const btn=new FakeElement(),frame=new FakeElement();
- frame.hidden=true;frame.contentWindow={postMessage(m,o){messages.push([m,o])}};
- elements.set('button',btn);elements.set('iframe',frame);
- const storage=new Map();
- const win={addEventListener(n,fn){listeners.set(n,fn)},removeEventListener(n){listeners.delete(n)}};
+ const btn=new FakeElement(),win={addEventListener(n,fn){listeners.set(n,fn)},removeEventListener(n){listeners.delete(n)}};
  const ctx={module:{exports:{}},window:win,HTMLElement:FakeElement,CustomEvent:class{constructor(type,data){this.type=type;Object.assign(this,data)}},customElements:{get:t=>registry.get(t),define:(t,c)=>registry.set(t,c)},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},innerWidth:390,innerHeight:640};
  vm.runInNewContext(shell,ctx);
- const Gem=registry.get('grimroot-floating-gem'),gem=new Gem();
- gem.connectedCallback();
+ const Gem=registry.get('grimroot-floating-gem'),gem=new Gem();gem.connectedCallback();
  gem.setAttribute('rabbit-bind','ready');gem.attributeChangedCallback('rabbit-bind',null,'ready');
- assert.equal(gem.lastEvent.type,'rabbit-shell-ready');gem.lastEvent=undefined;
- assert.equal(btn.style.left,'326px');
+ assert.equal(gem.lastEvent.type,'rabbit-shell-ready');
  btn.handlers.pointerdown({button:0,pointerId:1,clientX:330,clientY:580});
- btn.handlers.pointermove({pointerId:1,clientX:200,clientY:300});
- btn.handlers.pointerup({pointerId:1});
- btn.handlers.click({detail:1});
- assert.equal(gem.opened,false);assert.equal(btn.style.left,'196px');
- assert.ok(storage.size===1);
- btn.handlers.keydown({key:'ArrowLeft',preventDefault(){}});
- assert.equal(btn.style.left,'180px');
- btn.handlers.click({detail:0});assert.equal(gem.opened,true);assert.equal(frame.hidden,false);
- assert.match(frame.src,/shell=1/);
- const receive=listeners.get('message'),origin='https://theredactedsanctum.github.io';
- receive({source:frame.contentWindow,origin:'https://evil.invalid',data:{type:'RABBIT_WIDGET_SHELL_READY'}});
- assert.equal(messages.length,0);
- receive({source:frame.contentWindow,origin,data:{type:'RABBIT_WIDGET_SHELL_READY'}});
- assert.equal(messages[0][0].type,'RABBIT_WIDGET_SHELL_OPEN');assert.equal(gem.lastEvent.type,'rabbit-shell-open');gem.lastEvent=undefined;
- receive({source:frame.contentWindow,origin,data:{type:'rabbit-hole-action',action:'claimReward'}});
- assert.equal(gem.lastEvent,undefined);
- receive({source:frame.contentWindow,origin,data:{type:'rabbit-hole-action',action:'dashboard'}});
- assert.equal(gem.lastEvent.type,'rabbit-action');assert.equal(JSON.parse(gem.lastEvent.detail).action,'dashboard');gem.lastEvent=undefined;
- receive({source:frame.contentWindow,origin,data:{type:'RABBIT_WIDGET_SHELL_RENDERED'}});assert.equal(gem.lastEvent,undefined);
- gem.attributeChangedCallback('rabbit-result',null,JSON.stringify({sequence:1,message:{type:'RABBIT_WIDGET_RESULT',action:'dashboard',ok:true,payload:{progress:{found:50,required:50}}}}));
- receive({source:frame.contentWindow,origin,data:{type:'RABBIT_WIDGET_SHELL_RENDERED'}});assert.equal(gem.lastEvent.type,'rabbit-shell-rendered');
- receive({source:frame.contentWindow,origin,data:{type:'RABBIT_WIDGET_SHELL_CLOSE'}});
- assert.equal(gem.opened,false);assert.equal(frame.hidden,true);assert.equal(frame.getAttribute('src'),null);assert.equal(btn.focused,true);
- btn.handlers.click({detail:0});assert.equal(gem.opened,true);assert.match(frame.src,/shell=1/);
+ listeners.get('pointerup')({type:'pointerup',pointerId:1,clientX:200,clientY:300});
+ btn.handlers.click({detail:1});assert.equal(gem.opened,false);assert.equal(btn.style.left,'196px');
+ assert.ok(storage.size===1);btn.handlers.keydown({key:'ArrowLeft',preventDefault(){}});assert.equal(btn.style.left,'180px');
+ btn.handlers.click({detail:0});assert.equal(gem.opened,true);assert.equal(btn.hidden,true);assert.equal(gem.lastEvent.type,'rabbit-shell-open');
+ gem.attributeChangedCallback('rabbit-panel',null,'closed');assert.equal(gem.opened,false);assert.equal(btn.hidden,false);assert.equal(btn.focused,true);
  gem.disconnectedCallback();assert.equal(listeners.size,0);
 });
-
-test('actual native launcher wrappers are elevated without broad site or transparent live click interception',()=>{
- const css=read('src/styles/global.css');
- assert.match(css,/\[data-testid="custom-element"\]\[id\$="_r_comp-my6tvm3q"\],\s*#comp-my6td7x8\[data-testid="custom-element"\],\s*\[data-testid="custom-element"\]:has\(grimroot-floating-gem\)\{z-index:9990!important\}/);
- assert.match(css,/\[data-testid="custom-element"\]:has\(grimroot-floating-gem\)\{pointer-events:none!important;overflow:visible!important\}/);
- assert.match(shell,/:host\{[^}]*pointer-events:none\}/);
- assert.match(shell,/\.gem,\.panel\{pointer-events:auto\}/);
- assert.match(shell,/\.panel\[hidden\]\{display:none\}/);
-});
-
-test('Wix adapter keeps original dashboard until authenticated rendered acknowledgement, clears transient payload, and handles sign-out',async()=>{
- const ready=[], handlers={}, attrs={}, posted=[], status=[], legacy={src:'',collapsed:false,expand(){this.collapsed=false},show(){},collapse(){this.collapsed=true},onMessage(fn){this.listener=fn},postMessage(m){posted.push(m)}};
- const shellElement={on(n,fn){handlers[n]=fn},setAttribute(n,v){attrs[n]=v},customClassList:{add(){}}};
- let loggedIn=true, calls=0, logout;
- const $w=id=>id==='Text'||id==='Section'?[]:id==='#html2'?legacy:id==='#grimrootFloatingGemHome'?shellElement:{collapse(){},onMessage(){}};
+test('native panel roundtrip gates legacy replacement on authoritative readback and rendered ACK; closes without stale data',async()=>{
+ const ready=[],handlers={},attrs={},posted=[],panelPosted=[],status=[],legacy={src:'',collapsed:false,expand(){this.collapsed=false},show(){},collapse(){this.collapsed=true},onMessage(fn){this.listener=fn},postMessage(m){posted.push(m)}};
+ const panel={src:'',collapsed:false,expand(){this.collapsed=false},show(){},collapse(){this.collapsed=true},hide(){},onMessage(fn){this.listener=fn},postMessage(m){panelPosted.push(m)}};
+ const gem={on(n,fn){handlers[n]=fn},setAttribute(n,v){attrs[n]=v},customClassList:{add(){}}};
+ let loggedIn=true,calls=0,logout;
+ const $w=id=>id==='Text'||id==='Section'?[]:id==='#html2'?legacy:id==='#grimrootFloatingGemHome'?gem:id==='#grimrootPanelHome'?panel:{collapse(){},onMessage(){}};
  $w.onReady=fn=>ready.push(fn);
  const ctx={$w,console:{...console,info:(prefix,value)=>status.push(value)},currentRoute:()=> '/',bindRabbitDiscovery:()=>{},wixLocationFrontend:{baseUrl:'https://www.shop--dopadrop.com.au',to(){}},authentication:{loggedIn:()=>loggedIn,onLogout(fn){logout=fn}},currentMember:{getMember:async()=>null},getMyRabbitDashboard:async()=>{calls++;return {progress:{found:50,required:50}}}};
- vm.runInNewContext(master.replace(/^import .*;\r?\n/gm,''),ctx);
- for(const cb of ready)await cb();
+ vm.runInNewContext(master.replace(/^import .*;\r?\n/gm,''),ctx);for(const cb of ready)await cb();
+ assert.equal(panel.collapsed,true);assert.match(panel.src,/^https:\/\/theredactedsanctum\.github\.io\/shop-dopadrop\/rabbit-widget\.html\?.*shell=1/);
  handlers['rabbit-shell-ready']();assert.equal(legacy.collapsed,false);assert.equal(status.at(-1),'bridge-ready');
- handlers['rabbit-shell-rendered']();assert.equal(legacy.collapsed,false);
- await handlers['rabbit-shell-open']();assert.equal(calls,1);assert.equal(legacy.collapsed,false);assert.equal(JSON.parse(attrs['rabbit-result']).message.payload.progress.found,50);
- handlers['rabbit-shell-rendered']();assert.equal(legacy.collapsed,true);assert.equal(attrs['rabbit-result'],'');assert.equal(status.at(-1),'dashboard-rendered');
- handlers['rabbit-shell-closed']();assert.equal(attrs['rabbit-result'],'');
+ await panel.listener({data:{type:'RABBIT_WIDGET_SHELL_RENDERED'}});assert.equal(legacy.collapsed,false);
+ await panel.listener({data:{type:'RABBIT_WIDGET_SHELL_READY'}});
+ handlers['rabbit-shell-open']();assert.equal(panel.collapsed,false);assert.equal(panelPosted.at(-1).type,'RABBIT_WIDGET_SHELL_OPEN');
+ await panel.listener({data:{type:'rabbit-hole-action',action:'claimReward'}});assert.equal(calls,0);
+ await panel.listener({data:{type:'rabbit-hole-action',action:'dashboard'}});assert.equal(calls,1);assert.equal(legacy.collapsed,false);assert.equal(panelPosted.at(-1).payload.progress.found,50);
+ await panel.listener({data:{type:'RABBIT_WIDGET_SHELL_RENDERED'}});assert.equal(legacy.collapsed,true);assert.equal(status.at(-1),'dashboard-rendered');
+ await panel.listener({data:{type:'RABBIT_WIDGET_SHELL_CLOSE'}});assert.equal(panel.collapsed,true);assert.equal(panelPosted.at(-1).type,'RABBIT_WIDGET_SHELL_RESET');assert.equal(attrs['rabbit-panel'],'closed');
  loggedIn=false;logout();assert.equal(legacy.collapsed,false);assert.equal(posted.at(-1).error,'MEMBER_LOGIN_REQUIRED');
- await handlers['rabbit-shell-open']();assert.equal(calls,1);assert.equal(legacy.collapsed,false);assert.equal(JSON.parse(attrs['rabbit-result']).message.ok,false);
- handlers['rabbit-shell-rendered']();assert.equal(legacy.collapsed,false);
+ handlers['rabbit-shell-open']();await panel.listener({data:{type:'rabbit-hole-action',action:'dashboard'}});assert.equal(calls,1);assert.equal(panelPosted.at(-1).ok,false);
+ await panel.listener({data:{type:'RABBIT_WIDGET_SHELL_RENDERED'}});assert.equal(legacy.collapsed,false);
+});
+test('native launcher wrappers are elevated without transparent interception and panel is viewport bounded',()=>{
+ const css=read('src/styles/global.css');
+ assert.match(css,/\[data-testid="custom-element"\]:has\(grimroot-floating-gem\)\{pointer-events:none!important;overflow:visible!important\}/);
+ assert.match(shell,/:host\{[^}]*pointer-events:none\}/);assert.match(shell,/\.gem\{pointer-events:auto\}/);
+ assert.match(css,/\.dopa-grimroot-panel,\.wixui-dopa-grimroot-panel\)\{position:fixed!important;[^}]*width:min\(360px,calc\(100vw - 24px\)\)!important/);
 });
