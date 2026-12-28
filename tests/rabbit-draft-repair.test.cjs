@@ -12,22 +12,33 @@ const ledger = require('../src/backend/rabbitClaimLedger.js');
 const challenge = require('../src/backend/rabbitChallenge.js');
 const { caveSnapshot } = require('../src/public/rabbitCaveView.js');
 const { buildQuestionView } = require('../src/public/rabbitQuestionView.js');
-function moduleInVm(path, bindings, enableFakeRewards = false) {
-    const source = enableFakeRewards
-        ? read(path).replace('const REWARD_ISSUANCE_ENABLED = false', 'const REWARD_ISSUANCE_ENABLED = true')
-        : read(path);
+function moduleInVm(path, bindings, enableFakeRewards = false, conditional = false, prestige = false) {
+    let source = read(path);
+    if(enableFakeRewards) source=source.replace('const REWARD_ISSUANCE_ENABLED = false','const REWARD_ISSUANCE_ENABLED = true');
+    if(conditional) source=source.replace('const CONDITIONAL_STATE_WRITES_ENABLED = false','const CONDITIONAL_STATE_WRITES_ENABLED = true');
+    if(prestige) source=source.replace('const PRESTIGE_REPLAY_ENABLED = false','const PRESTIGE_REPLAY_ENABLED = true');
     const names = [...source.matchAll(/export (?:async )?(?:function|const) (\w+)/g)].map(m => m[1]);
     const context = vm.createContext({ ...bindings, console });
     vm.runInContext(source.replace(/^import[\s\S]*?;\r?\n/gm, '').replace(/export /g, '') + `\n;globalThis.api = {${names.join(',')}};`, context);
     return context.api;
 }
-const core = moduleInVm('src/backend/rabbitCore.js', { ...content, ...details, ...require('../src/backend/rabbitProgression.js') });
-function backend(initial = {}, { enableFakeRewards = false, earn } = {}) {
+const core = moduleInVm('src/backend/rabbitCore.js', { ...content, ...details, ...require('../src/backend/rabbitProgression.js'), ...require('../src/backend/rabbitFinale.js') });
+function backend(initial = {}, { enableFakeRewards = false, conditional = false, prestige = false, earn } = {}) {
     const records = new Map(Object.entries(initial));
     let writes = 0, providerCalls = 0, now = Date.parse('2026-10-30T00:00:00Z');
     const clone = x => JSON.parse(JSON.stringify(x));
+    const sdkUpdate=async(collection,value,{condition})=>{
+        const key=collection+':'+value._id, previous=records.get(key);
+        if(!previous||!Object.entries(condition).every(([field,op])=>'$exists' in op?
+            (previous[field]!==undefined)===op.$exists:field==='_updatedDate'?
+            new Date(previous[field]).getTime()===new Date(op.$eq).getTime():previous[field]===op.$eq))
+            throw Error('SYNTHETIC_CONFLICT');
+        writes++;const next={...clone(value),_updatedDate:new Date(now).toISOString()};records.set(key,next);return clone(next);
+    };
     const api = moduleInVm('src/backend/rabbitHole.web.js', {
         ...content, ...core, ...reward, ...ledger, ...challenge, ...journey,
+        ...require('../src/backend/rabbitFinale.js'), ...require('../src/backend/rabbitConditionalMemberStore.js'),
+        ...require('../src/backend/rabbitEnding.js'), ...require('../src/backend/rabbitFinaleLedger.js'), ...require('../src/backend/rabbitWixPrestigeCommit.js'),
         Date: class extends Date { constructor(...a) { super(...(a.length ? a : [now])); } },
         webMethod: (_, fn) => fn, Permissions: { SiteMember: 'member' },
         currentMember: { getMember: async () => ({ _id: 'offline-test-member' }) },
@@ -37,8 +48,8 @@ function backend(initial = {}, { enableFakeRewards = false, earn } = {}) {
             insert: async (collection, value) => {
                 const id = `${collection}:${value._id}`;
                 if (records.has(id)) throw Object.assign(new Error('Duplicate'), { code: 'WDE0074' });
-                records.set(id, clone(value));
-                return clone(value);
+                records.set(id, clone({...value,...(conditional?{_updatedDate:new Date(now).toISOString()}:{})}));
+                return clone(records.get(id));
             },
             update: async (collection, value) => {
                 records.set(`${collection}:${value._id}`, clone(value));
@@ -64,17 +75,17 @@ function backend(initial = {}, { enableFakeRewards = false, earn } = {}) {
                 return earn(account, options);
             }
         },
-        elevate: fn => fn, randomBytes: crypto.randomBytes,
+        elevate: fn => fn, sdkAuth:{elevate:fn=>fn}, sdkItems:{update:sdkUpdate}, randomBytes: crypto.randomBytes,
         recordDopaActivity: async () => {}, rabbitActivityFacts: () => ({}), GUARDIAN_VOICES: {}
-    }, enableFakeRewards);
-    return { api, records, counts: () => ({ writes, providerCalls }), advance: () => { now += 6000; } };
+    }, enableFakeRewards, conditional, prestige);
+    return { api, records, counts: () => ({ writes, providerCalls }), advance: (ms=6000) => { now += ms; } };
 }
 const eligible = (extra = {}) => ({
     _id: 'offline-test-member', memberId: 'offline-test-member',
     foundIds: Array.from({ length: 50 }, (_, i) => i + 1), rewardStatus: 'eligible',
-    forestState: { encounters: ['mothkeeper:wait', 'rootwhisper:protect', 'grumblebark:listen', 'tanglebright:approach'], fragments: [], bonds: {}, completedDays: [] },
+    forestState: { encounters: ['mothkeeper:wait', 'rootwhisper:protect', 'grumblebark:listen', 'tanglebright:approach'], fragments: ['journey:tavern','journey:catacombs'], bonds: {}, completedDays: [] },
     caveEntered: true, lootgremState: { node: 'reward', claimAuthorized: true },
-    rewardChoice: 'loyalty_points', ...extra
+    rewardChoice: 'loyalty_points', rewardLoyaltyBranch:'take_points', ...extra
 });
 const key = 'RabbitHuntMembers:offline-test-member';
 
@@ -153,7 +164,7 @@ test('cave snapshots work with unchanged hosted renderer; confirmation/change/po
     const state = core.publicState(eligible());
     const view = buildQuestionView(caveSnapshot(state));
     assert.equal(view.valid, true); assert.equal(view.disabled, false);
-    assert.deepEqual(view.choices.map(c => c.id), ['confirm_reward', 'change_reward', 'postpone_reward']);
+    assert.deepEqual(view.choices.map(c => c.id), ['confirm_reward', 'change_loyalty_path', 'change_reward', 'postpone_reward']);
     for (const rewardStatus of ['awarded', 'code_issued', 'pending', 'reconciliation_required']) {
         const view = buildQuestionView(caveSnapshot({ ...state, rewardStatus }));
         assert.equal(view.valid, true); assert.equal(view.disabled, true); assert.equal(view.choices.length, 0);
@@ -365,4 +376,25 @@ test('uncertain saved dialogue requires readback, not replay against stale node'
     const recovered = c.options.mapResult(await c.options.submit({ action: 'dialogue', choiceId: 'reload_cave' }));
     assert.ok(recovered.choices.some(choice => choice.id === 'claim'));
     assert.equal(b.counts().writes, 1);
+});
+
+test('actual cave endpoints migrate legacy run, confirm narrative, reserve first prestige and grant earned receipt without financial provider',async()=>{
+ const initial=eligible({rewardChoice:null,rewardLoyaltyBranch:null,version:7,_updatedDate:'2026-10-29T00:00:00Z',mainQuestCompletedAt:'2026-10-29T01:00:00Z',loyaltyPoints:321});
+ const b=backend({[key]:initial},{conditional:true,prestige:true});
+ let s=await b.api.enterCave();assert.ok(s.runId);assert.equal(s.endingSelectionEnabled,true);
+ const run=s.runId;
+ s=await b.api.chooseFinaleEnding({runId:run,expectedVersion:s.runRevision,ending:'hearthkeeper'});
+ s=await b.api.confirmFinaleEnding({runId:run,expectedVersion:s.runRevision,ending:'hearthkeeper'});
+ assert.equal(s.runEndingConfirmed,true);
+ s=await b.api.chooseLootgrem('reward','claim');
+ s=await b.api.chooseFinaleLoyaltyPath('prestige');
+ b.advance(24*60*60*1000);
+ const result=await b.api.claimPrestige({runId:run,expectedVersion:s.runRevision});
+ assert.equal(result.status,'prestiged');
+ const next=b.records.get(key);assert.equal(next.foundCount,0);assert.equal(next.loyaltyPoints,321);assert.notEqual(next.runId,run);
+ assert.equal(next.prestigeCommitState,'committed');
+ const receipt=b.records.get('RabbitHuntPrestigeReceipts:offline-test-member');
+ assert.equal(require('../src/backend/rabbitChronicle.js').isCommittedChronicleReceipt(receipt,'offline-test-member',new Date()),true);
+ assert.equal(b.counts().providerCalls,0);
+ await assert.rejects(b.api.claimPrestige({runId:run,expectedVersion:s.runRevision}));
 });

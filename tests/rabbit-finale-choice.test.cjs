@@ -177,3 +177,14 @@ test('race between a code and points choice reserves only one reward',async()=>{
  assert.equal(results.filter(r=>r.status==='fulfilled').length,1);assert.equal(a.reads().pointCalls+a.reads().couponCalls,1);
  assert.equal(a.reads().receiptCalls,0);
 });
+test('legacy unclaimed reward selection must be explicitly cleared before story confirmation',()=>{
+ const m=member();m.runEndingConfirmed=false;
+ const snapshot=caveSnapshot({...publicState(normaliseState(m)),endingSelectionEnabled:true});
+ assert.deepEqual(snapshot.choices.map(c=>c.id),['change_reward','postpone_reward']);
+ assert.match(snapshot.hint,/still saved/);
+ const back=transitionLootgrem(m.lootgremState,'reward','later',m);
+ assert.equal(back.rewardChoice,null);
+ const fresh=caveSnapshot({...publicState(normaliseState({...m,rewardChoice:null,rewardLoyaltyBranch:null})),endingSelectionEnabled:true});
+ assert.equal(fresh.choices.length,3);
+ assert.ok(fresh.choices.every(c=>c.id.startsWith('ending_')));
+});

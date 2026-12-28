@@ -25,6 +25,14 @@ export function caveSnapshot(state = {}, dialogue, status) {
         };
     }
     if(state.endingSelectionEnabled && state.lootgrem?.node==='reward' && !state.runEndingConfirmed){
+        // An older incomplete selection must be explicitly cleared by its player;
+        // never silently discard their previous unclaimed reward intent.
+        if(state.rewardChoice)return {...base,progress:{current:1,total:3},
+            question:'Confirm your story ending before your reward.',
+            hint:'Your earlier unclaimed reward choice is still saved. Return to the reward choices to confirm your ending first. No points or code have been issued.',
+            choices:[{id:'change_reward',label:'Return to choices',action:'dialogue'},{id:'postpone_reward',label:'Not now — keep my choice',action:'dialogue'}],
+            status:status||{kind:'ready',message:'Your existing entitlement is unchanged.'}};
+
         const endings=[
             {id:'ending_hearthkeeper',label:'Hearthkeeper — make room at the fire',action:'dialogue'},
             {id:'ending_chronicle_keeper',label:'Chronicle Keeper — carry the memories forward',action:'dialogue'},

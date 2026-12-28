@@ -212,7 +212,7 @@ export const enterCave = webMethod(Permissions.SiteMember, async () => {
     if (state.foundCount !== TOTAL_BUTTONS) throw new Error('CAVE_LOCKED');
     if (journeyPhase(state, 'cave') !== 'reward') throw new Error('CAVE_JOURNEY_REQUIRED');
     // Reloading the cave must not reset a saved dialogue or reward choice.
-    if (!state.caveEntered || (CONDITIONAL_STATE_WRITES_ENABLED && !state.mainQuestCompletedAt)) {
+    if (!state.caveEntered || (CONDITIONAL_STATE_WRITES_ENABLED && (!state.mainQuestCompletedAt || !state.runWriteFence))) {
         state.caveEntered = true;
         if (CONDITIONAL_STATE_WRITES_ENABLED && !state.mainQuestCompletedAt && completeFinale(state)) state.mainQuestCompletedAt = new Date();
         await save(state);
