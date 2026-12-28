@@ -6,7 +6,7 @@
  const clamp=(n,min,max)=>Math.min(Math.max(n,min),Math.max(min,max));
  const bound=(p,w,h)=>({x:clamp(p.x,PAD,w-SIZE-PAD),y:clamp(p.y,PAD,h-SIZE-PAD)});
  const parse=(raw,w,h)=>{try{const p=JSON.parse(raw);if(Number.isFinite(p?.x)&&Number.isFinite(p?.y))return bound(p,w,h)}catch{}return bound({x:w-SIZE-20,y:h-SIZE-20},w,h)};
- if(typeof module==='object'&&module.exports){module.exports={bound,parse,SIZE,PAD};return;}
+ if(typeof customElements==='undefined'){if(typeof module==='object'&&module.exports)module.exports={bound,parse,SIZE,PAD};return;}
  if(customElements.get(TAG))return;
  class GrimrootFloatingGem extends HTMLElement {
   static get observedAttributes(){return ['rabbit-bind','rabbit-result'];}
