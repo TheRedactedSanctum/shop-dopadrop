@@ -86,7 +86,7 @@ test('native route templates bind placement-aware authenticated discovery contro
         'src/pages/Contact.sdtlj.js', 'src/pages/Shipping policy.rrbon.js',
         'src/pages/Refund Policy.pf6as.js', 'src/pages/Privacy Policy.wcw8y.js',
         'src/pages/Rabbit Hole Forest.l4tqi.js', 'src/pages/Rabbit Hole Daily.i6ju2.js',
-        'src/pages/Blog.ejdl4.js', 'src/pages/Grimroot Gift Card Trail.uapqj.js',
+        'src/pages/Blog.ejdl4.js',
         'src/pages/Accessibility Statement.ymbtc.js'
     ];
     for (const controller of bindings) {
@@ -100,6 +100,7 @@ test('native route templates bind placement-aware authenticated discovery contro
         assert.doesNotMatch(read(removedController), /bindRabbitDiscovery/,
             `${removedController} still binds a redistributed discovery`);
     }
+    assert.match(read('src/pages/masterPage.js'), /currentRoute\(\) === '\/grimroot-gift-card-trail'.*bindRabbitDiscovery/);
     const giftShop = read('src/pages/GIFT CARD.t7j18.js');
     assert.doesNotMatch(giftShop, /bindRabbitDiscovery/);
     assert.match(giftShop, /rabbitDiscovery48.*collapse/);
