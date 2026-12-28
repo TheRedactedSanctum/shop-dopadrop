@@ -7,6 +7,7 @@ import {
     beginButtonChallenge, claimReward, chooseLootgrem, enterCave, findButton, forestEncounter,
     getDailyContent, getHuntState, solveDailyContent
 } from 'backend/rabbitHole.web';
+import { recordMysteryGemPress } from 'backend/rabbitDecoy.web';
 
 // Only the native Home page schedules this popup. Its Editor automatic trigger
 // must remain disabled. Store the impression before opening it, so closing,
@@ -170,6 +171,11 @@ $w.onReady(function () {
         if (data?.type === 'RABBIT_HOLE_REQUEST' && typeof data.requestId === 'string') {
             const actions = {
                 state: () => getHuntState(),
+                pressGem: async () => {
+                    try { if (wixWindowFrontend.viewMode === 'Site') await recordMysteryGemPress(data.gemId, currentHuntPage()); }
+                    catch (_) { /* no internal ledger or error details in the embedded reply */ }
+                    return { ok: true };
+                },
                 challenge: () => beginButtonChallenge(data.buttonId, currentHuntPage()),
                 find: () => findButton(data.buttonId, currentHuntPage(), data.challengeToken),
                 cave: () => enterCave(),
