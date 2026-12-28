@@ -14,6 +14,7 @@ import { addFind, normaliseState, publicState } from './rabbitCore';
 import { rabbitActivityFacts } from './rabbitActivity';
 import { CHALLENGE_MIN_AGE_MS, issueChallenge, verifyChallenge } from './rabbitChallenge';
 import { buildRabbitDashboard } from './rabbitDashboard';
+import { DECOY_LEDGER_COLLECTION, hasMysteryGemCompletion } from './rabbitDecoyLedger';
 import { buildCaveLore, buildForestDialogue, GUARDIAN_VOICES } from './encounterDialogue';
 import { answerCharacterRiddle, RIDDLE_KEEPERS } from './rabbitCharacterRiddles';
 import { tavernSnapshot, tavernDestination, applyTavernAction } from './rabbitTavern';
@@ -131,16 +132,34 @@ export const getHuntState = webMethod(Permissions.SiteMember, async () => {
     return publicState(await rewardState(await load(id)));
 });
 
+async function readSecretAchievement(id) {
+    const readOptions = {suppressAuth:true, consistentRead:true};
+    const store = {
+        async get(receiptId) {
+            const result = await wixData.query(DECOY_LEDGER_COLLECTION).eq('_id', receiptId).limit(1).find(readOptions);
+            return result.items[0] || null;
+        },
+        async listPresses(memberId) {
+            const result = await wixData.query(DECOY_LEDGER_COLLECTION).eq('memberId', memberId)
+                .eq('recordType', 'press').limit(100).find(readOptions);
+            return result.items;
+        }
+    };
+    try { return await hasMysteryGemCompletion(store, id); }
+    catch (_) { return false; } // Optional read failure must never break the normal hunt dashboard.
+}
+
 export const getMyRabbitDashboard = webMethod(Permissions.SiteMember, async () => {
     const id = await memberId();
-    const [huntRecord, profileRecord] = await Promise.all([load(id), loadDopaProfile(id)]);
+    const [huntRecord, profileRecord, secretAchievement] = await Promise.all([load(id), loadDopaProfile(id), readSecretAchievement(id)]);
     const hunt = publicState(await rewardState(huntRecord));
-    return buildRabbitDashboard({
+    const dashboard = buildRabbitDashboard({
         profile: memberProfileView(profileRecord, hunt),
         hunt,
         currentDay: campaignDay(new Date(), CAMPAIGN_START),
         campaignStart: CAMPAIGN_START
     });
+    return secretAchievement === true ? {...dashboard, secretAchievement:true} : dashboard;
 });
 
 export const getMyHiddenEncounters = webMethod(Permissions.SiteMember, async route => {

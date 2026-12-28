@@ -2,7 +2,7 @@ const test=require('node:test');const assert=require('node:assert/strict');const
 const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
 const strip=s=>s.replace(/^import .*;\r?\n/gm,'').replace(/^export /gm,'');
 const HUNT_ROUTE=new Function(strip(read('src/backend/rabbitContent.js'))+'\nreturn HUNT_ROUTE')();
-const ledger=new Function('HUNT_ROUTE','createHash',strip(read('src/backend/rabbitDecoyLedger.js'))+'\nreturn {DECOY_PRESS_SLOTS,mysteryGemSlot,recordMysteryGem,pressReceiptId,completionReceiptId};')(HUNT_ROUTE,createHash);
+const ledger=new Function('HUNT_ROUTE','createHash',strip(read('src/backend/rabbitDecoyLedger.js'))+'\nreturn {DECOY_PRESS_SLOTS,mysteryGemSlot,recordMysteryGem,pressReceiptId,completionReceiptId,hasMysteryGemCompletion};')(HUNT_ROUTE,createHash);
 const front=new Function(strip(read('src/public/rabbitDiscovery.js'))+'\nreturn NATIVE_DECOY_SLOTS')();
 const store=()=>{let rows=new Map(),denied=new Set();return {rows,denied,
  async isRouteAvailable(memberId,route){return !denied.has(memberId+':'+route)},
@@ -61,4 +61,36 @@ test('web endpoint derives member identity and only reads genuine hunt availabil
  assert.match(web,/wixData.query\('RabbitHuntMembers'\)/);
  assert.doesNotMatch(web,/wixData\.(?:save|update|insert)\('RabbitHuntMembers'|recordDopaActivity|claimReward|loyalty/i);
  assert.match(web,/wixData.insert\(DECOY_LEDGER_COLLECTION/);
+});
+
+test('secret trophy reveal requires committed receipt plus every valid unique press and is read-only, isolated', async()=>{
+ const db=store(),slots=ledger.DECOY_PRESS_SLOTS;
+ for(const slot of slots.slice(0,49)) await press(db,'member-a',slot);
+ assert.equal(await ledger.hasMysteryGemCompletion(db,'member-a'),false);
+ assert.equal(db.rows.size,49);
+ await press(db,'member-a',slots[49]);
+ const receipt=ledger.completionReceiptId('member-a');
+ assert.equal(await ledger.hasMysteryGemCompletion(db,'member-a'),true);
+ assert.equal(await ledger.hasMysteryGemCompletion(db,'member-b'),false);
+ assert.equal(db.rows.size,51);
+ const marker=db.rows.get(receipt);db.rows.delete(receipt);
+ assert.equal(await ledger.hasMysteryGemCompletion(db,'member-a'),false);
+ db.rows.set(receipt,{...marker,memberId:'member-b'});
+ assert.equal(await ledger.hasMysteryGemCompletion(db,'member-a'),false);
+ db.rows.set(receipt,marker);
+ const pressId=ledger.pressReceiptId('member-a','D50');
+ const valid=db.rows.get(pressId);db.rows.set(pressId,{...valid,route:'/wrong'});
+ assert.equal(await ledger.hasMysteryGemCompletion(db,'member-a'),false);
+ db.rows.set(pressId,valid);
+ assert.equal(await ledger.hasMysteryGemCompletion(db,'member-a'),true);
+ assert.equal(db.rows.size,51);
+});
+test('dashboard only returns positive per-session neutral secret reveal, no counts or receipts',()=>{
+ const web=read('src/backend/rabbitHole.web.js');
+ assert.match(web,/async function readSecretAchievement\(id\)/);
+ assert.match(web,/const id = await memberId\(\);\s*const \[huntRecord, profileRecord, secretAchievement\]/);
+ assert.match(web,/secretAchievement === true \? \{\.\.\.dashboard, secretAchievement:true\} : dashboard/);
+ assert.match(web,/try \{ return await hasMysteryGemCompletion\(store, id\); \}/);
+ const readScope=web.slice(web.indexOf('async function readSecretAchievement('),web.indexOf('export const getMyRabbitDashboard'));
+ assert.doesNotMatch(readScope,/wixData\.(insert|save|update|remove)|recordDopaActivity|claimReward/);
 });

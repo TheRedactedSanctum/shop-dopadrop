@@ -36,6 +36,28 @@ async function insertExactlyOnce(store, row) {
     }
 }
 
+function validPresses(rows, memberId) {
+    const valid = new Set();
+    for (const row of Array.isArray(rows) ? rows : []) {
+        const expected = mysteryGemSlot(row?.decoyId, row?.route);
+        if (expected && matches(row, {
+            _id: pressReceiptId(memberId, expected.decoyId), memberId, recordType: 'press', ...expected,
+            schemaVersion: DECOY_SCHEMA_VERSION
+        })) valid.add(row.decoyId);
+    }
+    return valid;
+}
+
+// A reveal is read-only, requires the deterministic committed completion record
+// and all 50 distinct, correctly attributed canonical press receipts.
+export async function hasMysteryGemCompletion(store, memberId) {
+    definedMember(memberId);
+    const expected = {_id: completionReceiptId(memberId), memberId, recordType: 'completion',
+        schemaVersion: DECOY_SCHEMA_VERSION};
+    if (!matches(await store.get(expected._id), expected)) return false;
+    return validPresses(await store.listPresses(memberId), memberId).size === DECOY_PRESS_SLOTS.length;
+}
+
 // This API never changes genuine discoveries, role, points, XP, or other member data.
 // An incomplete set or repeated press is intentionally indistinguishable to clients.
 export async function recordMysteryGem(store, {memberId,decoyId,route,now=new Date()}) {
@@ -47,16 +69,7 @@ export async function recordMysteryGem(store, {memberId,decoyId,route,now=new Da
         _id:pressReceiptId(memberId,decoyId),memberId,recordType:'press',decoyId,route,
         schemaVersion:DECOY_SCHEMA_VERSION,recordedAt:now
     });
-    const rows=await store.listPresses(memberId);
-    const valid=new Set();
-    for(const row of rows) {
-        const expected=mysteryGemSlot(row.decoyId,row.route);
-        if(expected && matches(row,{
-            _id:pressReceiptId(memberId,expected.decoyId),memberId,recordType:'press',...expected,
-            schemaVersion:DECOY_SCHEMA_VERSION
-        })) valid.add(row.decoyId);
-    }
-    if(valid.size===DECOY_PRESS_SLOTS.length) {
+    if (validPresses(await store.listPresses(memberId), memberId).size === DECOY_PRESS_SLOTS.length) {
         await insertExactlyOnce(store,{
             _id:completionReceiptId(memberId),memberId,recordType:'completion',
             schemaVersion:DECOY_SCHEMA_VERSION,recordedAt:now

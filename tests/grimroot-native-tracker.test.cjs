@@ -44,3 +44,29 @@ test('native frame bounds and mirroring protect host interactions',()=>{
  for(const match of child.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>new Function(match[1]));
 });
 test('pointer surface is bounded to an active gesture and times out after missing release',async()=>{const f=fixture();ready(f);f.pending[0].reply(dashboard);ack(f);assert.ok(!f.classes.has('dopa-tracker-drag-active'));f.send('RABBIT_NATIVE_DRAG_START');assert.ok(f.classes.has('dopa-tracker-drag-active'));await new Promise(resolve=>setTimeout(resolve,1550));assert.ok(!f.classes.has('dopa-tracker-drag-active'));assert.equal(f.posts.at(-1).phase,'timeout');f.send('RABBIT_NATIVE_OPEN');assert.ok(f.classes.has('dopa-tracker-open'));assert.ok(!f.classes.has('dopa-tracker-drag-active'));});
+test('native dashboard secret achievement is hidden until a positive current signed-in dashboard and clears on reset',()=>{
+ const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+ const html=read('docs/rabbit-native-tracker.html');
+ assert.equal(html,read('src/public/rabbit-native-tracker.html'));
+ assert.match(html,/<p id="secretAchievement" class="reward" hidden><span aria-hidden="true">🏆<\/span> Secret achievement<\/p>/);
+ assert.match(html,/secretAchievement'\)\.hidden=!\(view\.signedIn&&snapshot\?\.secretAchievement===true\)/);
+ assert.match(html,/renderDashboard\(null\)/);
+});
+
+test('the actual native dashboard render only reveals trophy for literal true and clears between members',()=>{
+ const html=fs.readFileSync(path.resolve(__dirname,'../src/public/rabbit-native-tracker.html'),'utf8');
+ const start=html.indexOf('const renderDashboard=snapshot=>'),end=html.indexOf(';g.onclick=',start);
+ assert.ok(start>=0&&end>start);
+ const renderSource=html.slice(start,end);
+ const node=()=>({hidden:false,disabled:false,style:{},classList:{add(){},remove(){}},setAttribute(){},parentElement:{setAttribute(){}}});
+ const nodes=Object.fromEntries(['secretAchievement','login','badges','dashboard','rank','identity','statusNode','xp','count','forest','daily','reward','n','bar','c'].map(id=>[id,node()]));
+ const view={signedIn:true,primary:{label:'Continue'},percent:100};
+ const args={...nodes,RabbitDashboardView:{buildDashboardView:s=>s&&typeof s==='object'?view:{signedIn:false}},
+  document:{getElementById:id=>nodes[id]},text:(n,v)=>{n.textContent=String(v||'')},clearDashboard:()=>{}};
+ const render=new Function(...Object.keys(args),renderSource+';return renderDashboard')(...Object.values(args));
+ render({secretAchievement:true});assert.equal(nodes.secretAchievement.hidden,false);
+ render(null);assert.equal(nodes.secretAchievement.hidden,true);
+ render({});assert.equal(nodes.secretAchievement.hidden,true);
+ render({secretAchievement:'true'});assert.equal(nodes.secretAchievement.hidden,true);
+ render({secretAchievement:false});assert.equal(nodes.secretAchievement.hidden,true);
+});
