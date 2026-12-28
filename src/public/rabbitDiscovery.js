@@ -1,6 +1,8 @@
+import wixWindowFrontend from 'wix-window-frontend';
 import wixLocationFrontend from 'wix-location-frontend';
 import { authentication } from 'wix-members-frontend';
 import { beginButtonChallenge, findButton, getHuntState } from 'backend/rabbitHole.web';
+import { recordMysteryGemPress } from 'backend/rabbitDecoy.web';
 import { elementIdsForRoute, placementsForRoute } from 'public/rabbitPlacementSlots';
 
 export function currentRoute() {
@@ -19,7 +21,7 @@ function optionalElement($w, id) {
     try { return $w(id); } catch (_) { return null; }
 }
 
-// Decorations have no hunt IDs, event handlers, challenge or reward path.
+// Ambiguous gems have no genuine hunt IDs, challenge, or reward path.
 // Place the two Image elements in a verified clear artwork/whitespace band in Wix.
 const DECOY_ELEMENT_IDS = ['rabbitDecoyA', 'rabbitDecoyB'];
 // D01–D04 belong to the four Home artwork bands. The category template shares
@@ -55,24 +57,56 @@ export const decoysForRoute = route => NATIVE_DECOY_SLOTS.filter(slot => slot.ro
 function prepareDecoys($w, route) {
     const routeSlots = decoysForRoute(route);
     const decoys = [];
+    let visible = false;
     DECOY_ELEMENT_IDS.forEach((id, index) => {
         const image = optionalElement($w, `#${id}`);
         if (!image) return;
         image.collapse?.();
+        if ('tabIndex' in image) image.tabIndex = -1;
         const slot = routeSlots[index];
         if (!slot) return;
-        // Wrong element types or linked images fail closed.
-        if (image.type !== '$w.Image' || image.link || typeof image.alt !== 'string') return;
-        image.alt = '';
-        if ('tabIndex' in image) image.tabIndex = -1;
+        // Linked or unexpected elements fail closed; genuine marks never enter this binding.
+        if (image.type !== '$w.Image' || image.link || typeof image.alt !== 'string' ||
+            typeof image.onClick !== 'function') return;
+        image.alt = 'Mysterious gem';
+        if ('clickAction' in image) image.clickAction = 'none';
+        if (image.accessibility) {
+            image.accessibility.ariaLabel = 'Mysterious gem';
+            image.accessibility.role = 'button';
+        }
         NATIVE_DECOY_SLOTS.forEach(other => image.customClassList?.remove(`dopa-decoy-${other.decoyId.toLowerCase()}`));
         image.customClassList?.add('dopa-discovery-decoy', `dopa-discovery-decoy-${index + 1}`, `dopa-decoy-${slot.decoyId.toLowerCase()}`);
-        decoys.push(image);
+        let timer;
+        let pending = false;
+        const press = async () => {
+            if (!visible) return;
+            clearTimeout(timer);
+            image.customClassList?.add('dopa-gem-pressed');
+            timer = setTimeout(() => image.customClassList?.remove('dopa-gem-pressed'), 180);
+            if (pending) return;
+            pending = true;
+            try { if (wixWindowFrontend.viewMode === 'Site') await recordMysteryGemPress(slot.decoyId, route); }
+            catch (_) { /* no visible hint, fake save, retry prompt or game mutation */ }
+            finally { pending = false; }
+        };
+        image.onClick(press);
+        // Native Wix onClick provides pointer/tap; where the element also
+        // supports key events, Enter and Space use the same local press path.
+        image.onKeyPress?.(event => {
+            if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+                event.preventDefault?.();
+                return press();
+            }
+        });
+        decoys.push({image,reset:()=>{clearTimeout(timer);image.customClassList?.remove('dopa-gem-pressed');}});
     });
     return visibleRealCount => {
-        // Never show isolated stray decorations without a real, visible mark.
-        const show = visibleRealCount > 0 && routeSlots.length === DECOY_ELEMENT_IDS.length && decoys.length === DECOY_ELEMENT_IDS.length;
-        decoys.forEach(image => show ? image.expand?.() : image.collapse?.());
+        visible = visibleRealCount > 0 && routeSlots.length === DECOY_ELEMENT_IDS.length && decoys.length === DECOY_ELEMENT_IDS.length;
+        decoys.forEach(({image,reset}) => {
+            if ('tabIndex' in image) image.tabIndex = visible ? 0 : -1;
+            if (visible) image.expand?.();
+            else { reset(); image.collapse?.(); }
+        });
     };
 }
 
