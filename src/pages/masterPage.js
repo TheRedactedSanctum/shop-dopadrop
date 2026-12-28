@@ -101,7 +101,7 @@ $w.onReady(function () {
     }
     const rabbitWidget = {
         onMessage: handler => {
-            if (supportsLegacy) legacy.onMessage(event => handler(event, postLegacy));
+            if (supportsLegacy) legacy.onMessage(event => { if (!shellVerified) return handler(event, postLegacy); });
             if (!supportsShell) return;
             try {
                 shell.on('rabbit-shell-ready', () => {

@@ -22,7 +22,9 @@ test('the shared header owns the single gemstone launcher', () => {
     assert.match(source, /const shell = currentRoute\(\) === '\/' \? optional\('#grimrootFloatingGemHome'\) : optional\('#grimrootFloatingGem'\)/);
     assert.match(source, /const legacy = optional\('#html2'\)/);
     assert.match(source, /legacy\?\.collapse\?\.\(\)/);
-    assert.match(source, /if \(!shellReady\) return handler\(event\)/);
+    assert.match(source, /if \(!shellVerified\) return handler\(event, postLegacy\)/);
+    assert.match(source, /if \(!shellOpen \|\| !awaitingDashboardAck\) return/);
+    assert.match(source, /shell\.on\('rabbit-shell-rendered'/);
     assert.match(source, /shell\.on\('rabbit-shell-ready'/);
     assert.match(source, /rabbit-widget\.html\?v=/);
     assert.match(source, /legacy\.expand\?\.\(\)/);
