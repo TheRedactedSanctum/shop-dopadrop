@@ -282,11 +282,12 @@ test('saved homepage marks stay visible but ignore pointer and keyboard activati
     const controls = Object.fromEntries(['rabbitCount', 'rabbitSignIn', 'rabbitCave', 'rabbitForest', 'rabbitDaily']
         .map(id => [id, {}]));
     const requests = [];
+    const decoys = Array.from({ length: 4 }, () => ({ hidden: true }));
     const context = vm.createContext({
         rabbitState: { foundIds: [], found: 0, required: 50, caveUnlocked: false },
         rabbitChallenge: null,
         document: {
-            querySelectorAll: () => nodes,
+            querySelectorAll: selector => selector === '.rabbit-secret' ? nodes : selector === '.home-decoy-band[data-rabbit-decoy-id]' ? decoys : [],
             getElementById: id => controls[id],
             body: { append() {} }
         },
@@ -312,6 +313,7 @@ test('saved homepage marks stay visible but ignore pointer and keyboard activati
     assert.equal(saved.tabIndex, -1);
     assert.equal(saved.classList.contains('rabbit-found'), true);
     assert.equal(nodes.every(node => !node.hidden), true);
+    assert.equal(decoys.every(node => !node.hidden), true);
     assert.equal(nodes[1].attributes['aria-disabled'], 'false');
     assert.equal(nodes[1].tabIndex, 0);
     await saved.handlers.click();
@@ -334,6 +336,7 @@ test('saved homepage marks stay visible but ignore pointer and keyboard activati
     assert.equal(nodes[1].attributes['aria-disabled'], 'true');
     assert.equal(nodes[1].tabIndex, -1);
     assert.equal(nodes.every(node => !node.hidden), true);
+    assert.equal(decoys.every(node => node.hidden), true);
 });
 
 test('homepage discovery bands stay above decorative and text layers without leaving their bands', () => {
