@@ -174,3 +174,28 @@ div:has(>wix-iframe iframe[src*="theredactedsanctum.github.io/shop-dopadrop/rabb
 div:has(>wix-iframe iframe[src*="theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html"][src*="shell=1"]):not(:has(iframe[src*="open=1"])) iframe{pointer-events:none!important}
 div:has(>wix-iframe iframe[src*="theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html"][src*="shell=1"][src*="open=1"]),
 div:has(>wix-iframe iframe[src*="theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html"][src*="shell=1"][src*="open=1"]) iframe{pointer-events:auto!important}
+
+/* Native HtmlComponent: actual iframe dimensions, no full-screen hit target. */
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker){position:fixed!important;right:auto!important;bottom:auto!important;width:60px!important;height:60px!important;z-index:9992!important;overflow:hidden!important;pointer-events:auto!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker) iframe{width:100%!important;height:100%!important;border:0;pointer-events:auto!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-pending{opacity:0!important;pointer-events:none!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-pending iframe{pointer-events:none!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-open{left:auto!important;top:auto!important;right:12px!important;bottom:12px!important;width:min(360px,calc(100vw - 24px))!important;height:min(410px,calc(100dvh - 24px))!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-x0:not(.dopa-tracker-open){left:calc(12px + 0vw - 0px)!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-y0:not(.dopa-tracker-open){top:calc(12px + 0dvh - 0px)!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-x1:not(.dopa-tracker-open){left:calc(12px + 12.5vw - 10.5px)!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-y1:not(.dopa-tracker-open){top:calc(12px + 12.5dvh - 10.5px)!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-x2:not(.dopa-tracker-open){left:calc(12px + 25vw - 21px)!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-y2:not(.dopa-tracker-open){top:calc(12px + 25dvh - 21px)!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-x3:not(.dopa-tracker-open){left:calc(12px + 37.5vw - 31.5px)!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-y3:not(.dopa-tracker-open){top:calc(12px + 37.5dvh - 31.5px)!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-x4:not(.dopa-tracker-open){left:calc(12px + 50vw - 42px)!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-y4:not(.dopa-tracker-open){top:calc(12px + 50dvh - 42px)!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-x5:not(.dopa-tracker-open){left:calc(12px + 62.5vw - 52.5px)!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-y5:not(.dopa-tracker-open){top:calc(12px + 62.5dvh - 52.5px)!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-x6:not(.dopa-tracker-open){left:calc(12px + 75vw - 63px)!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-y6:not(.dopa-tracker-open){top:calc(12px + 75dvh - 63px)!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-x7:not(.dopa-tracker-open){left:calc(12px + 87.5vw - 73.5px)!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-y7:not(.dopa-tracker-open){top:calc(12px + 87.5dvh - 73.5px)!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-x8:not(.dopa-tracker-open){left:calc(12px + 100vw - 84px)!important}
+:is(.dopa-native-tracker,.wixui-dopa-native-tracker).dopa-tracker-y8:not(.dopa-tracker-open){top:calc(12px + 100dvh - 84px)!important}

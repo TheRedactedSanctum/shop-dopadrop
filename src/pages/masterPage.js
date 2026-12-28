@@ -1,5 +1,7 @@
 import wixLocationFrontend from 'wix-location-frontend';
 import { local } from 'wix-storage-frontend';
+import wixWindowFrontend from 'wix-window-frontend';
+import { bindNativeTracker } from 'public/rabbitNativeTracker';
 import { authentication, currentMember } from 'wix-members-frontend';
 import { collectMyHiddenEncounter, getHuntState, getMyHiddenEncounters, getMyRabbitDashboard } from 'backend/rabbitHole.web';
 import { bindRabbitDiscovery, currentRoute } from 'public/rabbitDiscovery';
@@ -77,8 +79,11 @@ $w.onReady(function () {
     const supportsShell = shell && typeof shell.on === 'function' && typeof shell.setAttribute === 'function';
     const supportsPanel = panel && typeof panel.onMessage === 'function' && typeof panel.postMessage === 'function' && typeof panel.collapse === 'function' && typeof panel.expand === 'function';
     const supportsLegacy = legacy && typeof legacy.onMessage === 'function';
+    const nativeFrame = currentRoute() === '/' ? optional('#grimrootNativeTrackerHome') : optional('#grimrootNativeTracker');
+    const supportsNative = nativeFrame && typeof nativeFrame.onMessage === 'function' && typeof nativeFrame.postMessage === 'function';
+    let nativeTracker;
     const nativeReady = Boolean(supportsShell && supportsPanel);
-    if (!nativeReady && !supportsLegacy) return;
+    if (!nativeReady && !supportsLegacy && !supportsNative) return;
     const actions = new Set(['dashboard','dashboard-next','sign-in','state','encounters','collect-encounter','enter-cave','forest','tavern','daily-clue','welcome-closed']);
     let shellReady = false, panelReady = false, shellOpen = false, shellVerified = false, awaitingDashboardAck = false;
     let openAttempt = 0, sessionEpoch = 0, activeCycle = '';
@@ -145,7 +150,10 @@ $w.onReady(function () {
     }
     const rabbitWidget = {
         onMessage: handler => {
-            if (supportsLegacy) legacy.onMessage(event => { if (!shellVerified) return handler(event, postLegacy); });
+            if (supportsLegacy) legacy.onMessage(event => { if (!shellVerified && !nativeTracker?.isRendered()) return handler(event, postLegacy); });
+            if (supportsNative) {
+                nativeTracker = bindNativeTracker(nativeFrame, {storage:local, boundingRect:()=>wixWindowFrontend.getBoundingRect(), onAction:handler, restoreLegacy, hideLegacy:()=>{try{legacy?.collapse?.()}catch(_){}}, route:currentRoute});
+            }
             if (!nativeReady) return;
             try {
                 // Wix's supported HtmlComponent channel is bound to this one
@@ -186,7 +194,8 @@ $w.onReady(function () {
             } catch (_) { try { closePanel(); } catch (_) {} restoreLegacy(); }
         },
         postMessage: message => {
-            if (shellVerified && shellOpen) postShell(message);
+            if (nativeTracker?.isRendered()) nativeTracker.emit(message);
+            else if (shellVerified && shellOpen) postShell(message);
             else postLegacy(message);
         }
     };
@@ -205,6 +214,7 @@ $w.onReady(function () {
     const checkSignupWelcome = () => showSignupWelcome().catch(() => {});
     authentication.onLogin?.(() => {
         ++sessionEpoch;
+        nativeTracker?.reset();
         welcomeMemberId = undefined;
         shellVerified = false;
         awaitingDashboardAck = false;
@@ -215,6 +225,7 @@ $w.onReady(function () {
     });
     authentication.onLogout?.(() => {
         ++sessionEpoch;
+        nativeTracker?.reset();
         welcomeMemberId = undefined;
         shellVerified = false;
         awaitingDashboardAck = false;
