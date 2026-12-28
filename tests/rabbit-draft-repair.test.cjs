@@ -12,10 +12,15 @@ const ledger = require('../src/backend/rabbitClaimLedger.js');
 const challenge = require('../src/backend/rabbitChallenge.js');
 const { caveSnapshot } = require('../src/public/rabbitCaveView.js');
 const { buildQuestionView } = require('../src/public/rabbitQuestionView.js');
-function moduleInVm(path, bindings, enableFakeRewards = false, conditional = false, prestige = false, terminal = false) {
+function moduleInVm(path, bindings, enableFakeRewards = false, conditional = false, prestige = false, terminal = false, providerWired = conditional) {
     let source = read(path);
     if(enableFakeRewards) source=source.replace('const REWARD_ISSUANCE_ENABLED = false','const REWARD_ISSUANCE_ENABLED = true');
     if(conditional) source=source.replace('const CONDITIONAL_STATE_WRITES_ENABLED = false','const CONDITIONAL_STATE_WRITES_ENABLED = true');
+    // Only the isolated VM injects the verified mock transport. Hosted source
+    // has no SDK imports and refuses conditional work before any write.
+    if(providerWired)source=source.replace('const CONDITIONAL_PROVIDER_WIRED = false','const CONDITIONAL_PROVIDER_WIRED = true')
+        .replace("const conditionalUpdate=async()=>{throw Error('CONDITIONAL_PROVIDER_NOT_ENABLED');};",
+            'const conditionalUpdate=(collection,item,options)=>sdkAuth.elevate(sdkItems.update)(collection,item,wixSdkConditionalOptions(options));');
     if(prestige) source=source.replace('const PRESTIGE_REPLAY_ENABLED = false','const PRESTIGE_REPLAY_ENABLED = true');
     if(terminal) source=source.replace('const TERMINAL_REWARD_ENABLED = false','const TERMINAL_REWARD_ENABLED = true');
     const names = [...source.matchAll(/export (?:async )?(?:function|const) (\w+)/g)].map(m => m[1]);
@@ -24,7 +29,7 @@ function moduleInVm(path, bindings, enableFakeRewards = false, conditional = fal
     return context.api;
 }
 const core = moduleInVm('src/backend/rabbitCore.js', { ...content, ...details, ...require('../src/backend/rabbitProgression.js'), ...require('../src/backend/rabbitFinale.js'), ...require('../src/backend/rabbitPrestigeCycles.js') });
-function backend(initial = {}, { enableFakeRewards = false, conditional = false, prestige = false, terminal = false, earn } = {}) {
+function backend(initial = {}, { enableFakeRewards = false, conditional = false, prestige = false, terminal = false, providerWired = conditional, earn } = {}) {
     const records = new Map(Object.entries(initial));
     let writes = 0, providerCalls = 0, now = Date.parse('2026-10-30T00:00:00Z');
     const clone = x => JSON.parse(JSON.stringify(x));
@@ -77,9 +82,9 @@ function backend(initial = {}, { enableFakeRewards = false, conditional = false,
                 return earn(account, options);
             }
         },
-        elevate: fn => fn, sdkAuth:{elevate:fn=>fn}, sdkItems:{update:sdkUpdate}, randomBytes: crypto.randomBytes,
+        elevate: fn => fn, ...(providerWired?{sdkAuth:{elevate:fn=>fn},sdkItems:{update:sdkUpdate}}:{}), randomBytes: crypto.randomBytes,
         recordDopaActivity: async () => {}, rabbitActivityFacts: () => ({}), GUARDIAN_VOICES: {}
-    }, enableFakeRewards, conditional, prestige, terminal);
+    }, enableFakeRewards, conditional, prestige, terminal, providerWired);
     return { api, records, counts: () => ({ writes, providerCalls }), advance: (ms=6000) => { now += ms; } };
 }
 const eligible = (extra = {}) => ({
@@ -471,4 +476,19 @@ test('actual backend completes 11 full 50-mark runs, 10 prestige transitions and
  assert.equal(b.records.get(key).foundCount,50);
  assert.equal(b.records.get(key).prestigeRunHistory.length,10);assert.equal(b.records.get(key).prestigeEntitlementsRelinquishedPoints,5000);
  assert.equal(b.counts().providerCalls,1);
+});
+
+test('missing optional hosted SDK cannot break normal signed-in gameplay with all flags off',async()=>{
+ const source=read('src/backend/rabbitHole.web.js');
+ assert.doesNotMatch(source,/^import .*['"]@wix\/(data|essentials)['"]/m);
+ assert.match(source,/const CONDITIONAL_PROVIDER_WIRED = false/);
+ const b=backend({[key]:eligible()});
+ assert.equal((await b.api.getDailyContent()).status.kind,'ready');
+ assert.equal((await b.api.getHuntState()).found,50);
+ assert.equal((await b.api.enterCave()).rewardIssuanceEnabled,false);
+ assert.equal(b.counts().providerCalls,0);assert.equal(b.counts().writes,0);
+ const misconfigured=backend({}, {conditional:true,providerWired:false});
+ await assert.rejects(misconfigured.api.getDailyContent(),/CONDITIONAL_PROVIDER_NOT_ENABLED/);
+ await assert.rejects(misconfigured.api.beginButtonChallenge(1,content.HUNT_ROUTE[0]),/CONDITIONAL_PROVIDER_NOT_ENABLED/);
+ assert.equal(misconfigured.records.size,0);assert.equal(misconfigured.counts().writes,0);
 });

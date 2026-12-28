@@ -5,8 +5,6 @@ import { currentMember } from 'wix-members-backend';
 import { accounts } from 'wix-loyalty.v2';
 import { elevate } from 'wix-auth';
 import { randomBytes } from 'crypto';
-import { items as sdkItems } from '@wix/data';
-import { auth as sdkAuth } from '@wix/essentials';
 import {
     CAMPAIGN_START, FOREST_ENCOUNTERS, LOOTGREM_DIALOGUE,
     HUNT_STAGES,
@@ -21,7 +19,7 @@ import { answerCharacterRiddle, RIDDLE_KEEPERS } from './rabbitCharacterRiddles'
 import { tavernSnapshot, tavernDestination, applyTavernAction } from './rabbitTavern';
 import { GRIMROOT_LOYALTY_APP_ID, beginCheckoutCodeClaim, beginRewardClaim } from './rabbitReward';
 import { assertFinaleChoice, completeFinale, selectLoyaltyBranch, prestigeAvailability } from './rabbitFinale';
-import { createConditionalMemberStore, wixSdkConditionalOptions } from './rabbitConditionalMemberStore';
+import { createConditionalMemberStore } from './rabbitConditionalMemberStore';
 import { selectNarrativeEnding, confirmNarrativeEnding } from './rabbitEnding';
 import { resolveInitialFinale } from './rabbitFinaleLedger';
 import { createWixPrestigeCommit } from './rabbitWixPrestigeCommit';
@@ -43,8 +41,13 @@ const PRESTIGE_REPLAY_ENABLED = false;
 // All state writers switch together after Wix sandbox proves the conditional update contract.
 const CONDITIONAL_STATE_WRITES_ENABLED = false;
 const TERMINAL_REWARD_ENABLED = false;
+// Wix reported a missing @wix/data module in the hosted runtime. Even disabled
+// static imports prevent every web method loading. Keep the reviewed SDK
+// transport outside this runtime until isolated hosted verification succeeds.
+const CONDITIONAL_PROVIDER_WIRED = false;
 function serverId(){ return randomBytes(24).toString('hex'); }
-const conditionalUpdate=(collection,item,options)=>sdkAuth.elevate(sdkItems.update)(collection,item,wixSdkConditionalOptions(options));
+function requireConditionalProvider(){if(!CONDITIONAL_PROVIDER_WIRED)throw Error('CONDITIONAL_PROVIDER_NOT_ENABLED');}
+const conditionalUpdate=async()=>{throw Error('CONDITIONAL_PROVIDER_NOT_ENABLED');};
 
 async function memberId() {
     const member = await currentMember.getMember();
@@ -80,7 +83,7 @@ const conditionalStore=createConditionalMemberStore({
     fresh,makeId:serverId
 });
 async function load(id) {
-    if(CONDITIONAL_STATE_WRITES_ENABLED)return conditionalStore.load(id);
+    if(CONDITIONAL_STATE_WRITES_ENABLED){requireConditionalProvider();return conditionalStore.load(id);}
     try {
         const item = await wixData.get(COLLECTION, id, { suppressAuth: true, consistentRead: true });
         return item ? normaliseState({ ...item, memberId: id }) : fresh(id);
@@ -91,7 +94,7 @@ async function load(id) {
 }
 
 async function save(state) {
-    if(CONDITIONAL_STATE_WRITES_ENABLED)return conditionalStore.save(state);
+    if(CONDITIONAL_STATE_WRITES_ENABLED){requireConditionalProvider();return conditionalStore.save(state);}
     state.lastSeenAt = new Date();
     return normaliseState(await wixData.save(COLLECTION, state, { suppressAuth: true }));
 }
