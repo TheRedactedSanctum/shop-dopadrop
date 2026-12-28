@@ -71,13 +71,14 @@ test('native panel roundtrip gates legacy replacement on authoritative readback 
  handlers['rabbit-shell-ready']();assert.equal(legacy.collapsed,false);assert.equal(status.at(-1),'bridge-ready');
  await panel.listener({data:{type:'RABBIT_WIDGET_SHELL_RENDERED'}});assert.equal(legacy.collapsed,false);
  await panel.listener({data:{type:'RABBIT_WIDGET_SHELL_READY'}});
- handlers['rabbit-shell-open']();assert.equal(panel.collapsed,false);assert.equal(panelPosted.at(-1).type,'RABBIT_WIDGET_SHELL_OPEN');
+ handlers['rabbit-shell-open']();assert.equal(panel.collapsed,false);assert.match(panel.src,/open=1&cycle=/);assert.equal(panelPosted.length,0);
+ await panel.listener({data:{type:'RABBIT_WIDGET_SHELL_READY'}});assert.equal(panelPosted.at(-1).type,'RABBIT_WIDGET_SHELL_OPEN');
  await panel.listener({data:{type:'rabbit-hole-action',action:'claimReward'}});assert.equal(calls,0);
  await panel.listener({data:{type:'rabbit-hole-action',action:'dashboard'}});assert.equal(calls,1);assert.equal(legacy.collapsed,false);assert.equal(panelPosted.at(-1).payload.progress.found,50);
  await panel.listener({data:{type:'RABBIT_WIDGET_SHELL_RENDERED'}});assert.equal(legacy.collapsed,true);assert.equal(status.at(-1),'dashboard-rendered');
- await panel.listener({data:{type:'RABBIT_WIDGET_SHELL_CLOSE'}});assert.equal(panel.collapsed,true);assert.equal(panelPosted.at(-1).type,'RABBIT_WIDGET_SHELL_RESET');assert.match(attrs['rabbit-panel'],/^closed:/);
+ await panel.listener({data:{type:'RABBIT_WIDGET_SHELL_CLOSE'}});assert.equal(panel.collapsed,true);assert.equal(panelPosted.at(-1).type,'RABBIT_WIDGET_SHELL_RESET');assert.doesNotMatch(panel.src,/open=1/);assert.match(attrs['rabbit-panel'],/^closed:/);
  loggedIn=false;logout();assert.equal(legacy.collapsed,false);assert.equal(posted.at(-1).error,'MEMBER_LOGIN_REQUIRED');
- handlers['rabbit-shell-open']();await panel.listener({data:{type:'rabbit-hole-action',action:'dashboard'}});assert.equal(calls,1);assert.equal(panelPosted.at(-1).ok,false);
+ handlers['rabbit-shell-open']();await panel.listener({data:{type:'RABBIT_WIDGET_SHELL_READY'}});await panel.listener({data:{type:'rabbit-hole-action',action:'dashboard'}});assert.equal(calls,1);assert.equal(panelPosted.at(-1).ok,false);
  await panel.listener({data:{type:'RABBIT_WIDGET_SHELL_RENDERED'}});assert.equal(legacy.collapsed,false);
 });
 test('native launcher wrappers are elevated without transparent interception and panel is viewport bounded',()=>{
