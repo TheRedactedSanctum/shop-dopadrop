@@ -100,18 +100,18 @@ test('actual native launcher wrappers are elevated without broad site or transpa
 });
 
 test('Wix adapter keeps original dashboard until authenticated rendered acknowledgement, clears transient payload, and handles sign-out',async()=>{
- const ready=[], handlers={}, attrs={}, posted=[], legacy={src:'',collapsed:false,expand(){this.collapsed=false},show(){},collapse(){this.collapsed=true},onMessage(fn){this.listener=fn},postMessage(m){posted.push(m)}};
+ const ready=[], handlers={}, attrs={}, posted=[], status=[], legacy={src:'',collapsed:false,expand(){this.collapsed=false},show(){},collapse(){this.collapsed=true},onMessage(fn){this.listener=fn},postMessage(m){posted.push(m)}};
  const shellElement={on(n,fn){handlers[n]=fn},setAttribute(n,v){attrs[n]=v},customClassList:{add(){}}};
  let loggedIn=true, calls=0, logout;
  const $w=id=>id==='Text'||id==='Section'?[]:id==='#html2'?legacy:id==='#grimrootFloatingGemHome'?shellElement:{collapse(){},onMessage(){}};
  $w.onReady=fn=>ready.push(fn);
- const ctx={$w,console,currentRoute:()=> '/',bindRabbitDiscovery:()=>{},wixLocationFrontend:{baseUrl:'https://www.shop--dopadrop.com.au',to(){}},authentication:{loggedIn:()=>loggedIn,onLogout(fn){logout=fn}},currentMember:{getMember:async()=>null},getMyRabbitDashboard:async()=>{calls++;return {progress:{found:50,required:50}}}};
+ const ctx={$w,console:{...console,info:(prefix,value)=>status.push(value)},currentRoute:()=> '/',bindRabbitDiscovery:()=>{},wixLocationFrontend:{baseUrl:'https://www.shop--dopadrop.com.au',to(){}},authentication:{loggedIn:()=>loggedIn,onLogout(fn){logout=fn}},currentMember:{getMember:async()=>null},getMyRabbitDashboard:async()=>{calls++;return {progress:{found:50,required:50}}}};
  vm.runInNewContext(master.replace(/^import .*;\r?\n/gm,''),ctx);
  for(const cb of ready)await cb();
- handlers['rabbit-shell-ready']();assert.equal(legacy.collapsed,false);assert.equal(attrs['rabbit-status'],'bridge-ready');
+ handlers['rabbit-shell-ready']();assert.equal(legacy.collapsed,false);assert.equal(status.at(-1),'bridge-ready');
  handlers['rabbit-shell-rendered']();assert.equal(legacy.collapsed,false);
  await handlers['rabbit-shell-open']();assert.equal(calls,1);assert.equal(legacy.collapsed,false);assert.equal(JSON.parse(attrs['rabbit-result']).message.payload.progress.found,50);
- handlers['rabbit-shell-rendered']();assert.equal(legacy.collapsed,true);assert.equal(attrs['rabbit-result'],'');assert.equal(attrs['rabbit-status'],'dashboard-rendered');
+ handlers['rabbit-shell-rendered']();assert.equal(legacy.collapsed,true);assert.equal(attrs['rabbit-result'],'');assert.equal(status.at(-1),'dashboard-rendered');
  handlers['rabbit-shell-closed']();assert.equal(attrs['rabbit-result'],'');
  loggedIn=false;logout();assert.equal(legacy.collapsed,false);assert.equal(posted.at(-1).error,'MEMBER_LOGIN_REQUIRED');
  await handlers['rabbit-shell-open']();assert.equal(calls,1);assert.equal(legacy.collapsed,false);assert.equal(JSON.parse(attrs['rabbit-result']).message.ok,false);
