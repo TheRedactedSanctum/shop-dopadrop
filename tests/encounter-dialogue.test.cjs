@@ -133,7 +133,12 @@ test('the legacy daily junction preserves discovery binding and navigates to the
     const source = fs.readFileSync(path.join(__dirname, '../src/pages/Rabbit Hole Daily.i6ju2.js'), 'utf8').replace(/^import .*;\r?\n/gm, '');
     vm.runInNewContext(source, context); ready.forEach(fn => fn());
     assert.equal(discoveries, 1);
-    assert.equal(await options.load(), snapshot);
+    const view = await options.load();
+    assert.equal(view.mode, snapshot.mode);
+    assert.equal(view.question, snapshot.question);
+    assert.equal(view.choices, snapshot.choices);
+    assert.equal(view.hint, 'No points are awarded at this junction.');
+    assert.equal(snapshot.hint, undefined);
     await options.submit({ action: 'dialogue', choiceId: 'forest' });
     assert.deepEqual(destinations, ['/rabbit-hole-forest']);
     await assert.rejects(options.submit({ choiceId: 'answer-1' }), /INVALID_TRAIL_CHOICE/);
