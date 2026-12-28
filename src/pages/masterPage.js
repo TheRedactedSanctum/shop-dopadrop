@@ -71,7 +71,7 @@ $w.onReady(function () {
 // exactly one visible control.
 $w.onReady(function () {
     const optional = id => { try { return $w(id); } catch (_) { return null; } };
-    const shell = optional('#grimrootFloatingGem');
+    const shell = currentRoute() === '/' ? optional('#grimrootFloatingGemHome') : optional('#grimrootFloatingGem');
     const legacy = optional('#html2');
     const supportsShell = shell && typeof shell.on === 'function' && typeof shell.setAttribute === 'function';
     const supportsLegacy = legacy && typeof legacy.onMessage === 'function';

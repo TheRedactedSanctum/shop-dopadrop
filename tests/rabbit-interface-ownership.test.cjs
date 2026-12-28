@@ -19,7 +19,7 @@ test('Home uses html3 for the hunt and does not create a second header widget', 
 test('the shared header owns the single gemstone launcher', () => {
     const source = read('src/pages/masterPage.js');
 
-    assert.match(source, /const shell = optional\('#grimrootFloatingGem'\)/);
+    assert.match(source, /const shell = currentRoute\(\) === '\/' \? optional\('#grimrootFloatingGemHome'\) : optional\('#grimrootFloatingGem'\)/);
     assert.match(source, /const legacy = optional\('#html2'\)/);
     assert.match(source, /legacy\?\.collapse\?\.\(\)/);
     assert.match(source, /if \(!shellReady\) return handler\(event\)/);
