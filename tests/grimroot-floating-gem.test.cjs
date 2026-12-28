@@ -86,3 +86,12 @@ test('component fixture exercises pointer drag, keyboard, trusted open and fresh
  btn.handlers.click({detail:0});assert.equal(gem.opened,true);assert.match(frame.src,/shell=1/);
  gem.disconnectedCallback();assert.equal(listeners.size,0);
 });
+
+test('actual native launcher wrappers are elevated without broad site or transparent live click interception',()=>{
+ const css=read('src/styles/global.css');
+ assert.match(css,/\[data-testid="custom-element"\]\[id\$="_r_comp-my6tvm3q"\],\s*#comp-my6td7x8\[data-testid="custom-element"\],\s*\[data-testid="custom-element"\]:has\(grimroot-floating-gem\)\{z-index:9990!important\}/);
+ assert.match(css,/\[data-testid="custom-element"\]:has\(grimroot-floating-gem\)\{pointer-events:none!important;overflow:visible!important\}/);
+ assert.match(shell,/:host\{[^}]*pointer-events:none\}/);
+ assert.match(shell,/\.gem,\.panel\{pointer-events:auto\}/);
+ assert.match(shell,/\.panel\[hidden\]\{display:none\}/);
+});
