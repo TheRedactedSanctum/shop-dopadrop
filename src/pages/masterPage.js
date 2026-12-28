@@ -80,6 +80,9 @@ $w.onReady(function () {
     const supportsPanel = panel && typeof panel.onMessage === 'function' && typeof panel.postMessage === 'function' && typeof panel.collapse === 'function' && typeof panel.expand === 'function';
     const supportsLegacy = legacy && typeof legacy.onMessage === 'function';
     const nativeFrame = currentRoute() === '/' ? optional('#grimrootNativeTrackerHome') : optional('#grimrootNativeTracker');
+    // HtmlComponent messages work in Wix live/test runtime, but that element's
+    // custom classes do not render. Apply classes through supported Page/Header.
+    const nativePositioner = currentRoute() === '/' ? optional('#page1') : optional('#section3');
     const supportsNative = nativeFrame && typeof nativeFrame.onMessage === 'function' && typeof nativeFrame.postMessage === 'function';
     let nativeTracker;
     const nativeReady = Boolean(supportsShell && supportsPanel);
@@ -152,7 +155,8 @@ $w.onReady(function () {
         onMessage: handler => {
             if (supportsLegacy) legacy.onMessage(event => { if (!shellVerified && !nativeTracker?.isRendered()) return handler(event, postLegacy); });
             if (supportsNative) {
-                nativeTracker = bindNativeTracker(nativeFrame, {storage:local, boundingRect:()=>wixWindowFrontend.getBoundingRect(), onAction:handler, restoreLegacy, hideLegacy:()=>{try{legacy?.collapse?.()}catch(_){}}, route:currentRoute});
+                nativeFrame.src = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-native-tracker.html?v=oneframe-layout-20261228';
+                nativeTracker = bindNativeTracker(nativeFrame, {positioner:nativePositioner,surface:currentRoute()==='/'?'home':'native',storage:local, boundingRect:()=>wixWindowFrontend.getBoundingRect(), onAction:handler, restoreLegacy, hideLegacy:()=>{try{legacy?.collapse?.()}catch(_){}}, route:currentRoute});
             }
             if (!nativeReady) return;
             try {

@@ -6,10 +6,10 @@ const validIndex=value=>Number.isInteger(value)&&value>=0&&value<=8;
 const clamp=value=>Math.max(0,Math.min(8,Math.round(value)));
 const actions=new Set(['dashboard','dashboard-next','sign-in','state','encounters','collect-encounter','enter-cave','forest','tavern','daily-clue','welcome-closed']);
 
-export function bindNativeTracker(frame, {storage, boundingRect, onAction, restoreLegacy, hideLegacy, route}) {
-    if (!frame||typeof frame.onMessage!=='function'||typeof frame.postMessage!=='function'||!frame.customClassList) return null;
-    const cls=frame.customClassList, originRoute=route();
-    let pos={x:8,y:8}, cycle='', ordinal=0, rendered=false, open=false, expectedAck=null, drag=null;
+export function bindNativeTracker(frame, {positioner, surface, storage, boundingRect, onAction, restoreLegacy, hideLegacy, route}) {
+    if (!frame||typeof frame.onMessage!=='function'||typeof frame.postMessage!=='function'||!positioner?.customClassList||!['home','native'].includes(surface)) return null;
+    const cls=positioner.customClassList, originRoute=route();
+    let pos={x:8,y:8}, cycle='', ordinal=0, rendered=false, open=false, expectedAck=null, drag=null, layoutPending=false, layoutTimer=null;
     const active=()=>route()===originRoute;
     try {const saved=JSON.parse(storage.getItem(KEY)||'null');if(validIndex(saved?.x)&&validIndex(saved?.y))pos={x:saved.x,y:saved.y};} catch(_){}
     const place=()=>{
@@ -19,20 +19,31 @@ export function bindNativeTracker(frame, {storage, boundingRect, onAction, resto
     const show=()=>cls.remove('dopa-tracker-pending');
     const hide=()=>cls.add('dopa-tracker-pending');
     const send=(message,token=cycle)=>{if(active()&&token===cycle)frame.postMessage({...message,cycle:token});};
+    const stopLayout=()=>{if(layoutTimer!==null)clearTimeout(layoutTimer);layoutTimer=null;layoutPending=false;};
     const invalidate=()=>{
+        stopLayout();
         ++ordinal;cycle=Date.now()+'-'+ordinal;expectedAck=null;rendered=false;open=false;drag=null;
         cls.remove('dopa-tracker-open');hide();restoreLegacy();send({type:'RABBIT_NATIVE_INIT'});
     };
     const emit=message=>{if(rendered)send(message);};
     const persist=()=>{try{storage.setItem(KEY,JSON.stringify(pos));}catch(_){}};
-    cls.add('dopa-native-tracker');hide();place();
+    cls.add('dopa-native-tracker-host');cls.add('dopa-tracker-'+surface);hide();place();
     frame.onMessage(event=>{
         const data=event?.data;if(!active()||!data||typeof data!=='object')return;
         if(data.type==='RABBIT_NATIVE_READY'){if(!cycle)invalidate();else if(!rendered)send({type:'RABBIT_NATIVE_INIT'});return;}
         if(!cycle||data.cycle!==cycle)return;
         if(data.type==='RABBIT_NATIVE_RENDERED'){
             if(expectedAck===null||data.signedIn!==expectedAck)return;
-            expectedAck=null;rendered=true;show();hideLegacy();return;
+            expectedAck=null;if(rendered||layoutPending)return;
+            // Prove actual rendered iframe sizing before retiring the legacy launcher.
+            // The measurement expansion is invisible and cannot catch host clicks.
+            layoutPending=true;cls.add('dopa-tracker-open');send({type:'RABBIT_NATIVE_MEASURE'});
+            const token=cycle;layoutTimer=setTimeout(()=>{if(token===cycle&&layoutPending){stopLayout();cls.remove('dopa-tracker-open');hide();restoreLegacy();}},5000);
+            layoutTimer?.unref?.();return;
+        }
+        if(data.type==='RABBIT_NATIVE_LAYOUT_READY'){
+            if(!layoutPending||!Number.isFinite(data.width)||!Number.isFinite(data.height)||data.width<240||data.height<240)return;
+            stopLayout();cls.remove('dopa-tracker-open');rendered=true;show();hideLegacy();return;
         }
         if(data.type==='RABBIT_NATIVE_OPEN'){
             if(!rendered||open)return;open=true;drag=null;cls.add('dopa-tracker-open');send({type:'RABBIT_NATIVE_OPENED'});return;
