@@ -81,7 +81,22 @@ $w.onReady(function () {
     if (!nativeReady && !supportsLegacy) return;
     const actions = new Set(['dashboard','dashboard-next','sign-in','state','encounters','collect-encounter','enter-cave','forest','tavern','daily-clue','welcome-closed']);
     let shellReady = false, panelReady = false, shellOpen = false, shellVerified = false, awaitingDashboardAck = false;
-    let openAttempt = 0;
+    let openAttempt = 0, sessionEpoch = 0, activeCycle = '';
+    const readIdentity = async () => {
+        if (!(await authentication.loggedIn())) return null;
+        const member = await currentMember.getMember();
+        return typeof member?._id === 'string' && member._id ? member._id : null;
+    };
+    const captureSession = async () => {
+        const epoch = sessionEpoch, route = currentRoute();
+        const member = await readIdentity();
+        return {epoch, route, member};
+    };
+    const sessionStillCurrent = async snapshot => {
+        if (!snapshot || snapshot.epoch !== sessionEpoch || snapshot.route !== currentRoute()) return false;
+        const member = await readIdentity();
+        return snapshot.epoch === sessionEpoch && snapshot.route === currentRoute() && member === snapshot.member;
+    };
     const panelUrl = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-native-panel-20261228&shell=1';
     const restoreLegacy = () => { if (supportsLegacy) try { legacy.expand?.(); legacy.show?.(); } catch (_) {} };
     const postLegacy = message => { if (supportsLegacy) legacy.postMessage(message); };
@@ -93,14 +108,15 @@ $w.onReady(function () {
             if (!awaitingDashboardAck) { shellVerified = false; restoreLegacy(); }
             setStatus(awaitingDashboardAck ? 'dashboard-sent' : 'dashboard-unavailable');
         }
-        panel.postMessage(message);
+        panel.postMessage({...message, cycle:activeCycle});
     };
     const closePanel = () => {
         shellOpen = false;
         awaitingDashboardAck = false;
         ++openAttempt;
-        if (panelReady) try { panel.postMessage({type:'RABBIT_WIDGET_SHELL_RESET'}); } catch (_) {}
+        if (panelReady) try { panel.postMessage({type:'RABBIT_WIDGET_SHELL_RESET',cycle:activeCycle}); } catch (_) {}
         panelReady = false;
+        activeCycle = '';
         try { panel.collapse(); panel.hide?.(); panel.src = panelUrl; } catch (_) {}
         try { shell.setAttribute('rabbit-panel','closed:'+openAttempt); } catch (_) {}
         if (!shellVerified) restoreLegacy();
@@ -111,10 +127,11 @@ $w.onReady(function () {
         shellOpen = true;
         awaitingDashboardAck = false;
         const attempt = ++openAttempt;
+        activeCycle = Date.now() + '-' + attempt;
         setStatus('dashboard-requested');
         panelReady = false;
         try {
-            panel.src = panelUrl + '&open=1&cycle=' + Date.now() + '-' + attempt;
+            panel.src = panelUrl + '&open=1&cycle=' + activeCycle;
             panel.expand(); panel.show?.();
         } catch (_) { closePanel(); return; }
         // A failed frame never leaves an obstructing, undismissable surface.
@@ -135,10 +152,10 @@ $w.onReady(function () {
                 // explicitly configured HTTPS frame, not arbitrary window messages.
                 panel.onMessage(event => {
                     const data = event.data;
-                    if (!data || typeof data !== 'object') return;
+                    if (!data || typeof data !== 'object' || !shellOpen || data.cycle !== activeCycle) return;
                     if (data.type === 'RABBIT_WIDGET_SHELL_READY') {
                         panelReady = true;
-                        if (shellOpen) panel.postMessage({type:'RABBIT_WIDGET_SHELL_OPEN'});
+                        if (shellOpen) panel.postMessage({type:'RABBIT_WIDGET_SHELL_OPEN',cycle:activeCycle});
                         return;
                     }
                     if (!shellOpen) return;
@@ -153,7 +170,10 @@ $w.onReady(function () {
                     }
                     if (data.type !== 'rabbit-hole-action' || !actions.has(data.action)) return;
                     if (data.action === 'collect-encounter' && typeof data.day !== 'string') return;
-                    return handler({data}, postShell);
+                    const requestAttempt = openAttempt, requestCycle = activeCycle;
+                    return handler({data}, message => {
+                        if (shellOpen && requestAttempt === openAttempt && requestCycle === activeCycle) postShell(message);
+                    });
                 });
                 panel.src = panelUrl;
                 panel.collapse(); panel.hide?.();
@@ -172,7 +192,10 @@ $w.onReady(function () {
     };
     let welcomeMemberId;
     const showSignupWelcome = async () => {
+        const snapshot = await captureSession();
+        if (!snapshot.member) return;
         const member = await currentMember.getMember();
+        if (member?._id !== snapshot.member || !(await sessionStillCurrent(snapshot))) return;
         const age = Date.now() - new Date(member?._createdDate).getTime();
         if (!member?._id || !(age >= 0 && age < 10 * 60 * 1000)) return;
         if (local.getItem('dopaSignupWelcome:' + member._id)) return;
@@ -180,8 +203,19 @@ $w.onReady(function () {
         rabbitWidget.postMessage({ type: 'DOPA_SIGNUP_WELCOME' });
     };
     const checkSignupWelcome = () => showSignupWelcome().catch(() => {});
-    authentication.onLogin?.(checkSignupWelcome);
+    authentication.onLogin?.(() => {
+        ++sessionEpoch;
+        welcomeMemberId = undefined;
+        shellVerified = false;
+        awaitingDashboardAck = false;
+        restoreLegacy();
+        if (shellOpen) closePanel();
+        postLegacy({type:'RABBIT_WIDGET_RESULT',action:'dashboard',ok:false,error:'MEMBER_LOGIN_REQUIRED'});
+        checkSignupWelcome();
+    });
     authentication.onLogout?.(() => {
+        ++sessionEpoch;
+        welcomeMemberId = undefined;
         shellVerified = false;
         awaitingDashboardAck = false;
         restoreLegacy();
@@ -192,29 +226,37 @@ $w.onReady(function () {
     rabbitWidget.onMessage(async (event, sendReply = rabbitWidget.postMessage) => {
         const data = event.data || {};
         if (data.type !== 'rabbit-hole-action') return;
-        const reply = (ok, payload, error) => sendReply({
-            type: 'RABBIT_WIDGET_RESULT', action: data.action, ok, payload, error
-        });
+        let snapshot;
+        const reply = async (ok, payload, error, action = data.action) => {
+            try {
+                if (!(await sessionStillCurrent(snapshot))) return;
+                if (snapshot.epoch !== sessionEpoch || snapshot.route !== currentRoute() || (ok && !snapshot.member)) return;
+                sendReply({type:'RABBIT_WIDGET_RESULT', action, ok, payload, error});
+            } catch (_) { /* identity unavailable: fail closed */ }
+        };
         try {
+            if (data.action !== 'sign-in') snapshot = await captureSession();
             if (data.action === 'welcome-closed') {
                 if (welcomeMemberId) local.setItem('dopaSignupWelcome:' + welcomeMemberId, 'seen');
                 return;
             }
             if (data.action === 'sign-in') {
                 if (!(await authentication.loggedIn())) await authentication.promptLogin();
-                sendReply({
-                    type: 'RABBIT_WIDGET_RESULT', action: 'dashboard', ok: true,
-                    payload: await getMyRabbitDashboard()
-                });
+                snapshot = await captureSession();
+                if (!snapshot.member) return await reply(false, undefined, 'MEMBER_LOGIN_REQUIRED', 'dashboard');
+                if (!(await sessionStillCurrent(snapshot))) return;
+                await reply(true, await getMyRabbitDashboard(), undefined, 'dashboard');
                 return;
             }
-            if (!(await authentication.loggedIn())) throw new Error('MEMBER_LOGIN_REQUIRED');
+            if (!(await authentication.loggedIn()) || !snapshot.member) throw new Error('MEMBER_LOGIN_REQUIRED');
+            if (!(await sessionStillCurrent(snapshot))) return;
             if (data.action === 'dashboard') {
                 checkSignupWelcome();
-                reply(true, await getMyRabbitDashboard());
+                await reply(true, await getMyRabbitDashboard());
             }
             else if (data.action === 'dashboard-next') {
                 const dashboard = await getMyRabbitDashboard();
+                if (!(await sessionStillCurrent(snapshot))) return;
                 const safePath = value => typeof value === 'string' && /^\/(?!\/)/.test(value) ? value : '/';
                 const destinations = {
                     complete_guardian: dashboard.pathways?.forest,
@@ -231,31 +273,34 @@ $w.onReady(function () {
                     : destinations[dashboard.nextAction] || dashboard.pathways?.hunt;
                 wixLocationFrontend.to(safePath(destination));
             }
-            else if (data.action === 'encounters') reply(true, await getMyHiddenEncounters(currentRoute()));
+            else if (data.action === 'encounters') await reply(true, await getMyHiddenEncounters(currentRoute()));
             else if (data.action === 'collect-encounter') {
                 const route = currentRoute();
                 await collectMyHiddenEncounter(route, data.day);
-                reply(true, await getMyHiddenEncounters(route));
+                await reply(true, await getMyHiddenEncounters(route));
             }
-            else if (data.action === 'state') reply(true, await getHuntState());
+            else if (data.action === 'state') await reply(true, await getHuntState());
             else if (data.action === 'enter-cave') wixLocationFrontend.to('/rabbit-hole-cave');
             else if (data.action === 'forest') wixLocationFrontend.to('/rabbit-hole-forest');
             else if (data.action === 'tavern') wixLocationFrontend.to('/grimroot-tavern');
             else if (data.action === 'daily-clue') wixLocationFrontend.to('/rabbit-hole-daily');
         } catch (error) {
-            reply(false, undefined, String(error?.message || error));
+            if (snapshot) await reply(false, undefined, String(error?.message || error));
         }
     });
     // Relay discoveries from the Home hunt iframe to the single visible header HUD.
     try {
         const huntFrame = $w('#html3');
-        huntFrame.onMessage(event => {
-            const data = event.data || {};
-            if (data.type !== 'RABBIT_HOLE_RESULT') return;
-            rabbitWidget.postMessage({
-                type: 'RABBIT_WIDGET_RESULT', action: 'state', ok: data.ok,
-                payload: data.payload, error: data.error
-            });
+        huntFrame.onMessage(async event => {
+            if (event.data?.type !== 'RABBIT_HOLE_RESULT') return;
+            try {
+                const snapshot = await captureSession();
+                const attempt = openAttempt;
+                if (!snapshot.member) return;
+                const payload = await getHuntState();
+                if (attempt !== openAttempt || !(await sessionStillCurrent(snapshot))) return;
+                rabbitWidget.postMessage({type:'RABBIT_WIDGET_RESULT',action:'state',ok:true,payload});
+            } catch (_) { /* authoritative current state unavailable */ }
         });
     } catch (_) { /* Home-only hunt frame is not present on other pages. */ }
 });
