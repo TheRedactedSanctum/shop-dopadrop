@@ -28,7 +28,7 @@ test('served widget stays byte-identical and existing member authorization remai
  assert.equal(widget,read('docs/rabbit-widget.html'));
  for(const marker of ['RABBIT_WIDGET_SHELL_OPEN','RABBIT_WIDGET_SHELL_CLOSE','RABBIT_WIDGET_SHELL_READY'])assert.ok(widget.includes(marker));
  assert.ok(master.includes("if (!(await authentication.loggedIn())) throw new Error('MEMBER_LOGIN_REQUIRED')"));
- assert.ok(master.includes('getMyRabbitDashboard()'));assert.ok(master.includes('legacy?.collapse?.()'));
+ assert.ok(master.includes('getMyRabbitDashboard()'));assert.ok(master.includes('legacy?.collapse?.()'));assert.ok(master.includes("shell.on('rabbit-shell-ready'"));
  assert.ok(master.includes("authentication.onLogout?.("));assert.ok(!shell.includes('memberId'));
 });
 
@@ -58,6 +58,8 @@ test('component fixture exercises pointer drag, keyboard, trusted open and fresh
  vm.runInNewContext(shell,ctx);
  const Gem=registry.get('grimroot-floating-gem'),gem=new Gem();
  gem.connectedCallback();
+ gem.setAttribute('rabbit-bind','ready');gem.attributeChangedCallback('rabbit-bind',null,'ready');
+ assert.equal(gem.lastEvent.type,'rabbit-shell-ready');gem.lastEvent=undefined;
  assert.equal(btn.style.left,'326px');
  btn.handlers.pointerdown({button:0,pointerId:1,clientX:330,clientY:580});
  btn.handlers.pointermove({pointerId:1,clientX:200,clientY:300});
