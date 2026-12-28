@@ -12,7 +12,7 @@ const ready=f=>{f.send('RABBIT_NATIVE_READY');const cycle=f.posts.at(-1).cycle;f
 const ack=f=>{f.send('RABBIT_NATIVE_RENDERED',{signedIn:true});f.send('RABBIT_NATIVE_LAYOUT_READY',{width:360,height:410});};
 const dashboard={type:'RABBIT_WIDGET_RESULT',action:'dashboard',ok:true,payload:{progress:{found:50,required:50}}};
 test('real render acknowledgement, not frame readiness, enables the single bound tracker; stale replies discarded',()=>{
- const f=fixture(),a=ready(f);assert.equal(f.legacy,true);assert.ok(f.classes.has('dopa-tracker-pending'));
+ const f=fixture(),a=ready(f);assert.ok(f.classes.has('dopa-tracker-y7'));assert.equal(f.legacy,true);assert.ok(f.classes.has('dopa-tracker-pending'));
  f.send('RABBIT_NATIVE_RENDERED',{signedIn:true});assert.equal(f.legacy,true);
  f.pending[0].reply(dashboard);f.send('RABBIT_NATIVE_RENDERED',{signedIn:false});assert.equal(f.legacy,true);
  f.send('RABBIT_NATIVE_RENDERED',{signedIn:true});assert.equal(f.legacy,true);assert.ok(f.classes.has('dopa-tracker-open'));f.send('RABBIT_NATIVE_LAYOUT_READY',{width:60,height:60});assert.equal(f.legacy,true);f.send('RABBIT_NATIVE_LAYOUT_READY',{width:360,height:410});assert.equal(f.legacy,false);assert.ok(!f.classes.has('dopa-tracker-pending'));
