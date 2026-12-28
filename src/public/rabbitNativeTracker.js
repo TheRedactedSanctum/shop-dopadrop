@@ -9,7 +9,8 @@ const actions=new Set(['dashboard','dashboard-next','sign-in','state','encounter
 export function bindNativeTracker(frame, {positioner, surface, storage, boundingRect, onAction, restoreLegacy, hideLegacy, route}) {
     if (!frame||typeof frame.onMessage!=='function'||typeof frame.postMessage!=='function'||!positioner?.customClassList||!['home','native'].includes(surface)) return null;
     const cls=positioner.customClassList, originRoute=route();
-    let pos={x:8,y:8}, cycle='', ordinal=0, rendered=false, open=false, expectedAck=null, drag=null, layoutPending=false, layoutTimer=null, dragTimer=null;
+    // Default above the site's chat button; valid saved positions remain untouched.
+    let pos={x:8,y:7}, cycle='', ordinal=0, rendered=false, open=false, expectedAck=null, drag=null, layoutPending=false, layoutTimer=null, dragTimer=null;
     const active=()=>route()===originRoute;
     try {const saved=JSON.parse(storage.getItem(KEY)||'null');if(validIndex(saved?.x)&&validIndex(saved?.y))pos={x:saved.x,y:saved.y};} catch(_){}
     const place=()=>{
