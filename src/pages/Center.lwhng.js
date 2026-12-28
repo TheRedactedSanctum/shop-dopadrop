@@ -1,10 +1,10 @@
-// API Reference: https://www.wix.com/velo/reference/api-overview/introduction
-// “Hello, World!” Example: https://learn-code.wix.com/en/article/hello-world
+import wixWindowFrontend from 'wix-window-frontend';
+import { local } from 'wix-storage-frontend';
 
+// Opening the existing welcome popup manually also counts as an impression.
+// Preserve the popup's form, close controls and existing manual links.
 $w.onReady(function () {
-    // Write your JavaScript here
-
-    // To select an element by ID use: $w('#elementID')
-
-    // Click 'Preview' to run your code
+    if (wixWindowFrontend.rendering.env !== 'browser') return;
+    try { local.setItem('dopaWelcomeBonusSeen:v1', 'seen'); }
+    catch (_) { /* Manual opening still works if storage is unavailable. */ }
 });
