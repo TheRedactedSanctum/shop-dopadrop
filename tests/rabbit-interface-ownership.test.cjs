@@ -287,7 +287,7 @@ test('saved homepage marks stay visible but ignore pointer and keyboard activati
         rabbitState: { foundIds: [], found: 0, required: 50, caveUnlocked: false },
         rabbitChallenge: null,
         document: {
-            querySelectorAll: selector => selector === '.rabbit-secret' ? nodes : selector === '.home-decoy-band[data-rabbit-decoy-id]' ? decoys : [],
+            querySelectorAll: selector => (selector === '.rabbit-secret' || selector === '[data-rabbit-id]') ? nodes : selector === '.home-decoy-band[data-rabbit-decoy-id]' ? decoys : [],
             getElementById: id => controls[id],
             body: { append() {} }
         },
