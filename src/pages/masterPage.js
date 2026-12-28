@@ -155,7 +155,7 @@ $w.onReady(function () {
         onMessage: handler => {
             if (supportsLegacy) legacy.onMessage(event => { if (!shellVerified && !nativeTracker?.isRendered()) return handler(event, postLegacy); });
             if (supportsNative) {
-                nativeFrame.src = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-native-tracker.html?v=oneframe-drag-20261228';
+                nativeFrame.src = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-native-tracker.html?v=oneframe-pointer-surface-20261228';
                 nativeTracker = bindNativeTracker(nativeFrame, {positioner:nativePositioner,surface:currentRoute()==='/'?'home':'native',storage:local, boundingRect:()=>wixWindowFrontend.getBoundingRect(), onAction:handler, restoreLegacy, hideLegacy:()=>{try{legacy?.collapse?.()}catch(_){}}, route:currentRoute});
             }
             if (!nativeReady) return;

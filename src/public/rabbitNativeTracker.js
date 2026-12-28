@@ -9,7 +9,7 @@ const actions=new Set(['dashboard','dashboard-next','sign-in','state','encounter
 export function bindNativeTracker(frame, {positioner, surface, storage, boundingRect, onAction, restoreLegacy, hideLegacy, route}) {
     if (!frame||typeof frame.onMessage!=='function'||typeof frame.postMessage!=='function'||!positioner?.customClassList||!['home','native'].includes(surface)) return null;
     const cls=positioner.customClassList, originRoute=route();
-    let pos={x:8,y:8}, cycle='', ordinal=0, rendered=false, open=false, expectedAck=null, drag=null, layoutPending=false, layoutTimer=null;
+    let pos={x:8,y:8}, cycle='', ordinal=0, rendered=false, open=false, expectedAck=null, drag=null, layoutPending=false, layoutTimer=null, dragTimer=null;
     const active=()=>route()===originRoute;
     try {const saved=JSON.parse(storage.getItem(KEY)||'null');if(validIndex(saved?.x)&&validIndex(saved?.y))pos={x:saved.x,y:saved.y};} catch(_){}
     const place=()=>{
@@ -20,8 +20,10 @@ export function bindNativeTracker(frame, {positioner, surface, storage, bounding
     const hide=()=>cls.add('dopa-tracker-pending');
     const send=(message,token=cycle)=>{if(active()&&token===cycle)frame.postMessage({...message,cycle:token});};
     const stopLayout=()=>{if(layoutTimer!==null)clearTimeout(layoutTimer);layoutTimer=null;layoutPending=false;};
+    const stopDragSurface=(phase='end')=>{if(dragTimer!==null)clearTimeout(dragTimer);dragTimer=null;drag=null;cls.remove('dopa-tracker-drag-active');dragAck(phase);};
+    const armDragTimeout=()=>{if(dragTimer!==null)clearTimeout(dragTimer);dragTimer=setTimeout(()=>{if(drag)stopDragSurface('timeout')},1500);dragTimer?.unref?.();};
     const invalidate=()=>{
-        stopLayout();
+        stopLayout();if(drag)stopDragSurface('cancel');
         ++ordinal;cycle=Date.now()+'-'+ordinal;expectedAck=null;rendered=false;open=false;drag=null;
         cls.remove('dopa-tracker-open');hide();restoreLegacy();send({type:'RABBIT_NATIVE_INIT'});
     };
@@ -47,7 +49,7 @@ export function bindNativeTracker(frame, {positioner, surface, storage, bounding
             stopLayout();cls.remove('dopa-tracker-open');rendered=true;show();hideLegacy();return;
         }
         if(data.type==='RABBIT_NATIVE_OPEN'){
-            if(!rendered||open)return;open=true;drag=null;cls.add('dopa-tracker-open');send({type:'RABBIT_NATIVE_OPENED'});return;
+            if(!rendered||open)return;if(drag)stopDragSurface('cancel');open=true;cls.add('dopa-tracker-open');send({type:'RABBIT_NATIVE_OPENED'});return;
         }
         if(data.type==='RABBIT_NATIVE_CLOSE'){if(!open)return;send({type:'RABBIT_NATIVE_RESET'});invalidate();return;}
         if(data.type==='RABBIT_NATIVE_NUDGE'){
@@ -55,15 +57,15 @@ export function bindNativeTracker(frame, {positioner, surface, storage, bounding
             pos={x:clamp(pos.x+data.dx),y:clamp(pos.y+data.dy)};place();persist();dragAck('keyboard');return;
         }
         if(data.type==='RABBIT_NATIVE_DRAG_START'){
-            if(open||!rendered)return;const now={start:{...pos},size:{w:724,h:724},token:cycle,dx:0,dy:0};drag=now;dragAck('start');
-            Promise.resolve().then(boundingRect).then(value=>{if(drag!==now||now.token!==cycle)return;let w=value?.window?.width,h=value?.window?.height;if(Number.isFinite(w)&&Number.isFinite(h))now.size={w:Math.max(80,w),h:Math.max(80,h)};move(now);dragAck('measured');if(now.ended){persist();drag=null;dragAck('end');}}).catch(()=>{});
+            if(open||!rendered)return;const now={start:{...pos},size:{w:724,h:724},token:cycle,dx:0,dy:0};drag=now;cls.add('dopa-tracker-drag-active');armDragTimeout();dragAck('start');
+            Promise.resolve().then(boundingRect).then(value=>{if(drag!==now||now.token!==cycle)return;let w=value?.window?.width,h=value?.window?.height;if(Number.isFinite(w)&&Number.isFinite(h))now.size={w:Math.max(80,w),h:Math.max(80,h)};move(now);dragAck('measured');}).catch(()=>{});
             return;
         }
         if(data.type==='RABBIT_NATIVE_DRAG'){
             if(open||!rendered||!drag||!Number.isFinite(data.dx)||!Number.isFinite(data.dy))return;
-            drag.dx=Math.max(-4000,Math.min(4000,data.dx));drag.dy=Math.max(-4000,Math.min(4000,data.dy));move(drag);dragAck('move');return;
+            drag.dx=Math.max(-4000,Math.min(4000,data.dx));drag.dy=Math.max(-4000,Math.min(4000,data.dy));armDragTimeout();move(drag);dragAck('move');return;
         }
-        if(data.type==='RABBIT_NATIVE_DRAG_END'){if(drag&&rendered&&!open){drag.ended=true;if(drag.size){move(drag);persist();drag=null;dragAck('end');}}return;}
+        if(data.type==='RABBIT_NATIVE_DRAG_END'){if(drag&&rendered&&!open){move(drag);persist();stopDragSurface();}return;}
         if(data.type!=='rabbit-hole-action'||!actions.has(data.action))return;
         if(data.action!=='dashboard'&&!rendered)return;
         if(data.action==='collect-encounter'&&(!open||typeof data.day!=='string'))return;
@@ -80,7 +82,7 @@ export function bindNativeTracker(frame, {positioner, surface, storage, bounding
     });
     function move(state){
         if(!state.size)return;
-        pos={x:clamp(state.start.x+state.dx/Math.max(1,state.size.w-84)*8),y:clamp(state.start.y+state.dy/Math.max(1,state.size.h-84)*8)};place();
+        pos={x:clamp(state.start.x+state.dx/Math.max(1,state.size.w-96)*8),y:clamp(state.start.y+state.dy/Math.max(1,state.size.h-96)*8)};place();
     }
     return {reset:invalidate,emit,isRendered:()=>rendered};
 }
