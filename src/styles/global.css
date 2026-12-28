@@ -147,3 +147,6 @@ form[aria-label="Contact us"] input:focus-visible, form[aria-label="Contact us"]
 .dopa-discovery-decoy-1{--rabbit-decoy-art:url("https://static.wixstatic.com/media/60e4fe_8ea9b8b57e8545c2b3c60143e2179f26~mv2.png/v1/fill/w_400,h_400,q_85,enc_auto/60e4fe_8ea9b8b57e8545c2b3c60143e2179f26~mv2.png")}
 .dopa-discovery-decoy-2{--rabbit-decoy-art:url("https://static.wixstatic.com/media/60e4fe_c4e22c63539a4a0da88b6edf517718c9~mv2.png/v1/fill/w_400,h_400,q_85,enc_auto/60e4fe_c4e22c63539a4a0da88b6edf517718c9~mv2.png")}
 @media(prefers-reduced-motion:reduce){.dopa-discovery-decoy{animation:none!important}}
+
+/* Native custom element wrapper does not block page controls once rendered directly. */
+.dopa-grimroot-host:has(grimroot-floating-gem),grimroot-floating-gem.dopa-grimroot-host{pointer-events:none!important}
