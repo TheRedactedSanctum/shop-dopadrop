@@ -29,7 +29,7 @@ add('/accessibility-statement', 'rabbitDiscovery44');
 add('/rabbit-hole-forest', 'rabbitDiscovery45');
 add('/rabbit-hole-daily', 'rabbitDiscovery46');
 add('/blog', 'rabbitDiscovery47');
-add('/grimroot-gift-card-trail', 'rabbitDiscovery48');
+add('/blank-1', 'rabbitDiscovery48');
 add('/accessibility-statement', 'rabbitDiscovery49');
 add('/rabbit-hole-forest', 'rabbitDiscovery50');
 
