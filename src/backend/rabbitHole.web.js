@@ -24,7 +24,7 @@ import { selectNarrativeEnding, confirmNarrativeEnding } from './rabbitEnding';
 import { resolveInitialFinale } from './rabbitFinaleLedger';
 import { createWixPrestigeCommit } from './rabbitWixPrestigeCommit';
 import { readChronicleReceipt } from './rabbitChronicle';
-import { planSubsequentPrestige, assertTerminalBonus, assertInitialPrestigeLedger, TERMINAL_BONUS_POINTS } from './rabbitPrestigeCycles';
+import { planSubsequentPrestige, assertTerminalBonus, assertInitialPrestigeLedger, terminalStoryInvitation, TERMINAL_BONUS_POINTS } from './rabbitPrestigeCycles';
 import { createWixTerminalBonus, readTerminalBonus, terminalPublicStatus, resolveTerminalBonus } from './rabbitTerminalBonus';
 import {
     existingClaimResult, issueReservedPoints, lifetimeClaimantCount, loadRewardClaim,
@@ -216,6 +216,20 @@ export const findButton = webMethod(Permissions.SiteMember, async (buttonId, pag
     return { newFind: isNew, ...publicState(state) };
 });
 
+// Read-only optional story invitation. Never reads a QA grant or checks a
+// payment provider; only actual durable terminal completion may disclose it.
+async function verifiedStoryInvitation(state){
+    if(state?.prestigeCount!==10||!state.caveEntered||state.runEndingConfirmed!==true)return {available:false};
+    try{
+        const [receipt,claim]=await Promise.all([readChronicleReceipt(wixData,state.memberId),loadRewardClaim(wixData,state.memberId)]);
+        return terminalStoryInvitation(state,receipt,claim,new Date());
+    }catch(error){return {available:false};}
+}
+export const getTerminalStoryInvitation=webMethod(Permissions.SiteMember,async()=>{
+    const state=await load(await memberId());
+    return verifiedStoryInvitation(state);
+});
+
 export const enterCave = webMethod(Permissions.SiteMember, async () => {
     const id = await memberId();
     const state = await load(id);
@@ -234,6 +248,7 @@ export const enterCave = webMethod(Permissions.SiteMember, async () => {
         rewardIssuanceEnabled: REWARD_ISSUANCE_ENABLED,
         prestigeReplayEnabled: PRESTIGE_REPLAY_ENABLED&&CONDITIONAL_STATE_WRITES_ENABLED,
         terminalRewardEnabled: TERMINAL_REWARD_ENABLED&&REWARD_ISSUANCE_ENABLED&&PRESTIGE_REPLAY_ENABLED&&CONDITIONAL_STATE_WRITES_ENABLED,
+        terminalStoryInvitation: (await verifiedStoryInvitation(state)).available,
         endingSelectionEnabled: CONDITIONAL_STATE_WRITES_ENABLED,
         claimantCount: await readClaimantCount()
     };
@@ -268,7 +283,7 @@ export const confirmFinaleEnding = webMethod(Permissions.SiteMember, async (requ
     const state=await rewardState(await load(await memberId()));
     const selected=confirmNarrativeEnding(state,{runId:request.runId,expectedVersion:request.expectedVersion,ending:request.ending},new Date());
     const saved=selected.already?selected.state:await save(selected.state);
-    return {...publicState(saved),rewardIssuanceEnabled:REWARD_ISSUANCE_ENABLED,endingSelectionEnabled:true};
+    return {...publicState(saved),rewardIssuanceEnabled:REWARD_ISSUANCE_ENABLED,endingSelectionEnabled:true,terminalStoryInvitation:(await verifiedStoryInvitation(saved)).available};
 });
 
 export const chooseFinaleLoyaltyPath = webMethod(Permissions.SiteMember, async (branch) => {

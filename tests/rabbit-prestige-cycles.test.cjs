@@ -70,3 +70,22 @@ test('later cycle reconciliation recognises verified history; tampered terminal 
  const paid={_id:id,memberId:id,amount:250,runId:m.runId,idempotencyKey:'rabbit-hole-terminal:'+id,status:'awarded',transactionId:'SYNTHETIC'};
  assert.equal(terminalPublicStatus(paid,m),'awarded');assert.equal(terminalPublicStatus({...paid,amount:500},m),'reconciliation_required');
 });
+
+test('terminal invitation is a fixed public URL gated by earned run proof, not payout or QA grants',()=>{
+ const {terminalStoryInvitation,ALCHEMISE_JOURNEY_URL}=require('../src/backend/rabbitPrestigeCycles.js');
+ const m=member(),claim={_id:id,status:'prestiged',choice:'prestige',prestigeReceiptId:id,runId:'run-0',successorRunId:'run-1'};
+ assert.equal(ALCHEMISE_JOURNEY_URL,'https://alchemise-collective.probablykodama.chatgpt.site/#journey');
+ assert.deepEqual(terminalStoryInvitation(m,receipt,claim,now),{available:true,url:ALCHEMISE_JOURNEY_URL});
+ for(const state of [member(9),{...m,runEndingConfirmed:false},{...m,prestigeRunHistory:[]},{...m,runEntitlementPoints:500}])
+ assert.deepEqual(terminalStoryInvitation(state,receipt,claim,now),{available:false});
+ for(const proof of [null,{...receipt,status:'prepared'},{_id:id,status:'active',qaPreview:true}])
+ assert.deepEqual(terminalStoryInvitation(m,proof,claim,now),{available:false});
+ assert.deepEqual(terminalStoryInvitation(m,receipt,{...claim,choice:'checkout_code'},now),{available:false});
+ const base={caveUnlocked:true,lootgrem:{node:'reward'},runEndingConfirmed:true,prestigeCount:10,terminalAvailability:{ok:true},terminalStoryInvitation:true,terminalRewardEnabled:false};
+ assert.equal(caveSnapshot(base).choices.some(c=>c.id==='continue_alchemise_journey'),true);
+ assert.equal(caveSnapshot({...base,terminalStoryInvitation:false}).choices.some(c=>c.id==='continue_alchemise_journey'),false);
+ for(const status of ['awarded','reconciliation_required']){
+   const v=caveSnapshot({...base,terminalRewardStatus:status});
+   assert.deepEqual(v.choices.map(c=>c.id),['continue_alchemise_journey']);assert.equal(v.status.kind,'ready');
+ }
+});
