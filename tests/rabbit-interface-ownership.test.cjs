@@ -479,7 +479,7 @@ test('the gem collects the displayed Sydney day and renders the saved journal wi
         createElement: () => ({})
     };
     const window = { addEventListener: (_event, handler) => { message = handler; } };
-    vm.runInNewContext(script, { document, window, parent, shellMode:false });
+    vm.runInNewContext(script, { document, window, parent, shellMode:false, sendToHost: message => parent.postMessage(message, '*') });
     const reply = (action, payload, ok = true) => message({ source: parent, data: { type: 'RABBIT_WIDGET_RESULT', action, ok, payload } });
     const day = '2026-11-30';
     reply('encounters', { offer: { day, title: 'The Lantern That Blinked', character: 'Kaylix', description: 'A tiny light waits.' }, journal: [] });
