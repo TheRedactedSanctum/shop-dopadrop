@@ -68,14 +68,28 @@ $w.onReady(function () {
 // embed still contains the hunt, but its internal HUD is hidden so there is
 // exactly one visible control.
 $w.onReady(function () {
-    const rabbitWidget = $w('#html2');
-    if (!rabbitWidget) return;
-    rabbitWidget.src = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-whispers-20261130';
-    try {
-        if (typeof rabbitWidget.expand === 'function') rabbitWidget.expand();
-        if (typeof rabbitWidget.show === 'function') rabbitWidget.show();
-    } catch (_) { /* component visibility is controlled by the header layout */ }
-    if (typeof rabbitWidget.onMessage !== 'function') return;
+    const optional = id => { try { return $w(id); } catch (_) { return null; } };
+    const shell = optional('#grimrootFloatingGem');
+    const legacy = optional('#html2');
+    let rabbitWidget;
+    if (shell && typeof shell.on === 'function' && typeof shell.setAttribute === 'function') {
+        // The global header owns the floating custom element exactly once.
+        legacy?.collapse?.();
+        let sequence = 0;
+        rabbitWidget = {
+            onMessage: handler => shell.on('rabbit-action', event => handler({data: event.detail})),
+            postMessage: message => shell.setAttribute('rabbit-result', JSON.stringify({sequence: ++sequence, message}))
+        };
+    } else {
+        // Rollback path while the new global component is being staged.
+        rabbitWidget = legacy;
+        if (!rabbitWidget || typeof rabbitWidget.onMessage !== 'function') return;
+        rabbitWidget.src = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-whispers-20261130';
+        try {
+            rabbitWidget.expand?.();
+            rabbitWidget.show?.();
+        } catch (_) { /* component visibility is controlled by layout */ }
+    }
     let welcomeMemberId;
     const showSignupWelcome = async () => {
         const member = await currentMember.getMember();
