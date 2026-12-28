@@ -6,7 +6,7 @@ const FOREST_SEQUENCE = Object.freeze([
 ]);
 const DIALOGUE_NODES = new Set(['welcome', 'who', 'reward', 'later']);
 const REWARD_STATUSES = new Set([
-    'not_eligible', 'eligible', 'pending', 'reconciliation_required', 'awarded', 'code_issued'
+    'not_eligible', 'eligible', 'pending', 'reconciliation_required', 'awarded', 'code_issued', 'prestiged'
 ]);
 const REWARD_CHOICES = new Set(['checkout_code', 'loyalty_points']);
 
@@ -56,6 +56,7 @@ export function normaliseRabbitDetails(item = {}) {
             claimAuthorized: node === 'reward' && rawDialogue.claimAuthorized === true
         },
         rewardStatus: REWARD_STATUSES.has(item.rewardStatus) ? item.rewardStatus : 'not_eligible',
-        rewardChoice: REWARD_CHOICES.has(item.rewardChoice) ? item.rewardChoice : null
+        rewardChoice: REWARD_CHOICES.has(item.rewardChoice) ? item.rewardChoice : null,
+        rewardLoyaltyBranch: item.rewardChoice === 'loyalty_points' && ['take_points','prestige'].includes(item.rewardLoyaltyBranch) ? item.rewardLoyaltyBranch : null
     };
 }

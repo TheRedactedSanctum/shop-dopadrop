@@ -5,9 +5,11 @@ import { currentMember } from 'wix-members-backend';
 import { accounts } from 'wix-loyalty.v2';
 import { elevate } from 'wix-auth';
 import { randomBytes } from 'crypto';
+import { items as sdkItems } from '@wix/data';
+import { auth as sdkAuth } from '@wix/essentials';
 import {
     CAMPAIGN_START, FOREST_ENCOUNTERS, LOOTGREM_DIALOGUE,
-    HUNT_STAGES, TANGLEBRIGHT_REWARD,
+    HUNT_STAGES,
     REWARD_POINTS, TOTAL_BUTTONS, campaignDay, transitionLootgrem
 } from './rabbitContent';
 import { addFind, normaliseState, publicState } from './rabbitCore';
@@ -18,15 +20,27 @@ import { buildCaveLore, buildForestDialogue, GUARDIAN_VOICES } from './encounter
 import { answerCharacterRiddle, RIDDLE_KEEPERS } from './rabbitCharacterRiddles';
 import { tavernSnapshot, tavernDestination, applyTavernAction } from './rabbitTavern';
 import { GRIMROOT_LOYALTY_APP_ID, beginCheckoutCodeClaim, beginRewardClaim } from './rabbitReward';
+import { assertFinaleChoice, completeFinale, selectLoyaltyBranch, prestigeAvailability } from './rabbitFinale';
+import { createConditionalMemberStore, wixSdkConditionalOptions } from './rabbitConditionalMemberStore';
+import { selectNarrativeEnding, confirmNarrativeEnding } from './rabbitEnding';
+import { resolveInitialFinale } from './rabbitFinaleLedger';
+import { createWixPrestigeCommit } from './rabbitWixPrestigeCommit';
 import {
     existingClaimResult, issueReservedPoints, lifetimeClaimantCount, loadRewardClaim,
-    recordIssuedCode, reserveRewardClaim
+    reserveRewardClaim
 } from './rabbitClaimLedger';
 import { collectEncounter, encounterDay, encounterJournal, encounterOffer } from './rabbitEncounters';
 import { loadDopaProfile, memberProfileView, recordDopaActivity } from './dopaProfiles';
 
 const COLLECTION = 'RabbitHuntMembers';
 const REWARD_ISSUANCE_ENABLED = false;
+// Do not activate until the real coupon provider, CAS and earned ending/receipt verification have passed.
+// Conditional adapter remains unreachable while the independent review flags are off.
+const PRESTIGE_REPLAY_ENABLED = false;
+// All state writers switch together after Wix sandbox proves the conditional update contract.
+const CONDITIONAL_STATE_WRITES_ENABLED = false;
+function serverId(){ return randomBytes(24).toString('hex'); }
+const conditionalUpdate=(collection,item,options)=>sdkAuth.elevate(sdkItems.update)(collection,item,wixSdkConditionalOptions(options));
 
 async function memberId() {
     const member = await currentMember.getMember();
@@ -47,7 +61,22 @@ function fresh(id) {
     });
 }
 
+async function readMemberRow(id) {
+    try {
+        return await wixData.get(COLLECTION,id,{suppressAuth:true,consistentRead:true});
+    }catch(error){
+        if(!['WD_ITEM_NOT_FOUND','WDE0073'].includes(error?.code))throw error;
+        return null;
+    }
+}
+const conditionalStore=createConditionalMemberStore({
+    read:readMemberRow,
+    insert:row=>wixData.insert(COLLECTION,row,{suppressAuth:true}),
+    update:(row,condition)=>conditionalUpdate(COLLECTION,row,{condition}),
+    fresh,makeId:serverId
+});
 async function load(id) {
+    if(CONDITIONAL_STATE_WRITES_ENABLED)return conditionalStore.load(id);
     try {
         const item = await wixData.get(COLLECTION, id, { suppressAuth: true, consistentRead: true });
         return item ? normaliseState({ ...item, memberId: id }) : fresh(id);
@@ -58,6 +87,7 @@ async function load(id) {
 }
 
 async function save(state) {
+    if(CONDITIONAL_STATE_WRITES_ENABLED)return conditionalStore.save(state);
     state.lastSeenAt = new Date();
     return normaliseState(await wixData.save(COLLECTION, state, { suppressAuth: true }));
 }
@@ -66,6 +96,9 @@ async function rewardState(state) {
     if (!REWARD_ISSUANCE_ENABLED && !state.caveUnlocked) return state;
     const claim = await loadRewardClaim(wixData, state.memberId);
     if (!claim) return state;
+    // The initial entitlement is closed for a lifetime after true prestige. Do not
+    // let an old terminal claim overwrite the new run's discovery state.
+    if(claim.status==='prestiged'&&state.lifetimeRewardMode==='PRESTIGE')return state;
     return {
         ...state,
         rewardStatus: claim.status === 'pending' ? 'reconciliation_required' : claim.status,
@@ -129,6 +162,9 @@ export const beginButtonChallenge = webMethod(Permissions.SiteMember, async (but
         now: new Date(),
         token: randomBytes(24).toString('base64url')
     });
+    // Conditional writes advance the persisted revision on every mutation. Bind
+    // the challenge to that successor revision rather than its stale prior version.
+    if(CONDITIONAL_STATE_WRITES_ENABLED)issued.state.activeChallenge.stateVersion=state.version+1;
     await save(issued.state);
     return {
         token: issued.token,
@@ -176,8 +212,9 @@ export const enterCave = webMethod(Permissions.SiteMember, async () => {
     if (state.foundCount !== TOTAL_BUTTONS) throw new Error('CAVE_LOCKED');
     if (journeyPhase(state, 'cave') !== 'reward') throw new Error('CAVE_JOURNEY_REQUIRED');
     // Reloading the cave must not reset a saved dialogue or reward choice.
-    if (!state.caveEntered) {
+    if (!state.caveEntered || (CONDITIONAL_STATE_WRITES_ENABLED && !state.mainQuestCompletedAt)) {
         state.caveEntered = true;
+        if (CONDITIONAL_STATE_WRITES_ENABLED && !state.mainQuestCompletedAt && completeFinale(state)) state.mainQuestCompletedAt = new Date();
         await save(state);
     }
     return {
@@ -185,6 +222,7 @@ export const enterCave = webMethod(Permissions.SiteMember, async () => {
         dialogue: LOOTGREM_DIALOGUE[state.lootgremState.node],
         ...publicState(await rewardState(state)),
         rewardIssuanceEnabled: REWARD_ISSUANCE_ENABLED,
+        endingSelectionEnabled: CONDITIONAL_STATE_WRITES_ENABLED,
         claimantCount: await readClaimantCount()
     };
 });
@@ -193,11 +231,58 @@ export const chooseLootgrem = webMethod(Permissions.SiteMember, async (node, opt
     const id = await memberId();
     const state = await load(id);
     if (!state.caveUnlocked || !state.caveEntered) throw new Error('CAVE_LOCKED');
+    if(CONDITIONAL_STATE_WRITES_ENABLED && ['claim','code'].includes(option) && state.runEndingConfirmed!==true)
+        throw new Error('ENDING_CONFIRMATION_REQUIRED');
+    if(['claim','code'].includes(option)&&Number(state.prestigeCount||0)>0)throw new Error('INITIAL_REWARD_ALREADY_RESOLVED');
     const transition = transitionLootgrem(state.lootgremState, node, option, await rewardState(state));
     state.lootgremState = transition.state;
-    if (transition.rewardChoice) state.rewardChoice = transition.rewardChoice;
+    state.rewardChoice = transition.rewardChoice;
+    state.rewardLoyaltyBranch = null;
     await save(state);
-    return { ...transition.response, ...publicState(state), rewardIssuanceEnabled: REWARD_ISSUANCE_ENABLED };
+    return { ...transition.response, ...publicState(state), rewardIssuanceEnabled: REWARD_ISSUANCE_ENABLED, endingSelectionEnabled: CONDITIONAL_STATE_WRITES_ENABLED };
+});
+
+// Narrative selection is separate from the two reward options. The client
+// cannot nominate a member, invent a run, assert a guardian, or provide a timestamp.
+export const chooseFinaleEnding = webMethod(Permissions.SiteMember, async (request={})=>{
+    if(!CONDITIONAL_STATE_WRITES_ENABLED)throw new Error('ENDING_REVIEW_DISABLED');
+    const state=await rewardState(await load(await memberId()));
+    const selected=selectNarrativeEnding(state,{runId:request.runId,expectedVersion:request.expectedVersion,ending:request.ending});
+    const saved=await save(selected);
+    return {...publicState(saved),rewardIssuanceEnabled:REWARD_ISSUANCE_ENABLED,endingSelectionEnabled:true};
+});
+export const confirmFinaleEnding = webMethod(Permissions.SiteMember, async (request={})=>{
+    if(!CONDITIONAL_STATE_WRITES_ENABLED)throw new Error('ENDING_REVIEW_DISABLED');
+    const state=await rewardState(await load(await memberId()));
+    const selected=confirmNarrativeEnding(state,{runId:request.runId,expectedVersion:request.expectedVersion,ending:request.ending},new Date());
+    const saved=selected.already?selected.state:await save(selected.state);
+    return {...publicState(saved),rewardIssuanceEnabled:REWARD_ISSUANCE_ENABLED,endingSelectionEnabled:true};
+});
+
+export const chooseFinaleLoyaltyPath = webMethod(Permissions.SiteMember, async (branch) => {
+    const id = await memberId();
+    const state = await rewardState(await load(id));
+    const selected = selectLoyaltyBranch(state, branch);
+    const saved = await save(selected);
+    return { ...publicState(saved), rewardIssuanceEnabled: REWARD_ISSUANCE_ENABLED, endingSelectionEnabled: CONDITIONAL_STATE_WRITES_ENABLED };
+});
+
+export const claimPrestige = webMethod(Permissions.SiteMember, async (request={}) => {
+    const state = await rewardState(await load(await memberId()));
+    assertFinaleChoice(state, 'prestige');
+    const availability = prestigeAvailability(state);
+    if (!availability.ok) return { status: 'blocked', reason: availability.reason, availableAt: availability.availableAt || null, points:0 };
+    // No production code executes unless both independent review flags have been
+    // explicitly enabled after the real conditional and owner-only receipt checks.
+    if (!PRESTIGE_REPLAY_ENABLED || !CONDITIONAL_STATE_WRITES_ENABLED)
+        return { status:'disabled',points:0,message:'Prestige replay is not enabled yet. No reward or balance was changed.' };
+    if(request.runId!==state.runId||request.expectedVersion!==state.version)throw new Error('PRESTIGE_STALE_RUN');
+    conditionalStore.assertLoaded(state);
+    const successorRunId=serverId();
+    const adapter=createWixPrestigeCommit({data:wixData,sdkUpdate:conditionalUpdate,memberStore:conditionalStore,member:state});
+    const outcome=await resolveInitialFinale({member:state,choice:'prestige',now:new Date(),successorRunId},adapter);
+    // Never expose receipt, run fence, manuscript or a private ledger record.
+    return {status:outcome.status,points:0,prestigeCount:1,nextRoute:'/rabbit-hole-forest'};
 });
 
 export const getForestContent = webMethod(Permissions.SiteMember, async (request = {}) => {
@@ -303,6 +388,7 @@ export const claimReward = webMethod(Permissions.SiteMember, async () => {
     if (prepared.action === 'already_awarded') {
         return { status: 'awarded', alreadyAwarded: true, points: REWARD_POINTS, transactionId: prepared.transactionId };
     }
+    assertFinaleChoice(state, 'loyalty_points');
     if (!REWARD_ISSUANCE_ENABLED) {
         return { status: 'disabled', points: 0, message: 'Reward issuance is disabled until integration testing is approved.' };
     }
@@ -335,16 +421,13 @@ export const claimCheckoutCode = webMethod(Permissions.SiteMember, async () => {
     const id = await memberId();
     const state = await rewardState(await load(id));
     const prepared = beginCheckoutCodeClaim(state, { now: new Date() });
+    if (prepared.action === 'already_issued') return { status:'already_issued', points:0, message:'A previous checkout reward is recorded. Contact support if you need the verified code.' };
+    assertFinaleChoice(state, 'checkout_code');
     if (!REWARD_ISSUANCE_ENABLED) {
-        return { status: 'disabled', points: 0, message: 'Checkout reward issuance is disabled until integration testing is approved.' };
+        return { status: 'disabled', points: 0, message: 'Checkout reward issuance is disabled until the one-use provider is verified.' };
     }
-    let alreadyIssued = prepared.action === 'already_issued';
-    if (!alreadyIssued) {
-        const reservation = await reserveRewardClaim(wixData, id, 'checkout_code');
-        if (reservation.isNew) await recordIssuedCode(wixData, reservation.claim);
-        else ({ alreadyIssued } = existingClaimResult(reservation.claim, 'checkout_code'));
-    }
-    return { status: 'code_issued', code: TANGLEBRIGHT_REWARD.code, alreadyIssued };
+    // The old shared LOOTGREM code is not evidence of a member-specific one-use 50% discount.
+    throw new Error('CHECKOUT_CODE_PROVIDER_NOT_CONFIGURED');
 });
 
 export const getJourneyStage = webMethod(Permissions.SiteMember, async (location) => {

@@ -15,8 +15,8 @@ export function caveSnapshot(state = {}, dialogue, status) {
         hint: 'Find all 50 hidden discoveries before entering the cave.', choices: [],
         status: { kind: 'locked', message: 'CAVE LOCKED' }
     };
-    if (['awarded', 'code_issued', 'pending', 'reconciliation_required'].includes(state.rewardStatus)) {
-        const done = ['awarded', 'code_issued'].includes(state.rewardStatus);
+    if (['awarded', 'code_issued', 'pending', 'reconciliation_required', 'prestiged'].includes(state.rewardStatus)) {
+        const done = ['awarded', 'code_issued', 'prestiged'].includes(state.rewardStatus);
         return {
             ...base, progress: { current: 3, total: 3 },
             question: done ? 'Your treasure has already been recorded.' : 'Your reward needs a status check.',
@@ -24,17 +24,52 @@ export function caveSnapshot(state = {}, dialogue, status) {
             choices: [], status: status || { kind: done ? 'completed' : 'locked', message: state.rewardStatus }
         };
     }
-    if (state.lootgrem?.claimAuthorized && ['loyalty_points', 'checkout_code'].includes(state.rewardChoice)) return {
-        ...base, progress: { current: 2, total: 3 },
-        question: state.rewardChoice === 'loyalty_points' ? 'Confirm your 500-point choice?' : 'Confirm your checkout reward choice?',
-        hint: issuanceEnabled ? 'Confirm to claim your one reward.' : 'Your choice is saved. Rewards are disabled during testing.',
-        choices: [
-            { id: 'confirm_reward', label: issuanceEnabled ? 'Confirm reward' : 'Check reward availability (currently disabled)', action: 'dialogue' },
-            { id: 'change_reward', label: 'Choose a different reward', action: 'dialogue' },
-            { id: 'postpone_reward', label: 'Not now — keep my choice', action: 'dialogue' }
-        ],
-        status: status || { kind: 'ready', message: 'No reward has been issued.' }
+    if(state.endingSelectionEnabled && state.lootgrem?.node==='reward' && !state.runEndingConfirmed){
+        const endings=[
+            {id:'ending_hearthkeeper',label:'Hearthkeeper — make room at the fire',action:'dialogue'},
+            {id:'ending_chronicle_keeper',label:'Chronicle Keeper — carry the memories forward',action:'dialogue'},
+            {id:'ending_open_path',label:'Open Path — leave a clear way for the next traveller',action:'dialogue'}
+        ];
+        return {...base,progress:{current:1,total:3},question:state.runEndingDraft?'Confirm the story ending you chose?':'Before choosing a reward, how will your story end?',
+            hint:'This is your narrative ending only. It does not claim a code, award points or unlock prestige.',
+            choices:[...(state.runEndingDraft?[{id:'confirm_ending',label:'Confirm this story ending',action:'dialogue'}]:[]),...endings],
+            status:status||{kind:'ready',message:state.runEndingDraft?'Your story ending choice is saved but not final.':'No story ending has been confirmed.'}};
+    }
+    if(state.prestigeCount>0&&state.lootgrem?.node==='reward')return {...base,progress:{current:3,total:3},
+        question:'The next chapter is recorded.',hint:'Your original 500-point entitlement was relinquished for prestige. It cannot be awarded again. Further prestige rounds and the final reward are a separate progression.',
+        choices:[],status:status||{kind:'locked',message:'No repeat initial reward will be issued.'}};
+    const selected = state.lootgrem?.claimAuthorized && ['loyalty_points', 'checkout_code'].includes(state.rewardChoice);
+    const backChoices = [
+        {id:'change_reward',label:'Choose a different reward',action:'dialogue'},
+        {id:'postpone_reward',label:'Not now — keep my choice',action:'dialogue'}
+    ];
+    if (selected && state.rewardChoice === 'loyalty_points' && !state.rewardLoyaltyBranch) return {
+        ...base, progress:{current:2,total:3}, question:'What will you do with the 500-point entitlement?',
+        hint:'Keep the A$50 in flexible loyalty rewards, or relinquish only this unclaimed entitlement to prestige and replay. Existing loyalty balances are never debited. Nothing is issued until confirmation.',
+        choices:[
+            {id:'loyalty_take',label:'Keep my 500 loyalty points',action:'dialogue'},
+            {id:'loyalty_prestige',label:'Prestige and replay instead',action:'dialogue'},...backChoices
+        ],status:status||{kind:'ready',message:'No reward has been issued.'}
     };
+    if (selected) {
+        const replay = state.rewardChoice === 'loyalty_points' && state.rewardLoyaltyBranch === 'prestige';
+        const blocked = replay && state.prestigeAvailability?.ok !== true;
+        const reason = state.prestigeAvailability?.reason;
+        const hint = blocked ? reason === 'PRESTIGE_COOLDOWN' ? 'Your prestige cooldown has not finished. Keep your choice, return later, or choose points instead.' :
+            'Prestige needs a confirmed ending and verified replay entitlement. No existing points will be removed.' :
+            replay ? 'You are relinquishing this unclaimed 500-point entitlement to replay. Your existing loyalty balance remains unchanged.' :
+            state.rewardChoice === 'checkout_code' ? '50% off one eligible order, up to A$50, redeemable once.' :
+            '500 loyalty points are worth A$50 through the flexible reward. Confirm the one-time award.';
+        return {
+            ...base, progress:{current:2,total:3},
+            question:replay?'Confirm prestige and replay?':state.rewardChoice==='loyalty_points'?'Confirm your 500-point reward?':'Confirm 50% off one order (max A$50)?',
+            hint,
+            choices:[
+                ...(!blocked?[{id:'confirm_reward',label:issuanceEnabled?'Confirm reward or replay':'Check availability (currently disabled)',action:'dialogue'}]:[]),
+                ...(state.rewardChoice==='loyalty_points'?[{id:'change_loyalty_path',label:'Change my loyalty choice',action:'dialogue'}]:[]),...backChoices
+            ],status:status||{kind:'ready',message:'No reward has been issued or relinquished.'}
+        };
+    }
     return {
         ...base, progress: { current: state.lootgrem?.node === 'welcome' ? 0 : 1, total: 3 },
         question: dialogue?.text || 'The campfire waits.', hint: 'Deep inside the cave, beyond the Catacombs of Glory, Tanglebright’s lair awaits. Choose a response. Your dialogue is saved.',
