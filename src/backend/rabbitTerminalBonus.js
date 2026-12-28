@@ -9,8 +9,9 @@ export async function readTerminalBonus(data,id){
     const result=await data.query(TERMINAL_COLLECTION).eq('_id',id).limit(1).find(READ);
     return result.items?.[0]||null;
 }
-export function terminalPublicStatus(claim){
+export function terminalPublicStatus(claim,state){
     if(!claim)return 'unclaimed';
+    if(state&&(claim._id!==state.memberId||claim.memberId!==state.memberId||claim.runId!==state.runId||claim.amount!==TERMINAL_BONUS_POINTS||claim.idempotencyKey!=='rabbit-hole-terminal:'+state.memberId))return 'reconciliation_required';
     return claim.status==='awarded'&&claim.transactionId?'awarded':'reconciliation_required';
 }
 export async function resolveTerminalBonus({state,receipt,request,now},adapter){

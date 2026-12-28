@@ -3,6 +3,7 @@
 // The injected transport adapter converts REST-shaped condition.filter into SDK filter input.
 import { PRESTIGE_RECEIPTS,isCommittedChronicleReceipt } from './rabbitChronicle.js';
 import { CLAIMS_COLLECTION,loadRewardClaim } from './rabbitClaimLedger.js';
+import { validPrestigeRunHistory,assertInitialPrestigeLedger } from './rabbitPrestigeCycles.js';
 const WRITE={suppressAuth:true};
 const READ={suppressAuth:true,consistentRead:true};
 const duplicate=error=>['WD_ITEM_ALREADY_EXISTS','WDE0074'].includes(error?.code);
@@ -89,8 +90,13 @@ export async function inspectPrestigeCommit({memberId,memberStore,data,clock=()=
         if(!receipt&&claim.status==='pending'&&claim.runId===member.firstCompletedRunId)
             return {phase:'successor_prepared_claim_pending',action:'review_terminal_claim'};
     }
-    if(member.prestigeCommitState==='committed'&&validReceipt&&claim.status==='prestiged'&&
-        receipt.firstSuccessorRunId===member.runId)return {phase:'complete',action:'none'};
+    if(member.prestigeCommitState==='committed'&&validReceipt&&claim.status==='prestiged'){
+        if(member.prestigeCount===1&&receipt.firstSuccessorRunId===member.runId)return {phase:'complete',action:'none'};
+        if(member.prestigeCount>1&&validPrestigeRunHistory(member,receipt,clock())){
+            try{assertInitialPrestigeLedger(claim,receipt,memberId);return {phase:'complete',action:'none'};}
+            catch(error){return {phase:'inconsistent',action:'hold'};}
+        }
+    }
     if(!receipt&&claim.status==='pending'&&claim.runId===member.runId)
         return {phase:'reservation_member_not_prepared',action:'review_reservation'};
     return {phase:'inconsistent',action:'hold'};

@@ -103,7 +103,7 @@ async function rewardState(state) {
     // The initial entitlement is closed for a lifetime after true prestige. Do not
     // let an old terminal claim overwrite the new run's discovery state.
     if(claim.status==='prestiged'&&state.lifetimeRewardMode==='PRESTIGE'){
-        if(state.prestigeCount===10&&state.caveUnlocked) return {...state,terminalRewardStatus:terminalPublicStatus(await readTerminalBonus(wixData,state.memberId))};
+        if(state.prestigeCount===10&&state.caveUnlocked) return {...state,terminalRewardStatus:terminalPublicStatus(await readTerminalBonus(wixData,state.memberId),state)};
         return state;
     }
     return {

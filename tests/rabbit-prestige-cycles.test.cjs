@@ -58,3 +58,12 @@ test('cycle and terminal screen never present initial reward choices; disabled p
  assert.deepEqual(end.choices.map(c=>c.id),['claim_terminal_bonus']);assert.match(end.choices[0].label,/disabled/);assert.match(end.hint,/250.*A\$25/);
  assert.deepEqual(caveSnapshot({...base,prestigeCount:10,terminalRewardStatus:'awarded'}).choices,[]);
 });
+test('later cycle reconciliation recognises verified history; tampered terminal status stays locked',async()=>{
+ const {inspectPrestigeCommit}=require('../src/backend/rabbitWixPrestigeCommit.js');
+ const m=member(),claim={_id:id,status:'prestiged',choice:'prestige',prestigeReceiptId:id,runId:'run-0',successorRunId:'run-1'};
+ const data={query(){return {eq(){return this},limit(){return this},async find(){return {items:[claim]}}}},async get(){return receipt}};
+ assert.deepEqual(await inspectPrestigeCommit({memberId:id,memberStore:{load:async()=>m},data,clock:()=>now}),{phase:'complete',action:'none'});
+ assert.equal((await inspectPrestigeCommit({memberId:id,memberStore:{load:async()=>({...m,prestigeRunHistory:[]})},data,clock:()=>now})).phase,'inconsistent');
+ const paid={_id:id,memberId:id,amount:250,runId:m.runId,idempotencyKey:'rabbit-hole-terminal:'+id,status:'awarded',transactionId:'SYNTHETIC'};
+ assert.equal(terminalPublicStatus(paid,m),'awarded');assert.equal(terminalPublicStatus({...paid,amount:500},m),'reconciliation_required');
+});
