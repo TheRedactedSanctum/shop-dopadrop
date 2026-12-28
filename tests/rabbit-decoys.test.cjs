@@ -17,7 +17,7 @@ test('decoys only accompany one visible real mark and never bind game actions',a
   if(scenario.should)assert.ok(decoys.every(v=>v.alt===''&&v.tabIndex===-1));
  }
 });
-test('decorative CSS doesn't intercept clicks or autonomously offset content',()=>{
+test("decorative CSS doesn't intercept clicks or autonomously offset content",()=>{
  const css=fs.readFileSync(path.resolve(__dirname,'../src/styles/global.css'),'utf8');
  const rule=css.match(/\.dopa-discovery-decoy\{([^}]+)\}/)?.[1]||'';
  assert.match(rule,/pointer-events:none/);assert.match(rule,/width:44px/);assert.doesNotMatch(rule,/position:absolute|\b(?:left|right|top|bottom):/);
