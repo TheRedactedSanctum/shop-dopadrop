@@ -286,9 +286,9 @@ export const claimPrestige = webMethod(Permissions.SiteMember, async (request={}
         const plan=planSubsequentPrestige(state,receipt,{runId:request.runId,expectedVersion:request.expectedVersion,now:new Date(),successorRunId:serverId()});
         const saved=await conditionalStore.compareAndSaveSubsequentReplay({expectedVersion:state.version,expectedRunId:state.runId,next:plan.next});
         if(saved.prestigeCount!==plan.next.prestigeCount||saved.runId!==plan.next.runId||saved.foundCount!==0||
-           saved.loyaltyPoints!==state.loyaltyPoints||JSON.stringify(saved.prestigeRunHistory)!==JSON.stringify(plan.next.prestigeRunHistory))
+           saved.loyaltyPoints!==state.loyaltyPoints||saved.prestigeEntitlementsRelinquishedPoints!==plan.next.prestigeEntitlementsRelinquishedPoints||JSON.stringify(saved.prestigeRunHistory)!==JSON.stringify(plan.next.prestigeRunHistory))
             throw Error('PRESTIGE_RECONCILIATION_REQUIRED');
-        return {status:'prestiged',points:0,prestigeCount:saved.prestigeCount,nextRoute:'/rabbit-hole-forest'};
+        return {status:'prestiged',points:0,prestigeCount:saved.prestigeCount,earnedEntitlementPoints:plan.earnedEntitlementPoints,relinquishedEntitlementPoints:plan.relinquishedEntitlementPoints,nextRoute:'/rabbit-hole-forest'};
     }
     assertFinaleChoice(state, 'prestige');
     const availability = prestigeAvailability(state);
@@ -303,7 +303,7 @@ export const claimPrestige = webMethod(Permissions.SiteMember, async (request={}
     const adapter=createWixPrestigeCommit({data:wixData,sdkUpdate:conditionalUpdate,memberStore:conditionalStore,member:state});
     const outcome=await resolveInitialFinale({member:state,choice:'prestige',now:new Date(),successorRunId},adapter);
     // Never expose receipt, run fence, manuscript or a private ledger record.
-    return {status:outcome.status,points:0,prestigeCount:1,nextRoute:'/rabbit-hole-forest'};
+    return {status:outcome.status,points:0,prestigeCount:1,earnedEntitlementPoints:500,relinquishedEntitlementPoints:outcome.relinquishedPoints,nextRoute:'/rabbit-hole-forest'};
 });
 
 // Terminal reward is separate, once-only after the eleventh completed run.
@@ -429,6 +429,7 @@ export const claimReward = webMethod(Permissions.SiteMember, async () => {
         return { status: 'awarded', alreadyAwarded: true, points: REWARD_POINTS, transactionId: prepared.transactionId };
     }
     assertFinaleChoice(state, 'loyalty_points');
+    if(CONDITIONAL_STATE_WRITES_ENABLED&&(!state.runEndingConfirmed||state.runEntitlementStatus!=='earned'||state.runEntitlementPoints!==500))throw Error('ENDING_CONFIRMATION_REQUIRED');
     if (!REWARD_ISSUANCE_ENABLED) {
         return { status: 'disabled', points: 0, message: 'Reward issuance is disabled until integration testing is approved.' };
     }
@@ -463,6 +464,7 @@ export const claimCheckoutCode = webMethod(Permissions.SiteMember, async () => {
     const prepared = beginCheckoutCodeClaim(state, { now: new Date() });
     if (prepared.action === 'already_issued') return { status:'already_issued', points:0, message:'A previous checkout reward is recorded. Contact support if you need the verified code.' };
     assertFinaleChoice(state, 'checkout_code');
+    if(CONDITIONAL_STATE_WRITES_ENABLED&&(!state.runEndingConfirmed||state.runEntitlementStatus!=='earned'||state.runEntitlementPoints!==500))throw Error('ENDING_CONFIRMATION_REQUIRED');
     if (!REWARD_ISSUANCE_ENABLED) {
         return { status: 'disabled', points: 0, message: 'Checkout reward issuance is disabled until the one-use provider is verified.' };
     }

@@ -1,6 +1,7 @@
 // Narrative endings are a separate, explicit story choice, not reward choices.
 // IDs come from the approved Chronicle contract; labels are original UI text.
 import { completeFinale } from './rabbitFinale.js';
+import { PRESTIGE_COST,MAX_PRESTIGE_CYCLES } from './rabbitPostgame.js';
 export const NARRATIVE_ENDINGS=Object.freeze([
     {id:'hearthkeeper',label:'Hearthkeeper — make room at the fire'},
     {id:'chronicle_keeper',label:'Chronicle Keeper — carry the memories forward'},
@@ -34,7 +35,9 @@ export function confirmNarrativeEnding(state,request={},now=new Date()){
     if(!state.mainQuestCompletedAt||!Number.isFinite(time)||!Number.isFinite(completed)||completed>time)
         throw new Error('ENDING_COMPLETION_UNVERIFIED');
     const confirmed=now.toISOString();
-    const result={...state,runEnding:request.ending,runEndingConfirmed:true,runEndingConfirmedAt:confirmed,runEndingDraft:null};
+    const terminal=Number(state.prestigeCount||0)===MAX_PRESTIGE_CYCLES;
+    const result={...state,runEnding:request.ending,runEndingConfirmed:true,runEndingConfirmedAt:confirmed,runEndingDraft:null,
+        runEntitlementStatus:terminal?'terminal_bonus':'earned',runEntitlementPoints:terminal?250:PRESTIGE_COST};
     if(Number(state.prestigeCount||0)===0){
         if(state.firstCompletedRunId||state.firstConfirmedEnding||state.firstEndingConfirmedAt)throw new Error('FIRST_ENDING_RECONCILIATION_REQUIRED');
         Object.assign(result,{firstCompletedRunId:state.runId,firstConfirmedEnding:request.ending,firstEndingConfirmedAt:confirmed});

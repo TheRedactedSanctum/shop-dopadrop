@@ -60,7 +60,7 @@ export function prestigeAvailability(state = {}, now = new Date()) {
     if (!Number.isSafeInteger(count) || count < 0) return { ok:false, reason:'INVALID_PRESTIGE_COUNT' };
     if (count >= MAX_PRESTIGE_CYCLES) return { ok:false, reason:'PRESTIGE_LIMIT_REACHED' };
     if (count !== 0) return { ok:false, reason:'INITIAL_REWARD_ALREADY_RESOLVED' };
-    if (state.runEndingConfirmed !== true || state.runEnding !== state.firstConfirmedEnding ||
+    if (state.runEntitlementStatus!=='earned'||state.runEntitlementPoints!==PRESTIGE_COST||state.runEndingConfirmed !== true || state.runEnding !== state.firstConfirmedEnding ||
         timestamp(state.runEndingConfirmedAt) !== timestamp(state.firstEndingConfirmedAt) ||
         !ENDINGS.has(state.firstConfirmedEnding) || !validId(state.firstCompletedRunId) ||
         !validId(state.runId) || state.firstCompletedRunId !== state.runId)
@@ -98,13 +98,15 @@ export function planFirstEntitlementPrestige(state, request = {}) {
     const next = {
         ...state, runId:request.successorRunId, prestigeCount:1, prestigeReceiptId:memberId,
         lifetimeRewardMode:'PRESTIGE', relinquishedInitialPoints:PRESTIGE_COST, prestigeCommitState:'prepared',
+        prestigeEntitlementsRelinquishedPoints:PRESTIGE_COST,
         prestigeRunHistory:[{cycle:1,completedRunId:state.runId,successorRunId:request.successorRunId,ending:state.runEnding,
-            endingConfirmedAt:receipt.firstEndingConfirmedAt,prestigeAt:receipt.firstPrestigeCompletedAt}],
+            endingConfirmedAt:receipt.firstEndingConfirmedAt,prestigeAt:receipt.firstPrestigeCompletedAt,
+            earnedEntitlementPoints:PRESTIGE_COST,relinquishedEntitlementPoints:PRESTIGE_COST,walletPointsAwarded:0,walletPointsDebited:0,rewardMode:'PRESTIGE'}],
         foundIds:[], foundCount:0, caveUnlocked:false, caveEntered:false,
         forestState:{ bonds:{}, fragments:[], encounters:[], completedDays:[], tavern:retainedTavern },
         lootgremState:{node:'welcome',claimAuthorized:false}, rewardStatus:'not_eligible',
         rewardChoice:null, rewardLoyaltyBranch:null, mainQuestCompletedAt:null, activeChallenge:null,
-        runEnding:null,runEndingConfirmed:false,runEndingConfirmedAt:null,runEndingDraft:null,
+        runEnding:null,runEndingConfirmed:false,runEndingConfirmedAt:null,runEndingDraft:null,runEntitlementStatus:null,runEntitlementPoints:0,
         dailyAttemptWindows:{}, challengeIssueTimes:[], contentDay:0, version:state.version+1
     };
     for(const field of ['rewardIdempotencyKey','rewardPendingAt','rewardTransactionId','rewardIssuedAt','rewardUncertainAt']) delete next[field];

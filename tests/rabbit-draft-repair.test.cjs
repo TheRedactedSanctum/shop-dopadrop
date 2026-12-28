@@ -442,18 +442,21 @@ test('actual backend completes 11 full 50-mark runs, 10 prestige transitions and
    s=await b.api.chooseLootgrem('welcome','reward');
    s=await b.api.chooseFinaleEnding({runId:s.runId,expectedVersion:s.runRevision,ending:'hearthkeeper'});
    s=await b.api.confirmFinaleEnding({runId:s.runId,expectedVersion:s.runRevision,ending:'hearthkeeper'});
+   assert.equal(s.runEntitlementPoints,cycle===10?250:500);assert.equal(s.runEntitlementStatus,cycle===10?'terminal_bonus':'earned');
    if(cycle===0){s=await b.api.chooseLootgrem('reward','claim');s=await b.api.chooseFinaleLoyaltyPath('prestige');}
    else await assert.rejects(b.api.chooseLootgrem('reward','claim'),/INITIAL_REWARD_ALREADY_RESOLVED/);
    if(cycle<10){
       const req={runId:s.runId,expectedVersion:s.runRevision};
       await assert.rejects(b.api.claimPrestige(req),/COOLDOWN/);
       b.advance(24*60*60*1000);
-      const result=await b.api.claimPrestige(req);assert.equal(result.prestigeCount,cycle+1);assert.equal(result.points,0);
+      const result=await b.api.claimPrestige(req);assert.equal(result.prestigeCount,cycle+1);assert.equal(result.points,0);assert.equal(result.earnedEntitlementPoints,500);assert.equal(result.relinquishedEntitlementPoints,500);
       assert.equal((await b.api.getHuntState()).found,0);
       assert.equal(earned.length,0);
       const receipt=b.records.get('RabbitHuntPrestigeReceipts:offline-test-member');
       if(cycle===0)firstProof=JSON.stringify(receipt);else assert.equal(JSON.stringify(receipt),firstProof);
-      assert.equal(b.records.get(key).prestigeRunHistory.length,cycle+1);
+      assert.equal(b.records.get(key).prestigeRunHistory.length,cycle+1);assert.equal(b.records.get(key).prestigeEntitlementsRelinquishedPoints,(cycle+1)*500);
+      assert.equal(b.records.get(key).runEntitlementPoints,0);
+      assert.ok(b.records.get(key).prestigeRunHistory.every(r=>r.earnedEntitlementPoints===500&&r.relinquishedEntitlementPoints===500&&r.walletPointsAwarded===0&&r.walletPointsDebited===0));
    }else{
       const req={runId:s.runId,expectedVersion:s.runRevision};await assert.rejects(b.api.claimPrestige(req),/LIMIT_REACHED/);
       const outcomes=await Promise.allSettled([b.api.claimTerminalBonus(req),b.api.claimTerminalBonus(req)]);
@@ -466,6 +469,6 @@ test('actual backend completes 11 full 50-mark runs, 10 prestige transitions and
    }
  }
  assert.equal(b.records.get(key).foundCount,50);
- assert.equal(b.records.get(key).prestigeRunHistory.length,10);
+ assert.equal(b.records.get(key).prestigeRunHistory.length,10);assert.equal(b.records.get(key).prestigeEntitlementsRelinquishedPoints,5000);
  assert.equal(b.counts().providerCalls,1);
 });

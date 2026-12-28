@@ -55,14 +55,14 @@ export function caveSnapshot(state = {}, dialogue, status) {
                 hint:terminalStatus==='awarded'?'Eleven completed runs. Ten prestige cycles. No further reward can be issued.':'Do not repeat an uncertain reward claim.',
                 choices:[],status:status||{kind:terminalStatus==='awarded'?'completed':'locked',message:terminalStatus}};
             return {...base,progress:{current:3,total:3},question:'Eleven journeys. Ten prestiges. One final treasure.',
-                hint:'You have earned a once-only final bonus of 250 loyalty points (A$25). No existing points are removed.',
+                hint:'Your final run earns the one-time 250 loyalty point bonus (A$25). There is no further prestige or extra 500-point reward. No existing points are removed.',
                 choices:state.terminalAvailability?.ok?[{id:'claim_terminal_bonus',label:state.terminalRewardEnabled===true?'Confirm final 250-point reward':'Check final reward availability (disabled)',action:'dialogue'}]:[],
                 status:status||{kind:state.terminalAvailability?.ok?'ready':'locked',message:state.terminalAvailability?.ok?'Your final reward has not been issued.':'Complete and confirm this final story ending first.'}};
         }
         const available=state.prestigeAvailability?.ok===true;
         return {...base,progress:{current:2,total:3},question:`Prestige ${cycle+1} of 10?`,
-            hint:'Replay this journey again after the 24-hour cooldown. No points are deducted and no additional initial reward is issued.',
-            choices:[...(available?[{id:'confirm_next_prestige',label:state.prestigeReplayEnabled===true?'Confirm next prestige and replay':'Check next prestige availability (disabled)',action:'dialogue'}]:[]),{id:'postpone_reward',label:'Not now — save my journey',action:'dialogue'}],
+            hint:'You earned a new unclaimed 500-point entitlement for completing this run. Hand it in to prestige and replay after the 24-hour cooldown. It is not credited to your wallet or deducted from it.',
+            choices:[...(available?[{id:'confirm_next_prestige',label:state.prestigeReplayEnabled===true?'Hand in 500-point entitlement and prestige':'Check 500-point hand-in availability (disabled)',action:'dialogue'}]:[]),{id:'postpone_reward',label:'Not now — save my journey',action:'dialogue'}],
             status:status||{kind:available?'ready':'locked',message:available?'Your next replay is ready.':state.prestigeAvailability?.reason==='PRESTIGE_COOLDOWN'?'The 24-hour cooldown has not finished.':'Your ending and run history must be verified.'}};
     }
     const selected = state.lootgrem?.claimAuthorized && ['loyalty_points', 'checkout_code'].includes(state.rewardChoice);

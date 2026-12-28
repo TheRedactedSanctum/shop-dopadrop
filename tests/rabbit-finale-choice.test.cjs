@@ -17,7 +17,7 @@ function member(branch='take_points',choice='loyalty_points'){
  fragments:[RABBIT_SOFT_GATES.tavern.marker,RABBIT_SOFT_GATES.cave.catacombsMarker],
  bonds:{mothkeeper:4},completedDays:[1],tavern:{notes:'Original journal',revision:2,quiet:true,checkpointAt:ending,brew:'fictional tea'}},
  lootgremState:{node:'reward',claimAuthorized:true},rewardStatus:'eligible',rewardChoice:choice,rewardLoyaltyBranch:branch,
- prestigeCount:0,runEnding:'hearthkeeper',runEndingConfirmed:true,runEndingConfirmedAt:ending,firstCompletedRunId:'TEST-RUN-FIRST',firstConfirmedEnding:'hearthkeeper',firstEndingConfirmedAt:ending,
+ prestigeCount:0,runEnding:'hearthkeeper',runEndingConfirmed:true,runEntitlementStatus:'earned',runEntitlementPoints:500,runEndingConfirmedAt:ending,firstCompletedRunId:'TEST-RUN-FIRST',firstConfirmedEnding:'hearthkeeper',firstEndingConfirmedAt:ending,
  mainQuestCompletedAt:'2026-12-26T11:59:00.000Z',loyaltyPoints:1234};
 }
 function adapter(initial,fail){

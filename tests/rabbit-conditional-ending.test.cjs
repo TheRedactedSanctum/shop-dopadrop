@@ -17,7 +17,7 @@ function fixture(confirmed=true){
  tavern:{notes:'Original synthetic journal',revision:2,checkpointAt:ending}},
  lootgremState:{node:'reward',claimAuthorized:true},rewardStatus:'eligible',rewardChoice:confirmed?'loyalty_points':null,
  rewardLoyaltyBranch:confirmed?'prestige':null,prestigeCount:0,loyaltyPoints:1234,
- mainQuestCompletedAt:'2026-12-26T11:59:00.000Z',...(confirmed?{runEnding:'hearthkeeper',runEndingConfirmed:true,
+ mainQuestCompletedAt:'2026-12-26T11:59:00.000Z',...(confirmed?{runEnding:'hearthkeeper',runEndingConfirmed:true,runEntitlementStatus:'earned',runEntitlementPoints:500,
  runEndingConfirmedAt:ending,firstCompletedRunId:first,firstConfirmedEnding:'hearthkeeper',firstEndingConfirmedAt:ending}:{})};
 }
 function fake(initial,breakAt){

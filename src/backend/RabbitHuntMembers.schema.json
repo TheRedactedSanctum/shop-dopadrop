@@ -44,7 +44,10 @@
     "runEndingConfirmed": "boolean",
     "runEndingConfirmedAt": "datetime",
     "prestigeCommitState": "text",
-    "prestigeRunHistory": "array"
+    "prestigeRunHistory": "array",
+    "prestigeEntitlementsRelinquishedPoints":"number",
+    "runEntitlementStatus":"text",
+    "runEntitlementPoints":"number"
   },
   "indexes": [
     "memberId"

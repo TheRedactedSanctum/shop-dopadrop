@@ -133,7 +133,7 @@ $w.onReady(function () {
                 if (result.claim.status === 'already_issued') return render({kind:'completed',message:result.claim.message});
                 if (result.claim.status==='prestiged') {
                     wixLocationFrontend.to('/rabbit-hole-forest');
-                    return render({kind:'completed',message:'Your replay has begun. No existing loyalty points were removed.'});
+                    return render({kind:'completed',message:'Your 500-point entitlement was handed in and your replay has begun. No existing loyalty points were removed.'});
                 }
                 if (result.claim.status === 'awarded') {
                     if(result.terminal)state.terminalRewardStatus='awarded';else state.rewardStatus = 'awarded';

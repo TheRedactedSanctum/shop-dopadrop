@@ -51,7 +51,7 @@ export async function resolveInitialFinale({ member, choice, now, successorRunId
         // A provider-free replay. Adapter must atomically compare-and-swap this exact run/version.
         const saved=await adapter.compareAndSaveReplay({expectedVersion:member.version,expectedRunId:member.runId,next:plan.next});
         if(!saved || saved.memberId!==memberId || saved.version!==plan.next.version || saved.runId!==successorRunId ||
-            saved.prestigeCount!==1 || saved.prestigeCommitState!=='prepared' || saved.prestigeReceiptId!==memberId || saved.lifetimeRewardMode!=='PRESTIGE' ||
+            saved.prestigeCount!==1 || saved.prestigeEntitlementsRelinquishedPoints!==500 || JSON.stringify(saved.prestigeRunHistory)!==JSON.stringify(plan.next.prestigeRunHistory) || saved.prestigeCommitState!=='prepared' || saved.prestigeReceiptId!==memberId || saved.lifetimeRewardMode!=='PRESTIGE' ||
             saved.foundCount!==0 || saved.foundIds?.length!==0 || saved.caveUnlocked!==false || saved.caveEntered!==false ||
             saved.loyaltyPoints!==member.loyaltyPoints || saved.forestState?.encounters?.length!==0 ||
             saved.forestState?.tavern?.notes!==member.forestState?.tavern?.notes) throw new Error('PRESTIGE_MEMBER_READBACK_MISMATCH');
