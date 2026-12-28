@@ -101,6 +101,9 @@ $w.onReady(function () {
     };
     const checkSignupWelcome = () => showSignupWelcome().catch(() => {});
     authentication.onLogin?.(checkSignupWelcome);
+    authentication.onLogout?.(() => rabbitWidget.postMessage({
+        type: 'RABBIT_WIDGET_RESULT', action: 'dashboard', ok: false, error: 'MEMBER_LOGIN_REQUIRED'
+    }));
     rabbitWidget.onMessage(async event => {
         const data = event.data || {};
         if (data.type !== 'rabbit-hole-action') return;
@@ -113,7 +116,7 @@ $w.onReady(function () {
                 return;
             }
             if (data.action === 'sign-in') {
-                if (!authentication.loggedIn()) await authentication.promptLogin();
+                if (!(await authentication.loggedIn())) await authentication.promptLogin();
                 rabbitWidget.postMessage({
                     type: 'RABBIT_WIDGET_RESULT', action: 'dashboard', ok: true,
                     payload: await getMyRabbitDashboard()
