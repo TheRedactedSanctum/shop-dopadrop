@@ -26,6 +26,7 @@ test('shell retains click, drag, keyboard, close and trusted widget origin',()=>
 });
 test('served widget stays byte-identical and existing member authorization remains',()=>{
  assert.equal(widget,read('docs/rabbit-widget.html'));
+ assert.equal(shell,read('docs/grimroot-floating-gem.js'));
  for(const marker of ['RABBIT_WIDGET_SHELL_OPEN','RABBIT_WIDGET_SHELL_CLOSE','RABBIT_WIDGET_SHELL_READY'])assert.ok(widget.includes(marker));
  assert.ok(master.includes("if (!(await authentication.loggedIn())) throw new Error('MEMBER_LOGIN_REQUIRED')"));
  assert.ok(master.includes('getMyRabbitDashboard()'));assert.ok(master.includes('legacy?.collapse?.()'));assert.ok(master.includes("shell.on('rabbit-shell-ready'"));
@@ -54,7 +55,7 @@ test('component fixture exercises pointer drag, keyboard, trusted open and fresh
  elements.set('button',btn);elements.set('iframe',frame);
  const storage=new Map();
  const win={addEventListener(n,fn){listeners.set(n,fn)},removeEventListener(n){listeners.delete(n)}};
- const ctx={window:win,HTMLElement:FakeElement,CustomEvent:class{constructor(type,data){this.type=type;Object.assign(this,data)}},customElements:{get:t=>registry.get(t),define:(t,c)=>registry.set(t,c)},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},innerWidth:390,innerHeight:640};
+ const ctx={module:{exports:{}},window:win,HTMLElement:FakeElement,CustomEvent:class{constructor(type,data){this.type=type;Object.assign(this,data)}},customElements:{get:t=>registry.get(t),define:(t,c)=>registry.set(t,c)},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},innerWidth:390,innerHeight:640};
  vm.runInNewContext(shell,ctx);
  const Gem=registry.get('grimroot-floating-gem'),gem=new Gem();
  gem.connectedCallback();
