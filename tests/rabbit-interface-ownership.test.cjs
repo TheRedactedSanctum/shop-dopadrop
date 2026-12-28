@@ -282,7 +282,7 @@ test('saved homepage marks stay visible but ignore pointer and keyboard activati
     const controls = Object.fromEntries(['rabbitCount', 'rabbitSignIn', 'rabbitCave', 'rabbitForest', 'rabbitDaily']
         .map(id => [id, {}]));
     const requests = [];
-    const decoys = Array.from({ length: 4 }, () => ({ hidden: true }));
+    const decoys = Array.from({ length: 4 }, (_,i) => ({ hidden: true, dataset:{rabbitDecoyId:'D0'+(i+1)}, querySelector(){return {addEventListener(){}}} }));
     const context = vm.createContext({
         rabbitState: { foundIds: [], found: 0, required: 50, caveUnlocked: false },
         rabbitChallenge: null,
