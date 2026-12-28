@@ -77,30 +77,85 @@ $w.onReady(function () {
     const supportsLegacy = legacy && typeof legacy.onMessage === 'function';
     if (!supportsShell && !supportsLegacy) return;
     let shellReady = false;
+    let shellOpen = false;
+    let shellVerified = false;
+    let awaitingDashboardAck = false;
     let sequence = 0;
+    let bootstrap = 0;
+    const restoreLegacy = () => { if (supportsLegacy) try { legacy.expand?.(); legacy.show?.(); } catch (_) {} };
+    const postLegacy = message => { if (supportsLegacy) legacy.postMessage(message); };
+    const clearResult = () => { if (supportsShell) try { shell.setAttribute('rabbit-result', ''); } catch (_) {} };
+    const setStatus = value => { if (supportsShell) try { shell.setAttribute('rabbit-status', value); } catch (_) {} };
+    const postShell = message => {
+        if (!shellReady || !shellOpen) return;
+        if (message.type === 'RABBIT_WIDGET_RESULT' && message.action === 'dashboard') {
+            awaitingDashboardAck = message.ok === true && Boolean(message.payload?.progress);
+            if (!awaitingDashboardAck) { shellVerified = false; restoreLegacy(); }
+            setStatus(awaitingDashboardAck ? 'dashboard-sent' : 'dashboard-unavailable');
+        }
+        shell.setAttribute('rabbit-result', JSON.stringify({sequence: ++sequence, message}));
+    };
     if (supportsLegacy) {
-        // Never collapse the existing launcher until the new code actually responds.
         legacy.src = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-whispers-20261130';
-        try { legacy.expand?.(); legacy.show?.(); } catch (_) {}
+        restoreLegacy();
     }
     const rabbitWidget = {
         onMessage: handler => {
-            if (supportsLegacy) legacy.onMessage(event => { if (!shellReady) return handler(event); });
+            if (supportsLegacy) legacy.onMessage(event => handler(event, postLegacy));
             if (!supportsShell) return;
             try {
-                shell.on('rabbit-action', event => { if (shellReady) return handler({data: event.detail}); });
                 shell.on('rabbit-shell-ready', () => {
-                    if (shellReady) return;
                     shellReady = true;
+                    setStatus('bridge-ready');
+                });
+                // Independent of the nested frame action message: the user opening
+                // the shell requests a fresh authoritative dashboard directly from Velo.
+                shell.on('rabbit-shell-open', async () => {
+                    if (!shellReady) return;
+                    shellOpen = true;
+                    awaitingDashboardAck = false;
+                    const request = ++bootstrap;
+                    setStatus('dashboard-requested');
+                    try {
+                        if (!(await authentication.loggedIn())) throw new Error('MEMBER_LOGIN_REQUIRED');
+                        const payload = await getMyRabbitDashboard();
+                        if (shellOpen && request === bootstrap) postShell({type:'RABBIT_WIDGET_RESULT', action:'dashboard', ok:true, payload});
+                    } catch (error) {
+                        if (shellOpen && request === bootstrap) postShell({type:'RABBIT_WIDGET_RESULT', action:'dashboard', ok:false, error:String(error?.message || error)});
+                    }
+                });
+                shell.on('rabbit-shell-rendered', () => {
+                    if (!shellOpen || !awaitingDashboardAck) return;
+                    awaitingDashboardAck = false;
+                    shellVerified = true;
+                    clearResult();
+                    setStatus('dashboard-rendered');
                     try { legacy?.collapse?.(); } catch (_) {}
+                });
+                shell.on('rabbit-shell-closed', () => {
+                    shellOpen = false;
+                    awaitingDashboardAck = false;
+                    ++bootstrap;
+                    clearResult();
+                    if (!shellVerified) restoreLegacy();
+                    setStatus('bridge-ready');
+                });
+                shell.on('rabbit-action', event => {
+                    if (!shellReady || !shellOpen) return;
+                    let data = event.detail;
+                    try { if (typeof data === 'string') data = JSON.parse(data); } catch (_) { return; }
+                    if (!data || data.type !== 'rabbit-hole-action') return;
+                    // Dashboard bootstrap already runs directly on the shell-open event.
+                    if (data.action === 'dashboard') return;
+                    return handler({data}, postShell);
                 });
                 shell.customClassList?.add('dopa-grimroot-host');
                 shell.setAttribute('rabbit-bind', 'ready');
-            } catch (_) { /* legacy remains available */ }
+            } catch (_) { restoreLegacy(); }
         },
         postMessage: message => {
-            if (shellReady) shell.setAttribute('rabbit-result', JSON.stringify({sequence: ++sequence, message}));
-            else if (supportsLegacy) legacy.postMessage(message);
+            if (shellVerified && shellOpen) postShell(message);
+            else postLegacy(message);
         }
     };
     let welcomeMemberId;
@@ -114,13 +169,20 @@ $w.onReady(function () {
     };
     const checkSignupWelcome = () => showSignupWelcome().catch(() => {});
     authentication.onLogin?.(checkSignupWelcome);
-    authentication.onLogout?.(() => rabbitWidget.postMessage({
-        type: 'RABBIT_WIDGET_RESULT', action: 'dashboard', ok: false, error: 'MEMBER_LOGIN_REQUIRED'
-    }));
-    rabbitWidget.onMessage(async event => {
+    authentication.onLogout?.(() => {
+        shellVerified = false;
+        awaitingDashboardAck = false;
+        ++bootstrap;
+        clearResult();
+        restoreLegacy();
+        const message = { type: 'RABBIT_WIDGET_RESULT', action: 'dashboard', ok: false, error: 'MEMBER_LOGIN_REQUIRED' };
+        postLegacy(message);
+        if (shellOpen) postShell(message);
+    });
+    rabbitWidget.onMessage(async (event, sendReply = rabbitWidget.postMessage) => {
         const data = event.data || {};
         if (data.type !== 'rabbit-hole-action') return;
-        const reply = (ok, payload, error) => rabbitWidget.postMessage({
+        const reply = (ok, payload, error) => sendReply({
             type: 'RABBIT_WIDGET_RESULT', action: data.action, ok, payload, error
         });
         try {
@@ -130,7 +192,7 @@ $w.onReady(function () {
             }
             if (data.action === 'sign-in') {
                 if (!(await authentication.loggedIn())) await authentication.promptLogin();
-                rabbitWidget.postMessage({
+                sendReply({
                     type: 'RABBIT_WIDGET_RESULT', action: 'dashboard', ok: true,
                     payload: await getMyRabbitDashboard()
                 });

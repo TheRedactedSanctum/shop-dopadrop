@@ -76,11 +76,14 @@ test('component fixture exercises pointer drag, keyboard, trusted open and fresh
  receive({source:frame.contentWindow,origin:'https://evil.invalid',data:{type:'RABBIT_WIDGET_SHELL_READY'}});
  assert.equal(messages.length,0);
  receive({source:frame.contentWindow,origin,data:{type:'RABBIT_WIDGET_SHELL_READY'}});
- assert.equal(messages[0][0].type,'RABBIT_WIDGET_SHELL_OPEN');
+ assert.equal(messages[0][0].type,'RABBIT_WIDGET_SHELL_OPEN');assert.equal(gem.lastEvent.type,'rabbit-shell-open');gem.lastEvent=undefined;
  receive({source:frame.contentWindow,origin,data:{type:'rabbit-hole-action',action:'claimReward'}});
  assert.equal(gem.lastEvent,undefined);
  receive({source:frame.contentWindow,origin,data:{type:'rabbit-hole-action',action:'dashboard'}});
- assert.equal(gem.lastEvent.type,'rabbit-action');
+ assert.equal(gem.lastEvent.type,'rabbit-action');assert.equal(JSON.parse(gem.lastEvent.detail).action,'dashboard');gem.lastEvent=undefined;
+ receive({source:frame.contentWindow,origin,data:{type:'RABBIT_WIDGET_SHELL_RENDERED'}});assert.equal(gem.lastEvent,undefined);
+ gem.attributeChangedCallback('rabbit-result',null,JSON.stringify({sequence:1,message:{type:'RABBIT_WIDGET_RESULT',action:'dashboard',ok:true,payload:{progress:{found:50,required:50}}}}));
+ receive({source:frame.contentWindow,origin,data:{type:'RABBIT_WIDGET_SHELL_RENDERED'}});assert.equal(gem.lastEvent.type,'rabbit-shell-rendered');
  receive({source:frame.contentWindow,origin,data:{type:'RABBIT_WIDGET_SHELL_CLOSE'}});
  assert.equal(gem.opened,false);assert.equal(frame.hidden,true);assert.equal(frame.getAttribute('src'),null);assert.equal(btn.focused,true);
  btn.handlers.click({detail:0});assert.equal(gem.opened,true);assert.match(frame.src,/shell=1/);
@@ -94,4 +97,23 @@ test('actual native launcher wrappers are elevated without broad site or transpa
  assert.match(shell,/:host\{[^}]*pointer-events:none\}/);
  assert.match(shell,/\.gem,\.panel\{pointer-events:auto\}/);
  assert.match(shell,/\.panel\[hidden\]\{display:none\}/);
+});
+
+test('Wix adapter keeps original dashboard until authenticated rendered acknowledgement, clears transient payload, and handles sign-out',async()=>{
+ const ready=[], handlers={}, attrs={}, posted=[], legacy={src:'',collapsed:false,expand(){this.collapsed=false},show(){},collapse(){this.collapsed=true},onMessage(fn){this.listener=fn},postMessage(m){posted.push(m)}};
+ const shellElement={on(n,fn){handlers[n]=fn},setAttribute(n,v){attrs[n]=v},customClassList:{add(){}}};
+ let loggedIn=true, calls=0, logout;
+ const $w=id=>id==='Text'||id==='Section'?[]:id==='#html2'?legacy:id==='#grimrootFloatingGemHome'?shellElement:{collapse(){},onMessage(){}};
+ $w.onReady=fn=>ready.push(fn);
+ const ctx={$w,console,currentRoute:()=> '/',bindRabbitDiscovery:()=>{},wixLocationFrontend:{baseUrl:'https://www.shop--dopadrop.com.au',to(){}},authentication:{loggedIn:()=>loggedIn,onLogout(fn){logout=fn}},currentMember:{getMember:async()=>null},getMyRabbitDashboard:async()=>{calls++;return {progress:{found:50,required:50}}}};
+ vm.runInNewContext(master.replace(/^import .*;\r?\n/gm,''),ctx);
+ for(const cb of ready)await cb();
+ handlers['rabbit-shell-ready']();assert.equal(legacy.collapsed,false);assert.equal(attrs['rabbit-status'],'bridge-ready');
+ handlers['rabbit-shell-rendered']();assert.equal(legacy.collapsed,false);
+ await handlers['rabbit-shell-open']();assert.equal(calls,1);assert.equal(legacy.collapsed,false);assert.equal(JSON.parse(attrs['rabbit-result']).message.payload.progress.found,50);
+ handlers['rabbit-shell-rendered']();assert.equal(legacy.collapsed,true);assert.equal(attrs['rabbit-result'],'');assert.equal(attrs['rabbit-status'],'dashboard-rendered');
+ handlers['rabbit-shell-closed']();assert.equal(attrs['rabbit-result'],'');
+ loggedIn=false;logout();assert.equal(legacy.collapsed,false);assert.equal(posted.at(-1).error,'MEMBER_LOGIN_REQUIRED');
+ await handlers['rabbit-shell-open']();assert.equal(calls,1);assert.equal(legacy.collapsed,false);assert.equal(JSON.parse(attrs['rabbit-result']).message.ok,false);
+ handlers['rabbit-shell-rendered']();assert.equal(legacy.collapsed,false);
 });
