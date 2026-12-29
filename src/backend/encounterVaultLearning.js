@@ -3,11 +3,16 @@ const byId=new Map(LEARNING_FACTS.map(f=>[f.id,f]));
 const topics=Object.freeze([...new Set(LEARNING_FACTS.map(f=>f.topic))].sort());
 const safeHttp=value=>{try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 function view(f) {
-    if(!f||f.eligible!==false||f.lane!=='learn'||f.reviewStatus!=='archived_source_checked')return null;
-    if(!safeHttp(f.sourceUrl)||!f.sourceTitle)return null;
+    if(!f||f.eligible!==false||f.lane!=='learn'||!f.sourceTitle)return null;
+    const linked=safeHttp(f.sourceUrl);
+    const original=f.reviewStatus==='archived_source_checked';
+    const archivedLinked=f.reviewStatus==='archive_reference_linked';
+    const archivedUnlinked=f.reviewStatus==='archive_reference_unlinked';
+    if(!(original||archivedLinked||archivedUnlinked)||(original||archivedLinked)&&!linked||archivedUnlinked&&f.sourceUrl!=='')return null;
+    const sourceStatus=original?'Historically source-checked educational fact':archivedLinked?'Archived citation and link, not newly checked':'Archived citation; no confirmed direct link';
     return {id:f.id,title:f.title,text:f.text,topic:f.topic,category:f.category,sourceTitle:f.sourceTitle,
         sourceUrl:safeHttp(f.sourceUrl),sourceOtherUrls:f.sourceOtherUrls.map(safeHttp).filter(Boolean),
-        rewardEligible:false,sourceStatus:'Historically source-checked educational fact'};
+        rewardEligible:false,sourceStatus};
 }
 export function browseVaultLearning(request={}) {
     const topic=typeof request?.topic==='string'?request.topic.slice(0,100):'';
