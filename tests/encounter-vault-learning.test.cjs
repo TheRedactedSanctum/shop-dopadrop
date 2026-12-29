@@ -20,7 +20,7 @@ test('stable browsable page/search, bounded request fields and no reward action'
  const topic=LEARNING_FACTS[0].topic,result=browseVaultLearning({topic});assert.ok(result.records.every(r=>r.topic===topic));
  const tail=browseVaultLearning({offset:912});assert.equal(tail.records.length,2);assert.equal(tail.nextOffset,null);assert.equal(tail.total,914);
  assert.equal(browseVaultLearning({offset:914}).records.length,0);
- const later=LEARNING_FACTS[913];const found=browseVaultLearning({query:later.text,limit:25});assert.ok(found.records.some(r=>r.id===later.id));assert.deepEqual(readVaultLearning(later.id),found.records.find(r=>r.id===later.id));
+ const later=LEARNING_FACTS[913];assert.deepEqual(browseVaultLearning({query:later.id}).records,[readVaultLearning(later.id)]);const found=browseVaultLearning({query:later.text,limit:25});assert.ok(found.records.some(r=>r.id===later.id));assert.deepEqual(readVaultLearning(later.id),found.records.find(r=>r.id===later.id));
  const byTopic=browseVaultLearning({topic:later.topic,limit:25});assert.ok(byTopic.records.some(r=>r.id===later.id));
  assert.equal(LEARNING_FACTS.filter(r=>r.reviewStatus==='archive_reference_linked').length,53);
  assert.equal(LEARNING_FACTS.filter(r=>r.reviewStatus==='archive_reference_unlinked').length,347);

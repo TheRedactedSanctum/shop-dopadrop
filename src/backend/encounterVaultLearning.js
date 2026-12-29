@@ -19,7 +19,7 @@ export function browseVaultLearning(request={}) {
     const query=typeof request?.query==='string'?request.query.trim().slice(0,100).toLowerCase():'';
     const limit=Number.isSafeInteger(request?.limit)?Math.max(1,Math.min(25,request.limit)):12;
     const offset=Number.isSafeInteger(request?.offset)?Math.max(0,Math.min(LEARNING_FACTS.length,request.offset)):0;
-    const list=LEARNING_FACTS.filter(r=>(!topic||r.topic===topic)&&(!query||[r.title,r.text,r.sourceTitle].join(' ').toLowerCase().includes(query)));
+    const list=LEARNING_FACTS.filter(r=>(!topic||r.topic===topic)&&(!query||[r.id,r.title,r.text,r.sourceTitle].join(' ').toLowerCase().includes(query)));
     return {total:list.length,offset,nextOffset:offset+limit<list.length?offset+limit:null,topics,
         records:list.slice(offset,offset+limit).map(view).filter(Boolean)};
 }

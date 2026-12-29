@@ -22,3 +22,31 @@ test('actual member page uses named binder and embeds no learning records or per
  assert.match(html,/FACT_VAULT_LEARNING_RESET/);assert.match(html,/FACT_VAULT_LEARNING_READY/);assert.match(html,/attempts<3/);assert.match(html,/clearCards\(\)/);
  assert.ok(!html.includes('sessionStorage.setItem'));assert.ok(!html.includes('innerHTML'));assert.match(html,/r\.rewardEligible!==false/);
 });
+test('source index is separate, opens a specific reference, restores browsing, and clears on logout',()=>{
+ const vm=require('node:vm'),{browseVaultLearning}=require('../src/backend/encounterVaultLearning.js');
+ const html=fs.readFileSync('src/public/fact-vault-learning.html','utf8');
+ const elements=new Map(),posts=[],listeners={};
+ class Element{
+  constructor(tag=''){this.tag=tag;this.children=[];this.attrs={};this.handlers={};this.textContent='';this.value='';this.hidden=false;}
+  append(...children){this.children.push(...children)}
+  replaceChildren(...children){this.children=children}
+  setAttribute(k,v){this.attrs[k]=v}
+  addEventListener(k,f){this.handlers[k]=f}
+  focus(){}
+  click(){this.handlers.click?.()}
+ }
+ const get=id=>{if(!elements.has(id))elements.set(id,new Element(id));return elements.get(id)};
+ const parent={postMessage:m=>posts.push(m)};
+ const window={parent,addEventListener:(k,f)=>listeners[k]=f,scrollTo(){}};
+ vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],{document:{getElementById:get,createElement:tag=>new Element(tag)},window,URL,sessionStorage:{removeItem(){}},setTimeout:()=>1,clearTimeout(){}});
+ function respond(){const input=posts.at(-1);listeners.message({source:parent,data:{type:'FACT_VAULT_LEARNING_RESULT',requestId:input.requestId,result:browseVaultLearning(input)}})}
+ const flatten=e=>[e,...e.children.flatMap(flatten)];
+ respond();const first=get('cards').children[0],title=first.children[0].textContent;
+ assert.equal(get('status').textContent,'914 learning facts');assert.ok(!flatten(first).some(e=>e.tag==='a'||e.className==='source'));
+ first.children[2].click();assert.equal(get('index-view').attrs['aria-pressed'],'true');assert.ok(posts.at(-1).query);
+ respond();assert.equal(get('cards').children.length,1);assert.equal(get('cards').children[0].children[0].textContent,title);assert.ok(flatten(get('cards')).some(e=>e.tag==='a'));
+ get('facts-view').click();respond();assert.equal(get('query').value,'');assert.equal(get('status').textContent,'914 learning facts');assert.ok(!flatten(get('cards')).some(e=>e.tag==='a'));
+ get('index-view').click();respond();assert.equal(get('status').textContent,'914 indexed references');
+ listeners.message({source:parent,data:{type:'FACT_VAULT_LEARNING_RESET'}});
+ assert.equal(get('cards').children.length,0);assert.equal(get('index-view').attrs['aria-pressed'],'false');assert.equal(get('query').value,'');
+});
