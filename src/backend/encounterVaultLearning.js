@@ -28,3 +28,10 @@ export function browseVaultLearning(request={}) {
         records:list.slice(offset,offset+limit).map(view).filter(Boolean)};
 }
 export function readVaultLearning(id){return typeof id==='string'?view(byId.get(id)):null}
+
+// Private server-only selection. No browser webMethod imports this function, and
+// its trusted caller must authorize adult/member Vexi delivery before invoking it.
+// Select one record without accepting a caller-supplied record ID, query, or offset.
+export function selectVexiFact(){
+    return view(LEARNING_FACTS[Math.floor(Math.random()*LEARNING_FACTS.length)]);
+}
