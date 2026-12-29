@@ -1,3 +1,4 @@
+import { repairPublicIdentity } from 'public/publicPolicyRepair';
 import wixLocationFrontend from 'wix-location-frontend';
 import { local } from 'wix-storage-frontend';
 import wixWindowFrontend from 'wix-window-frontend';
@@ -42,6 +43,7 @@ $w.onReady(function () {
         if (/(?:rabbit hole|rabbit warren)/i.test(originalText)) {
             element.text = originalText.replace(/(?:the\s+)?rabbit (?:hole|warren)/gi, 'The Grimroot Trials');
         }
+        repairPublicIdentity(element);
         const text = (element.text || '').trim();
         if (text === 'About' || text === 'Contact') {
             const path = text === 'About' ? '/about' : '/contact';
@@ -58,8 +60,6 @@ $w.onReady(function () {
             element.customClassList.add('dopa-announcement');
         } else if (text.includes('We ship Australia-wide. Standard shipping is free.')) {
             element.html = element.html.replace('We ship Australia-wide. Standard shipping is free.', 'We ship Australia-wide. Standard shipping is free on orders of $60 AUD or more. Orders below $60 AUD have a $7.95 AUD standard shipping charge.');
-        } else if (text === 'info@mysite.com' || text === 'dylan.thorne@alchemisecollectiveptyltd.com') {
-            element.html = '<p><a href="mailto:dylan.thorne@alchemisecollectiveptyltd.com" style="color:#37e8ff;text-decoration:underline;overflow-wrap:anywhere">dylan.thorne@alchemisecollectiveptyltd.com</a></p>';
         } else if ( text === '123-456-7890' || text.includes('500 Terry Francine') || text === '/') {
             element.collapse();
         } else if (/https?:\/\/(www\.)?(facebook\.com\/WixStudio|instagram\.com\/wixstudio|twitter\.com\/WixStudio|tiktok\.com\/@wix|pinterest\.com\/wixcom)/i.test(element.html || '')) {
