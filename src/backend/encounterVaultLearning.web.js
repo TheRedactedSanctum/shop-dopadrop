@@ -1,6 +1,7 @@
 import { webMethod, Permissions } from 'wix-web-module';
-import { browseVaultLearning, readVaultLearning } from './encounterVaultLearning';
-// Independent learning-only routes. No member input/identity, storage, side effect,
-// encounter code, reward claim or progression data is read or modified.
-export const browseFactVaultLearning = webMethod(Permissions.SiteMember, async (request={})=>browseVaultLearning(request));
-export const readFactVaultLearning = webMethod(Permissions.SiteMember, async (id)=>readVaultLearning(id));
+// Legacy client endpoints deliberately return no facts, topics, counts or references.
+// The 914-record collection remains server-side. Vexi delivery is handled by the
+// Collective's protected service, never by a member-supplied actor or API flag.
+const locked=()=>({available:false,reason:'VEXI_ONLY'});
+export const browseFactVaultLearning = webMethod(Permissions.SiteMember, async ()=>locked());
+export const readFactVaultLearning = webMethod(Permissions.SiteMember, async ()=>locked());
