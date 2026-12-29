@@ -33,8 +33,8 @@ async function authenticatedAuthority(){
 async function transmit(envelope){const r=await fetch(target,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(envelope)});if(!r.ok)return false;return (await r.json())?.accepted===true}
 export const pairCollectiveAccount=webMethod(Permissions.SiteMember,async(code,consent)=>{
  if(typeof code!=='string'||!/^[a-f0-9]{64}$/.test(code)||consent!==true)return{linked:false,refreshed:false};
- try{const a=await authenticatedAuthority();if(!a.ready())return{linked:false,refreshed:false};const linked=await transmit(await a.link(code,true));if(!linked)return{linked:false,refreshed:false};try{return{linked:true,refreshed:await transmit(await a.attest())}}catch{return{linked:true,refreshed:false}}}catch{return{linked:false,refreshed:false}}
+ try{const a=await authenticatedAuthority();if(a.ready!==true)return{linked:false,refreshed:false};const linked=await transmit(await a.link(code,true));if(!linked)return{linked:false,refreshed:false};try{return{linked:true,refreshed:await transmit(await a.attest())}}catch{return{linked:true,refreshed:false}}}catch{return{linked:false,refreshed:false}}
 });
 export const refreshCollectiveReceipts=webMethod(Permissions.SiteMember,async(consent)=>{
- if(consent!==true)return{refreshed:false};try{const a=await authenticatedAuthority();return{refreshed:a.ready()&&await transmit(await a.attest())}}catch{return{refreshed:false}}
+ if(consent!==true)return{refreshed:false};try{const a=await authenticatedAuthority();return{refreshed:a.ready===true&&await transmit(await a.attest())}}catch{return{refreshed:false}}
 });
