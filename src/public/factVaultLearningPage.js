@@ -13,6 +13,10 @@ export function bindFactVaultLearningPage(frame) {
         if(input?.type==='COLLECTIVE_PAIR'||input?.type==='COLLECTIVE_REFRESH'){
             const session=generation,requestId=input.requestId;
             if(!Number.isSafeInteger(requestId)||input.consent!==true)return;
+            // Some Wix HtmlComponent implementations omit native origin. When present,
+            // reject any origin except the verified first-party hosted HTML frame.
+            if(typeof event.origin==='string'&&event.origin!==''&&event.origin!=='https://www-shop--dopadrop-com-au.filesusr.com')return;
+            if(input.type==='COLLECTIVE_PAIR'&&(typeof input.code!=='string'||!/^[a-f0-9]{64}$/.test(input.code)))return;
             try{
                 if(!(await authentication.loggedIn()))throw Error('MEMBER_REQUIRED');
                 const result=input.type==='COLLECTIVE_PAIR'?await pairCollectiveAccount(input.code,true):await refreshCollectiveReceipts(true);
@@ -29,3 +33,4 @@ export function bindFactVaultLearningPage(frame) {
     ready();
     return true;
 }
+
