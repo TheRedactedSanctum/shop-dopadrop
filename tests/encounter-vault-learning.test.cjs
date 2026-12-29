@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto'),fs=require('node:fs');
 const {LEARNING_FACTS}=require('../src/backend/encounterVaultLearningData.js');
-const {browseVaultLearning,readVaultLearning}=require('../src/backend/encounterVaultLearning.js');
+const {browseVaultLearning,readVaultLearning,selectVexiFact}=require('../src/backend/encounterVaultLearning.js');
 const {IMPORTED_FACTS,TOPIC_INDEX,WHISPER_FACTS}=require('../src/backend/encounterVault.js');
 const hash=v=>crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex');
 test('learning projection is independently stable and has no private metadata',()=>{
@@ -26,8 +26,8 @@ test('stable browsable page/search, bounded request fields and no reward action'
  assert.equal(LEARNING_FACTS.filter(r=>r.reviewStatus==='archive_reference_unlinked').length,347);
  const noLink=LEARNING_FACTS.find(r=>r.reviewStatus==='archive_reference_unlinked');assert.equal(readVaultLearning(noLink.id).sourceUrl,'');assert.match(readVaultLearning(noLink.id).sourceStatus,/no confirmed direct link/);
  const archival=LEARNING_FACTS.find(r=>r.reviewStatus==='archive_reference_linked');assert.match(readVaultLearning(archival.id).sourceStatus,/not newly checked/);
- const text=fs.readFileSync('src/backend/encounterVaultLearning.web.js','utf8');assert.ok(text.includes('Permissions.SiteMember'));assert.ok(!/wixData|currentMember|rabbit|claimReward|insert\(|update\(|remove\(/.test(text));
- const html=fs.readFileSync('src/public/fact-vault-learning.html','utf8');assert.ok(html.includes('event.source!==window.parent'));assert.ok(html.includes('textContent'));assert.ok(html.includes('r.sourceStatus'));assert.ok(html.includes('sessionStorage'));assert.ok(!html.includes('innerHTML'));assert.ok(!html.includes('SYMPHONY-'));
+ const text=fs.readFileSync('src/backend/encounterVaultLearning.web.js','utf8');assert.ok(text.includes('Permissions.SiteMember'));assert.ok(!/wixData|currentMember|rabbit|claimReward|insert\(|update\(|remove\(|from ['"]\.\/encounterVaultLearning|selectVexiFact/.test(text));
+ const html=fs.readFileSync('src/public/fact-vault-learning.html','utf8');assert.ok(html.includes('e.source!==window.parent'));assert.ok(html.includes('textContent'));assert.ok(!html.includes('FACT_VAULT_LEARNING_BROWSE'));assert.ok(!html.includes('FACT_VAULT_LEARNING_RESULT'));assert.ok(!html.includes('innerHTML'));assert.ok(!html.includes('SYMPHONY-'));
 });
 
 test('exact reference selection distinguishes shared-prefix fact IDs and keeps manual search broad',()=>{
@@ -43,4 +43,21 @@ test('exact reference selection distinguishes shared-prefix fact IDs and keeps m
   assert.deepEqual(result.records,[readVaultLearning(referenceId)]);
  }
  assert.deepEqual(browseVaultLearning({referenceId:id+'-missing',query:id}).records,[]);
+});
+
+test('private Vexi selection delivers exactly one cited learning fact, no reward',()=>{
+ const oldRandom=Math.random;
+ try{for(let i=0;i<LEARNING_FACTS.length;i++){
+   Math.random=()=>((i+0.5)/LEARNING_FACTS.length);
+   const fact=selectVexiFact();assert.deepEqual(fact,readVaultLearning(LEARNING_FACTS[i].id));
+   assert.equal(fact.rewardEligible,false);assert.ok(fact.sourceTitle);assert.ok(!('records' in fact));
+ }}finally{Math.random=oldRandom;}
+});
+test('both legacy member web methods deny access even with forged Vexi flags and record ID',async()=>{
+ const api=fs.readFileSync('src/backend/encounterVaultLearning.web.js','utf8').replace(/^import .*;\n/gm,'').replace(/^export /gm,'');
+ const {browseFactVaultLearning,readFactVaultLearning}=new Function('Permissions','webMethod',api+'\nreturn {browseFactVaultLearning,readFactVaultLearning}')({SiteMember:'member'},(permission,fn)=>{assert.equal(permission,'member');return fn});
+ for(const input of [{actor:'Vexi',offset:0,limit:914,query:'',referenceId:LEARNING_FACTS[0].id}, LEARNING_FACTS[0].id, null]){
+  assert.deepEqual(await browseFactVaultLearning(input),{available:false,reason:'VEXI_ONLY'});
+  assert.deepEqual(await readFactVaultLearning(input),{available:false,reason:'VEXI_ONLY'});
+ }
 });
