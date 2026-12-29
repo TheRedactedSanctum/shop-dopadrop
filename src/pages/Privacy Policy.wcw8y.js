@@ -1,13 +1,20 @@
-// API Reference: https://www.wix.com/velo/reference/api-overview/introduction
-// “Hello, World!” Example: https://learn-code.wix.com/en/article/hello-world
-
-$w.onReady(function () {
-    // Write your JavaScript here
-
-    // To select an element by ID use: $w('#elementID')
-
-    // Click 'Preview' to run your code
-});
 import { bindRabbitDiscovery } from 'public/rabbitDiscovery';
-
-$w.onReady(() => bindRabbitDiscovery($w));
+import { paintPolicyRepeater } from 'public/publicPolicyRepair';
+const policyRows=[
+  {
+    "_id": "privacy1",
+    "title": "We'll keep this simple.",
+    "body": "<p>Shop-DopaDrop is operated by ALCHEMISE! COLLECTIVE (ABN 87 347 622 791), a sole-trader business.</p><p>Last updated: 29 December 2026.</p><p><strong>We never sell, rent, trade or monetise your personal information.</strong> This covers orders, member information, loyalty and optional lore progress. We do not disclose personal information to data brokers or permit essential providers to use it for unrelated commercial purposes.</p><p>We may collect only information needed to fulfil orders, provide requested accounts and learning or loyalty features, answer enquiries, secure the site and administer your chosen communications. That may include contact and delivery details, order records, payment references, account information, voluntarily provided birthday information for loyalty, progress you choose to save, and necessary security data. Please avoid submitting sensitive health information unless needed for assistance you choose to request. Optional marketing is a separate choice.</p>"
+  },
+  {
+    "_id": "privacy2",
+    "title": "Cookies, providers and marketing",
+    "body": "<p>Necessary cookies and storage support security and requested features. Our existing site disclosures identify Google Analytics (GA4) and Meta Pixel as possible analytics and advertising services, and advertising on Meta and TikTok. Where enabled, these may receive device or activity information. This does not mean every integration is active on every page. Optional tracking and marketing are separate choices; using the store is not blanket consent. Review applicable cookie choices or contact us for assistance. We do not sell customer data or authorise unrelated commercial use.</p><p><strong>Essential providers:</strong> Our store is hosted through Wix. The previous policy identified Stripe for payments and CJ Dropshipping for supplier-direct fulfilment. A relevant provider may receive the information necessary for the transaction; suppliers and couriers may need your delivery details. We may disclose information where required or authorised by law. Some providers may process information outside Australia; contact us for current provider and overseas-processing details. We take reasonable steps appropriate to our legal obligations.</p><p><strong>Marketing:</strong> Optional marketing requires appropriate consent. Every commercial message must identify our business and provide an easy unsubscribe option. We will action a valid unsubscribe request within five business days.</p>"
+  },
+  {
+    "_id": "privacy3",
+    "title": "Your privacy choices and complaints",
+    "body": "<p>You may ask to access or correct personal information we hold, request deletion where it is not required for a lawful or necessary purpose, ask about processing, withdraw optional marketing consent or make a complaint.</p><p>We retain information only as long as reasonably required for the stated purpose, including orders, legally required records, disputes and security. We take reasonable protection measures and will assess suspected breaches and notify affected people and the Office of the Australian Information Commissioner where the law requires it.</p><p>Contact <a href=\"mailto:dropusaline.shopdopadrop@gmail.com\">dropusaline.shopdopadrop@gmail.com</a> or our <a href=\"/contact\">Contact page</a>. We may verify identity where reasonably necessary to protect your information. We will review privacy complaints and explain the outcome. If dissatisfied and the matter falls within its jurisdiction, contact the <a href=\"https://www.oaic.gov.au/privacy/privacy-complaints\">OAIC</a>.</p><p>We will update this policy as information handling changes, without treating merely visiting the website as consent to unrelated new purposes.</p>"
+  }
+];
+$w.onReady(() => { bindRabbitDiscovery($w); paintPolicyRepeater($w, {titleStarts:"We'll keep this simple.", bodyStarts:'Shop-DopaDrop is a brand of Alchemise Collective Pty Ltd', rows:policyRows}); });
