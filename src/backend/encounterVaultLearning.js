@@ -15,6 +15,10 @@ function view(f) {
         rewardEligible:false,sourceStatus};
 }
 export function browseVaultLearning(request={}) {
+    if(typeof request?.referenceId==='string'){
+        const record=request.referenceId.length<=100?readVaultLearning(request.referenceId):null;
+        return {total:record?1:0,offset:0,nextOffset:null,topics,records:record?[record]:[]};
+    }
     const topic=typeof request?.topic==='string'?request.topic.slice(0,100):'';
     const query=typeof request?.query==='string'?request.query.trim().slice(0,100).toLowerCase():'';
     const limit=Number.isSafeInteger(request?.limit)?Math.max(1,Math.min(25,request.limit)):12;

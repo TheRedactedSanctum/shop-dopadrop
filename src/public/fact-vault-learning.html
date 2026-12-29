@@ -3,7 +3,7 @@
 <main><h1>Grimroot Fact Vault</h1><p>Read something wonderfully odd. These learning facts are separate from the button hunt, points and prestige.</p>
 <nav class="mode" aria-label="Fact Vault views"><button id="facts-view" type="button" aria-pressed="true">Facts</button><button id="index-view" type="button" aria-pressed="false">Source index</button></nav><p id="index-note" hidden>Search references by fact title, topic or source. Each record retains its original citation and link status.</p><label for="topic">Topic</label><select id="topic"><option value="">All topics</option></select><form id="search"><label for="query" id="query-label">Search facts</label><input type="search" id="query" maxlength="100"><button type="submit">Search</button></form><p id="status" role="status" aria-live="polite">Loading facts…</p><button id="retry" type="button" hidden>Retry</button><section id="cards" aria-label="Facts"></section><nav aria-label="Learning pages"><button id="previous" disabled>Previous</button><span id="page"></span><button id="next" disabled>Next</button></nav></main>
 <script>
-const $=id=>document.getElementById(id),size=12;let offset=0,next=null,requestId=0,pending=false,topics=[],timer=null,attempts=0,received=false,mode='facts',factState=null;
+const $=id=>document.getElementById(id),size=12;let offset=0,next=null,requestId=0,pending=false,topics=[],timer=null,attempts=0,received=false,mode='facts',factState=null,exactReference=null;
 try{sessionStorage.removeItem('grimroot-learning-v1')}catch{}
 function setMode(nextMode,referenceId=null){
  if(nextMode==='index'&&mode==='facts')factState={query:$('query').value,topic:$('topic').value,offset};
@@ -12,16 +12,16 @@ function setMode(nextMode,referenceId=null){
  }else if(nextMode==='index'&&(referenceId!==null||mode!=='index')){
   $('query').value=referenceId??'';$('topic').value='';offset=0;
  }
- mode=nextMode;$('facts-view').setAttribute('aria-pressed',String(mode==='facts'));$('index-view').setAttribute('aria-pressed',String(mode==='index'));
+ exactReference=nextMode==='index'?referenceId:null;mode=nextMode;$('facts-view').setAttribute('aria-pressed',String(mode==='facts'));$('index-view').setAttribute('aria-pressed',String(mode==='index'));
  $('index-note').hidden=mode!=='index';$('query-label').textContent=mode==='index'?'Search source index':'Search facts';
  $('cards').setAttribute('aria-label',mode==='index'?'Source index':'Facts');
  browse();window.scrollTo(0,0);if(referenceId!==null)$('query').focus();
 }
 function clearCards(){ $('cards').replaceChildren();$('page').textContent='';$('previous').disabled=true;$('next').disabled=true;next=null; }
 function fail(text){clearTimeout(timer);pending=false;clearCards();$('status').textContent=text;$('retry').hidden=false;}
-function browse(retry=false){clearTimeout(timer);if(!retry)attempts=0;attempts++;requestId++;pending=true;clearCards();$('retry').hidden=true;$('status').textContent='Loading facts…';window.parent.postMessage({type:'FACT_VAULT_LEARNING_BROWSE',requestId,topic:$('topic').value,query:$('query').value.slice(0,100),offset,limit:size},'*');timer=setTimeout(()=>{if(!pending)return;if(attempts<3)browse(true);else fail('Learning facts unavailable. Try again.')},5000)}
+function browse(retry=false){clearTimeout(timer);if(!retry)attempts=0;attempts++;requestId++;pending=true;clearCards();$('retry').hidden=true;$('status').textContent='Loading facts…';window.parent.postMessage({type:'FACT_VAULT_LEARNING_BROWSE',requestId,topic:$('topic').value,query:$('query').value.slice(0,100),referenceId:exactReference,offset,limit:size},'*');timer=setTimeout(()=>{if(!pending)return;if(attempts<3)browse(true);else fail('Learning facts unavailable. Try again.')},5000)}
 window.addEventListener('message',event=>{if(event.source!==window.parent)return;const m=event.data;if(!m)return;
-if(m.type==='FACT_VAULT_LEARNING_RESET'){clearTimeout(timer);requestId++;pending=false;received=false;topics=[];offset=0;mode='facts';factState=null;$('facts-view').setAttribute('aria-pressed','true');$('index-view').setAttribute('aria-pressed','false');$('index-note').hidden=true;$('query-label').textContent='Search facts';$('cards').setAttribute('aria-label','Facts');clearCards();$('query').value='';$('topic').replaceChildren();const all=document.createElement('option');all.value='';all.textContent='All topics';$('topic').append(all);$('status').textContent='Sign in to read the Fact Vault.';$('retry').hidden=true;return}
+if(m.type==='FACT_VAULT_LEARNING_RESET'){clearTimeout(timer);requestId++;pending=false;received=false;topics=[];offset=0;mode='facts';factState=null;exactReference=null;$('facts-view').setAttribute('aria-pressed','true');$('index-view').setAttribute('aria-pressed','false');$('index-note').hidden=true;$('query-label').textContent='Search facts';$('cards').setAttribute('aria-label','Facts');clearCards();$('query').value='';$('topic').replaceChildren();const all=document.createElement('option');all.value='';all.textContent='All topics';$('topic').append(all);$('status').textContent='Sign in to read the Fact Vault.';$('retry').hidden=true;return}
 if(m.type==='FACT_VAULT_LEARNING_READY'){if(!received||pending)browse();return}
 if(m.requestId!==requestId)return;
 if(m.type==='FACT_VAULT_LEARNING_ERROR'){fail('Learning facts unavailable. Sign in or try again.');return}
@@ -46,5 +46,5 @@ for(const r of result.records){
 }
 });
 $('facts-view').addEventListener('click',()=>{if(mode!=='facts')setMode('facts')});$('index-view').addEventListener('click',()=>{if(mode!=='index')setMode('index')});
-$('topic').addEventListener('change',()=>{offset=0;browse()});$('search').addEventListener('submit',event=>{event.preventDefault();offset=0;browse()});$('retry').addEventListener('click',()=>browse());$('previous').addEventListener('click',()=>{if(!pending&&offset>0){offset=Math.max(0,offset-size);browse();window.scrollTo(0,0)}});$('next').addEventListener('click',()=>{if(!pending&&next!==null){offset=next;browse();window.scrollTo(0,0)}});browse();
+$('topic').addEventListener('change',()=>{exactReference=null;offset=0;browse()});$('search').addEventListener('submit',event=>{event.preventDefault();exactReference=null;offset=0;browse()});$('retry').addEventListener('click',()=>browse());$('previous').addEventListener('click',()=>{if(!pending&&offset>0){offset=Math.max(0,offset-size);browse();window.scrollTo(0,0)}});$('next').addEventListener('click',()=>{if(!pending&&next!==null){offset=next;browse();window.scrollTo(0,0)}});browse();
 </script></html>

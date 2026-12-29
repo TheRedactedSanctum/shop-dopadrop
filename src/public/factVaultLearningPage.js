@@ -17,7 +17,7 @@ export function bindFactVaultLearningPage(frame) {
         try {
             if(!(await authentication.loggedIn()))throw Error('MEMBER_REQUIRED');
             if(!current())return;
-            const result=await browseFactVaultLearning({query:input.query,topic:input.topic,offset:input.offset,limit:input.limit});
+            const result=await browseFactVaultLearning({query:input.query,referenceId:input.referenceId,topic:input.topic,offset:input.offset,limit:input.limit});
             if(!current())return;
             if(!(await authentication.loggedIn()))throw Error('MEMBER_REQUIRED');
             if(current())frame.postMessage({type:'FACT_VAULT_LEARNING_RESULT',requestId,result});
