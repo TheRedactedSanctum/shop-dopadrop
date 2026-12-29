@@ -11,7 +11,8 @@ test('member-only browse is session scoped and late responses after logout canno
  auth=false;logout();pending.shift().resolve({records:['stale']});await p1;
  assert.equal(posts.at(-1).type,'FACT_VAULT_LEARNING_RESET');assert.ok(!posts.some(p=>p.result?.records?.includes('stale')));
  await send(2,'signed-out');assert.equal(posts.at(-1).type,'FACT_VAULT_LEARNING_ERROR');assert.equal(pending.length,0);
- auth=true;login();const p2=send(3,'first');await Promise.resolve();const p3=send(4,'second');await Promise.resolve();
+ auth=true;login();const p2=listener({data:{type:'FACT_VAULT_LEARNING_BROWSE',requestId:3,query:'first',referenceId:'SDD-REC-FG-BUBBLE-05',topic:'',offset:0,limit:12}});await Promise.resolve();const p3=send(4,'second');await Promise.resolve();
+ assert.equal(pending[0].q.referenceId,'SDD-REC-FG-BUBBLE-05');
  pending[1].resolve({records:['fresh']});await p3;pending[0].resolve({records:['first']});await p2;
  assert.equal(posts.at(-1).requestId,4);assert.deepEqual(posts.at(-1).result.records,['fresh']);
 });
@@ -46,7 +47,16 @@ test('source index is separate, opens a specific reference, restores browsing, a
  first.children[2].click();assert.equal(get('index-view').attrs['aria-pressed'],'true');assert.ok(posts.at(-1).query);
  respond();assert.equal(get('cards').children.length,1);assert.equal(get('cards').children[0].children[0].textContent,title);assert.ok(flatten(get('cards')).some(e=>e.tag==='a'));
  get('facts-view').click();respond();assert.equal(get('query').value,'');assert.equal(get('status').textContent,'914 learning facts');assert.ok(!flatten(get('cards')).some(e=>e.tag==='a'));
+ get('query').value='SDD-REC-FG-BUBBLE-05';get('search').handlers.submit({preventDefault(){}});respond();
+ assert.equal(get('cards').children.length,2);
+ for(const expected of ['Bubble Wrap Appreciation Day',"Bubble Wrap Appreciation Day's radio origin"]){
+  const f=get('cards').children.find(e=>e.children[0].textContent===expected);f.children[2].click();respond();
+  assert.equal(get('status').textContent,'1 indexed references');
+  assert.equal(get('cards').children[0].children[0].textContent,expected);
+  get('facts-view').click();respond();assert.equal(get('cards').children.length,2);
+ }
  get('index-view').click();respond();assert.equal(get('status').textContent,'914 indexed references');
+ get('query').value='SDD-REC-FG-BUBBLE-05';get('search').handlers.submit({preventDefault(){}});respond();assert.equal(get('status').textContent,'2 indexed references');
  listeners.message({source:parent,data:{type:'FACT_VAULT_LEARNING_RESET'}});
  assert.equal(get('cards').children.length,0);assert.equal(get('index-view').attrs['aria-pressed'],'false');assert.equal(get('query').value,'');
 });

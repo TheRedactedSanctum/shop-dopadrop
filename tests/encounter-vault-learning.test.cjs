@@ -29,3 +29,18 @@ test('stable browsable page/search, bounded request fields and no reward action'
  const text=fs.readFileSync('src/backend/encounterVaultLearning.web.js','utf8');assert.ok(text.includes('Permissions.SiteMember'));assert.ok(!/wixData|currentMember|rabbit|claimReward|insert\(|update\(|remove\(/.test(text));
  const html=fs.readFileSync('src/public/fact-vault-learning.html','utf8');assert.ok(html.includes('event.source!==window.parent'));assert.ok(html.includes('textContent'));assert.ok(html.includes('r.sourceStatus'));assert.ok(html.includes('sessionStorage'));assert.ok(!html.includes('innerHTML'));assert.ok(!html.includes('SYMPHONY-'));
 });
+
+test('exact reference selection distinguishes shared-prefix fact IDs and keeps manual search broad',()=>{
+ const id='SDD-REC-FG-BUBBLE-05', other=id+'-ORIGIN';
+ const search=browseVaultLearning({query:id});
+ assert.ok(search.records.some(r=>r.id===id));
+ assert.ok(search.records.some(r=>r.id===other));
+ for(const referenceId of [id,other]){
+  const result=browseVaultLearning({referenceId,query:id});
+  assert.equal(result.total,1);
+  assert.equal(result.offset,0);
+  assert.equal(result.nextOffset,null);
+  assert.deepEqual(result.records,[readVaultLearning(referenceId)]);
+ }
+ assert.deepEqual(browseVaultLearning({referenceId:id+'-missing',query:id}).records,[]);
+});
