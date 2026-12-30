@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grimroot Fact Vault</title>
 <style>:root{color-scheme:dark;--gold:#e5cc90;--ink:#131913;--panel:#20291e;--text:#f1ebda}*{box-sizing:border-box}body{background:var(--ink);color:var(--text);font:17px/1.55 system-ui,sans-serif;margin:0}main{max-width:880px;margin:auto;padding:1.5rem}h1,h2{color:var(--gold);font-family:Georgia,serif}label{display:block;font-weight:bold}input,select,button{background:#29342a;color:var(--text);border:1px solid #aa9e78;border-radius:.5rem;padding:.7rem;font:inherit}button{cursor:pointer;min-height:44px}button:disabled{opacity:.45;cursor:default}input,select{width:100%;margin-bottom:1rem}input[type=checkbox]{width:auto;margin:.4rem .45rem .4rem 0}.pair-code{display:flex;gap:.5rem;align-items:flex-start;flex-wrap:wrap}.pair-code input{flex:1 1 15rem;min-width:0;margin-bottom:.4rem}.pair-code button{flex:0 0 auto}.pair-help{font-size:.9em;margin:.2rem 0 .8rem}.pair-actions{display:flex;gap:.6rem;flex-wrap:wrap}article{padding:1.4rem;background:var(--panel);border:1px solid #6e7554;border-radius:.8rem;margin:1rem 0}a{color:#f2d78e}nav{display:flex;gap:.7rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.source{overflow-wrap:anywhere;font-size:.9em}.reference{font-size:.82em;padding:.15rem .65rem;min-height:44px;background:transparent}.mode{justify-content:flex-start;margin-bottom:1rem}.mode button[aria-pressed="true"]{background:#e5cc90;color:#131913}#index-note{font-size:.95em}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f2d78e;outline-offset:3px}</style>
 <main><h1>Grimroot Fact Vault</h1><p>The learning archive belongs to Vexi. Your account connection is still here, separate from the button hunt, points and prestige.</p>
-<details id="collective-account-link" open><summary>Connect your Alchemise account</summary><p>Link your own signed-in accounts to share verified achievement receipts only. No rewards or payment information are transferred.</p><p><a href="https://alchemise-collective.probablykodama.chatgpt.site/api/campaign/achievement-link" target="_blank" rel="noopener noreferrer">Create a pairing code in Alchemise</a></p><label for="collective-code">One-time pairing code</label><div class="pair-code"><input id="collective-code" type="text" autocomplete="off" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="512" aria-describedby="collective-code-help collective-code-status"><button id="collective-paste" type="button">Paste</button><button id="collective-mask" type="button" aria-pressed="false">Hide</button></div><p class="pair-help" id="collective-code-help">Copy the 64-character code from Alchemise. Paste here, or press and hold the field and choose Paste. The code is temporary; keep it private.</p><p id="collective-code-status" role="status" class="pair-help"></p><label><input type="checkbox" id="collective-consent"> I consent to connect my accounts and share my earned achievement receipts.</label><div class="pair-actions"><button id="collective-pair" type="button">Connect accounts</button><button id="collective-refresh" type="button">Refresh earned receipts</button></div><p class="pair-help">Already connected? Refresh earned receipts without a code. View verified achievements in <a href="https://alchemise-collective.probablykodama.chatgpt.site/#profile" target="_blank" rel="noopener noreferrer">My Profile</a>.</p><p id="collective-message" role="status"></p></details><section class="vexi-door"><h2>The vault is sealed</h2><p>Vexi is the keeper of these learning facts. Discover his occasional fact offerings inside Alchemise Collective. No hunt, purchase or reward is required to use this account connection page.</p><a href="https://alchemise-collective.probablykodama.chatgpt.site/#home" target="_blank" rel="noopener noreferrer">Visit Alchemise Collective</a></section></main>
+<details id="collective-account-link" open><summary>Connect your Alchemise account</summary><p>Link your own signed-in accounts to share verified achievement receipts only. No rewards or payment information are transferred.</p><p><button id="collective-handoff" type="button">Connect securely with Alchemise</button></p><p id="collective-handoff-status" role="status">Sign in to Alchemise first. No clipboard required; approve both accounts.</p><details id="collective-manual"><summary>Manual pairing code (fallback)</summary><p><a href="https://alchemise-collective.probablykodama.chatgpt.site/api/campaign/achievement-link" target="_blank" rel="noopener noreferrer">Create a pairing code in Alchemise</a></p><label for="collective-code">One-time pairing code</label><div class="pair-code"><input id="collective-code" type="text" autocomplete="off" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="512" aria-describedby="collective-code-help collective-code-status"><button id="collective-paste" type="button">Paste</button><button id="collective-mask" type="button" aria-pressed="false">Hide</button></div><p class="pair-help" id="collective-code-help">Copy the 64-character code from Alchemise. Paste here, or press and hold the field and choose Paste. The code is temporary; keep it private.</p><p id="collective-code-status" role="status" class="pair-help"></p></details><label><input type="checkbox" id="collective-consent"> I consent to connect my accounts and share my earned achievement receipts.</label><div class="pair-actions"><button id="collective-pair" type="button">Connect accounts</button><button id="collective-refresh" type="button">Refresh earned receipts</button></div><p class="pair-help">Already connected? Refresh earned receipts without a code. View verified achievements in <a href="https://alchemise-collective.probablykodama.chatgpt.site/#profile" target="_blank" rel="noopener noreferrer">My Profile</a>.</p><p id="collective-message" role="status"></p></details><section class="vexi-door"><h2>The vault is sealed</h2><p>Vexi is the keeper of these learning facts. Discover his occasional fact offerings inside Alchemise Collective. No hunt, purchase or reward is required to use this account connection page.</p><a href="https://alchemise-collective.probablykodama.chatgpt.site/#home" target="_blank" rel="noopener noreferrer">Visit Alchemise Collective</a></section></main>
 <script>
 const $=id=>document.getElementById(id), pairingOrigin='https://www.shop--dopadrop.com.au';
 const field=$('collective-code'),codeStatus=$('collective-code-status'),message=$('collective-message');
@@ -20,26 +20,46 @@ field.addEventListener('paste',event=>{const text=event.clipboardData?.getData('
 field.addEventListener('input',reportCode);
 $('collective-mask').addEventListener('click',()=>{field.type=field.type==='text'?'password':'text';const hidden=field.type==='password';$('collective-mask').setAttribute('aria-pressed',String(hidden));$('collective-mask').textContent=hidden?'Show':'Hide';});
 let collectiveRequest=0,collectiveBusy=false,collectiveTimer=null;
+const alcOrigin='https://alchemise-collective.probablykodama.chatgpt.site';
+let handoffWindow=null,handoffState=null,handoffCode=null,handoffExpiry=null;
+const handoffStatus=$('collective-handoff-status');
+function clearHandoff(){handoffWindow=null;handoffState=null;handoffCode=null;clearTimeout(handoffExpiry);handoffExpiry=null;}
+$('collective-handoff').addEventListener('click',()=>{
+ if(!framed||collectiveBusy)return;
+ clearHandoff();handoffState=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+ handoffWindow=window.open(alcOrigin+'/api/campaign/achievement-link#shop-handoff='+handoffState,'_blank');
+ if(!handoffWindow){clearHandoff();handoffStatus.textContent='Browser blocked the new window. Allow the user-initiated popup or use manual pairing below.';return;}
+ handoffStatus.textContent='Check the Alchemise window and approve. If signed out, sign in separately, then retry here.';
+ handoffExpiry=setTimeout(()=>{clearHandoff();handoffStatus.textContent='Handoff expired. Start again if needed.';},600000);
+});
+window.addEventListener('message',e=>{
+ if(!handoffWindow||e.source!==handoffWindow||e.origin!==alcOrigin||e.data?.state!==handoffState)return;
+ if(e.data.type==='ALCHEMISE_HANDOFF_READY'){handoffWindow.postMessage({type:'SHOP_HANDOFF_CHALLENGE',state:handoffState},alcOrigin);return;}
+ if(e.data.type==='ALCHEMISE_HANDOFF_RETURN'){handoffStatus.textContent=handoffCode?'Proof received. Tick consent and connect.':'If already connected, tick consent and refresh earned receipts.';return;}
+ if(e.data.type!=='ALCHEMISE_HANDOFF_CODE'||handoffCode||collectiveBusy||typeof e.data.code!=='string'||!(/^[a-f0-9]{64}$/).test(e.data.code))return;
+ handoffCode=e.data.code;handoffStatus.textContent='Proof received. Check your Shop-DopaDrop member account, tick consent and Connect accounts. No code needs to be pasted.';
+ handoffWindow.postMessage({type:'SHOP_HANDOFF_ACK',state:handoffState},alcOrigin);
+});
+
 function clearCode(){field.value='';codeStatus.textContent='';}
 function clearPending(){collectiveBusy=false;if(collectiveTimer!==null){clearTimeout(collectiveTimer);collectiveTimer=null;}}
 function collectiveSend(refresh){
  if(!framed||collectiveBusy)return;
- const code=normalizeCode(field.value);
+ const code=handoffCode||normalizeCode(field.value);
  if(!$('collective-consent').checked){message.textContent='Confirm consent before '+(refresh?'refreshing receipts.':'connecting accounts.');return;}
- if(!refresh&&!code){message.textContent='A full 64-character pairing code is required. Use Paste or press and hold the field.';field.focus();return;}
+ if(!refresh&&!code){message.textContent='Approve the secure Alchemise handoff, or open manual pairing to enter a code.';field.focus();return;}
  collectiveBusy=true;message.textContent='Verifying your member session…';const requestId=++collectiveRequest;
  window.parent.postMessage({type:refresh?'COLLECTIVE_REFRESH':'COLLECTIVE_PAIR',requestId,consent:true,...(refresh?{}:{code})},pairingOrigin);
- clearCode();
+ clearCode();clearHandoff();
  collectiveTimer=setTimeout(()=>{if(collectiveBusy&&requestId===collectiveRequest){clearPending();message.textContent='Connection not confirmed. Check Alchemise before retrying.';}},20000);
 }
 $('collective-pair').addEventListener('click',()=>collectiveSend(false));$('collective-refresh').addEventListener('click',()=>collectiveSend(true));
 window.addEventListener('message',e=>{
  if(e.source!==window.parent||e.origin!==pairingOrigin)return;
  const m=e.data;
- if(m?.type==='FACT_VAULT_LEARNING_RESET'){collectiveRequest++;clearPending();clearCode();$('collective-consent').checked=false;message.textContent='';return;}
+ if(m?.type==='FACT_VAULT_LEARNING_RESET'){collectiveRequest++;clearPending();clearCode();clearHandoff();handoffStatus.textContent='Sign in to Alchemise first. No clipboard required; approve both accounts.';$('collective-consent').checked=false;message.textContent='';return;}
  if(m?.type!=='COLLECTIVE_PAIR_RESULT'||m.requestId!==collectiveRequest||!collectiveBusy)return;
  clearPending();message.textContent=m.result?.refreshed?'Verified receipts synced. Return to Alchemise to see your catalogue.':m.result?.linked?'Account connected; receipts still unavailable.':'Connection not confirmed. Check your account and code.';
 });
-if(!framed){for(const id of ['collective-code','collective-consent','collective-pair','collective-refresh','collective-paste','collective-mask'])$(id).disabled=true;message.textContent='Open the member page on Shop-DopaDrop to connect accounts.';}
+if(!framed){for(const id of ['collective-code','collective-consent','collective-pair','collective-refresh','collective-paste','collective-mask','collective-handoff'])$(id).disabled=true;message.textContent='Open the member page on Shop-DopaDrop to connect accounts.';}
 </script></html>
-
