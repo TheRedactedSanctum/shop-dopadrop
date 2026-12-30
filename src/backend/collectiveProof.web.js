@@ -6,7 +6,11 @@ import {getSecret} from 'wix-secrets-backend';
 import {fetch} from 'wix-fetch';
 import wixData from 'wix-data';
 import {ACHIEVEMENT_REGISTRY} from './dopaAchievementRegistry';
-import {getUnlocks} from './dopaAchievements';
+import {syncAchievementHistory} from './dopaAchievements';
+import {loadAchievementProfile} from './dopaProfiles';
+import {readChronicleReceipt} from './rabbitChronicle';
+import {loadRewardClaim} from './rabbitClaimLedger';
+import {assertInitialPrestigeLedger,validPrestigeRunHistory} from './rabbitPrestigeCycles';
 import {DECOY_LEDGER_COLLECTION,hasMysteryGemCompletion} from './rabbitDecoyLedger';
 import {createShopAttestationAuthority} from './collectiveProofAuthority';
 const registryDigest='860f83229ee77d2641ae8ac4580b5f0b96e74cb8f3e04a2e72bc6dafbcd7dfed';
@@ -16,6 +20,15 @@ const secretStore={
  async get(id){return (await wixData.query(DECOY_LEDGER_COLLECTION).eq('_id',id).limit(1).find(readOptions)).items[0]||null;},
  async listPresses(m){return (await wixData.query(DECOY_LEDGER_COLLECTION).eq('memberId',m).eq('recordType','press').limit(100).find(readOptions)).items;}
 };
+// Read only validated committed prestige history; never invoke claim or wallet writers.
+async function readVerifiedPrestigeIds(memberId){
+ const state=(await wixData.query('RabbitHuntMembers').eq('_id',memberId).limit(1).find(readOptions)).items[0];
+ if(!state||state.memberId!==memberId||!Number.isSafeInteger(state.prestigeCount)||state.prestigeCount<1)return [];
+ const [receipt,claim]=await Promise.all([readChronicleReceipt(wixData,memberId),loadRewardClaim(wixData,memberId)]);
+ if(!validPrestigeRunHistory(state,receipt))return [];
+ try{assertInitialPrestigeLedger(claim,receipt,memberId)}catch{return []}
+ return state.prestigeCount===10?['ROLE-040','ROLE-041']:['ROLE-040'];
+}
 async function authenticatedAuthority(){
  const m=await currentMember.getMember(),memberId=m?._id||m?.id||m?.member?._id||m?.member?.id;
  if(typeof memberId!=='string'||!memberId||memberId.length>200)throw Error('MEMBER_LOGIN_REQUIRED');
@@ -24,10 +37,12 @@ async function authenticatedAuthority(){
  if(enabled!=='true')throw Error('CONNECTION_NOT_AVAILABLE');
  return createShopAttestationAuthority({enabled:true,registry:ACHIEVEMENT_REGISTRY,registrySha256:registryDigest,subjectPepper,signingSecret,
   getVerifiedMemberId:async()=>memberId,
-  // Actual source records only. Missing collection/errors never invent unlocks.
-  readUnlocks:async m=>{try{return await getUnlocks(m)}catch{return []}},
-  // No validated historical rank or prestige receipts yet.
-  readHistoricalRankIds:async()=>[],readVerifiedPrestigeIds:async()=>[],
+  // Reconcile only this consenting, authenticated member from durable backend activity and hunt facts.
+  // The existing insert-only receipt writer is idempotent and never calls a reward or wallet provider.
+  // Read/write failure aborts attestation rather than replacing prior evidence with an empty list.
+  readUnlocks:async m=>{if(m!==memberId)throw Error('MEMBER_MISMATCH');const profile=await loadAchievementProfile(m);if(profile?.memberId!==m)throw Error('MEMBER_MISMATCH');return syncAchievementHistory(m,profile)},
+  // Historical rank awards remain unverified until an authoritative history exists.
+  readHistoricalRankIds:async()=>[],readVerifiedPrestigeIds,
   hasVerifiedSecretCompletion:m=>hasMysteryGemCompletion(secretStore,m)
  });
 }
