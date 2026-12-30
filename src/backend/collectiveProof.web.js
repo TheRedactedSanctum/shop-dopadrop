@@ -37,5 +37,5 @@ export const pairCollectiveAccount=webMethod(Permissions.SiteMember,async(code,c
  try{const a=await authenticatedAuthority();if(a.ready!==true)return{linked:false,refreshed:false,reason:'CONNECTION_UNAVAILABLE'};const linked=await transmit(await a.link(code,true));if(!linked)return{linked:false,refreshed:false,reason:'PROOF_NOT_ACCEPTED'};try{return{linked:true,refreshed:await transmit(await a.attest())}}catch{return{linked:true,refreshed:false}}}catch(e){return{linked:false,refreshed:false,reason:e?.message==='MEMBER_LOGIN_REQUIRED'?'MEMBER_LOGIN_REQUIRED':'CONNECTION_UNAVAILABLE'}}
 });
 export const refreshCollectiveReceipts=webMethod(Permissions.SiteMember,async(consent)=>{
- if(consent!==true)return{refreshed:false};try{const a=await authenticatedAuthority();return{refreshed:a.ready===true&&await transmit(await a.attest())}}catch{return{refreshed:false}}
+ if(consent!==true)return{refreshed:false,reason:'CONSENT_OR_CODE_REQUIRED'};try{const a=await authenticatedAuthority();if(a.ready!==true)return{refreshed:false,reason:'CONNECTION_UNAVAILABLE'};const refreshed=await transmit(await a.attest());return refreshed?{refreshed:true}:{refreshed:false,reason:'PROOF_NOT_ACCEPTED'}}catch(e){return{refreshed:false,reason:e?.message==='MEMBER_LOGIN_REQUIRED'?'MEMBER_LOGIN_REQUIRED':'CONNECTION_UNAVAILABLE'}}
 });
