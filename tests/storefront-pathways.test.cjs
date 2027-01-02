@@ -170,3 +170,19 @@ test('global gem requires a supported native HtmlComponent before activation',as
  assert.equal(attrs['rabbit-bind'],undefined);assert.equal(collapsed,0);
  await legacyListener({data:{type:'rabbit-hole-action',action:'sign-in'}});assert.equal(posted.at(-1).payload.progress.found,50);assert.equal(prompts,0);
 });
+
+test('public Wix cards without the admin flag survive; explicit hidden rows and duplicates do not', async () => {
+    const product = { _id:'public', name:'Sample', productPageUrl:'/product-page/sample', price:19.95 };
+    const app = pageHarness('src/pages/Home.c1dmp.js', { products: [
+        product, {...product}, {...product,_id:'private',name:'Hidden',visible:false,price:0.25},
+        {...product,_id:'another',name:'Second',visible:true,productPageUrl:'/product-page/second'}
+    ]});
+    await app.emit({type:'SHOP_DOPA_READY'});
+    const feed = app.posted[0];
+    assert.equal(feed.loaded,true);
+    assert.equal(feed.total,2);
+    assert.equal(feed.products.length,2);
+    assert.equal(feed.products[0].name,'Sample');
+    assert.equal(feed.products[1].name,'Second');
+    assert.equal(feed.minPrice,'$19.95');
+});
