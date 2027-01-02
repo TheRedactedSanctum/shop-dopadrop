@@ -116,3 +116,25 @@ test('private cabinet endpoint attaches only the requesting account and survives
  ctx.getUnlocks=async()=>{throw new Error('CMS unavailable')};
  const state=await run();assert.equal(state.cabinet,null);assert.equal(state.progress.found,9);
 });
+test('active native tracker uses the same private cabinet and rejects closed, missing or signed-out data',()=>{
+ const native=fs.readFileSync('docs/rabbit-native-tracker.html','utf8');
+ assert.equal(native,fs.readFileSync('src/public/rabbit-native-tracker.html','utf8'));
+ const body=widget.slice(widget.indexOf('function renderCabinet'),widget.indexOf('const shellParams'));
+ assert.ok(native.includes(body.trim()));
+ assert.equal(native.match(/id="earned-cabinet"/g).length,1);
+ const {ctx,byId,make}=harness();
+ const box=byId('earned-cabinet');box.querySelectorAll=()=>[];
+ const classes={remove(){},add(){},contains:()=>true};
+ Object.assign(ctx,{RabbitDashboardView:{buildDashboardView:s=>({signedIn:!!s,primary:{label:'next'},percent:0})},nativeOpen:false,p:{classList:classes},dashboard:{classList:classes,setAttribute(){}},statusNode:{classList:classes},text:()=>{},clearDashboard:()=>{},bar:{style:{},parentElement:{setAttribute(){}}}});
+ for(const k of ['n','c','rank','identity','xp','count','forest','daily','reward'])ctx[k]=make(k);
+ const render=vm.runInNewContext(body+native.slice(native.indexOf('const renderDashboard=snapshot=>'),native.indexOf(';g.onclick='))+';renderDashboard',ctx);
+ const payload={cabinet:cabinetForMember('A',[r('ROLE-034')],registry)};
+ render(payload);assert.equal(box.hidden,true);
+ ctx.nativeOpen=true;render(payload);assert.equal(box.hidden,false);
+ assert.equal(byId('cabinet-items').children[0].children[0].textContent,'Button Sniffer');
+ render(null);assert.equal(box.hidden,true);assert.equal(byId('cabinet-items').children.length,0);
+ render({});assert.equal(box.hidden,true);
+ render({cabinet:[]});assert.equal(box.hidden,false);assert.equal(byId('cabinet-items').children.length,0);
+ ctx.nativeOpen=false;render(payload);assert.equal(box.hidden,true);
+ assert.match(native,/resetNative=\(\)=>\{[^\n]*renderDashboard\(null\)/);
+});
