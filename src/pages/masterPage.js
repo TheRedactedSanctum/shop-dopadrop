@@ -105,7 +105,7 @@ $w.onReady(function () {
         const member = await readIdentity();
         return snapshot.epoch === sessionEpoch && snapshot.route === currentRoute() && member === snapshot.member;
     };
-    const panelUrl = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-native-panel-20261228&shell=1';
+    const panelUrl = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-native-panel-20261228&cabinet=20270102&shell=1';
     const restoreLegacy = () => { if (supportsLegacy) try { legacy.expand?.(); legacy.show?.(); } catch (_) {} };
     const postLegacy = message => { if (supportsLegacy) legacy.postMessage(message); };
     const setStatus = value => { if (nativeReady) console.info('[Grimroot bridge]', value); };
@@ -148,7 +148,7 @@ $w.onReady(function () {
         }, 8000);
     };
     if (supportsLegacy) {
-        legacy.src = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-whispers-20261130';
+        legacy.src = 'https://theredactedsanctum.github.io/shop-dopadrop/rabbit-widget.html?v=grimroot-whispers-20261130&cabinet=20270102';
         restoreLegacy();
     }
     const rabbitWidget = {

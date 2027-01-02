@@ -1,3 +1,6 @@
+import { cabinetForMember } from './dopaCabinet';
+import { getUnlocks } from './dopaAchievements';
+import { ACHIEVEMENT_REGISTRY } from './dopaAchievementRegistry';
 import { forestJourneyView, journeySnapshot, journeyPhase, advanceJourneyState } from './rabbitJourneyGate';
 import { webMethod, Permissions } from 'wix-web-module';
 import wixData from 'wix-data';
@@ -159,6 +162,12 @@ export const getMyRabbitDashboard = webMethod(Permissions.SiteMember, async () =
         currentDay: campaignDay(new Date(), CAMPAIGN_START),
         campaignStart: CAMPAIGN_START
     });
+    // Cabinet data is optional: missing CMS permission must not break the hunt.
+    try {
+        dashboard.cabinet = cabinetForMember(id, await getUnlocks(id), ACHIEVEMENT_REGISTRY);
+    } catch (_) {
+        dashboard.cabinet = null;
+    }
     return secretAchievement === true ? {...dashboard, secretAchievement:true} : dashboard;
 });
 

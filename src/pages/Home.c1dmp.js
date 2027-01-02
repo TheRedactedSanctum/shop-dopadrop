@@ -48,7 +48,7 @@ $w.onReady(function () {
     // Force Wix's HTML component to load the current bridge-enabled build.
     // The cache key is intentionally bumped whenever the embedded navigation
     // contract changes so an older filesusr snapshot cannot mask the router.
-    view.src = 'https://theredactedsanctum.github.io/shop-dopadrop/?v=grimroot-marks-eager-20261228';
+    view.src = 'https://theredactedsanctum.github.io/shop-dopadrop/?v=grimroot-marks-eager-20261228&guide=20270102';
     // Login through the shared gem must also refresh the homepage hunt gate.
     authentication.onLogin(() => view.postMessage({ type: 'RABBIT_LOGIN_RESULT', ok: true }));
     // The hunt is page-aware: the server rejects a discovery unless the
@@ -124,7 +124,14 @@ $w.onReady(function () {
             return { type: 'SHOP_DOPA_CATALOG', products: [], collections: [], error: true };
         }
         const result = results[0].value;
-        const items = result.items.filter(product => product.visible !== false);
+        const seen = new Set();
+        const items = result.items.filter(product => {
+            if (product.visible !== true) return false;
+            const key = product._id || storefrontPath(product.productPageUrl);
+            if (!key || seen.has(key)) return false;
+            seen.add(key);
+            return true;
+        });
         const products = items.map(p => ({
             name: p.name,
             price: p.formattedDiscountedPrice || p.formattedPrice || '',
