@@ -61,7 +61,11 @@ closeWelcome.hidden = true;
 let welcomeGemControl;
 function openWelcome() {
     welcome.classList.add('open');
-    if (!welcomeGemControl) welcomeGemControl = PopupGems.attach(welcome, { key: 'signup-welcome', title: 'Tavern welcome', hue: 260, onMinimise: () => send('welcome-closed') });
+    if (!welcomeGemControl) welcomeGemControl = PopupGems.attach(welcome, { key: 'signup-welcome', title: 'Tavern welcome', hue: 260, onMinimise: () => {
+        send('welcome-closed');
+        // Shell mode hides the inner gem; restore the dashboard and its close control.
+        openPanel();
+    } });
     welcomeGemControl.restore();
     welcomeGemControl.close.focus();
 }
