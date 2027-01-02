@@ -1,6 +1,8 @@
+import wixWindowFrontend from 'wix-window-frontend';
 import wixLocationFrontend from 'wix-location-frontend';
 import { authentication } from 'wix-members-frontend';
 import { beginButtonChallenge, findButton, getHuntState } from 'backend/rabbitHole.web';
+import { recordMysteryGemPress } from 'backend/rabbitDecoy.web';
 import { elementIdsForRoute, placementsForRoute } from 'public/rabbitPlacementSlots';
 
 export function currentRoute() {
@@ -19,26 +21,94 @@ function optionalElement($w, id) {
     try { return $w(id); } catch (_) { return null; }
 }
 
-// Decorations have no hunt IDs, event handlers, challenge or reward path.
+// Ambiguous gems have no genuine hunt IDs, challenge, or reward path.
 // Place the two Image elements in a verified clear artwork/whitespace band in Wix.
 const DECOY_ELEMENT_IDS = ['rabbitDecoyA', 'rabbitDecoyB'];
-function prepareDecoys($w) {
+// D01–D04 belong to the four Home artwork bands. The category template shares
+// two physical image elements, but each exact canonical route owns unique IDs.
+const DECOY_ROUTES = Object.freeze([
+    "/category/all-products",
+    "/category/desk-workspace-fidgets",
+    "/category/hand-fidgets-spinners",
+    "/category/sensory-rings-chains-wearables",
+    "/category/chew-oral-sensory",
+    "/category/tactile-textured-sensory",
+    "/category/weighted-deep-pressure",
+    "/category/visual-light-stimulation",
+    "/category/auditory-rhythm-tools",
+    "/category/focus-calm-tools",
+    "/category/stim-toys-squishies",
+    "/category/sensory-kits-bundles",
+    "/category/movement-balance",
+    "/about",
+    "/contact",
+    "/shipping-policy",
+    "/refund-policy",
+    "/privacy-policy",
+    "/accessibility-statement",
+    "/rabbit-hole-forest",
+    "/rabbit-hole-daily",
+    "/blog",
+    "/blank-1"
+]);
+export const NATIVE_DECOY_SLOTS = Object.freeze(DECOY_ROUTES.flatMap((route,index) =>
+    DECOY_ELEMENT_IDS.map((elementId,offset) => Object.freeze({route,elementId,decoyId:'D'+String(5+index*2+offset).padStart(2,'0')}))));
+export const decoysForRoute = route => NATIVE_DECOY_SLOTS.filter(slot => slot.route === route);
+function prepareDecoys($w, route) {
+    // Keep the original draft Image placements recoverable during Button conversion.
+    for (const id of ['rabbitDecoyArtA','rabbitDecoyArtB']) optionalElement($w, `#${id}`)?.collapse?.();
+    const routeSlots = decoysForRoute(route);
     const decoys = [];
+    let visible = false;
     DECOY_ELEMENT_IDS.forEach((id, index) => {
         const image = optionalElement($w, `#${id}`);
         if (!image) return;
         image.collapse?.();
-        // Wrong element types or linked images fail closed.
-        if (image.type !== '$w.Image' || image.link || typeof image.alt !== 'string') return;
-        image.alt = '';
         if ('tabIndex' in image) image.tabIndex = -1;
-        image.customClassList?.add('dopa-discovery-decoy', `dopa-discovery-decoy-${index + 1}`);
-        decoys.push(image);
+        const slot = routeSlots[index];
+        if (!slot) return;
+        // Linked or unexpected elements fail closed; genuine marks never enter this binding.
+        const button = image.type === '$w.Button';
+        if ((!button && (image.type !== '$w.Image' || typeof image.alt !== 'string')) || image.link || typeof image.onClick !== 'function') return;
+        if (button) image.label = 'Mystery discovery';
+        else { image.alt = 'Mystery discovery'; if ('clickAction' in image) image.clickAction = 'none'; }
+        if (image.accessibility) {
+            image.accessibility.ariaLabel = 'Mystery discovery';
+            if (!button) image.accessibility.role = 'button';
+        }
+        NATIVE_DECOY_SLOTS.forEach(other => image.customClassList?.remove(`dopa-decoy-${other.decoyId.toLowerCase()}`));
+        image.customClassList?.add('dopa-discovery-decoy', `dopa-discovery-decoy-${index + 1}`, `dopa-decoy-${slot.decoyId.toLowerCase()}`);
+        let timer;
+        let pending = false;
+        const press = async () => {
+            if (!visible) return;
+            clearTimeout(timer);
+            image.customClassList?.add('dopa-gem-pressed');
+            timer = setTimeout(() => image.customClassList?.remove('dopa-gem-pressed'), 180);
+            if (pending) return;
+            pending = true;
+            try { if (wixWindowFrontend.viewMode === 'Site') await recordMysteryGemPress(slot.decoyId, route); }
+            catch (_) { /* no visible hint, fake save, retry prompt or game mutation */ }
+            finally { pending = false; }
+        };
+        image.onClick(press);
+        // Native Wix onClick provides pointer/tap; where the element also
+        // supports key events, Enter and Space use the same local press path.
+        if (!button) image.onKeyPress?.(event => {
+            if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+                event.preventDefault?.();
+                return press();
+            }
+        });
+        decoys.push({image,reset:()=>{clearTimeout(timer);image.customClassList?.remove('dopa-gem-pressed');}});
     });
     return visibleRealCount => {
-        // Never show isolated stray decorations without a real, visible mark.
-        const show = visibleRealCount === 1 && decoys.length === DECOY_ELEMENT_IDS.length;
-        decoys.forEach(image => show ? image.expand?.() : image.collapse?.());
+        visible = visibleRealCount > 0 && routeSlots.length === DECOY_ELEMENT_IDS.length && decoys.length === DECOY_ELEMENT_IDS.length;
+        decoys.forEach(({image,reset}) => {
+            if ('tabIndex' in image) image.tabIndex = visible ? 0 : -1;
+            if (visible) image.expand?.();
+            else { reset(); image.collapse?.(); }
+        });
     };
 }
 
@@ -53,7 +123,7 @@ export async function bindRabbitDiscovery($w, options = {}) {
     }
     const route = currentRoute();
     const placements = placementsForRoute(route);
-    const updateDecoys = prepareDecoys($w);
+    const updateDecoys = prepareDecoys($w, route);
     const physicalButtons = new Map(elementIdsForRoute(route).map(elementId => [
         elementId, optionalElement($w, `#${elementId}`)
     ]));
@@ -244,6 +314,8 @@ export async function bindRabbitDiscovery($w, options = {}) {
     if (typeof authentication.onLogin === 'function') authentication.onLogin(() => {
         if (!inFlight) refresh().catch(error => retrySlot(null, String(error?.message || error)));
     });
+
+    authentication.onLogout?.(() => updateDecoys(0));
 
     try {
         const activeSlot = await refresh();

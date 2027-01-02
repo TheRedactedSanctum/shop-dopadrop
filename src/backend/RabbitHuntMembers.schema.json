@@ -27,7 +27,29 @@
     "rewardIssuedAt": "datetime",
     "rewardUncertainAt": "datetime",
     "lastSeenAt": "datetime",
-    "version": "number"
+    "version": "number",
+    "rewardLoyaltyBranch": "text",
+    "mainQuestCompletedAt": "datetime",
+    "prestigeCount": "number",
+    "runId": "text",
+    "firstCompletedRunId": "text",
+    "firstEndingConfirmedAt": "datetime",
+    "firstConfirmedEnding": "text",
+    "prestigeReceiptId": "text",
+    "lifetimeRewardMode": "text",
+    "relinquishedInitialPoints": "number",
+    "runWriteFence": "text",
+    "runEndingDraft": "text",
+    "runEnding": "text",
+    "runEndingConfirmed": "boolean",
+    "runEndingConfirmedAt": "datetime",
+    "prestigeCommitState": "text",
+    "prestigeRunHistory": "array",
+    "prestigeEntitlementsRelinquishedPoints":"number",
+    "runEntitlementStatus":"text",
+    "runEntitlementPoints":"number"
   },
-  "indexes": ["memberId"]
+  "indexes": [
+    "memberId"
+  ]
 }

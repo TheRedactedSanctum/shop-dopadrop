@@ -1,0 +1,16 @@
+{
+  "collectionId": "RabbitChronicleContent",
+  "displayName": "Rabbit Chronicle Content",
+  "permissions": {
+    "read": "PRIVILEGED",
+    "insert": "PRIVILEGED",
+    "update": "PRIVILEGED",
+    "remove": "PRIVILEGED"
+  },
+  "fields": {
+    "edition": "text",
+    "chapters": "array",
+    "endings": "array",
+    "secretLeaves": "array"
+  }
+}

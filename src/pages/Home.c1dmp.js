@@ -7,6 +7,7 @@ import {
     beginButtonChallenge, claimReward, chooseLootgrem, enterCave, findButton, forestEncounter,
     getDailyContent, getHuntState, solveDailyContent
 } from 'backend/rabbitHole.web';
+import { recordMysteryGemPress } from 'backend/rabbitDecoy.web';
 
 // Only the native Home page schedules this popup. Its Editor automatic trigger
 // must remain disabled. Store the impression before opening it, so closing,
@@ -47,7 +48,7 @@ $w.onReady(function () {
     // Force Wix's HTML component to load the current bridge-enabled build.
     // The cache key is intentionally bumped whenever the embedded navigation
     // contract changes so an older filesusr snapshot cannot mask the router.
-    view.src = 'https://theredactedsanctum.github.io/shop-dopadrop/?v=grimroot-saved-inactive-20261127';
+    view.src = 'https://theredactedsanctum.github.io/shop-dopadrop/?v=grimroot-marks-eager-20261228&guide=20270102b';
     // Login through the shared gem must also refresh the homepage hunt gate.
     authentication.onLogin(() => view.postMessage({ type: 'RABBIT_LOGIN_RESULT', ok: true }));
     // The hunt is page-aware: the server rejects a discovery unless the
@@ -123,7 +124,16 @@ $w.onReady(function () {
             return { type: 'SHOP_DOPA_CATALOG', products: [], collections: [], error: true };
         }
         const result = results[0].value;
-        const items = result.items.filter(product => product.visible !== false);
+        const seen = new Set();
+        const items = result.items.filter(product => {
+            // The public Stores/Products query can omit the admin visibility field.
+            // Preserve the public result set, never an explicit hidden row.
+            if (!product || product.visible === false) return false;
+            const key = product._id || storefrontPath(product.productPageUrl);
+            if (!key || seen.has(key)) return false;
+            seen.add(key);
+            return true;
+        });
         const products = items.map(p => ({
             name: p.name,
             price: p.formattedDiscountedPrice || p.formattedPrice || '',
@@ -170,6 +180,11 @@ $w.onReady(function () {
         if (data?.type === 'RABBIT_HOLE_REQUEST' && typeof data.requestId === 'string') {
             const actions = {
                 state: () => getHuntState(),
+                pressGem: async () => {
+                    try { if (wixWindowFrontend.viewMode === 'Site') await recordMysteryGemPress(data.gemId, currentHuntPage()); }
+                    catch (_) { /* no internal ledger or error details in the embedded reply */ }
+                    return { ok: true };
+                },
                 challenge: () => beginButtonChallenge(data.buttonId, currentHuntPage()),
                 find: () => findButton(data.buttonId, currentHuntPage(), data.challengeToken),
                 cave: () => enterCave(),

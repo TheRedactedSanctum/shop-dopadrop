@@ -19,10 +19,18 @@ test('Home uses html3 for the hunt and does not create a second header widget', 
 test('the shared header owns the single gemstone launcher', () => {
     const source = read('src/pages/masterPage.js');
 
-    assert.match(source, /const rabbitWidget = \$w\(['"]#html2['"]\)/);
+    assert.match(source, /const shell = currentRoute\(\) === '\/' \? optional\('#grimrootFloatingGemHome'\) : optional\('#grimrootFloatingGem'\)/);
+    assert.match(source, /const legacy = optional\('#html2'\)/);
+    assert.match(source, /legacy\?\.collapse\?\.\(\)/);
+    assert.match(source, /if \(!shellVerified && !nativeTracker\?\.isRendered\(\)\) return handler\(event, postLegacy\)/);
+    assert.match(source, /currentRoute\(\) === '\/' \? optional\('#grimrootNativeTrackerHome'\) : optional\('#grimrootNativeTracker'\)/);
+    assert.match(source, /if \(!awaitingDashboardAck\) return/);
+    assert.match(source, /data\.type === 'RABBIT_WIDGET_SHELL_RENDERED'/);
+    assert.match(source, /panel\.onMessage\(/);
+    assert.match(source, /shell\.on\('rabbit-shell-ready'/);
     assert.match(source, /rabbit-widget\.html\?v=/);
-    assert.match(source, /rabbitWidget\.expand\(\)/);
-    assert.match(source, /rabbitWidget\.show\(\)/);
+    assert.match(source, /legacy\.expand\?\.\(\)/);
+    assert.match(source, /legacy\.show\?\.\(\)/);
     assert.doesNotMatch(source, /rabbitWidget\.collapse\(\)/);
 });
 
@@ -31,7 +39,7 @@ test('Wix embeds use the current hosted asset cache revision', () => {
     const homeSource = read('src/pages/Home.c1dmp.js');
 
     assert.match(masterSource, /theredactedsanctum\.github\.io\/shop-dopadrop\/rabbit-widget\.html\?v=grimroot-whispers-20261130/);
-    assert.match(homeSource, /theredactedsanctum\.github\.io\/shop-dopadrop\/\?v=grimroot-saved-inactive-20261127/);
+    assert.match(homeSource, /theredactedsanctum\.github\.io\/shop-dopadrop\/\?v=grimroot-marks-eager-20261228/);
 });
 
 test('the embedded Home header owns one account link and native member bars are removed', () => {
@@ -78,10 +86,10 @@ test('the cave page cannot directly issue a live reward', () => {
 });
 
 test('the compact widget has one complete document and one small login control', () => {
-    // GitHub Pages can keep the previous widget while the next version is tested in Wix.
+    // The served and source widgets now intentionally share byte-identical shell and whisper support.
     for (const [file, scriptCount] of [
         ['src/public/rabbit-widget.html', 4],
-        ['docs/rabbit-widget.html', 3]
+        ['docs/rabbit-widget.html', 4]
     ]) {
         const widget = read(file);
         assert.equal((widget.match(/<\/html>/gi) || []).length, 1, file);
@@ -192,6 +200,7 @@ test('the member dashboard renders when window.status is the browser status stri
     const context = {
         ...elements,
         status: '',
+        URLSearchParams, location: {search:''},
         parent,
         document: {
             activeElement: null,
@@ -274,11 +283,12 @@ test('saved homepage marks stay visible but ignore pointer and keyboard activati
     const controls = Object.fromEntries(['rabbitCount', 'rabbitSignIn', 'rabbitCave', 'rabbitForest', 'rabbitDaily']
         .map(id => [id, {}]));
     const requests = [];
+    const decoys = Array.from({ length: 4 }, (_,i) => ({ hidden: true, dataset:{rabbitDecoyId:'D0'+(i+1)}, querySelector(){return {addEventListener(){}}} }));
     const context = vm.createContext({
         rabbitState: { foundIds: [], found: 0, required: 50, caveUnlocked: false },
         rabbitChallenge: null,
         document: {
-            querySelectorAll: () => nodes,
+            querySelectorAll: selector => (selector === '.rabbit-secret' || selector === '[data-rabbit-id]') ? nodes : selector === '.home-decoy-band[data-rabbit-decoy-id]' ? decoys : [],
             getElementById: id => controls[id],
             body: { append() {} }
         },
@@ -304,6 +314,7 @@ test('saved homepage marks stay visible but ignore pointer and keyboard activati
     assert.equal(saved.tabIndex, -1);
     assert.equal(saved.classList.contains('rabbit-found'), true);
     assert.equal(nodes.every(node => !node.hidden), true);
+    assert.equal(decoys.every(node => !node.hidden), true);
     assert.equal(nodes[1].attributes['aria-disabled'], 'false');
     assert.equal(nodes[1].tabIndex, 0);
     await saved.handlers.click();
@@ -326,6 +337,7 @@ test('saved homepage marks stay visible but ignore pointer and keyboard activati
     assert.equal(nodes[1].attributes['aria-disabled'], 'true');
     assert.equal(nodes[1].tabIndex, -1);
     assert.equal(nodes.every(node => !node.hidden), true);
+    assert.equal(decoys.every(node => node.hidden), true);
 });
 
 test('homepage discovery bands stay above decorative and text layers without leaving their bands', () => {
@@ -468,7 +480,7 @@ test('the gem collects the displayed Sydney day and renders the saved journal wi
         createElement: () => ({})
     };
     const window = { addEventListener: (_event, handler) => { message = handler; } };
-    vm.runInNewContext(script, { document, window, parent });
+    vm.runInNewContext(script, { document, window, parent, shellMode:false, sendToHost: message => parent.postMessage(message, '*') });
     const reply = (action, payload, ok = true) => message({ source: parent, data: { type: 'RABBIT_WIDGET_RESULT', action, ok, payload } });
     const day = '2026-11-30';
     reply('encounters', { offer: { day, title: 'The Lantern That Blinked', character: 'Kaylix', description: 'A tiny light waits.' }, journal: [] });

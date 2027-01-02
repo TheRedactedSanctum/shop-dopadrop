@@ -205,3 +205,31 @@ test('both homepage embeds send one authenticated two-touch save for each of mar
         assert.equal(requests.length, 8);
     }
 });
+
+
+test('existing 47/50 journey resumes on the information-only gift trail, never the restricted shop', () => {
+    const { addFind, publicState } = require('../src/backend/rabbitCore.js');
+    const prior = {
+        foundIds: Array.from({ length: 47 }, (_, index) => index + 1),
+        forestState: { encounters: ['mothkeeper:wait', 'rootwhisper:protect', 'grumblebark:listen'] },
+        version: 47
+    };
+    const before = publicState(prior);
+    assert.equal(before.found, 47);
+    assert.equal(before.nextButtonId, 48);
+    assert.equal(before.nextPage, '/blank-1');
+    assert.throws(() => addFind(prior, 48, '/gift-card'), /WRONG_HUNT_PAGE/);
+    assert.throws(() => addFind(prior, 49, '/accessibility-statement'), /HUNT_STEP_OUT_OF_SEQUENCE/);
+    const after48 = addFind(prior, 48, '/blank-1').state;
+    assert.equal(prior.foundIds.length, 47);
+    assert.deepEqual(after48.foundIds.slice(0, 47), prior.foundIds);
+    assert.equal(publicState(after48).nextPage, '/accessibility-statement');
+    const after49 = addFind(after48, 49, '/accessibility-statement').state;
+    assert.equal(publicState(after49).nextPage, '/rabbit-hole-forest');
+    const after50 = addFind(after49, 50, '/rabbit-hole-forest').state;
+    assert.equal(publicState(after50).found, 50);
+    assert.equal(publicState(after50).caveUnlocked, true);
+    // Eligibility is not reward issuance or final-guardian completion.
+    assert.equal(after50.rewardStatus, 'eligible');
+    assert.equal(after50.forestState.encounters.length, 3);
+});

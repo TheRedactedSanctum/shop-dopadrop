@@ -68,7 +68,7 @@ Evidence states are separate:
 | 45 | `/rabbit-hole-forest` | Forest path | `#rabbitDiscovery45` | Yes | Yes | No | No: Forest gate blocks sequence |
 | 46 | `/rabbit-hole-daily` | Daily chronicle | `#rabbitDiscovery46` | Yes | Yes | No | No: Forest gate blocks sequence |
 | 47 | `/blog` | Brain Dump archive | `#rabbitDiscovery47` | Yes | Yes | No | No: Forest gate blocks sequence |
-| 48 | `/blank-1` | Grimroot Gift Card Trail (temporary Wix slug; information only) | `#rabbitDiscovery48` | Yes | Pending new draft placement | No | No: prior `/gift-card` is restricted |
+| 48 | `/blank-1` | Grimroot Gift Card Trail (temporary Wix slug; information only) | `#rabbitDiscovery48` | Yes | Yes: Wix draft uapqj | No | No: prior `/gift-card` is restricted |
 | 49 | `/accessibility-statement` | Accessibility promise | `#rabbitDiscovery49` | Yes | Yes | No | No: Forest gate blocks sequence |
 | 50 | `/rabbit-hole-forest` | Tanglebright threshold | `#rabbitDiscovery50` | Yes | Yes | No | No: Forest gate blocks sequence |
 

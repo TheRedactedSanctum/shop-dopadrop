@@ -1,0 +1,8 @@
+# Fact Vault learning-only integration (draft; not deployed)
+
+This additive branch contains 329 historically source-checked learning candidate facts that have explicit original HTTPS/DOI citations and no unresolved mechanical quote/source-policy flags. They are a narrower public projection of the private 847 learning draft. The full original archive (1,540 records) and 518 withheld projected candidates remain in the owner's private files and are not included here. Earlier corrected learning IDs remain stable. Historical source verification retained; this does not claim new verification, clinical review, or licensing clearance for unrelated material.
+
+- Dedicated member read API: browseFactVaultLearning, readFactVaultLearning. No writes, reward code, member IDs, ledger updates or personal state.
+- Existing live route and 190 ordered WHISPER_FACTS remain byte-exact. This source branch does not change any existing page or tracker.
+- For editor preview: the dedicated Custom Member Page Grimroot Fact Vault (z1yjj, /grimroot-fact-vault) uses a single HTML component for src/public/fact-vault-learning.html and an ID #factVaultLearningFrame. It is configured Site members / All members. In that page's code, import { bindFactVaultLearningPage } from 'public/factVaultLearningPage.js', then invoke bindFactVaultLearningPage($w('#factVaultLearningFrame')) in $w.onReady. Review signed-out/authenticated behavior and accessibility before publishing. Optionally add simple navigation after editor review; no popup, no change to discovery or reward gates.
+- Public-code projections contain only approved draft fields and citation strings/links: no raw archives, private document locations, original row hashes, source-review notes, or held text.

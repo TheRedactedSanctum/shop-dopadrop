@@ -10,7 +10,15 @@
   "fields": {
     "choice": "text",
     "status": "text",
-    "transactionId": "text"
+    "transactionId": "text",
+    "couponId": "text",
+    "code": "text",
+    "prestigeReceiptId": "text",
+    "runId": "text",
+    "runVersion": "number",
+    "runFence": "text",
+    "successorRunId": "text",
+    "successorFence": "text"
   },
   "indexes": []
 }

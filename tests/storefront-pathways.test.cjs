@@ -67,6 +67,9 @@ test('the member gem does not prompt an already signed-in player to log in again
         $w, console,
         wixLocationFrontend: { baseUrl: 'https://www.shop--dopadrop.com.au', to() {} },
         authentication: { loggedIn: () => true, async promptLogin() { prompts++; } },
+        currentRoute: () => '/',
+        bindRabbitDiscovery: () => { throw new Error('Discovery 48 binder must not run on Home'); },
+        currentMember:{getMember:async()=>({_id:'fixture-A'})},
         getMyRabbitDashboard: async () => ({ progress: { found: 44, required: 50 } })
     };
     vm.runInNewContext(read('src/pages/masterPage.js').replace(/^import .*;\r?\n/gm, ''), context);
@@ -140,4 +143,46 @@ test('missing live product URLs cannot erase a working featured product link', (
     vm.runInNewContext(source + '\nrender({ products: [{ name: "Featured product", url: "" }], collections: [] });', context);
     const article = nodes.productsGrid.children[0];
     assert.equal(article.children.at(-1).dataset.route, '/product-page/featured-product');
+});
+
+
+test('information-only discovery 48 master hook binds the exact new route and never the purchasing page', async () => {
+    const master = read('src/pages/masterPage.js').replace(/^import .*;\r?\n/gm, '');
+    for (const [route, expected] of [['/blank-1', 1], ['/gift-card', 0], ['/', 0]]) {
+        const ready = [], bindings = [];
+        const $w = () => { throw new Error('The route-only hook must only pass the Wix selector'); };
+        $w.onReady = callback => ready.push(callback);
+        vm.runInNewContext(master, { $w, currentRoute: () => route,
+            bindRabbitDiscovery: selector => { assert.equal(selector, $w); bindings.push(route); } });
+        await ready[0]();
+        assert.equal(bindings.length, expected);
+    }
+});
+
+test('global gem requires a supported native HtmlComponent before activation',async()=>{
+ const ready=[],posted=[],listeners={},attrs={};let legacyListener,prompts=0,collapsed=0;
+ const legacy={expand(){},show(){},collapse(){collapsed++},onMessage(fn){legacyListener=fn},postMessage(msg){posted.push(msg)}};
+ const shell={on(event,fn){listeners[event]=fn},setAttribute(k,v){attrs[k]=v},customClassList:{add(){}}};
+ const $w=id=>id==='Text'||id==='Section'?[]:id==='#html2'?legacy:id==='#grimrootFloatingGemHome'?shell:{collapse(){},onMessage(){}};
+ $w.onReady=fn=>ready.push(fn);
+ const context={$w,console,wixLocationFrontend:{baseUrl:'https://www.shop--dopadrop.com.au',to(){}},authentication:{loggedIn:()=>true,async promptLogin(){prompts++}},currentRoute:()=>'/',bindRabbitDiscovery(){throw new Error('Wrong route')},currentMember:{getMember:async()=>({_id:'fixture-A'})},getMyRabbitDashboard:async()=>({progress:{found:50,required:50}})};
+ vm.runInNewContext(read('src/pages/masterPage.js').replace(/^import .*;\r?\n/gm,''),context);for(const callback of ready)await callback();
+ assert.equal(attrs['rabbit-bind'],undefined);assert.equal(collapsed,0);
+ await legacyListener({data:{type:'rabbit-hole-action',action:'sign-in'}});assert.equal(posted.at(-1).payload.progress.found,50);assert.equal(prompts,0);
+});
+
+test('public Wix cards without the admin flag survive; explicit hidden rows and duplicates do not', async () => {
+    const product = { _id:'public', name:'Sample', productPageUrl:'/product-page/sample', price:19.95 };
+    const app = pageHarness('src/pages/Home.c1dmp.js', { products: [
+        product, {...product}, {...product,_id:'private',name:'Hidden',visible:false,price:0.25},
+        {...product,_id:'another',name:'Second',visible:true,productPageUrl:'/product-page/second'}
+    ]});
+    await app.emit({type:'SHOP_DOPA_READY'});
+    const feed = app.posted[0];
+    assert.equal(feed.loaded,true);
+    assert.equal(feed.total,2);
+    assert.equal(feed.products.length,2);
+    assert.equal(feed.products[0].name,'Sample');
+    assert.equal(feed.products[1].name,'Second');
+    assert.equal(feed.minPrice,'$19.95');
 });

@@ -5,7 +5,7 @@ const policyRows = [
   {
     "_id": "delivery",
     "title": "Free shipping on orders $60 and over",
-    "body": "<p>We ship Australia-wide. Standard shipping is free on orders of $60 AUD or more. Orders below $60 AUD have a $7.95 AUD standard shipping charge, shown at checkout.</p><p>Orders are usually dispatched within 1 to 3 business days of payment. Standard delivery takes about 7 to 14 business days after dispatch.</p><p>These are estimates, not guarantees. Delays can happen because of couriers, customs, weather or supplier stock.</p>"
+    "body": "<p>We ship Australia-wide. Standard shipping is free on orders of $60 AUD or more. Orders below $60 AUD have a $7.95 AUD standard shipping charge, shown at checkout.</p><p>Delivery estimates depend on the item, supplier and destination. We will not knowingly accept payment if we cannot reasonably supply the item within the agreed time or, if none is agreed, a reasonable time.</p><p>These are estimates, not guarantees. Delays can happen because of couriers, customs, weather or supplier stock.</p>"
   },
   {
     "_id": "supplier",
@@ -15,7 +15,7 @@ const policyRows = [
   {
     "_id": "tracking",
     "title": "Tracking your order",
-    "body": "<p>You will receive a tracking link by email once your order ships. If your order arrives in separate parcels, check the tracking information for each shipment.</p><p>If your parcel has not arrived within the estimated delivery period, or tracking shows a delivery problem, email us with your order number and tracking details so we can investigate with the supplier or courier.</p>"
+    "body": "<p>You will receive a tracking link by email once your order ships. If your order arrives in separate parcels, check the tracking information for each shipment.</p><p>If your parcel has not arrived within the estimated delivery period, or tracking shows a delivery problem, contact us with your order information. Supplier or courier issues do not remove our obligations under the ACL. If we cannot supply within the agreed or a reasonable time, we will offer an appropriate solution, which may include a refund.</p>"
   },
   {
     "_id": "address",
@@ -30,12 +30,12 @@ const policyRows = [
   {
     "_id": "issues",
     "title": "Something wrong with your delivery?",
-    "body": "<p>For a damaged, faulty or wrong item, contact us with your order number and a photo. We will replace the item or refund you in line with our returns policy and your rights under the Australian Consumer Law.</p><p>Please contact us within 14 days of delivery where you can so we can sort it out quickly. This contact window does not limit your consumer rights.</p><p>Nothing in this Shipping Policy limits any rights or remedies available under the Australian Consumer Law. See our Terms &amp; Conditions and returns policy for further information.</p>"
+    "body": "<p>For a damaged, faulty or wrong item, contact us with proof of purchase and a description. A photo is optional. We will replace the item or refund you in line with our returns policy and your rights under the Australian Consumer Law.</p><p>There is no fixed 14-day cut-off for consumer guarantee claims.</p><p>Nothing in this Shipping Policy limits any rights or remedies available under the Australian Consumer Law. See our Terms &amp; Conditions and returns policy for further information.</p>"
   },
   {
     "_id": "contact",
     "title": "Contact us",
-    "body": "<p>Email: <a href=\"mailto:dylan.thorne@alchemisecollectiveptyltd.com\">dylan.thorne@alchemisecollectiveptyltd.com</a></p><p>We aim to reply within 1 to 2 business days, Monday to Friday.</p><p>Shop-DopaDrop is a trading name of Alchemise Collective Pty Ltd (ABN 87 347 622 791).</p><p>Last updated: 18 October 2026.</p>"
+    "body": "<p>Email: <a href=\"mailto:dropusaline.shopdopadrop@gmail.com\">dropusaline.shopdopadrop@gmail.com</a></p><p>We aim to reply within 1 to 2 business days, Monday to Friday.</p><p>Shop-DopaDrop is operated by ALCHEMISE! COLLECTIVE (ABN 87 347 622 791), a sole-trader business.</p><p>Last updated: 29 December 2026.</p>"
   }
 ];
 $w.onReady(function () {

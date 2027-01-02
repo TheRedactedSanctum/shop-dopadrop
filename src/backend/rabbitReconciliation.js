@@ -3,8 +3,8 @@ import { REWARD_POINTS } from './rabbitContent.js';
 import { GRIMROOT_LOYALTY_APP_ID, rewardIdempotencyKey } from './rabbitReward.js';
 
 const REVIEWABLE = ['pending', 'reconciliation_required'];
-const STATUSES = [...REVIEWABLE, 'awarded', 'code_issued'];
-const CHOICES = ['loyalty_points', 'checkout_code'];
+const STATUSES = [...REVIEWABLE, 'awarded', 'code_issued', 'prestiged'];
+const CHOICES = ['loyalty_points', 'checkout_code', 'prestige'];
 
 function validId(value) {
     return typeof value === 'string' && /^[a-zA-Z0-9_-]{1,128}$/.test(value);
@@ -84,6 +84,7 @@ export async function previewClaim(memberId, readers, context = {}) {
         if ((recordedId !== null && !validId(recordedId)) || audit.claimUpdatedAt === 'invalid') {
             return hold('invalid_claim_fields');
         }
+        if (claim.choice === 'prestige') return hold('prestige_requires_receipt_review');
         if (claim.status === 'code_issued' && claim.choice === 'checkout_code' && recordedId === null) {
             return result('no_action', 'code_already_issued');
         }

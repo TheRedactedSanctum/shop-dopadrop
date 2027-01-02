@@ -1,0 +1,28 @@
+{
+  "collectionId": "RabbitHuntPrestigeReceipts",
+  "displayName": "Rabbit Hunt Prestige Receipts",
+  "permissions": {
+    "read": "PRIVILEGED",
+    "insert": "PRIVILEGED",
+    "update": "PRIVILEGED",
+    "remove": "PRIVILEGED"
+  },
+  "fields": {
+    "memberId": "text",
+    "schemaVersion": "number",
+    "producer": "text",
+    "status": "text",
+    "lifetimeMode": "text",
+    "prestigeCount": "number",
+    "firstEndingConfirmedAt": "datetime",
+    "firstPrestigeCompletedAt": "datetime",
+    "firstCompletedRunId": "text",
+    "firstSuccessorRunId": "text",
+    "firstConfirmedEnding": "text",
+    "endingHistory": "array",
+    "collectedLeafIds": "array"
+  },
+  "indexes": [
+    "memberId"
+  ]
+}

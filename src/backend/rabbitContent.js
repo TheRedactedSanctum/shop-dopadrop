@@ -76,14 +76,14 @@ export const LOOTGREM_DIALOGUE = {
         ]
     },
     who: {
-        text: '“Tanglebright. The final antagonist, if you like labels. I prefer host. I keep the final choice: five hundred loyalty points, or a checkout reward. Even a smiling disaster should honour the offer.”',
+        text: '“Tanglebright. The final antagonist, if you like labels. I prefer host. I keep the final choice: a one-use 50% order discount (maximum A$50), or five hundred loyalty points. Even a smiling disaster should honour the offer.”',
         choices: [{ id: 'reward', text: 'And my treasure?' }]
     },
     reward: {
-        text: '“Five hundred points, once per traveller, or the checkout reward instead. Choose, then confirm. Thinking about it is free. I shall sit comfortably in the small ruin of my expectations.”',
+        text: '“Choose one treasure: a one-use 50% order discount (maximum A$50), or 500 loyalty points worth A$50 in flexible rewards. If you choose the points, you can keep them or relinquish this unclaimed entitlement to begin prestige. Nothing is issued before confirmation.”',
         choices: [
-            { id: 'claim', text: 'Yes. Claim my 500 points.' },
-            { id: 'code', text: 'Give me the checkout code instead.' },
+            { id: 'claim', text: 'Choose the 500 loyalty points' },
+            { id: 'code', text: 'Choose 50% off one order (max A$50)' },
             { id: 'later', text: 'Not yet.' }
         ]
     },
@@ -98,7 +98,7 @@ export function transitionLootgrem(currentState = {}, node, option, reward = {})
     if (node !== current) throw new Error('DIALOGUE_OUT_OF_SEQUENCE');
     const available = LOOTGREM_DIALOGUE[current]?.choices || [];
     if (!available.some(choice => choice.id === option)) throw new Error('INVALID_DIALOGUE_CHOICE');
-    if (['pending', 'reconciliation_required', 'awarded', 'code_issued'].includes(reward.rewardStatus)) {
+    if (['pending', 'reconciliation_required', 'awarded', 'code_issued', 'prestiged'].includes(reward.rewardStatus)) {
         throw new Error('REWARD_CHOICE_LOCKED');
     }
     if (option === 'claim' || option === 'code') {
